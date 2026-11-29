@@ -223,7 +223,7 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-card/90 backdrop-blur-xl border-b border-border shadow-[var(--shadow-sm)]">
+      <header className="sticky top-0 z-50 bg-white border-b border-border shadow-[var(--shadow-sm)]">
         <div className="neo-container">
           <div className="flex items-center justify-between h-14 sm:h-16 gap-3 sm:gap-4">
             {/* Mobile menu */}
@@ -420,7 +420,7 @@ export const Header = () => {
               {/* Company Solutions Header Link */}
               <Link
                 to="/solutions"
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-foreground/85 hover:text-primary bg-primary/5 hover:bg-primary/10 border border-primary/20 hover:border-primary/40 transition-all shrink-0 group mr-0.5"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold text-foreground/85 hover:text-primary border border-transparent hover:border-primary/30 transition-all shrink-0 group mr-0.5"
                 title="Company Solutions"
               >
                 <Layers size={14} className="text-primary group-hover:scale-110 transition-transform" />
@@ -556,7 +556,7 @@ export const Header = () => {
         </div>
 
         {/* Eon Technology Product Nav Bar */}
-        <div className="hidden lg:block border-t border-border bg-card/80 backdrop-blur-md relative z-40">
+        <div className="hidden lg:block border-t border-border bg-white relative z-40">
           <div className="neo-container">
             <nav className="flex items-center gap-1 h-11 relative overflow-visible">
               {dynamicNavItems.map((item) => {
@@ -575,10 +575,10 @@ export const Header = () => {
                     <Link
                       to={item.href}
                       onClick={() => setOpenDropdown(null)}
-                      className={`flex items-center gap-1.5 px-4 h-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border-b-2 ${
+                      className={`flex items-center gap-1.5 px-4 h-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border-b-2 bg-transparent ${
                         isActive || isOpen
-                          ? "text-primary border-primary bg-primary/10 font-extrabold"
-                          : "text-muted-foreground border-transparent hover:text-primary hover:border-primary hover:bg-primary/5"
+                          ? "text-primary border-primary font-extrabold"
+                          : "text-muted-foreground border-transparent hover:text-primary hover:border-primary"
                       }`}
                     >
                       <span>{item.label}</span>

@@ -40,16 +40,16 @@ export const BrandStrip = () => {
   const duplicatedBrands = [...brands, ...brands, ...brands];
 
   return (
-    <section className="py-12 sm:py-16 border-t border-[#F4D9A0]/20 overflow-hidden relative">
+    <section className="py-12 sm:py-16 bg-white border-t border-border overflow-hidden relative">
       <div className="flex items-center gap-4 mb-8 sm:mb-12 neo-container">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#F4D9A0]/35 to-transparent" />
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5B4632]/10 border border-[#F4D9A0]/30">
+        <div className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border">
           <span className="w-1.5 h-1.5 rounded-full bg-[#CB792C]" />
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-[#5B4632] dark:text-[#F4D9A0] whitespace-nowrap letter-lighting">
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-slate-700 whitespace-nowrap">
             Authorized Global Partners
           </p>
         </div>
-        <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#F4D9A0]/35 to-transparent" />
+        <div className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-transparent" />
       </div>
       
       <div className="flex overflow-hidden">

@@ -36,6 +36,7 @@ import ProcessDontConformOrders from "./admin/orders/ProcessDontConformOrders";
 import AdminCustomers from "./admin/Customers";
 import AdminProducts from "./admin/Products";
 import AdminCategories from "./admin/Categories";
+import AdminBrands from "./admin/Brands";
 import AdminActivity from "./admin/UserActivity";
 import UserActivityDetail from "./admin/UserActivityDetail";
 import AdminPOS from "./admin/POS";
@@ -196,6 +197,7 @@ function AppContent() {
         <Route path="/admin/products/add" element={<AddProduct />} />
         <Route path="/admin/products/edit/:id" element={<EditProduct />} />
         <Route path="/admin/categories" element={<AdminCategories />} />
+        <Route path="/admin/brands" element={<AdminBrands />} />
         <Route path="/admin/customers" element={<AdminCustomers />} />
         <Route path="/admin/service-submissions" element={<ServiceSubmissions />} />
         <Route path="/admin/service-submissions/new" element={<ServiceSubmissions title="New Requests" defaultStatus="new" />} />
@@ -253,7 +255,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <HelmetProvider>
-        <ThemeProvider defaultTheme="system" storageKey="eon-theme">
+        <ThemeProvider defaultTheme="light" storageKey="eon-theme-light">
           <AuthProvider>
             <PersistQueryClientProvider
               client={queryClient}

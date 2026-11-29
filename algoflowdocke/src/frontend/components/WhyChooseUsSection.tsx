@@ -34,35 +34,22 @@ export const WhyChooseUsSection = () => {
       ];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-[#18100A] text-white overflow-hidden border-t border-[#F4D9A0]/15">
-      {/* Background Graphic Elements */}
-      <div 
-        className="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center mix-blend-overlay"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=80')`
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#18100A] via-[#2A1C12]/95 to-[#18100A]" />
-      
-      {/* Glow Spheres - Warm Bronze, Copper and Champagne Gold */}
-      <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#CB792C]/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#F4D9A0]/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#5B4632]/25 rounded-full blur-[160px] pointer-events-none" />
+    <section className="relative py-20 sm:py-28 bg-white text-slate-900 overflow-hidden border-t border-border">
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center space-y-4 mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5B4632]/50 border border-[#F4D9A0]/30 shadow-[0_0_15px_rgba(244,217,160,0.15)] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#CB792C]/10 border border-[#CB792C]/30 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-[#CB792C] animate-pulse" />
-            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#F4D9A0] text-lighting-gold">
+            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#CB792C]">
               {badge}
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight letter-lighting text-gradient-gold-light max-w-3xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 max-w-3xl mx-auto">
             {title}
           </h2>
-          <p className="text-[#F4D9A0]/80 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal leading-relaxed">
             {description}
           </p>
         </div>
@@ -74,35 +61,35 @@ export const WhyChooseUsSection = () => {
             return (
               <div
                 key={idx}
-                className="group relative bg-[#5B4632]/20 hover:bg-[#5B4632]/40 border border-[#F4D9A0]/25 hover:border-[#CB792C] rounded-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-lg hover:shadow-[0_10px_30px_rgba(203,121,44,0.25)] backdrop-blur-sm"
+                className="group relative bg-white hover:bg-slate-50 border border-border hover:border-[#CB792C] rounded-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-sm hover:shadow-lg"
               >
                 <div className="space-y-4">
                   {/* Icon */}
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#CB792C]/30 to-[#5B4632]/40 border border-[#F4D9A0]/35 text-[#F4D9A0] flex items-center justify-center transition-transform group-hover:scale-110 duration-300 shadow-[0_0_15px_rgba(244,217,160,0.15)] group-hover:text-white group-hover:border-[#CB792C]">
+                  <div className="w-14 h-14 rounded-xl bg-[#CB792C]/10 border border-[#CB792C]/25 text-[#CB792C] flex items-center justify-center transition-transform group-hover:scale-110 duration-300 group-hover:bg-[#CB792C] group-hover:text-white">
                     <IconComponent size={28} strokeWidth={2} />
                   </div>
 
                   {/* Title & Tag */}
                   <div>
                     {item.tag && (
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#F4D9A0] text-lighting-gold block mb-1">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#CB792C] block mb-1">
                         {item.tag}
                       </span>
                     )}
-                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-[#F4D9A0] transition-colors leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#CB792C] transition-colors leading-snug">
                       {item.title}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-sm text-neutral-300/90 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                     {item.desc}
                   </p>
                 </div>
 
                 {/* Bottom Accent Indicator */}
                 <div className="pt-6">
-                  <div className="h-1 w-10 bg-[#F4D9A0]/25 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#CB792C] group-hover:to-[#F4D9A0] transition-all duration-300 rounded-full" />
+                  <div className="h-1 w-10 bg-slate-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#CB792C] group-hover:to-[#F4D9A0] transition-all duration-300 rounded-full" />
                 </div>
               </div>
             );
@@ -110,21 +97,21 @@ export const WhyChooseUsSection = () => {
         </div>
 
         {/* Bottom Assurance Bar */}
-        <div className="mt-16 pt-8 border-t border-[#F4D9A0]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#CB792C]/20 border border-[#F4D9A0]/30 flex items-center justify-center text-[#F4D9A0]">
+            <div className="w-8 h-8 rounded-lg bg-[#CB792C]/10 border border-[#CB792C]/30 flex items-center justify-center text-[#CB792C]">
               <ShieldCheck size={18} className="shrink-0" />
             </div>
-            <p className="text-xs sm:text-sm text-[#F4D9A0]/90 font-medium">
+            <p className="text-xs sm:text-sm text-slate-700 font-medium">
               Every system distributed by {companyName} carries manufacturer serial traceability and verified warranty.
             </p>
           </div>
 
           <Link
             to="/service-center"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F4D9A0] hover:text-white transition-colors bg-[#5B4632]/40 hover:bg-[#CB792C] px-4 py-2.5 rounded-xl border border-[#F4D9A0]/30 shadow-sm"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-900 hover:text-white transition-colors bg-white hover:bg-[#CB792C] px-4 py-2.5 rounded-xl border border-border hover:border-[#CB792C] shadow-sm group"
           >
-            <span className="letter-lighting">Learn About Authorized Warranty</span>
+            <span>Learn About Authorized Warranty</span>
             <ArrowRight size={14} className="text-[#CB792C] group-hover:text-white" />
           </Link>
         </div>

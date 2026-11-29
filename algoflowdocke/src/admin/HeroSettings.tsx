@@ -31,6 +31,9 @@ export default function HeroSettings() {
   
   // Modal / Drawer state for Create / Edit
   const [modalOpen, setModalOpen] = useState(false);
+  const [multiModalOpen, setMultiModalOpen] = useState(false);
+  const [multiUrlsText, setMultiUrlsText] = useState("");
+  const [multiAdding, setMultiAdding] = useState(false);
   const [editingSlide, setEditingSlide] = useState<HeroContent | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
@@ -78,20 +81,17 @@ export default function HeroSettings() {
       title: "",
       subtitle: "",
       description: "",
-      badge_text: "New Tech Arrival",
+      badge_text: "",
       media_type: "image",
-      background_image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=80",
-      card_image: "/eontechnology-logo.png",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=80",
+      background_image: "",
+      card_image: "",
+      image: "",
       video_url: "",
-      buttonText: "Explore Catalog",
-      link: "/products",
+      buttonText: "",
+      link: "",
       order: slides.length + 1,
       is_active: true,
-      specs: [
-        { label: "Hardware", value: "Enterprise Grade" },
-        { label: "Warranty", value: "Official Distributor" }
-      ],
+      specs: [],
     });
     setModalOpen(true);
   };
@@ -116,8 +116,14 @@ export default function HeroSettings() {
 
   const handleSaveSlide = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title?.trim()) {
-      toast.error("Slide headline is required");
+    const hasMedia = Boolean(
+      formData.background_image?.trim() ||
+      formData.image?.trim() ||
+      formData.card_image?.trim() ||
+      formData.video_url?.trim()
+    );
+    if (!hasMedia) {
+      toast.error("Please upload or enter an image or video");
       return;
     }
 
@@ -125,9 +131,15 @@ export default function HeroSettings() {
     try {
       const payload: Partial<HeroContent> = {
         ...formData,
+        title: formData.title || "",
+        subtitle: formData.subtitle || "",
+        description: formData.description || "",
+        badge_text: formData.badge_text || "",
+        cta_text: formData.buttonText || "",
+        cta_link: formData.link || "",
         background_image: formData.background_image || (formData.media_type === 'video' ? formData.video_url : formData.image) || "",
         card_image: formData.card_image || "",
-        image: formData.card_image || formData.background_image || formData.image || "",
+        image: formData.background_image || formData.image || formData.card_image || "",
         video_url: formData.media_type === 'video' ? (formData.video_url || formData.background_image || "") : "",
       };
 
@@ -146,6 +158,90 @@ export default function HeroSettings() {
       toast.error("Failed to save slide");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleMultiFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    setMultiAdding(true);
+    try {
+      const baseOrder = slides.reduce((max, s) => Math.max(max, s.order || 0), 0);
+      let addedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const url = await uploadService.uploadImage(files[i], "hero/images");
+        await heroService.adminCreate({
+          title: "",
+          subtitle: "",
+          description: "",
+          badge_text: "",
+          media_type: "image",
+          background_image: url,
+          image: url,
+          card_image: "",
+          order: baseOrder + i + 1,
+          is_active: true,
+          specs: [],
+        });
+        addedCount++;
+      }
+
+      toast.success(`Added ${addedCount} image${addedCount > 1 ? "s" : ""} to the homepage loop`);
+      setMultiModalOpen(false);
+      fetchSlides();
+      window.dispatchEvent(new CustomEvent("hero-settings-updated"));
+    } catch (error) {
+      console.error("Failed to upload multiple images:", error);
+      toast.error("Failed to add one or more images");
+    } finally {
+      setMultiAdding(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleMultiUrlsSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const urls = multiUrlsText
+      .split(/\r?\n/)
+      .map((u) => u.trim())
+      .filter(Boolean);
+
+    if (urls.length === 0) {
+      toast.error("Please enter at least one image URL");
+      return;
+    }
+
+    setMultiAdding(true);
+    try {
+      const baseOrder = slides.reduce((max, s) => Math.max(max, s.order || 0), 0);
+      for (let i = 0; i < urls.length; i++) {
+        await heroService.adminCreate({
+          title: "",
+          subtitle: "",
+          description: "",
+          badge_text: "",
+          media_type: "image",
+          background_image: urls[i],
+          image: urls[i],
+          card_image: "",
+          order: baseOrder + i + 1,
+          is_active: true,
+          specs: [],
+        });
+      }
+
+      toast.success(`Added ${urls.length} image${urls.length > 1 ? "s" : ""} to the homepage loop`);
+      setMultiUrlsText("");
+      setMultiModalOpen(false);
+      fetchSlides();
+      window.dispatchEvent(new CustomEvent("hero-settings-updated"));
+    } catch (error) {
+      console.error("Failed to add image URLs:", error);
+      toast.error("Failed to add images");
+    } finally {
+      setMultiAdding(false);
     }
   };
 
@@ -327,7 +423,7 @@ export default function HeroSettings() {
             </h1>
           </div>
           <p className="text-xs text-muted-foreground">
-            Configure the 4 rotating hero images and headlines on your home page. Select which comes 1st, 2nd, 3rd, and 4th.
+            Upload and order multiple hero images that loop one by one on your home page.
           </p>
         </div>
 
@@ -347,6 +443,14 @@ export default function HeroSettings() {
           >
             <Sparkles size={14} />
             <span>Load 4 Brand Examples</span>
+          </button>
+
+          <button
+            onClick={() => setMultiModalOpen(true)}
+            className="px-4 py-2.5 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-all flex items-center gap-2"
+          >
+            <Upload size={15} />
+            <span>Add Multiple Images</span>
           </button>
 
           <button
@@ -371,7 +475,7 @@ export default function HeroSettings() {
               <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground text-[10px] flex items-center justify-center font-mono">
                 {s.order || idx + 1}
               </span>
-              <span className="truncate max-w-[140px] text-foreground">{s.badge_text || s.title}</span>
+              <span className="truncate max-w-[140px] text-foreground">{s.title || s.badge_text || `Image #${s.order || idx + 1}`}</span>
             </div>
           ))}
         </div>
@@ -504,7 +608,7 @@ export default function HeroSettings() {
                   <div className="space-y-1.5 min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
-                        {slide.badge_text || "Feature"}
+                        {slide.badge_text || "Loop Image"}
                       </span>
                       <span className="text-xs font-bold text-muted-foreground">
                         Position: <strong className="text-foreground">{orderLabel}</strong>
@@ -512,12 +616,14 @@ export default function HeroSettings() {
                     </div>
 
                     <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug line-clamp-1">
-                      {slide.title}
+                      {slide.title || `Image Slide #${orderNum}`}
                     </h3>
 
-                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                      {slide.subtitle || slide.description}
-                    </p>
+                    {(slide.subtitle || slide.description) && (
+                      <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                        {slide.subtitle || slide.description}
+                      </p>
+                    )}
 
                     {slide.specs && slide.specs.length > 0 && (
                       <div className="flex items-center gap-1.5 pt-1 flex-wrap">
@@ -646,17 +752,16 @@ export default function HeroSettings() {
                 </div>
               </div>
 
-              {/* Main Headline */}
+              {/* Main Headline (optional for image-only slides) */}
               <div>
                 <label className="block text-xs font-bold text-foreground mb-1">
-                  Main Headline *
+                  Slide Label / Title (Optional)
                 </label>
                 <input
                   type="text"
-                  required
                   value={formData.title || ""}
                   onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="e.g. Dahua 4K WizSense AI Security Systems"
+                  placeholder="Optional internal title (not shown on home page)"
                   className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none font-bold"
                 />
               </div>
@@ -978,6 +1083,88 @@ export default function HeroSettings() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Add Multiple Images at Once */}
+      {multiModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-150 overflow-y-auto">
+          <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl space-y-6 my-8">
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div className="flex items-center gap-2">
+                <div className="p-2 bg-primary/10 text-primary rounded-xl">
+                  <ImageIcon size={18} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-foreground">Add Multiple Hero Images</h3>
+                  <p className="text-xs text-muted-foreground">Upload multiple images or paste URLs to add them to the homepage loop.</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setMultiModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl border border-dashed border-primary/40 bg-primary/5 text-center space-y-2">
+                <p className="text-xs font-bold text-foreground">Upload Multiple Image Files</p>
+                <p className="text-[11px] text-muted-foreground">Select 2 or more images from your computer to upload and add in order.</p>
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer hover:bg-primary/90 transition-colors">
+                  {multiAdding ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                  <span>{multiAdding ? "Uploading & Adding..." : "Choose Multiple Images"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    disabled={multiAdding}
+                    className="hidden"
+                    onChange={handleMultiFileUpload}
+                  />
+                </label>
+              </div>
+
+              <div className="relative flex py-1 items-center">
+                <div className="flex-grow border-t border-border" />
+                <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Or Paste Image URLs</span>
+                <div className="flex-grow border-t border-border" />
+              </div>
+
+              <form onSubmit={handleMultiUrlsSubmit} className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-foreground mb-1">
+                    Image URLs (one URL per line)
+                  </label>
+                  <textarea
+                    rows={5}
+                    value={multiUrlsText}
+                    onChange={(e) => setMultiUrlsText(e.target.value)}
+                    placeholder={"https://example.com/banner1.jpg\nhttps://example.com/banner2.jpg\nhttps://example.com/banner3.jpg"}
+                    className="w-full p-3 rounded-xl bg-accent border border-border text-xs font-mono focus:border-primary outline-none resize-none"
+                  />
+                </div>
+
+                <div className="flex items-center justify-end gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setMultiModalOpen(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:bg-accent"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={multiAdding}
+                    className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:bg-primary/90 disabled:opacity-50"
+                  >
+                    {multiAdding ? "Adding..." : "Add All Images"}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}

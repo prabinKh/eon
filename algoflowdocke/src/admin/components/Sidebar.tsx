@@ -82,6 +82,7 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
       ]
     },
     { icon: FolderTree, label: "Categories", path: "/admin/categories" },
+    { icon: Tag, label: "Brands", path: "/admin/brands" },
     { icon: Layers, label: "Company Solutions", path: "/admin/solutions" },
     { icon: Users, label: "Customers", path: "/admin/customers" },
     { 

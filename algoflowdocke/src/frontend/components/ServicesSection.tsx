@@ -31,32 +31,21 @@ export const ServicesSection = () => {
     <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         {/* Left Sticky Feature Column */}
-        <div className="lg:col-span-4 relative rounded-2xl overflow-hidden p-8 sm:p-10 flex flex-col justify-between text-white shadow-2xl min-h-[380px] lg:min-h-full border border-[#F4D9A0]/25">
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 scale-105"
-            style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')`
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#18100A]/95 via-[#2D1F16]/90 to-[#5B4632]/95" />
-          
-          {/* Ambient Glow */}
-          <div className="absolute top-10 right-10 w-48 h-48 bg-[#CB792C]/20 rounded-full blur-[80px] pointer-events-none" />
-          <div className="absolute bottom-10 left-10 w-48 h-48 bg-[#F4D9A0]/15 rounded-full blur-[80px] pointer-events-none" />
+        <div className="lg:col-span-4 relative rounded-2xl overflow-hidden p-8 sm:p-10 flex flex-col justify-between bg-white text-slate-900 shadow-lg min-h-[380px] lg:min-h-full border border-border">
 
           {/* Content */}
           <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5B4632]/70 border border-[#F4D9A0]/35 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CB792C]/10 border border-[#CB792C]/30 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-[#CB792C]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F4D9A0] text-lighting-gold">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#CB792C]">
                 {badge}
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold letter-lighting text-gradient-gold-light leading-tight">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
               {title}
             </h3>
-            <p className="text-[#F4D9A0]/80 text-sm sm:text-base leading-relaxed font-light pt-2">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal pt-2">
               {description}
             </p>
           </div>
@@ -65,9 +54,9 @@ export const ServicesSection = () => {
           <div className="relative z-10 pt-8">
             <Link
               to="/service-center"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#CB792C] hover:bg-[#b86c25] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-[0_4px_20px_rgba(203,121,44,0.35)] hover:shadow-[0_6px_25px_rgba(203,121,44,0.5)] hover:-translate-y-0.5 border border-[#F4D9A0]/40"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#CB792C] hover:bg-[#b86c25] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
-              <span className="letter-lighting">Book A Service Request</span>
+              <span>Book A Service Request</span>
               <ArrowRight size={15} />
             </Link>
           </div>

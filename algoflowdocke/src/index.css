@@ -18,27 +18,27 @@
     --brand-gold: 41 79% 79%;   /* #F4D9A0 */
     --brand-copper: 29 64% 48%; /* #CB792C */
 
-    --background: 35 15% 97%;
-    --foreground: 29 20% 15%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 29 20% 15%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 29 20% 15%;
+    --popover-foreground: 0 0% 10%;
 
     /* PRIMARY BRAND COPPER: #CB792C */
     --primary: 29 64% 48%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 40% 94%;
-    --secondary-foreground: 29 29% 28%;
+    --secondary: 0 0% 98%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 35 18% 94%;
-    --muted-foreground: 29 18% 42%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 42%;
 
-    --accent: 38 40% 94%;
-    --accent-foreground: 29 29% 28%;
+    --accent: 0 0% 98%;
+    --accent-foreground: 0 0% 15%;
 
     /* Status Indicators */
     --destructive: 0 84.2% 60.2%;
@@ -50,9 +50,9 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    /* Border & Rings with warm undertone */
-    --border: 35 15% 88%;
-    --input: 35 15% 88%;
+    /* Clean neutral border & rings */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
     --ring: 29 64% 48%;
 
     --radius: 0.75rem;
@@ -68,29 +68,29 @@
   }
 
   .dark {
-    --background: 29 25% 8%;
-    --foreground: 41 40% 95%;
-    --card: 29 24% 11%;
-    --card-foreground: 41 40% 95%;
-    --popover: 29 24% 11%;
-    --popover-foreground: 41 40% 95%;
-    --primary: 29 70% 52%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 29 64% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 29 20% 15%;
-    --secondary-foreground: 41 50% 90%;
-    --muted: 29 20% 15%;
-    --muted-foreground: 35 15% 65%;
-    --accent: 29 20% 15%;
-    --accent-foreground: 41 50% 90%;
-    --destructive: 14 90% 55%;
-    --destructive-foreground: 210 40% 98%;
-    --success: 152 69% 42%;
+    --secondary: 0 0% 98%;
+    --secondary-foreground: 0 0% 15%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 98%;
+    --accent-foreground: 0 0% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
-    --border: 29 20% 18%;
-    --input: 29 20% 18%;
-    --ring: 29 70% 52%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 29 64% 48%;
   }
 }
 
@@ -270,6 +270,19 @@
 @keyframes slide-in-right {
   from { transform: translateX(20px); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes brand-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-brand-marquee {
+  animation: brand-marquee 30s linear infinite;
+}
+
+.animate-brand-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Product Navbar Dropdowns & Hover Effects */

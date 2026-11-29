@@ -30,13 +30,13 @@ export const AboutPage = () => {
 
       <main className="flex-1">
         {/* Page Hero Header */}
-        <div className="bg-[#0c1017] text-white py-14 sm:py-20 border-b border-white/10">
+        <div className="bg-white text-slate-900 py-14 sm:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <span className="section-pre-title text-white">ABOUT OUR COMPANY</span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            <span className="section-pre-title text-[#CB792C]">ABOUT OUR COMPANY</span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               Powering Nepal’s Technology Distribution
             </h1>
-            <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
               Connecting global hardware manufacturers with Nepal's authorized dealer ecosystem, system integrators, and enterprise clients.
             </p>
           </div>
