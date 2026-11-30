@@ -42,6 +42,7 @@ export interface HomePageContent {
   about_subtitle: string;
   about_description: string;
   about_image: string;
+  about_secondary_image?: string;
   about_features: FeatureItem[];
   about_cta_text: string;
   about_cta_link: string;
@@ -51,8 +52,12 @@ export interface HomePageContent {
   // Why Choose Us
   why_badge: string;
   why_title: string;
+  why_subtitle?: string;
   why_description: string;
   why_items: WhyItem[];
+  why_assurance_text?: string;
+  why_cta_text?: string;
+  why_cta_link?: string;
 
   // Authorized Technical Services
   services_badge: string;

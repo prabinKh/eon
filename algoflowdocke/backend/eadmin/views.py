@@ -365,14 +365,19 @@ class POSSaleViewSet(viewsets.ModelViewSet):
 @method_decorator(csrf_exempt, name='dispatch')
 class AdminContactMessageViewSet(viewsets.ModelViewSet):
     serializer_class = ContactMessageSerializer
-    permission_classes = [IsAdminUser]
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [permissions.AllowAny()]
+        return [IsAdminUser()]
 
     def get_queryset(self):
         cf = get_company_filter(self.request)
         return ContactMessage.objects.filter(**cf).order_by('-created_at')
 
     def perform_create(self, serializer):
-        company = resolve_company_for_user(self.request)
+        from company.models import Company
+        company = resolve_company_for_user(self.request) or Company.resolve_from_request(self.request) or Company.objects.first()
         serializer.save(company=company)
 
 

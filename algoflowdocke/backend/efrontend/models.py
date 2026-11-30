@@ -509,6 +509,7 @@ class HomePageContent(models.Model):
     about_subtitle = models.CharField(max_length=255, default="Technology Distribution for Nepal’s Business Ecosystem")
     about_description = models.TextField(default="EON Technology is a dedicated B2B technology distribution partner connecting world-class global technology brands with Nepal’s dealers, system integrators, and business customers. We make hardware access, technical specifications, and channel support easier through one trusted partner across IT • Security • Networking • Audio.")
     about_image = models.CharField(max_length=500, blank=True, null=True, default="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80")
+    about_secondary_image = models.CharField(max_length=500, blank=True, null=True, default="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80")
     about_features = models.JSONField(default=list, blank=True)
     about_cta_text = models.CharField(max_length=100, default="Become an EON Channel Partner")
     about_cta_link = models.CharField(max_length=255, default="/solutions")
@@ -517,9 +518,13 @@ class HomePageContent(models.Model):
 
     # 2. Why Choose Us Section
     why_badge = models.CharField(max_length=100, default="ENTERPRISE EXCELLENCE")
-    why_title = models.CharField(max_length=255, default="Why Nepal’s Technology Channel Chooses EON")
+    why_title = models.CharField(max_length=255, default="Why Nepal’s Technology Channel Chooses")
+    why_subtitle = models.CharField(max_length=255, blank=True, default="EON Technology Pvt. Ltd.")
     why_description = models.TextField(default="Engineered for uncompromising reliability, official distribution warranties, fast RMA processing, and certified engineer support.")
     why_items = models.JSONField(default=list, blank=True)
+    why_assurance_text = models.TextField(default="Every system distributed by Eon Technology Pvt. Ltd. carries manufacturer serial traceability and verified warranty.")
+    why_cta_text = models.CharField(max_length=100, default="Learn About Authorized Warranty")
+    why_cta_link = models.CharField(max_length=255, default="/service-center")
 
     # 3. Services Showcase Section
     services_badge = models.CharField(max_length=100, default="AUTHORIZED TECHNICAL SERVICES")

@@ -1,4 +1,17 @@
-import { ShieldCheck, ArrowRight, Clock, Target, Settings, Globe2, Cpu, Wrench, Users, CheckCircle2 } from "lucide-react";
+
+import {
+  ShieldCheck,
+  ArrowRight,
+  Clock,
+  Target,
+  Settings,
+  Globe2,
+  Cpu,
+  Wrench,
+  Users,
+  CheckCircle2,
+} from "lucide-react";
+
 import { Link } from "react-router-dom";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
@@ -18,102 +31,163 @@ const ICON_MAP: Record<string, React.ElementType> = {
 export const WhyChooseUsSection = () => {
   const { company } = useStore();
   const { content } = useHomeContent();
-  const companyName = company?.name || "Eon Technology";
 
-  const badge = content?.why_badge || "ENTERPRISE EXCELLENCE";
-  const title = content?.why_title || "Why Nepal’s Technology Channel Chooses EON";
-  const description = content?.why_description || "Engineered for uncompromising reliability, official distribution warranties, fast RMA processing, and certified engineer support.";
+  const companyName = company?.name || "Eon Technology Pvt. Ltd.";
 
-  const items = content?.why_items && content.why_items.length > 0
+  const title =
+    content?.why_title ?? "Why Nepal’s Technology Channel Chooses";
+
+  const subtitle =
+    content?.why_subtitle !== undefined
+      ? content.why_subtitle
+      : "EON Technology Pvt. Ltd.";
+
+  const description =
+    content?.why_description ??
+    "Engineered for uncompromising reliability, official distribution warranties, fast RMA processing, and certified engineer support.";
+
+  const items = Array.isArray(content?.why_items)
     ? content.why_items
     : [
-        { title: "Official Brand Warranties", desc: "100% genuine hardware with verified manufacturer backing and direct RMA pathways.", tag: "Authorized", icon: "ShieldCheck" },
-        { title: "Scalable Infrastructure", desc: "Turnkey enterprise servers, SAN storage, optical networking, and 4K surveillance.", tag: "Enterprise", icon: "Cpu" },
-        { title: "Certified Component RMA Center", desc: "Official in-house component maintenance facility ensuring minimum downtime.", tag: "Service Hub", icon: "Wrench" },
-        { title: "Dedicated B2B Channel Support", desc: "Pre-sales engineering consultations, solution architecture, and prompt quotation.", tag: "Partner First", icon: "Users" }
+        {
+          title: "Official Brand Warranties",
+          desc: "100% genuine hardware with verified manufacturer backing and direct RMA pathways.",
+          tag: "Authorized",
+          icon: "ShieldCheck",
+        },
+        {
+          title: "Scalable Infrastructure",
+          desc: "Turnkey enterprise servers, SAN storage, optical networking, and 4K surveillance.",
+          tag: "Enterprise",
+          icon: "Cpu",
+        },
+        {
+          title: "Certified Component RMA Center",
+          desc: "Official in-house component maintenance facility ensuring minimum downtime.",
+          tag: "Service Hub",
+          icon: "Wrench",
+        },
+        {
+          title: "Dedicated B2B Channel Support",
+          desc: "Pre-sales engineering consultations, solution architecture, and prompt quotation.",
+          tag: "Partner First",
+          icon: "Users",
+        },
       ];
 
+  const assuranceText =
+    content?.why_assurance_text ||
+    `Every system distributed by ${companyName} carries manufacturer serial traceability and verified warranty.`;
+
+  const ctaText = content?.why_cta_text || "Learn About Authorized Warranty";
+  const ctaLink = content?.why_cta_link || "/service-center";
+
+  // Keep Line 1 on one line and Line 2 directly underneath for every screen size
+  const headingLines: [string, string] =
+    subtitle && subtitle.trim().length > 0
+      ? [title, subtitle]
+      : title.includes("EON Technology Pvt. Ltd.")
+      ? [
+          title.replace("EON Technology Pvt. Ltd.", "").trim(),
+          "EON Technology Pvt. Ltd.",
+        ]
+      : [title, ""];
+
   return (
-    <section className="relative py-20 sm:py-28 bg-white text-slate-900 overflow-hidden border-t border-border">
+    <section className="relative w-full min-h-screen bg-white text-slate-900 overflow-hidden flex flex-col justify-center py-12 sm:py-16 lg:py-20">
+      <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-14 xl:px-20">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center space-y-4 mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#CB792C]/10 border border-[#CB792C]/30 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#CB792C] animate-pulse" />
-            <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#CB792C]">
-              {badge}
-            </span>
-          </div>
+        <div className="text-center space-y-4 mb-10 sm:mb-12 lg:mb-14">
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 max-w-3xl mx-auto">
-            {title}
+          <h2 className="text-[clamp(13.5px,3.8vw,52px)] font-extrabold tracking-tight text-[#C87A24] max-w-full mx-auto leading-[1.15]">
+            <span className="block whitespace-nowrap">
+              {headingLines[0]}
+            </span>
+
+            {headingLines[1] && (
+              <span className="block whitespace-nowrap mt-1.5 sm:mt-2">
+                {headingLines[1]}
+              </span>
+            )}
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal leading-relaxed">
+
+          <p className="text-slate-700 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto font-normal leading-relaxed pt-3 sm:pt-5">
             {description}
           </p>
         </div>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {items.map((item, idx) => {
-            const IconComponent = (item.icon && ICON_MAP[item.icon]) ? ICON_MAP[item.icon] : ShieldCheck;
-            return (
-              <div
-                key={idx}
-                className="group relative bg-white hover:bg-slate-50 border border-border hover:border-[#CB792C] rounded-2xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between shadow-sm hover:shadow-lg"
-              >
-                <div className="space-y-4">
-                  {/* Icon */}
-                  <div className="w-14 h-14 rounded-xl bg-[#CB792C]/10 border border-[#CB792C]/25 text-[#CB792C] flex items-center justify-center transition-transform group-hover:scale-110 duration-300 group-hover:bg-[#CB792C] group-hover:text-white">
-                    <IconComponent size={28} strokeWidth={2} />
+        {items.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full my-auto">
+            {items.map((item, idx) => {
+              const IconComponent =
+                item.icon && ICON_MAP[item.icon]
+                  ? ICON_MAP[item.icon]
+                  : ShieldCheck;
+
+              return (
+                <div
+                  key={idx}
+                  className="group relative bg-[#F6DCE0] hover:bg-[#F3D2D7] rounded-2xl px-6 py-9 sm:py-10 lg:py-12 min-h-[320px] lg:min-h-[370px] transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-md"
+                >
+                  <div className="flex flex-col items-center w-full">
+
+                    {/* Icon */}
+                    <div className="w-14 h-14 rounded-xl bg-[#FDF6EC] border border-[#EED9B8] text-[#C87A24] flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shadow-xs">
+                      <IconComponent size={26} strokeWidth={1.9} />
+                    </div>
+
+                    {/* Tag & Title */}
+                    <div className="mt-5">
+                      {item.tag && (
+                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#C87A24] block mb-2.5">
+                          {item.tag}
+                        </span>
+                      )}
+
+                      <h3 className="text-lg sm:text-[19px] font-extrabold text-slate-900 leading-snug">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    {/* Description */}
+                    <p className="mt-4 text-[13px] sm:text-sm text-slate-600 leading-relaxed font-normal max-w-[260px]">
+                      {item.desc}
+                    </p>
                   </div>
 
-                  {/* Title & Tag */}
-                  <div>
-                    {item.tag && (
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#CB792C] block mb-1">
-                        {item.tag}
-                      </span>
-                    )}
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#CB792C] transition-colors leading-snug">
-                      {item.title}
-                    </h3>
+                  {/* Bottom Accent Indicator */}
+                  <div className="pt-8 w-full flex justify-center">
+                    <div className="h-1 w-9 bg-white/80 group-hover:w-14 group-hover:bg-[#C87A24]/60 transition-all duration-300 rounded-full" />
                   </div>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {item.desc}
-                  </p>
                 </div>
-
-                {/* Bottom Accent Indicator */}
-                <div className="pt-6">
-                  <div className="h-1 w-10 bg-slate-200 group-hover:w-full group-hover:bg-gradient-to-r group-hover:from-[#CB792C] group-hover:to-[#F4D9A0] transition-all duration-300 rounded-full" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
 
         {/* Bottom Assurance Bar */}
-        <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#CB792C]/10 border border-[#CB792C]/30 flex items-center justify-center text-[#CB792C]">
-              <ShieldCheck size={18} className="shrink-0" />
+        <div className="mt-10 sm:mt-12 lg:mt-14 pt-6 sm:pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left w-full">
+
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-lg bg-[#FDF6EC] border border-[#F2D9B3] flex items-center justify-center text-[#C87A24] shrink-0">
+              <ShieldCheck size={18} />
             </div>
-            <p className="text-xs sm:text-sm text-slate-700 font-medium">
-              Every system distributed by {companyName} carries manufacturer serial traceability and verified warranty.
+
+            <p className="text-xs sm:text-[13px] text-slate-700 font-medium leading-relaxed">
+              {assuranceText}
             </p>
           </div>
 
           <Link
-            to="/service-center"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-900 hover:text-white transition-colors bg-white hover:bg-[#CB792C] px-4 py-2.5 rounded-xl border border-border hover:border-[#CB792C] shadow-sm group"
+            to={ctaLink}
+            className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-slate-950 bg-[#D8852A] hover:bg-[#C87A24] px-5 py-3.5 rounded-xl shadow-sm transition-colors shrink-0"
           >
-            <span>Learn About Authorized Warranty</span>
-            <ArrowRight size={14} className="text-[#CB792C] group-hover:text-white" />
+            <span>{ctaText}</span>
+            <ArrowRight size={15} className="text-slate-900" />
           </Link>
+
         </div>
       </div>
     </section>

@@ -887,9 +887,9 @@ class HomePageContentView(views.APIView):
         if not company:
             company = Company.objects.first()
 
-        content, _ = HomePageContent.objects.get_or_create(company=company)
+        content, created = HomePageContent.objects.get_or_create(company=company)
         
-        # Populate initial default items if empty
+        # Populate initial default items if newly created or missing
         changed = False
         if not content.about_features:
             content.about_features = [
@@ -897,7 +897,7 @@ class HomePageContentView(views.APIView):
                 {"title": "Authorized Service Center", "desc": "Certified technicians, original spare parts, and fast turnaround"}
             ]
             changed = True
-        if not content.why_items:
+        if created and not content.why_items:
             content.why_items = [
                 {"title": "Official Brand Warranties", "desc": "100% genuine hardware with verified manufacturer backing and direct RMA pathways.", "tag": "Authorized", "icon": "ShieldCheck"},
                 {"title": "Scalable Infrastructure", "desc": "Turnkey enterprise servers, SAN storage, optical networking, and 4K surveillance.", "tag": "Enterprise", "icon": "Cpu"},

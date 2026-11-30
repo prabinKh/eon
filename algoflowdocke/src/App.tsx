@@ -77,6 +77,7 @@ import SolutionsManagement from "./admin/SolutionsManagement";
 import OfferPage from "./frontend/OfferPage";
 import OfferSettings from "./admin/OfferSettings";
 import AboutPage from "./frontend/AboutPage";
+import ContactPage from "./frontend/ContactPage";
 import HomePageSettings from "./admin/HomePageSettings";
 import NotFound from "./frontend/NotFound";
 import { ChatWidget } from "@/components/ChatWidget";
@@ -177,6 +178,7 @@ function AppContent() {
       <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
       <Route path="/offers" element={<OfferPage />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/service-center" element={<ServiceCenterPage />} />
       <Route path="/customer/history" element={<HistoryPage />} />
       

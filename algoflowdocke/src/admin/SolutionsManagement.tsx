@@ -159,6 +159,7 @@ export default function SolutionsManagement() {
       }
       setModalOpen(false);
       fetchSolutions();
+      window.dispatchEvent(new CustomEvent("solutions-updated"));
     } catch (err) {
       toast.error("Failed to save solution");
       console.error(err);
@@ -172,6 +173,7 @@ export default function SolutionsManagement() {
       await solutionService.adminUpdate(sol.id, { is_active: !sol.is_active });
       toast.success(`Solution marked as ${!sol.is_active ? "Active" : "Inactive"}`);
       setSolutions(prev => prev.map(s => s.id === sol.id ? { ...s, is_active: !s.is_active } : s));
+      window.dispatchEvent(new CustomEvent("solutions-updated"));
     } catch (err) {
       toast.error("Failed to update status");
       console.error(err);
@@ -185,6 +187,7 @@ export default function SolutionsManagement() {
       toast.success("Solution deleted successfully!");
       setDeleteConfirmId(null);
       setSolutions(prev => prev.filter(s => s.id !== id));
+      window.dispatchEvent(new CustomEvent("solutions-updated"));
     } catch (err) {
       toast.error("Failed to delete solution");
       console.error(err);
@@ -255,7 +258,13 @@ export default function SolutionsManagement() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <Link
+            to="/admin/home-settings?tab=products"
+            className="px-3.5 py-2.5 rounded-xl border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
+          >
+            Edit Homepage Solution Cards
+          </Link>
           <button
             onClick={fetchSolutions}
             className="p-2.5 rounded-xl border border-border bg-accent/40 hover:bg-accent text-foreground transition-colors"

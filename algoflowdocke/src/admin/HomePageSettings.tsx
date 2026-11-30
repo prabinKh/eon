@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { 
   Save, 
   Upload, 
@@ -12,25 +13,37 @@ import {
   TrendingUp, 
   Eye, 
   RefreshCw,
-  Package 
+  Package,
+  ArrowLeft,
+  ArrowRight
 } from "lucide-react";
 import { homeContentService, type HomePageContent, type FeatureItem, type WhyItem, type ServiceItem, type CounterItem, type ProductItem } from "@/api/homeContentService";
 import { uploadService } from "@/api/uploadService";
 import { toast } from "sonner";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 export const HomePageSettings = () => {
-  const [activeTab, setActiveTab] = useState<"about" | "why" | "services" | "catalog" | "products" | "counters">("about");
+  const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const initialTab = searchParams.get("tab");
+  const validTabs = ["about", "why", "services", "catalog", "products", "counters"] as const;
+  const resolvedTab = validTabs.includes(initialTab as (typeof validTabs)[number])
+    ? (initialTab as (typeof validTabs)[number])
+    : "about";
+  const [activeTab, setActiveTab] = useState<"about" | "why" | "services" | "catalog" | "products" | "counters">(resolvedTab);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingSecondary, setUploadingSecondary] = useState(false);
+  const [uploadingCardIdx, setUploadingCardIdx] = useState<number | null>(null);
 
   const [formData, setFormData] = useState<HomePageContent>({
     about_badge: "BRAND FOUNDATION",
-    about_title: "One Trusted Partner for IT, Security & Business Solutions.",
+    about_title: "EON technology pvt. ltd.",
     about_subtitle: "Technology Distribution for Nepal’s Business Ecosystem",
     about_description: "EON Technology is a dedicated B2B technology distribution partner connecting world-class global technology brands with Nepal’s dealers, system integrators, and business customers. We make hardware access, technical specifications, and channel support easier through one trusted partner across IT • Security • Networking • Audio.",
     about_image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    about_secondary_image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
     about_features: [
       { title: "100% Genuine Guaranteed", desc: "Official manufacturer warranties and direct distribution" },
       { title: "Authorized Service Center", desc: "Certified technicians, original spare parts, and fast turnaround" }
@@ -41,7 +54,8 @@ export const HomePageSettings = () => {
     about_secondary_cta_link: "/service-center",
 
     why_badge: "ENTERPRISE EXCELLENCE",
-    why_title: "Why Nepal’s Technology Channel Chooses EON",
+    why_title: "Why Nepal’s Technology Channel Chooses",
+    why_subtitle: "EON Technology Pvt. Ltd.",
     why_description: "Engineered for uncompromising reliability, official distribution warranties, fast RMA processing, and certified engineer support.",
     why_items: [
       { title: "Official Brand Warranties", desc: "100% genuine hardware with verified manufacturer backing and direct RMA pathways.", tag: "Authorized", icon: "ShieldCheck" },
@@ -49,6 +63,9 @@ export const HomePageSettings = () => {
       { title: "Certified Component RMA Center", desc: "Official in-house component maintenance facility ensuring minimum downtime.", tag: "Service Hub", icon: "Wrench" },
       { title: "Dedicated B2B Channel Support", desc: "Pre-sales engineering consultations, solution architecture, and prompt quotation.", tag: "Partner First", icon: "Users" }
     ],
+    why_assurance_text: "Every system distributed by Eon Technology Pvt. Ltd. carries manufacturer serial traceability and verified warranty.",
+    why_cta_text: "Learn About Authorized Warranty",
+    why_cta_link: "/service-center",
 
     services_badge: "AUTHORIZED TECHNICAL SERVICES",
     services_title: "Component Maintenance & Technical Support",
@@ -67,46 +84,53 @@ export const HomePageSettings = () => {
     products_cta_link: "/solutions",
     products_items: [
       {
-        id: "enterprise-it",
-        title: "Enterprise IT Solutions",
-        desc: "We assist businesses of all sizes in achieving digital transformation.",
-        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/enterprise-it-datacenter-solutions"
+        id: "storage",
+        title: "Storage",
+        desc: "High-speed NVMe SSDs, enterprise HDDs, NAS storage, and external backup drives.",
+        image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80",
+        link: "/category/storage"
+      },
+      {
+        id: "computer-accessories",
+        title: "Computer Accessories",
+        desc: "Keyboards, mice, USB-C hubs, docking stations, cables, and workstation peripherals.",
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+        link: "/category/computer-accessories"
+      },
+      {
+        id: "laptop",
+        title: "Laptop",
+        desc: "Business ultrabooks, creator workstations, and high-performance portable laptops.",
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+        link: "/category/laptop"
+      },
+      {
+        id: "gaming",
+        title: "Gaming",
+        desc: "Esports gaming rigs, RGB chassis, mechanical keyboards, headsets, and liquid cooling.",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+        link: "/category/gaming"
+      },
+      {
+        id: "network",
+        title: "Network",
+        desc: "Enterprise switches, PoE backbones, Wi-Fi routers, fiber optics, and structured cabling.",
+        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
+        link: "/category/network"
       },
       {
         id: "surveillance",
-        title: "Surveillance Security and Virtual Collaboration",
-        desc: "We offer comprehensive security solutions that ensure enhanced protection for your property.",
-        image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/surveillance-ai-security-collaboration"
+        title: "Surveillance",
+        desc: "AI 4K CCTV cameras, NVR/XVR recorders, perimeter security, and smart monitoring.",
+        image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
+        link: "/category/surveillance"
       },
       {
-        id: "telecom",
-        title: "Telecom and Broadband",
-        desc: "We provide the widest broadband coverage in Nepal, delivering the highest traffic and unmatched connectivity.",
-        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/telecom-optical-broadband-networks"
-      },
-      {
-        id: "computing",
-        title: "Computer, Accessories and Peripherals",
-        desc: "We deliver essential, cutting-edge computer solutions that seamlessly support modern lifestyles.",
-        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/computer-gaming-hardware-peripherals"
-      },
-      {
-        id: "appliances",
-        title: "Domestic and Commercial Appliances",
-        desc: "We offer a diverse range of household and commercial appliances, providing modern and efficient solutions for everyday living.",
-        image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/commercial-interactive-smart-displays"
-      },
-      {
-        id: "specializations",
-        title: "Specializations and Software Solutions",
-        desc: "We bring together a team of dedicated experts, committed to delivering exceptional ICT services and solutions.",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80",
-        link: "/solutions/specializations-turnkey-solutions"
+        id: "monitor",
+        title: "Monitor",
+        desc: "4K UHD, high-refresh gaming, and commercial display monitors for every workspace.",
+        image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+        link: "/category/monitor"
       }
     ],
 
@@ -142,9 +166,15 @@ export const HomePageSettings = () => {
           catalog_cta_text: data.catalog_cta_text || prev.catalog_cta_text,
           catalog_cta_link: data.catalog_cta_link || prev.catalog_cta_link,
           about_features: (data.about_features && data.about_features.length > 0) ? data.about_features : prev.about_features,
-          why_items: (data.why_items && data.why_items.length > 0) ? data.why_items : prev.why_items,
+          why_title: data.why_title ?? prev.why_title,
+          why_subtitle: data.why_subtitle ?? prev.why_subtitle,
+          why_description: data.why_description ?? prev.why_description,
+          why_items: Array.isArray(data.why_items) ? data.why_items : prev.why_items,
+          why_assurance_text: data.why_assurance_text ?? prev.why_assurance_text,
+          why_cta_text: data.why_cta_text ?? prev.why_cta_text,
+          why_cta_link: data.why_cta_link ?? prev.why_cta_link,
           services_items: (data.services_items && data.services_items.length > 0) ? data.services_items : prev.services_items,
-          products_items: (data.products_items && Array.isArray(data.products_items) && data.products_items.length > 0) ? data.products_items : prev.products_items,
+          products_items: Array.isArray(data.products_items) ? data.products_items : prev.products_items,
           counters: (data.counters && data.counters.length > 0) ? data.counters : prev.counters,
         }));
       }
@@ -160,6 +190,8 @@ export const HomePageSettings = () => {
     try {
       setSaving(true);
       await homeContentService.update(formData);
+      await queryClient.invalidateQueries({ queryKey: ["home-content"] });
+      window.dispatchEvent(new CustomEvent("home-content-updated"));
       toast.success("Home page & About page content updated successfully!");
     } catch (err) {
       console.error(err);
@@ -177,11 +209,27 @@ export const HomePageSettings = () => {
       setUploading(true);
       const url = await uploadService.uploadImage(file, `home/about_${Date.now()}`);
       setFormData(prev => ({ ...prev, about_image: url }));
-      toast.success("About image uploaded successfully");
+      toast.success("Primary image uploaded successfully");
     } catch (err) {
       toast.error("Failed to upload image");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleSecondaryImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setUploadingSecondary(true);
+      const url = await uploadService.uploadImage(file, `home/about_secondary_${Date.now()}`);
+      setFormData(prev => ({ ...prev, about_secondary_image: url }));
+      toast.success("Secondary image uploaded successfully");
+    } catch (err) {
+      toast.error("Failed to upload secondary image");
+    } finally {
+      setUploadingSecondary(false);
     }
   };
 
@@ -284,6 +332,32 @@ export const HomePageSettings = () => {
       ...prev,
       products_items: (prev.products_items || []).filter((_, i) => i !== index)
     }));
+  };
+
+  const handleMoveProductItem = (index: number, direction: -1 | 1) => {
+    setFormData(prev => {
+      const list = [...(prev.products_items || [])];
+      const target = index + direction;
+      if (target < 0 || target >= list.length) return prev;
+      [list[index], list[target]] = [list[target], list[index]];
+      return { ...prev, products_items: list };
+    });
+  };
+
+  const handleProductCardImageUpload = async (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingCardIdx(index);
+      const url = await uploadService.uploadImage(file, `home/solutions_${Date.now()}`);
+      handleUpdateProductItem(index, "image", url);
+      toast.success("Card image uploaded");
+    } catch {
+      toast.error("Failed to upload card image");
+    } finally {
+      setUploadingCardIdx(null);
+      e.target.value = "";
+    }
   };
 
   // Counter helpers
@@ -483,36 +557,69 @@ export const HomePageSettings = () => {
             />
           </div>
 
-          {/* Image & Preview */}
-          <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Feature Image
-            </label>
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <input
-                type="text"
-                value={formData.about_image}
-                onChange={e => setFormData({ ...formData, about_image: e.target.value })}
-                className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
-                placeholder="Image URL"
-              />
-              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent/80 border border-border text-xs font-bold cursor-pointer shrink-0">
-                <Upload size={14} />
-                <span>{uploading ? "Uploading..." : "Upload Image"}</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  disabled={uploading}
-                  className="hidden"
-                />
+          {/* Two About Images & Previews */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Image 1 (Primary Background Image)
               </label>
-            </div>
-            {formData.about_image && (
-              <div className="mt-2 w-48 h-28 rounded-xl overflow-hidden border border-border">
-                <img src={formData.about_image} alt="Preview" className="w-full h-full object-cover" />
+              <div className="flex flex-col sm:flex-row items-center gap-2">
+                <input
+                  type="text"
+                  value={formData.about_image}
+                  onChange={e => setFormData({ ...formData, about_image: e.target.value })}
+                  className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+                  placeholder="Primary Image URL"
+                />
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent/80 border border-border text-xs font-bold cursor-pointer shrink-0">
+                  <Upload size={14} />
+                  <span>{uploading ? "Uploading..." : "Upload Image 1"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    disabled={uploading}
+                    className="hidden"
+                  />
+                </label>
               </div>
-            )}
+              {formData.about_image && (
+                <div className="mt-2 w-48 h-28 rounded-xl overflow-hidden border border-border">
+                  <img src={formData.about_image} alt="Primary preview" className="w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Image 2 (Overlapping Foreground Image)
+              </label>
+              <div className="flex flex-col sm:flex-row items-center gap-2">
+                <input
+                  type="text"
+                  value={formData.about_secondary_image || ""}
+                  onChange={e => setFormData({ ...formData, about_secondary_image: e.target.value })}
+                  className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+                  placeholder="Secondary Image URL"
+                />
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent/80 border border-border text-xs font-bold cursor-pointer shrink-0">
+                  <Upload size={14} />
+                  <span>{uploadingSecondary ? "Uploading..." : "Upload Image 2"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleSecondaryImageUpload}
+                    disabled={uploadingSecondary}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              {formData.about_secondary_image && (
+                <div className="mt-2 w-48 h-28 rounded-xl overflow-hidden border border-border">
+                  <img src={formData.about_secondary_image} alt="Secondary preview" className="w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Features Points */}
@@ -615,24 +722,26 @@ export const HomePageSettings = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Section Pre-Title
-              </label>
-              <input
-                type="text"
-                value={formData.why_badge}
-                onChange={e => setFormData({ ...formData, why_badge: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-semibold"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Section Heading
+                Heading Line 1 (Single Line)
               </label>
               <input
                 type="text"
                 value={formData.why_title}
                 onChange={e => setFormData({ ...formData, why_title: e.target.value })}
+                placeholder="Why Nepal’s Technology Channel Chooses"
+                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Heading Line 2 (Under Line 1)
+              </label>
+              <input
+                type="text"
+                value={formData.why_subtitle || ""}
+                onChange={e => setFormData({ ...formData, why_subtitle: e.target.value })}
+                placeholder="EON Technology Pvt. Ltd."
                 className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
               />
             </div>
@@ -659,7 +768,7 @@ export const HomePageSettings = () => {
               <button
                 type="button"
                 onClick={handleAddWhyItem}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 px-3 py-1.5 rounded-lg shadow-sm"
               >
                 <Plus size={14} />
                 <span>Add Advantage</span>
@@ -670,23 +779,25 @@ export const HomePageSettings = () => {
               {formData.why_items.map((item, idx) => (
                 <div key={idx} className="p-4 rounded-xl bg-accent/30 border border-border space-y-3 relative">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase text-primary">Item #{idx + 1}</span>
+                    <span className="text-xs font-black uppercase text-primary">Card #{idx + 1}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveWhyItem(idx)}
-                      className="text-destructive hover:bg-destructive/10 p-1 rounded-lg"
+                      title="Delete Card"
+                      className="inline-flex items-center gap-1 text-destructive hover:bg-destructive/10 px-2 py-1 rounded-lg text-xs font-semibold"
                     >
-                      <Trash2 size={15} />
+                      <Trash2 size={14} />
+                      <span>Delete</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input
                       type="text"
                       value={item.title}
                       onChange={e => handleUpdateWhyItem(idx, "title", e.target.value)}
-                      placeholder="Title"
-                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-bold"
+                      placeholder="Card Title"
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-bold sm:col-span-1"
                     />
                     <input
                       type="text"
@@ -695,6 +806,21 @@ export const HomePageSettings = () => {
                       placeholder="Tag (e.g. Authorized)"
                       className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-semibold"
                     />
+                    <select
+                      value={item.icon || "ShieldCheck"}
+                      onChange={e => handleUpdateWhyItem(idx, "icon", e.target.value)}
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-semibold"
+                    >
+                      <option value="ShieldCheck">ShieldCheck</option>
+                      <option value="Cpu">Cpu</option>
+                      <option value="Wrench">Wrench</option>
+                      <option value="Users">Users</option>
+                      <option value="Clock">Clock</option>
+                      <option value="Target">Target</option>
+                      <option value="Settings">Settings</option>
+                      <option value="Globe2">Globe2</option>
+                      <option value="CheckCircle2">CheckCircle2</option>
+                    </select>
                   </div>
 
                   <textarea
@@ -706,6 +832,54 @@ export const HomePageSettings = () => {
                   />
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Bottom Assurance Bar & CTA Button */}
+          <div className="space-y-4 pt-4 border-t border-border">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+              Bottom Assurance Bar & Button
+            </h3>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Assurance Note Text
+              </label>
+              <input
+                type="text"
+                value={formData.why_assurance_text || ""}
+                onChange={e => setFormData({ ...formData, why_assurance_text: e.target.value })}
+                placeholder="Every system distributed by Eon Technology Pvt. Ltd. carries manufacturer serial traceability and verified warranty."
+                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Button Label
+                </label>
+                <input
+                  type="text"
+                  value={formData.why_cta_text || ""}
+                  onChange={e => setFormData({ ...formData, why_cta_text: e.target.value })}
+                  placeholder="Learn About Authorized Warranty"
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Button Link
+                </label>
+                <input
+                  type="text"
+                  value={formData.why_cta_link || ""}
+                  onChange={e => setFormData({ ...formData, why_cta_link: e.target.value })}
+                  placeholder="/service-center"
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -966,42 +1140,87 @@ export const HomePageSettings = () => {
 
           {/* Solution Cards List */}
           <div className="space-y-4 pt-4 border-t border-border">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
                   Product Solution Cards ({(formData.products_items || []).length})
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Cards displayed on the right side of the split layout (images, titles, descriptions, and links).
+                  Add, edit, reorder, upload images, or delete cards displayed on the home page showcase. Click Save Changes when done.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleAddProductItem}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider"
-              >
-                <Plus size={14} />
-                <span>Add Card</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAddProductItem}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider"
+                >
+                  <Plus size={14} />
+                  <span>Add Card</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  disabled={saving}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider disabled:opacity-50"
+                >
+                  <Save size={14} />
+                  <span>{saving ? "Saving..." : "Save Cards"}</span>
+                </button>
+              </div>
             </div>
 
+            {(formData.products_items || []).length === 0 ? (
+              <div className="p-8 rounded-xl border border-dashed border-border text-center text-xs text-muted-foreground space-y-2">
+                <p>No solution cards configured yet.</p>
+                <button
+                  type="button"
+                  onClick={handleAddProductItem}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground font-bold text-xs"
+                >
+                  <Plus size={14} />
+                  <span>Add First Card</span>
+                </button>
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {(formData.products_items || []).map((item, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-accent/30 border border-border space-y-3 relative flex flex-col justify-between">
+                <div key={item.id || idx} className="p-4 rounded-xl bg-accent/30 border border-border space-y-3 relative flex flex-col justify-between">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-black uppercase text-primary">Card #{idx + 1}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveProductItem(idx)}
-                        className="text-destructive hover:bg-destructive/10 p-1 rounded-lg"
-                      >
-                        <Trash2 size={15} />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleMoveProductItem(idx, -1)}
+                          disabled={idx === 0}
+                          className="p-1 rounded-lg hover:bg-accent disabled:opacity-30 text-muted-foreground"
+                          title="Move earlier"
+                        >
+                          <ArrowLeft size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleMoveProductItem(idx, 1)}
+                          disabled={idx === (formData.products_items || []).length - 1}
+                          className="p-1 rounded-lg hover:bg-accent disabled:opacity-30 text-muted-foreground"
+                          title="Move later"
+                        >
+                          <ArrowRight size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveProductItem(idx)}
+                          className="text-destructive hover:bg-destructive/10 p-1 rounded-lg"
+                          title="Delete card"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </div>
                     </div>
 
-                    {/* Image Preview & URL */}
-                    <div className="space-y-1">
+                    {/* Image Preview, URL & Upload */}
+                    <div className="space-y-1.5">
                       <div className="aspect-[16/10] w-full rounded-lg overflow-hidden bg-muted border border-border/80">
                         <img
                           src={item.image}
@@ -1012,13 +1231,26 @@ export const HomePageSettings = () => {
                           }}
                         />
                       </div>
-                      <input
-                        type="text"
-                        value={item.image}
-                        onChange={e => handleUpdateProductItem(idx, "image", e.target.value)}
-                        placeholder="Image URL"
-                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
-                      />
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          value={item.image}
+                          onChange={e => handleUpdateProductItem(idx, "image", e.target.value)}
+                          placeholder="Image URL"
+                          className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
+                        />
+                        <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-background hover:bg-accent border border-border text-[11px] font-bold cursor-pointer shrink-0">
+                          <Upload size={12} />
+                          <span>{uploadingCardIdx === idx ? "..." : "Upload"}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            disabled={uploadingCardIdx === idx}
+                            onChange={(e) => handleProductCardImageUpload(idx, e)}
+                          />
+                        </label>
+                      </div>
                     </div>
 
                     <div className="space-y-1">
@@ -1057,6 +1289,7 @@ export const HomePageSettings = () => {
                 </div>
               ))}
             </div>
+            )}
           </div>
 
           <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-between">
