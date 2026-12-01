@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight, Sparkles, Filter, PackageOpen, Layers } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
 import { useBrands } from "@/hooks/useBrands";
+import { useCategories } from "@/hooks/useCategories";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { ProductGridSkeleton } from "@/components/skeletons/ProductGridSkeleton";
@@ -10,9 +11,11 @@ import { ProductGridSkeleton } from "@/components/skeletons/ProductGridSkeleton"
 export const HomeProductsSection = () => {
   const { products, loading: productsLoading } = useProducts();
   const { brands } = useBrands();
+  const { categories } = useCategories();
   const { content } = useHomeContent();
 
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedFilter, setSelectedFilter] = useState<"all" | "featured" | "new" | "discount">("all");
 
   const badge = content?.catalog_badge || "OFFICIAL PRODUCT CATALOG";
@@ -21,11 +24,27 @@ export const HomeProductsSection = () => {
   const ctaText = content?.catalog_cta_text || "Explore Full Catalog";
   const ctaLink = content?.catalog_cta_link || "/category/all";
 
-  // Filter products by selected brand and quick status filter
+  // Top-level categories for clean Category Filter buttons
+  const categoryTabs = useMemo(() => {
+    const roots = (categories || []).filter((c) => !c.parent);
+    return roots.length > 0 ? roots : categories || [];
+  }, [categories]);
+
+  // Filter products by selected brand, category, and quick status filter
   const filteredProducts = useMemo(() => {
     if (!products || products.length === 0) return [];
 
     let list = [...products];
+
+    // Filter by category (including nested child categories)
+    if (selectedCategory !== "all") {
+      list = list.filter((p) => {
+        if (p.categorySlug === selectedCategory) return true;
+        if (p.category_path && p.category_path.split("/").includes(selectedCategory)) return true;
+        if (p.categorySlug && p.categorySlug.includes(selectedCategory)) return true;
+        return false;
+      });
+    }
 
     // Filter by brand
     if (selectedBrand !== "all") {
@@ -52,7 +71,7 @@ export const HomeProductsSection = () => {
     }
 
     return list.slice(0, 12); // Limit to top 12 for high performance home display
-  }, [products, selectedBrand, selectedFilter]);
+  }, [products, selectedBrand, selectedCategory, selectedFilter]);
 
   // Brand filter tabs: "All" + active brands
   const brandTabs = useMemo(() => {
@@ -98,6 +117,54 @@ export const HomeProductsSection = () => {
           <ArrowRight size={15} />
         </Link>
       </div>
+
+      {/* Category Buttons Row */}
+      {categoryTabs.length > 0 && (
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              selectedCategory === "all"
+                ? "bg-[#1B8A1B] text-white shadow-sm"
+                : "bg-accent/40 text-muted-foreground hover:bg-accent hover:text-foreground border border-border/50"
+            }`}
+          >
+            All Categories
+          </button>
+          {categoryTabs.map((cat) => {
+            const isActive = selectedCategory === cat.slug;
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                onClick={() => setSelectedCategory(cat.slug)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  isActive
+                    ? "bg-[#1B8A1B] text-white shadow-sm"
+                    : "bg-accent/40 text-muted-foreground hover:bg-accent hover:text-foreground border border-border/50"
+                }`}
+              >
+                <span>{cat.name}</span>
+                {typeof cat.product_count === "number" && cat.product_count > 0 && (
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-background text-muted-foreground"}`}>
+                    {cat.product_count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+          {selectedCategory !== "all" && (
+            <Link
+              to={`/category/${selectedCategory}`}
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-primary/10 text-primary text-xs font-bold whitespace-nowrap hover:bg-primary/20 transition-colors ml-auto shrink-0"
+            >
+              <span>View Category Page</span>
+              <ArrowRight size={13} />
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* Brand & Filter Control Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 pb-4 border-b border-border/60">
@@ -178,6 +245,7 @@ export const HomeProductsSection = () => {
             <button
               onClick={() => {
                 setSelectedBrand("all");
+                setSelectedCategory("all");
                 setSelectedFilter("all");
               }}
               className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider"

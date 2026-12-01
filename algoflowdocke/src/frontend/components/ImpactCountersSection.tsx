@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Award, Package, Calendar, Globe, Users, TrendingUp } from "lucide-react";
 import { useHomeContent } from "@/hooks/useHomeContent";
 
@@ -9,17 +9,31 @@ export const ImpactCountersSection = () => {
   const [hasAnimated, setHasAnimated] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const rawCounters = content?.counters && content.counters.length > 0
-    ? content.counters
-    : [
-        { value: "18", suffix: "+", label: "Years Channel Leadership", desc: "Dedicated B2B tech distribution in Nepal" },
-        { value: "500", suffix: "+", label: "Active Dealer Network", desc: "Trusted partners across all provinces" },
-        { value: "4300", suffix: "+", label: "Genuine SKU Catalog", desc: "IT, security, networking and audio" },
-        { value: "99.8", suffix: "%", label: "SLA Turnaround Rate", desc: "Fast RMA fulfillment and support" }
-      ];
+  const rawCounters = useMemo(
+    () =>
+      content?.counters && content.counters.length > 0
+        ? content.counters
+        : [
+            { value: "18", suffix: "+", label: "Years Channel Leadership", desc: "Dedicated B2B tech distribution in Nepal" },
+            { value: "500", suffix: "+", label: "Active Dealer Network", desc: "Trusted partners across all provinces" },
+            { value: "4300", suffix: "+", label: "Genuine SKU Catalog", desc: "IT, security, networking and audio" },
+            { value: "99.8", suffix: "%", label: "SLA Turnaround Rate", desc: "Fast RMA fulfillment and support" },
+          ],
+    [content?.counters]
+  );
 
-  const parsedNumbers = rawCounters.map((c) => parseFloat(c.value) || 0);
-  const [counts, setCounts] = useState<number[]>(parsedNumbers.map(() => 0));
+  const parsedNumbers = useMemo(
+    () => rawCounters.map((c) => parseFloat(c.value) || 0),
+    [rawCounters]
+  );
+
+  const [counts, setCounts] = useState<number[]>(() => parsedNumbers.map(() => 0));
+
+  useEffect(() => {
+    if (hasAnimated) {
+      setCounts(parsedNumbers);
+    }
+  }, [hasAnimated, parsedNumbers]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -62,38 +76,39 @@ export const ImpactCountersSection = () => {
   }, [hasAnimated, parsedNumbers]);
 
   return (
-    <section ref={sectionRef} className="py-14 sm:py-20 bg-white border-y border-border relative overflow-hidden">
-
+    <section ref={sectionRef} className="py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
           {rawCounters.map((counter, idx) => {
             const Icon = COUNTER_ICONS[idx % COUNTER_ICONS.length];
             return (
               <div
                 key={idx}
-                className="group flex flex-col items-center text-center p-6 sm:p-7 rounded-2xl bg-white hover:bg-slate-50 border border-border hover:border-[#CB792C] shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                className="group flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 rounded-2xl bg-[#E4B3B3] hover:bg-[#DDA7A7] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 min-h-[250px]"
               >
                 {/* Icon Container */}
-                <div className="w-14 h-14 rounded-2xl bg-[#CB792C]/10 border border-[#CB792C]/25 text-[#CB792C] flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-300 group-hover:bg-[#CB792C] group-hover:text-white">
-                  <Icon size={26} strokeWidth={2.2} />
+                <div className="w-14 h-14 rounded-2xl bg-[#FDF6EC] text-[#C87A24] flex items-center justify-center mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                  <Icon size={25} strokeWidth={1.9} />
                 </div>
 
-                {/* Number */}
-                <div className="flex items-baseline justify-center gap-1 mb-1">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-                    {hasAnimated ? counts[idx] : counter.value}
+                {/* Number & Suffix */}
+                <div className="flex items-baseline justify-center gap-0.5 mb-2">
+                  <span className="text-4xl sm:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-none">
+                    {hasAnimated && counts[idx] !== undefined ? counts[idx] : counter.value}
                   </span>
-                  <span className="text-xl sm:text-2xl font-black text-[#CB792C]">
+                  <span className="text-2xl sm:text-[26px] font-black text-[#C87A24] leading-none">
                     {counter.suffix}
                   </span>
                 </div>
 
                 {/* Label */}
-                <h4 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#CB792C] transition-colors mt-1">
+                <h4 className="text-sm sm:text-[15.5px] font-bold text-[#0F172A] leading-snug mt-1">
                   {counter.label}
                 </h4>
+
+                {/* Description */}
                 {counter.desc && (
-                  <p className="text-xs text-slate-600 mt-0.5 font-normal">
+                  <p className="text-[11.5px] sm:text-xs text-[#5C6672] mt-1.5 font-normal leading-relaxed max-w-[205px]">
                     {counter.desc}
                   </p>
                 )}

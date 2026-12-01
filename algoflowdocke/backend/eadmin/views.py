@@ -204,6 +204,18 @@ class AdminProductViewSet(viewsets.ModelViewSet):
             from rest_framework.exceptions import ValidationError
             raise ValidationError({"detail": "Company context could not be resolved."})
         serializer.save(company=company)
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_update(self, serializer):
+        serializer.save()
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_destroy(self, instance):
+        instance.delete()
+        from django.core.cache import cache
+        cache.clear()
 
 
 class AdminOrderViewSet(viewsets.ModelViewSet):
@@ -526,6 +538,8 @@ class AdminCategoryViewSet(viewsets.ModelViewSet):
                     instance.save(update_fields=['brand_list'])
             except Exception:
                 pass
+        from django.core.cache import cache
+        cache.clear()
 
     def perform_update(self, serializer):
         instance = serializer.save()
@@ -547,6 +561,13 @@ class AdminCategoryViewSet(viewsets.ModelViewSet):
                     instance.save(update_fields=['brand_list'])
             except Exception:
                 pass
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_destroy(self, instance):
+        instance.delete()
+        from django.core.cache import cache
+        cache.clear()
 
 
 @method_decorator(csrf_exempt, name='dispatch')
@@ -569,6 +590,18 @@ class AdminBrandViewSet(viewsets.ModelViewSet):
             from rest_framework.exceptions import ValidationError
             raise ValidationError({"detail": "Company context could not be resolved."})
         serializer.save(company=company)
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_update(self, serializer):
+        serializer.save()
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_destroy(self, instance):
+        instance.delete()
+        from django.core.cache import cache
+        cache.clear()
 
 
 class UploadView(views.APIView):
@@ -1050,6 +1083,18 @@ class ServiceCategoryViewSet(viewsets.ModelViewSet):
             from rest_framework.exceptions import ValidationError
             raise ValidationError({"detail": "Company context could not be resolved."})
         serializer.save(company=company)
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_update(self, serializer):
+        serializer.save()
+        from django.core.cache import cache
+        cache.clear()
+
+    def perform_destroy(self, instance):
+        instance.delete()
+        from django.core.cache import cache
+        cache.clear()
 
 
 @method_decorator(csrf_exempt, name='dispatch')

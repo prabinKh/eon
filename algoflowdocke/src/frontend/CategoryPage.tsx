@@ -38,7 +38,7 @@ const CategoryPage = () => {
   useGSAPReveal(containerRef, ".gsap-reveal", { opacity: 0, y: 30, duration: 0.8, stagger: 0.1 });
   useGSAPReveal(containerRef, ".gsap-reveal-sidebar", { opacity: 0, x: -30, duration: 1 });
 
-  // Read filters from URL
+  // Read filters from URL (Brand-only filtration)
   const sortBy = searchParams.get("sort") || "latest";
   const selectedBrands = searchParams.getAll("brand");
   
@@ -46,6 +46,7 @@ const CategoryPage = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+  const [expandedBrandModels, setExpandedBrandModels] = useState<Record<string, boolean>>({});
 
   const { categories } = useCategories();
   const category = categories.find(c => c.slug === slug);
@@ -55,17 +56,35 @@ const CategoryPage = () => {
   
   const title = category?.name || slug?.replace(/-/g, " ").replace(/\b\w/g, l => l.toUpperCase()) || "Products";
 
-  // Base products for this category
+  // Base products for this category (including nested child subcategories)
   const baseProducts = useMemo(() => {
     if (slug === "all") return allProducts;
     if (slug === "new-arrivals") return allProducts.filter(p => p.isNew);
     if (slug === "best-price") return allProducts.filter(p => p.discount && p.discount > 0);
     if (slug === "popular") return [...allProducts].sort((a, b) => b.reviews - a.reviews);
-    return allProducts.filter(p =>
-      p.categorySlug === slug ||
-      p.categorySlug.includes(slug || "") ||
-      (category?.subcategories?.some(s => s.slug === p.categorySlug))
-    );
+
+    const matchingSlugs = new Set<string>();
+    if (slug) matchingSlugs.add(slug);
+
+    const collectChildSlugs = (nodes?: typeof categories) => {
+      if (!Array.isArray(nodes)) return;
+      nodes.forEach((n) => {
+        if (n.slug) matchingSlugs.add(n.slug);
+        if (Array.isArray(n.children)) collectChildSlugs(n.children);
+      });
+    };
+
+    if (category) {
+      collectChildSlugs(category.children);
+      category.subcategories?.forEach((s) => s.slug && matchingSlugs.add(s.slug));
+    }
+
+    return allProducts.filter((p) => {
+      if (p.categorySlug && matchingSlugs.has(p.categorySlug)) return true;
+      if (slug && p.category_path && p.category_path.split("/").includes(slug)) return true;
+      if (slug && p.categorySlug && p.categorySlug.includes(slug)) return true;
+      return false;
+    });
   }, [slug, category, allProducts]);
 
   // Determine which dynamic filters to show automatically
@@ -109,6 +128,52 @@ const CategoryPage = () => {
     const architectureBrands = category?.brands || [];
     return [...new Set([...productBrands, ...architectureBrands])].filter(Boolean).sort();
   }, [baseProducts, category]);
+
+  // Group related product models by their brand for sidebar dropdown navigation
+  const brandModelGroups = useMemo(() => {
+    const map = new Map<string, { brand: string; models: { code: string; name: string; slug: string }[] }>();
+    baseProducts.forEach((p) => {
+      const brandName = (p.brand || p.brand_name || "EON").trim();
+      const modelCode = (p.type && p.type.trim()) || p.name;
+      if (!brandName || !modelCode) return;
+      if (!map.has(brandName)) {
+        map.set(brandName, { brand: brandName, models: [] });
+      }
+      const entry = map.get(brandName)!;
+      if (!entry.models.some((m) => m.code === modelCode && m.slug === p.slug)) {
+        entry.models.push({ code: modelCode, name: p.name, slug: p.slug || String(p.id) });
+      }
+    });
+    return Array.from(map.values())
+      .map((g) => ({
+        ...g,
+        models: g.models.sort((a, b) => a.code.localeCompare(b.code)),
+      }))
+      .sort((a, b) => a.brand.localeCompare(b.brand));
+  }, [baseProducts]);
+
+  // Related sibling / child categories for sidebar navigation
+  const relatedCategories = useMemo(() => {
+    if (!category || !Array.isArray(categories) || categories.length === 0) return [];
+    if (Array.isArray(category.children) && category.children.length > 0) {
+      return category.children;
+    }
+    if (category.subcategories && category.subcategories.length > 0) {
+      return category.subcategories;
+    }
+    const parentCat = categories.find(
+      (c) =>
+        (category.parent && c.id === category.parent) ||
+        c.children?.some((ch) => ch.slug === category.slug) ||
+        c.subcategories?.some((sub) => sub.slug === category.slug)
+    );
+    if (parentCat) {
+      return parentCat.children && parentCat.children.length > 0
+        ? parentCat.children
+        : parentCat.subcategories || [];
+    }
+    return [];
+  }, [category, categories]);
   
   const availableColors = useMemo(() => {
     const colorsMap = new Map<string, string>();
@@ -176,47 +241,16 @@ const CategoryPage = () => {
   };
 
   const hasActiveFilters = useMemo(() => {
-    if (selectedBrands.length > 0 || sortBy !== "latest" || searchParams.getAll("color").length > 0) return true;
-    if (BOOLEAN_FILTERS.some(({ key }) => searchParams.get(key) === "true")) return true;
-    return activeFilterKeys.some(({ key }) => searchParams.getAll(key).length > 0);
-  }, [selectedBrands, sortBy, searchParams, activeFilterKeys]);
+    return selectedBrands.length > 0;
+  }, [selectedBrands]);
 
-  // Apply filters
+  // Apply Brand-only filter + sorting
   const filtered = useMemo(() => {
     let result = [...baseProducts];
 
     if (selectedBrands.length > 0) {
       result = result.filter(p => selectedBrands.includes(p.brand));
     }
-
-    const selectedColors = searchParams.getAll("color");
-    if (selectedColors.length > 0) {
-      result = result.filter(p => {
-        const hasMainColor = p.color && selectedColors.includes(p.color);
-        const hasArrayColor = p.colors?.some(c => selectedColors.includes(c.name));
-        return hasMainColor || hasArrayColor;
-      });
-    }
-
-    // Apply boolean filters
-    BOOLEAN_FILTERS.forEach(({ key }) => {
-      if (searchParams.get(key) === "true") {
-        result = result.filter(p => p[key as keyof Product]);
-      }
-    });
-
-    // Apply dynamic filters
-    activeFilterKeys.forEach(({ key }) => {
-      const selected = searchParams.getAll(key);
-      if (selected.length > 0) {
-        if (key && typeof key === 'string' && key.startsWith("spec_")) {
-          const specKey = key.replace("spec_", "");
-          result = result.filter(p => p.detailedSpecs && selected.includes(p.detailedSpecs[specKey]));
-        } else {
-          result = result.filter(p => selected.includes(p[key as keyof Product] as string));
-        }
-      }
-    });
 
     switch (sortBy) {
       case "popularity": result.sort((a, b) => b.reviews - a.reviews); break;
@@ -225,7 +259,7 @@ const CategoryPage = () => {
     }
 
     return result;
-  }, [baseProducts, selectedBrands, sortBy, searchParams, activeFilterKeys]);
+  }, [baseProducts, selectedBrands, sortBy]);
 
   const displayBrands = showAllBrands ? availableBrands : availableBrands.slice(0, 5);
 
@@ -319,85 +353,109 @@ const CategoryPage = () => {
   };
 
   const FilterContent = () => (
-    <div className="space-y-8">
-      {/* Clear all */}
+    <div className="space-y-6">
+      {/* Clear brand filters */}
       {hasActiveFilters && (
         <button 
           onClick={clearAllFilters} 
           className="w-full py-2 bg-destructive/5 text-destructive hover:bg-destructive/10 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-colors border border-destructive/10"
         >
-          Reset All Filters
+          Reset Brand Filter
         </button>
       )}
 
-      {/* Boolean Filters */}
-      <BooleanFilterGroup />
-
-      {/* Brands */}
+      {/* Brand Filter */}
       <FilterGroup 
         title="Brand" 
         options={availableBrands} 
         filterKey="brand" 
       />
 
-      {/* Colors */}
-      {availableColors.length > 0 && (
-        <div className="border-b border-border/50 pb-8">
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Color</h3>
-          <div className="flex flex-wrap gap-3">
-            {availableColors.map(({ name, hex }) => {
-              const isSelected = searchParams.getAll("color").includes(name);
+      {/* Related Product Models Dropdown by Brand */}
+      {brandModelGroups.length > 0 && (
+        <div className="border-b border-border/50 pb-6 space-y-2.5">
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">
+            Related Models by Brand
+          </h3>
+          <div className="space-y-2">
+            {brandModelGroups.map(({ brand, models }) => {
+              const isBrandSelected = selectedBrands.includes(brand);
+              const isOpen =
+                expandedBrandModels[brand] !== undefined
+                  ? expandedBrandModels[brand]
+                  : brandModelGroups.length <= 3 || isBrandSelected;
+
               return (
-                <button
-                  key={name}
-                  onClick={() => toggleFilter("color", name)}
-                  className={`group relative flex flex-col items-center gap-1.5 transition-all duration-300`}
-                  title={name}
-                >
-                  <div 
-                    className={`w-8 h-8 rounded-full border-2 transition-all duration-300 flex items-center justify-center
-                      ${isSelected ? 'border-primary scale-110 shadow-lg' : 'border-transparent hover:border-border hover:scale-105'}`}
-                    style={{ backgroundColor: hex }}
+                <div key={brand} className="rounded-xl border border-border/60 bg-accent/20 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedBrandModels((prev) => ({ ...prev, [brand]: !isOpen }))
+                    }
+                    className="w-full flex items-center justify-between px-3 py-2 text-left hover:bg-accent/50 transition-colors"
                   >
-                    {isSelected && (
-                      <div className={`w-1.5 h-1.5 rounded-full ${hex.toLowerCase() === '#ffffff' ? 'bg-black' : 'bg-card'}`} />
-                    )}
-                  </div>
-                  <span className={`text-[9px] font-medium transition-colors duration-300 ${isSelected ? 'text-primary' : 'text-muted-foreground'}`}>
-                    {name}
-                  </span>
-                </button>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-xs font-extrabold text-foreground truncate">
+                        {brand}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded-full">
+                        {models.length}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      size={14}
+                      className={`text-muted-foreground transition-transform duration-200 shrink-0 ${
+                        isOpen ? "rotate-180 text-primary" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-2 pb-2 pt-1 border-t border-border/40 space-y-1 max-h-56 overflow-y-auto">
+                      {models.map((m) => (
+                        <Link
+                          key={`${m.slug}-${m.code}`}
+                          to={`/product/${m.slug}`}
+                          title={m.name}
+                          className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-mono text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors"
+                        >
+                          <span className="truncate">{m.code}</span>
+                          <ChevronRight size={12} className="shrink-0 opacity-60" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
       )}
 
-      {/* Dynamic Filters */}
-      {activeFilterKeys.map(({ key, label }) => (
-        <FilterGroup 
-          key={key} 
-          title={label} 
-          options={dynamicFilterOptions[key] || []} 
-          filterKey={key} 
-        />
-      ))}
-
-      {/* Subcategories */}
-      {category?.subcategories && category.subcategories.length > 0 && (
+      {/* Related Categories & Subcategories */}
+      {relatedCategories.length > 0 && (
         <div className="pt-2">
-          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">Explore More</h3>
-          <div className="grid grid-cols-1 gap-2">
-            {category.subcategories.map(sub => (
-              <Link
-                key={sub.slug}
-                to={`/category/${sub.slug}`}
-                className="flex items-center justify-between p-2.5 rounded-xl bg-accent/30 hover:bg-primary/5 hover:text-primary border border-transparent hover:border-primary/20 transition-all group"
-              >
-                <span className="text-xs font-medium">{sub.name}</span>
-                <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-              </Link>
-            ))}
+          <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground mb-3">
+            Related Categories
+          </h3>
+          <div className="grid grid-cols-1 gap-1.5">
+            {relatedCategories.map((sub: any) => {
+              const isCurrent = sub.slug === slug;
+              return (
+                <Link
+                  key={sub.slug}
+                  to={`/category/${sub.slug}`}
+                  className={`flex items-center justify-between px-3 py-2 rounded-xl border transition-all group ${
+                    isCurrent
+                      ? "bg-primary/10 border-primary/30 text-primary font-bold"
+                      : "bg-accent/30 hover:bg-primary/5 hover:text-primary border-transparent hover:border-primary/20"
+                  }`}
+                >
+                  <span className="text-xs truncate">{sub.name}</span>
+                  <ChevronRight size={14} className={`${isCurrent ? "opacity-100" : "opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0"} transition-all shrink-0`} />
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
@@ -452,7 +510,7 @@ const CategoryPage = () => {
           <span className="text-foreground">{title}</span>
         </nav>
 
-        {/* Active Filters */}
+        {/* Active Filters (Brand-only) */}
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-2 mb-4 gsap-reveal">
             <span className="text-xs text-muted-foreground">Active filters:</span>
@@ -465,39 +523,6 @@ const CategoryPage = () => {
                 {brand} <X size={12} />
               </button>
             ))}
-            {searchParams.getAll("color").map(color => (
-              <button
-                key={color}
-                onClick={() => toggleFilter("color", color)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium hover:bg-primary/20 transition-colors"
-              >
-                <span className="opacity-60">Color:</span> {color} <X size={12} />
-              </button>
-            ))}
-            {BOOLEAN_FILTERS.map(({ key, label }) => {
-              if (searchParams.get(key) !== "true") return null;
-              return (
-                <button
-                  key={key}
-                  onClick={() => updateParams(key, null)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium hover:bg-primary/20 transition-colors"
-                >
-                  {label} <X size={12} />
-                </button>
-              );
-            })}
-            {activeFilterKeys.map(({ key, label }) => {
-              const selected = searchParams.getAll(key);
-              return selected.map(val => (
-                <button
-                  key={`${key}-${val}`}
-                  onClick={() => toggleFilter(key, val)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium hover:bg-primary/20 transition-colors"
-                >
-                  <span className="opacity-60">{label}:</span> {val} <X size={12} />
-                </button>
-              ));
-            })}
 
             <button onClick={clearAllFilters} className="text-xs text-destructive hover:underline ml-2 font-medium">
               Clear all
@@ -507,9 +532,9 @@ const CategoryPage = () => {
 
         <div className="flex gap-6 sm:gap-8">
           {/* Filters Sidebar - Desktop */}
-          <aside className="hidden lg:block lg:w-56 lg:shrink-0 group/sidebar gsap-reveal-sidebar">
-            <div className="bg-card border border-border rounded-[var(--radius-outer)] p-4 shadow-[var(--shadow-sm)] lg:sticky lg:top-32">
-              <h2 className="font-display font-semibold text-sm mb-4">Filters</h2>
+          <aside className="hidden lg:block lg:w-64 xl:w-72 lg:shrink-0 group/sidebar gsap-reveal-sidebar">
+            <div className="bg-card border border-border rounded-[var(--radius-outer)] p-4 shadow-[var(--shadow-sm)] lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
+              <h2 className="font-display font-semibold text-sm mb-4">Models & Filters</h2>
               <FilterContent />
             </div>
           </aside>
@@ -552,7 +577,7 @@ const CategoryPage = () => {
                   <span>Filters</span>
                   {hasActiveFilters && (
                     <div className="w-5 h-5 flex items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-black">
-                      {activeFilterKeys.length + (urlMinPrice || urlMaxPrice ? 1 : 0)}
+                      {selectedBrands.length}
                     </div>
                   )}
                 </button>
@@ -582,7 +607,7 @@ const CategoryPage = () => {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 gsap-reveal">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 gsap-reveal">
                 {filtered.map((product, i) => (
                   <ProductCard key={product.id} product={product} index={i} />
                 ))}

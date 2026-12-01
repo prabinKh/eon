@@ -161,8 +161,8 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
         </div>
 
         {/* Product Information - Compact & Wide */}
-        <div className="flex-1 flex flex-col justify-between space-y-2">
-          <div className="space-y-1.5">
+        <div className="flex-1 flex flex-col justify-between space-y-2 min-w-0">
+          <div className="space-y-1.5 min-w-0">
             {/* Brand & Dynamic Star Rating */}
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-black uppercase tracking-widest text-primary">
@@ -199,6 +199,15 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
               {product.name}
             </h3>
 
+            {/* Product Model Badge */}
+            {product.type && (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10px] font-mono font-bold text-muted-foreground bg-accent/60 border border-border/60 px-2 py-0.5 rounded-md truncate max-w-full">
+                  Model: {product.type}
+                </span>
+              </div>
+            )}
+
             {/* Specs tags */}
             {Array.isArray(product.specs) && product.specs.length > 0 && (
               <div className="flex flex-wrap gap-1">
@@ -224,7 +233,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
                   return (
                     <span
                       key={i}
-                      className="px-2 py-0.5 rounded bg-accent text-[9px] font-bold uppercase tracking-wider text-muted-foreground truncate max-w-[200px]"
+                      className="px-2 py-0.5 rounded bg-accent text-[9px] font-bold uppercase tracking-wider text-muted-foreground truncate max-w-full"
                     >
                       {label}
                     </span>
@@ -235,23 +244,23 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
           </div>
 
           {/* Action Row: View Product Button & Enquiry */}
-          <div className="pt-2.5 border-t border-border/60 flex items-center gap-2">
+          <div className="pt-2.5 border-t border-border/60 flex items-center gap-1.5 w-full min-w-0">
             <div
-              className="flex-1 h-10 sm:h-11 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 bg-primary text-primary-foreground group-hover:bg-primary/90 shadow-sm"
+              className="flex-1 min-w-0 h-9 sm:h-10 px-2.5 rounded-xl font-bold text-[10.5px] sm:text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary text-primary-foreground group-hover:bg-primary/90 shadow-sm whitespace-nowrap overflow-hidden"
             >
-              <Eye size={15} />
-              <span>View Product</span>
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              <Eye size={14} className="shrink-0" />
+              <span className="truncate">View</span>
+              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
             </div>
 
             <button
               type="button"
               onClick={handleQuery}
-              className="h-10 sm:h-11 px-3 flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 hover:bg-primary hover:text-primary-foreground rounded-xl transition-all border border-primary/20 shrink-0"
-              title="Sales Enquiry"
+              className="h-9 sm:h-10 px-2.5 sm:px-3 flex items-center justify-center gap-1 text-[10.5px] sm:text-xs font-bold text-primary bg-primary/10 hover:bg-primary hover:text-primary-foreground rounded-xl transition-all border border-primary/20 shrink-0 whitespace-nowrap"
+              title="Request Details"
             >
-              <MessageCircle size={15} />
-              <span className="hidden sm:inline">Request Details</span>
+              <MessageCircle size={14} className="shrink-0" />
+              <span>Enquire</span>
             </button>
           </div>
         </div>

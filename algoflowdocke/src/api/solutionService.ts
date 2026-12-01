@@ -1,5 +1,11 @@
 import axiosInstance from "./axiosConfig";
 
+export interface SolutionDetailBlock {
+  heading: string;
+  description: string;
+  image: string;
+}
+
 export interface CompanySolution {
   id: string;
   title: string;
@@ -10,6 +16,12 @@ export interface CompanySolution {
   description?: string;
   icon?: string;
   image?: string;
+  hero_image?: string;
+  breadcrumb_parent?: string;
+  overview_heading?: string;
+  overview_intro?: string;
+  overview_continuation?: string;
+  detail_sections?: SolutionDetailBlock[];
   features?: string[];
   architecture_points?: string[];
   target_industries?: string[];

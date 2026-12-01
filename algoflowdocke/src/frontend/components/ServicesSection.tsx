@@ -1,5 +1,18 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronRight, Truck, Wrench, ShieldCheck, Network, CheckCircle2, Store } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronRight,
+  Truck,
+  Wrench,
+  ShieldCheck,
+  Network,
+  CheckCircle2,
+  Store,
+  Cpu,
+  Settings,
+  Clock,
+} from "lucide-react";
 import { useHomeContent } from "@/hooks/useHomeContent";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -8,103 +21,261 @@ const ICON_MAP: Record<string, React.ElementType> = {
   ShieldCheck,
   Network,
   CheckCircle2,
-  Store
+  Store,
+  Cpu,
+  Settings,
+  Clock,
 };
+
+const HEADER_OFFSET = 110;
+const TRACK_TOP_PAD = 8;
+const TRACK_BOTTOM_PAD = 24;
+const GRID_GAP = 24;
 
 export const ServicesSection = () => {
   const { content } = useHomeContent();
 
-  const badge = content?.services_badge || "AUTHORIZED TECHNICAL SERVICES";
-  const title = content?.services_title || "Component Maintenance & Technical Support";
-  const description = content?.services_description || "Certified component-level diagnosis, hardware warranty RMA processing, enterprise surveillance SLAs, and rapid turnaround.";
+  const sectionRef = useRef<HTMLElement>(null);
+  const rightViewportRef = useRef<HTMLDivElement>(null);
+  const rightTrackRef = useRef<HTMLDivElement>(null);
 
-  const items = content?.services_items && content.services_items.length > 0
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 1024
+  );
+  const [cardRowHeight, setCardRowHeight] = useState<number | null>(null);
+  const [maxScroll, setMaxScroll] = useState(0);
+  const [scrollOffset, setScrollOffset] = useState(0);
+
+  const badge = content?.services_badge ?? "AUTHORIZED TECHNICAL SERVICES";
+  const title =
+    content?.services_title ?? "Component Maintenance & Technical Support";
+  const description =
+    content?.services_description ??
+    "Certified component-level diagnosis, hardware warranty RMA processing, enterprise surveillance SLAs, and rapid turnaround.";
+  const ctaText = content?.services_cta_text || "Book A Service Request";
+  const ctaLink = content?.services_cta_link || "/service-center";
+
+  const items = Array.isArray(content?.services_items)
     ? content.services_items
     : [
-        { title: "Component-Level Micro Repair", desc: "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.", turnaround: "24-48h Priority", icon: "Wrench" },
-        { title: "Enterprise Surveillance SLA", desc: "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.", turnaround: "Same-Day Dispatch", icon: "ShieldCheck" },
-        { title: "Structured Cabling & Fiber Splicing", desc: "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.", turnaround: "Scheduled Deployment", icon: "Network" },
-        { title: "Official Warranty & RMA Processing", desc: "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.", turnaround: "Rapid Exchange", icon: "CheckCircle2" }
+        {
+          title: "Component-Level Micro Repair",
+          desc: "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.",
+          turnaround: "24-48h Priority",
+          icon: "Wrench",
+          cta_text: "View Service Center",
+          link: "/service-center",
+        },
+        {
+          title: "Enterprise Surveillance SLA",
+          desc: "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.",
+          turnaround: "Same-Day Dispatch",
+          icon: "ShieldCheck",
+          cta_text: "View Service Center",
+          link: "/service-center",
+        },
+        {
+          title: "Structured Cabling & Fiber Splicing",
+          desc: "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.",
+          turnaround: "Scheduled Deployment",
+          icon: "Network",
+          cta_text: "View Service Center",
+          link: "/service-center",
+        },
+        {
+          title: "Official Warranty & RMA Processing",
+          desc: "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.",
+          turnaround: "Rapid Exchange",
+          icon: "CheckCircle2",
+          cta_text: "View Service Center",
+          link: "/service-center",
+        },
       ];
 
-  return (
-    <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        {/* Left Sticky Feature Column */}
-        <div className="lg:col-span-4 relative rounded-2xl overflow-hidden p-8 sm:p-10 flex flex-col justify-between bg-white text-slate-900 shadow-lg min-h-[380px] lg:min-h-full border border-border">
+  // Measure right-side card grid height vs full-screen sticky viewport height
+  useEffect(() => {
+    const updateMeasurements = () => {
+      const desktop = window.innerWidth >= 1024;
+      setIsDesktop(desktop);
 
-          {/* Content */}
-          <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CB792C]/10 border border-[#CB792C]/30 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#CB792C]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#CB792C]">
-                {badge}
-              </span>
+      if (!desktop || !rightViewportRef.current) {
+        setCardRowHeight(null);
+        setMaxScroll(0);
+        setScrollOffset(0);
+        return;
+      }
+
+      const vpHeight = rightViewportRef.current.clientHeight;
+      if (vpHeight > 0) {
+        const trackPadding = TRACK_TOP_PAD + TRACK_BOTTOM_PAD;
+        const singleRowHeight = Math.max(
+          260,
+          Math.floor((vpHeight - trackPadding - GRID_GAP) / 2)
+        );
+        setCardRowHeight(singleRowHeight);
+
+        const totalRows = Math.max(1, Math.ceil(items.length / 2));
+        const fullTrackHeight =
+          trackPadding +
+          totalRows * singleRowHeight +
+          Math.max(0, totalRows - 1) * GRID_GAP;
+        setMaxScroll(Math.max(0, fullTrackHeight - vpHeight));
+      }
+    };
+
+    updateMeasurements();
+    const ro = new ResizeObserver(updateMeasurements);
+    if (rightViewportRef.current) ro.observe(rightViewportRef.current);
+    window.addEventListener("resize", updateMeasurements);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updateMeasurements);
+    };
+  }, [items.length]);
+
+  // Pin left card while scrolling through all right-side service cards before moving to the next section
+  useEffect(() => {
+    if (!isDesktop || maxScroll <= 0) {
+      setScrollOffset(0);
+      return;
+    }
+
+    let rafId = 0;
+    const handleScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (!sectionRef.current) return;
+        const rect = sectionRef.current.getBoundingClientRect();
+        const raw = HEADER_OFFSET - rect.top;
+        const clamped = Math.max(0, Math.min(maxScroll, raw));
+        setScrollOffset(clamped);
+      });
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isDesktop, maxScroll]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="w-full min-h-screen bg-white"
+      style={
+        isDesktop && maxScroll > 0
+          ? { height: `calc(100vh - ${HEADER_OFFSET}px + ${maxScroll + 60}px)` }
+          : undefined
+      }
+    >
+      <div
+        className={`w-full px-4 sm:px-8 lg:px-14 xl:px-16 ${
+          isDesktop
+            ? "sticky top-[110px] h-[calc(100vh-110px)] py-6 lg:py-8"
+            : "min-h-screen py-12 sm:py-16 flex flex-col justify-center"
+        }`}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 lg:h-full items-stretch w-full">
+          {/* Left Sticky Feature Column */}
+          <div className="lg:col-span-4 relative rounded-2xl overflow-hidden px-6 py-8 sm:px-8 sm:py-10 xl:px-10 xl:py-12 flex flex-col items-center justify-between text-center bg-[#EAE6DF] text-[#111827] shadow-[0_12px_32px_rgba(15,23,42,0.08)] min-h-[340px] sm:min-h-[380px] lg:h-full">
+            {/* Top Badge & Title */}
+            <div className="relative z-10 flex flex-col items-center w-full">
+              {badge && (
+                <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F7EFE4] border border-[#E7CFA8] shadow-2xs max-w-full">
+                  <span className="w-2 h-2 rounded-full bg-[#C87A24] shrink-0" />
+                  <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#B86E1D]">
+                    {badge}
+                  </span>
+                </div>
+              )}
+
+              <h3 className="mt-5 sm:mt-7 xl:mt-8 text-2xl sm:text-3xl xl:text-[34px] font-extrabold text-[#111827] leading-[1.18] tracking-tight">
+                {title}
+              </h3>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
-              {title}
-            </h3>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal pt-2">
+            {/* Middle Description */}
+            <p className="relative z-10 text-[#646B73] text-[13.5px] sm:text-[14.5px] xl:text-[15px] leading-relaxed font-normal max-w-[290px] mx-auto my-auto py-5 sm:py-6 xl:py-8">
               {description}
             </p>
-          </div>
 
-          {/* Action */}
-          <div className="relative z-10 pt-8">
-            <Link
-              to="/service-center"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#CB792C] hover:bg-[#b86c25] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
-            >
-              <span>Book A Service Request</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
-
-        {/* Right Cards Grid */}
-        <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          {items.map((svc, idx) => {
-            const IconComponent = (svc.icon && ICON_MAP[svc.icon]) ? ICON_MAP[svc.icon] : Wrench;
-
-            return (
-              <div
-                key={idx}
-                className="group relative bg-card hover:bg-[#5B4632]/5 rounded-2xl p-6 sm:p-7 border border-[#F4D9A0]/25 hover:border-[#CB792C] shadow-sm hover:shadow-[0_8px_25px_rgba(91,70,50,0.12)] transition-all duration-300 flex flex-col justify-between"
+            {/* Bottom CTA Button */}
+            <div className="relative z-10 pt-2 shrink-0">
+              <Link
+                to={ctaLink}
+                className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#C87A24] hover:bg-[#B46B1B] text-white font-bold text-[11px] uppercase tracking-[0.06em] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-[#CB792C]/10 text-[#CB792C] border border-[#CB792C]/20 flex items-center justify-center transition-all group-hover:scale-110 group-hover:bg-[#CB792C] group-hover:text-white group-hover:border-[#F4D9A0]/40 duration-300">
-                      <IconComponent size={24} />
-                    </div>
-                    {svc.turnaround && (
-                      <span className="text-[11px] font-bold text-[#5B4632] dark:text-[#F4D9A0] bg-[#F4D9A0]/20 px-2.5 py-1 rounded-full border border-[#F4D9A0]/40">
-                        {svc.turnaround}
-                      </span>
-                    )}
-                  </div>
+                <span>{ctaText}</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
 
-                  <h4 className="text-base sm:text-lg font-bold text-foreground group-hover:text-[#CB792C] transition-colors">
-                    {svc.title}
-                  </h4>
+          {/* Right Cards Grid (Scrolls through all cards while left side stays stopped) */}
+          <div
+            ref={rightViewportRef}
+            className="lg:col-span-8 relative lg:h-full lg:overflow-hidden"
+          >
+            <div
+              ref={rightTrackRef}
+              className="grid grid-cols-1 sm:grid-cols-2 w-full will-change-transform"
+              style={{
+                paddingTop: `${TRACK_TOP_PAD}px`,
+                paddingBottom: `${TRACK_BOTTOM_PAD}px`,
+                gap: `${GRID_GAP}px`,
+                ...(isDesktop && cardRowHeight
+                  ? { gridAutoRows: `${cardRowHeight}px` }
+                  : {}),
+                ...(isDesktop && maxScroll > 0
+                  ? { transform: `translate3d(0, -${scrollOffset}px, 0)` }
+                  : {}),
+              }}
+            >
+              {items.map((svc, idx) => {
+                const IconComponent =
+                  svc.icon && ICON_MAP[svc.icon] ? ICON_MAP[svc.icon] : Wrench;
+                const cardCtaText = svc.cta_text || "View Service Center";
+                const cardLink = svc.link || "/service-center";
 
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    {svc.desc}
-                  </p>
-                </div>
-
-                <div className="pt-6">
-                  <Link
-                    to="/service-center"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#CB792C] group-hover:text-[#5B4632] dark:group-hover:text-[#F4D9A0] group-hover:translate-x-1 transition-all uppercase tracking-wider"
+                return (
+                  <div
+                    key={idx}
+                    className="group relative bg-[#E3EFEA] hover:bg-[#D9EAE3] rounded-2xl px-6 py-7 sm:px-8 sm:py-8 min-h-[250px] sm:min-h-[270px] lg:min-h-0 h-full shadow-[0_4px_14px_rgba(15,23,42,0.04)] hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center"
                   >
-                    <span>View Service Center</span>
-                    <ChevronRight size={13} />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+                    <div className="flex flex-col items-center w-full">
+                      {/* Centered Top Icon */}
+                      <div className="w-12 h-12 rounded-xl bg-[#FDF6EC] border border-[#EAD4B2] text-[#C87A24] flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shadow-2xs shrink-0">
+                        <IconComponent size={22} strokeWidth={1.9} />
+                      </div>
+
+                      {/* Title */}
+                      <h4 className="mt-4 sm:mt-5 text-[16px] sm:text-[17px] xl:text-[18px] font-extrabold text-[#111827] leading-snug">
+                        {svc.title}
+                      </h4>
+
+                      {/* Description */}
+                      <p className="mt-3 sm:mt-4 text-[12.5px] sm:text-[13px] xl:text-[14px] text-[#6B7280] leading-relaxed font-normal max-w-[300px]">
+                        {svc.desc}
+                      </p>
+                    </div>
+
+                    {/* Bottom Action Link */}
+                    <div className="pt-5 sm:pt-6 shrink-0">
+                      <Link
+                        to={cardLink}
+                        className="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-[#C87A24] hover:text-[#9E5B13] group-hover:translate-x-0.5 transition-all uppercase tracking-[0.06em]"
+                      >
+                        <span>{cardCtaText}</span>
+                        <ChevronRight size={12} strokeWidth={2.5} />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { ChevronRight, ArrowRight, Brain, Cpu, Database, Network, ShieldCheck } 
 import { solutionService, type CompanySolution } from "@/api/solutionService";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
+import { toSolutionSlug } from "@/lib/solutionPageDefaults";
 
 interface DisplaySolutionItem {
   id?: string;
@@ -107,49 +108,49 @@ const FALLBACK_SOLUTIONS: DisplaySolutionItem[] = [
     title: "Storage",
     summary: "High-speed NVMe SSDs, enterprise HDDs, NAS storage, and external backup drives.",
     image: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80",
-    link: "/category/storage"
+    link: "/solutions/storage"
   },
   {
     id: "computer-accessories",
     title: "Computer Accessories",
     summary: "Keyboards, mice, USB-C hubs, docking stations, cables, and workstation peripherals.",
     image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
-    link: "/category/computer-accessories"
+    link: "/solutions/computer-accessories"
   },
   {
     id: "laptop",
     title: "Laptop",
     summary: "Business ultrabooks, creator workstations, and high-performance portable laptops.",
     image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
-    link: "/category/laptop"
+    link: "/solutions/laptop"
   },
   {
     id: "gaming",
     title: "Gaming",
     summary: "Esports gaming rigs, RGB chassis, mechanical keyboards, headsets, and liquid cooling.",
     image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
-    link: "/category/gaming"
+    link: "/solutions/gaming"
   },
   {
     id: "network",
     title: "Network",
     summary: "Enterprise switches, PoE backbones, Wi-Fi routers, fiber optics, and structured cabling.",
     image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
-    link: "/category/network"
+    link: "/solutions/network"
   },
   {
     id: "surveillance",
     title: "Surveillance",
     summary: "AI 4K CCTV cameras, NVR/XVR recorders, perimeter security, and smart monitoring.",
     image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
-    link: "/category/surveillance"
+    link: "/solutions/surveillance"
   },
   {
     id: "monitor",
     title: "Monitor",
     summary: "4K UHD, high-refresh gaming, and commercial display monitors for every workspace.",
     image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
-    link: "/category/monitor"
+    link: "/solutions/monitor"
   }
 ];
 
@@ -210,13 +211,20 @@ export const SolutionsShowcaseSection = () => {
 
   const displayList: DisplaySolutionItem[] = (() => {
     if (content?.products_items && Array.isArray(content.products_items) && content.products_items.length > 0) {
-      return content.products_items.map((item, idx) => ({
-        id: item.id || `admin-item-${idx}`,
-        title: item.title,
-        summary: item.desc,
-        image: item.image || FALLBACK_SOLUTIONS[idx % FALLBACK_SOLUTIONS.length].image,
-        link: item.link || "/solutions"
-      }));
+      return content.products_items.map((item, idx) => {
+        const slug = toSolutionSlug(item.id || item.title);
+        const resolvedLink =
+          item.link && item.link.startsWith("/solutions/")
+            ? item.link
+            : `/solutions/${slug}`;
+        return {
+          id: item.id || `admin-item-${idx}`,
+          title: item.title,
+          summary: item.desc,
+          image: item.image || FALLBACK_SOLUTIONS[idx % FALLBACK_SOLUTIONS.length].image,
+          link: resolvedLink,
+        };
+      });
     }
 
     if (solutions && solutions.length > 0) {

@@ -1,3 +1,4 @@
+
 import axiosInstance from "./axiosConfig";
 
 export interface FeatureItem {
@@ -17,6 +18,8 @@ export interface ServiceItem {
   desc: string;
   turnaround: string;
   icon: string;
+  cta_text?: string;
+  link?: string;
 }
 
 export interface CounterItem {
@@ -26,12 +29,107 @@ export interface CounterItem {
   desc: string;
 }
 
+export interface ProductDetailBlock {
+  heading: string;
+  description: string;
+  image: string;
+  cta_text?: string;
+  cta_link?: string;
+}
+
+export interface ProductDetailPage {
+  hero_image?: string;
+  breadcrumb_parent?: string;
+  overview_heading?: string;
+  overview_intro?: string;
+  overview_continuation?: string;
+  detail_sections?: ProductDetailBlock[];
+}
+
+export interface ServiceNavPage extends ProductDetailPage {
+  id: string;
+  title: string;
+  slug: string;
+}
+
 export interface ProductItem {
   id?: string;
   title: string;
   desc: string;
   image: string;
   link: string;
+  detail_page?: ProductDetailPage;
+}
+
+export interface CorporateCoreValue {
+  title: string;
+  desc: string;
+}
+
+export interface CorporateTimelineItem {
+  year: string;
+  text: string;
+}
+
+export interface CorporateAboutData {
+  intro_title?: string;
+  intro_tagline?: string;
+  intro_subtitle?: string;
+  intro_paragraphs?: string[];
+  vision_heading?: string;
+  vision_text?: string;
+  mission_heading?: string;
+  mission_text?: string;
+  core_values_heading?: string;
+  core_values?: CorporateCoreValue[];
+  history_heading?: string;
+  history_paragraphs?: string[];
+  history_image?: string;
+  timeline_heading?: string;
+  timeline_items?: CorporateTimelineItem[];
+}
+
+export interface CorporatePostItem {
+  id: string;
+  title: string;
+  excerpt?: string;
+  content?: string;
+  image: string;
+  author: string;
+  date: string;
+  show_in_nav?: boolean;
+}
+
+export interface CorporatePartnerBrand {
+  name: string;
+  logo?: string;
+}
+
+export interface CorporatePartnerGroup {
+  group_title: string;
+  brands: CorporatePartnerBrand[];
+}
+
+export interface CorporateHighlightBand {
+  heading: string;
+  description: string;
+  image: string;
+}
+
+export interface CorporateNavPage extends ProductDetailPage {
+  id: string;
+  title: string;
+  slug: string;
+  template: "about" | "cards_grid" | "detail";
+  nav_indent?: boolean;
+  grid_kicker?: string;
+  grid_heading?: string;
+  posts?: CorporatePostItem[];
+  about_data?: CorporateAboutData;
+  highlight_band?: CorporateHighlightBand;
+  partner_heading?: string;
+  partner_description?: string;
+  partner_groups?: CorporatePartnerGroup[];
 }
 
 export interface HomePageContent {
@@ -63,7 +161,11 @@ export interface HomePageContent {
   services_badge: string;
   services_title: string;
   services_description: string;
+  services_cta_text?: string;
+  services_cta_link?: string;
   services_items: ServiceItem[];
+  services_nav_pages?: ServiceNavPage[];
+  corporate_nav_pages?: CorporateNavPage[];
 
   // Products & Solutions
   products_badge: string;

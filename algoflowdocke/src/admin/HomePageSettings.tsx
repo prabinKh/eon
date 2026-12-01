@@ -15,12 +15,16 @@ import {
   RefreshCw,
   Package,
   ArrowLeft,
-  ArrowRight
+  ArrowRight,
+  FileEdit,
+  X
 } from "lucide-react";
-import { homeContentService, type HomePageContent, type FeatureItem, type WhyItem, type ServiceItem, type CounterItem, type ProductItem } from "@/api/homeContentService";
+import { homeContentService, type HomePageContent, type FeatureItem, type WhyItem, type ServiceItem, type CounterItem, type ProductItem, type ProductDetailPage, type ServiceNavPage } from "@/api/homeContentService";
 import { uploadService } from "@/api/uploadService";
 import { toast } from "sonner";
 import { Link, useSearchParams } from "react-router-dom";
+import { DetailPageBuilderFields } from "./components/DetailPageBuilderFields";
+import { buildDefaultDetailPage, buildDefaultServiceNavPage, DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
 
 export const HomePageSettings = () => {
   const queryClient = useQueryClient();
@@ -36,6 +40,15 @@ export const HomePageSettings = () => {
   const [uploading, setUploading] = useState(false);
   const [uploadingSecondary, setUploadingSecondary] = useState(false);
   const [uploadingCardIdx, setUploadingCardIdx] = useState<number | null>(null);
+  const [editingDetailCardIdx, setEditingDetailCardIdx] = useState<number | null>(null);
+  const [editingServiceNavIdx, setEditingServiceNavIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tabParam = searchParams.get("tab");
+    if (tabParam && validTabs.includes(tabParam as (typeof validTabs)[number])) {
+      setActiveTab(tabParam as (typeof validTabs)[number]);
+    }
+  }, [searchParams]);
 
   const [formData, setFormData] = useState<HomePageContent>({
     about_badge: "BRAND FOUNDATION",
@@ -70,12 +83,15 @@ export const HomePageSettings = () => {
     services_badge: "AUTHORIZED TECHNICAL SERVICES",
     services_title: "Component Maintenance & Technical Support",
     services_description: "Certified component-level diagnosis, hardware warranty RMA processing, enterprise surveillance SLAs, and rapid turnaround.",
+    services_cta_text: "Book A Service Request",
+    services_cta_link: "/service-center",
     services_items: [
-      { title: "Component-Level Micro Repair", desc: "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.", turnaround: "24-48h Priority", icon: "Wrench" },
-      { title: "Enterprise Surveillance SLA", desc: "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.", turnaround: "Same-Day Dispatch", icon: "ShieldCheck" },
-      { title: "Structured Cabling & Fiber Splicing", desc: "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.", turnaround: "Scheduled Deployment", icon: "Network" },
-      { title: "Official Warranty & RMA Processing", desc: "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.", turnaround: "Rapid Exchange", icon: "CheckCircle2" }
+      { title: "Component-Level Micro Repair", desc: "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.", turnaround: "24-48h Priority", icon: "Wrench", cta_text: "View Service Center", link: "/service-center" },
+      { title: "Enterprise Surveillance SLA", desc: "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.", turnaround: "Same-Day Dispatch", icon: "ShieldCheck", cta_text: "View Service Center", link: "/service-center" },
+      { title: "Structured Cabling & Fiber Splicing", desc: "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.", turnaround: "Scheduled Deployment", icon: "Network", cta_text: "View Service Center", link: "/service-center" },
+      { title: "Official Warranty & RMA Processing", desc: "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.", turnaround: "Rapid Exchange", icon: "CheckCircle2", cta_text: "View Service Center", link: "/service-center" }
     ],
+    services_nav_pages: DEFAULT_SERVICE_NAV_PAGES,
 
     products_badge: "PRODUCTS",
     products_title: "Powering Possibilities With Complete IT Solutions",
@@ -173,7 +189,13 @@ export const HomePageSettings = () => {
           why_assurance_text: data.why_assurance_text ?? prev.why_assurance_text,
           why_cta_text: data.why_cta_text ?? prev.why_cta_text,
           why_cta_link: data.why_cta_link ?? prev.why_cta_link,
-          services_items: (data.services_items && data.services_items.length > 0) ? data.services_items : prev.services_items,
+          services_badge: data.services_badge ?? prev.services_badge,
+          services_title: data.services_title ?? prev.services_title,
+          services_description: data.services_description ?? prev.services_description,
+          services_cta_text: data.services_cta_text ?? prev.services_cta_text,
+          services_cta_link: data.services_cta_link ?? prev.services_cta_link,
+          services_items: Array.isArray(data.services_items) ? data.services_items : prev.services_items,
+          services_nav_pages: Array.isArray(data.services_nav_pages) ? data.services_nav_pages : prev.services_nav_pages,
           products_items: Array.isArray(data.products_items) ? data.products_items : prev.products_items,
           counters: (data.counters && data.counters.length > 0) ? data.counters : prev.counters,
         }));
@@ -283,7 +305,17 @@ export const HomePageSettings = () => {
   const handleAddServiceItem = () => {
     setFormData(prev => ({
       ...prev,
-      services_items: [...prev.services_items, { title: "Service Title", desc: "Service description", turnaround: "24-48h", icon: "Wrench" }]
+      services_items: [
+        ...prev.services_items,
+        {
+          title: "Service Title",
+          desc: "Service description",
+          turnaround: "24-48h",
+          icon: "Wrench",
+          cta_text: "View Service Center",
+          link: "/service-center"
+        }
+      ]
     }));
   };
 
@@ -302,21 +334,86 @@ export const HomePageSettings = () => {
     }));
   };
 
+  // Navbar Services Dropdown Page helpers
+  const handleAddServiceNavPage = () => {
+    const count = (formData.services_nav_pages || []).length + 1;
+    const newPage = buildDefaultServiceNavPage(`New Service Page ${count}`);
+    setFormData(prev => ({
+      ...prev,
+      services_nav_pages: [...(prev.services_nav_pages || []), newPage]
+    }));
+  };
+
+  const handleUpdateServiceNavField = (
+    index: number,
+    field: "title" | "slug",
+    value: string
+  ) => {
+    setFormData(prev => {
+      const updated = [...(prev.services_nav_pages || [])];
+      if (!updated[index]) return prev;
+      const oldAutoSlug = toSolutionSlug(updated[index].title || "");
+      const next: ServiceNavPage = { ...updated[index], [field]: value };
+      if (field === "title" && (!updated[index].slug || updated[index].slug === oldAutoSlug)) {
+        next.slug = toSolutionSlug(value);
+      }
+      updated[index] = next;
+      return { ...prev, services_nav_pages: updated };
+    });
+  };
+
+  const handleUpdateServiceNavDetailPage = (
+    index: number,
+    detailPage: Required<ProductDetailPage>
+  ) => {
+    setFormData(prev => {
+      const updated = [...(prev.services_nav_pages || [])];
+      if (!updated[index]) return prev;
+      updated[index] = {
+        ...updated[index],
+        ...detailPage,
+      };
+      return { ...prev, services_nav_pages: updated };
+    });
+  };
+
+  const handleRemoveServiceNavPage = (index: number) => {
+    setFormData(prev => ({
+      ...prev,
+      services_nav_pages: (prev.services_nav_pages || []).filter((_, i) => i !== index)
+    }));
+  };
+
   // Products items helpers
   const handleAddProductItem = () => {
+    const uniqueId = `solution-${Date.now()}`;
+    const defaultTitle = "New Solution";
     setFormData(prev => ({
       ...prev,
       products_items: [
         ...(prev.products_items || []),
         {
-          id: `item-${Date.now()}`,
-          title: "New Solution",
+          id: uniqueId,
+          title: defaultTitle,
           desc: "Description of the product solution.",
           image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80",
-          link: "/solutions"
+          link: `/solutions/${uniqueId}`,
+          detail_page: buildDefaultDetailPage(defaultTitle, "Description of the product solution.")
         }
       ]
     }));
+  };
+
+  const handleUpdateCardDetailPage = (index: number, detailPage: Required<ProductDetailPage>) => {
+    setFormData(prev => {
+      const updated = [...(prev.products_items || [])];
+      if (!updated[index]) return prev;
+      updated[index] = {
+        ...updated[index],
+        detail_page: detailPage,
+      };
+      return { ...prev, products_items: updated };
+    });
   };
 
   const handleUpdateProductItem = (index: number, field: keyof ProductItem, value: string) => {
@@ -484,7 +581,7 @@ export const HomePageSettings = () => {
           }`}
         >
           <Layers size={16} />
-          <span>Company Solutions</span>
+          <span>Enterprise IT Solutions</span>
         </button>
 
         <button
@@ -926,6 +1023,132 @@ export const HomePageSettings = () => {
             />
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Left Card Button Label
+              </label>
+              <input
+                type="text"
+                value={formData.services_cta_text || ""}
+                onChange={e => setFormData({ ...formData, services_cta_text: e.target.value })}
+                placeholder="Book A Service Request"
+                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Left Card Button Link
+              </label>
+              <input
+                type="text"
+                value={formData.services_cta_link || ""}
+                onChange={e => setFormData({ ...formData, services_cta_link: e.target.value })}
+                placeholder="/service-center"
+                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+              />
+            </div>
+          </div>
+
+          {/* Navbar Services Dropdown Pages */}
+          <div className="space-y-4 pb-6 border-b border-border">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  Navbar "Services ▾" Dropdown Pages ({(formData.services_nav_pages || []).length})
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Every item listed here appears inside the top navigation <strong>Services</strong> dropdown and opens a rich detail page with hero banner, overview &amp; alternating sections.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleAddServiceNavPage}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3.5 py-2 rounded-xl shadow-sm"
+              >
+                <Plus size={14} />
+                <span>Add Dropdown Service Page</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(formData.services_nav_pages || []).map((navSvc, idx) => (
+                <div
+                  key={navSvc.id || idx}
+                  className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black uppercase text-emerald-700 dark:text-emerald-400">
+                      Dropdown Page #{idx + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <a
+                        href={`/services/${navSvc.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent hover:bg-accent/80 text-foreground text-[11px] font-bold"
+                      >
+                        <Eye size={12} />
+                        <span>View</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveServiceNavPage(idx)}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-destructive hover:bg-destructive/10 text-[11px] font-bold"
+                        title="Delete service page"
+                      >
+                        <Trash2 size={13} />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Menu Title
+                      </label>
+                      <input
+                        type="text"
+                        value={navSvc.title}
+                        onChange={e => handleUpdateServiceNavField(idx, "title", e.target.value)}
+                        placeholder="e.g. Value Added Distribution"
+                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-bold"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        URL Slug (/services/...)
+                      </label>
+                      <input
+                        type="text"
+                        value={navSvc.slug}
+                        onChange={e => handleUpdateServiceNavField(idx, "slug", toSolutionSlug(e.target.value))}
+                        placeholder="value-added-distribution"
+                        className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-border/60">
+                    <span className="text-[11px] text-muted-foreground font-medium">
+                      {(navSvc.detail_sections || []).length} detail rows configured
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setEditingServiceNavIdx(idx)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
+                    >
+                      <FileEdit size={13} />
+                      <span>Edit Page Content &amp; Images</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Service Cards */}
           <div className="space-y-4 pt-4 border-t border-border">
             <div className="flex items-center justify-between">
@@ -935,7 +1158,7 @@ export const HomePageSettings = () => {
               <button
                 type="button"
                 onClick={handleAddServiceItem}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 px-3 py-1.5 rounded-lg shadow-sm"
               >
                 <Plus size={14} />
                 <span>Add Service</span>
@@ -950,13 +1173,15 @@ export const HomePageSettings = () => {
                     <button
                       type="button"
                       onClick={() => handleRemoveServiceItem(idx)}
-                      className="text-destructive hover:bg-destructive/10 p-1 rounded-lg"
+                      title="Delete Service Card"
+                      className="inline-flex items-center gap-1 text-destructive hover:bg-destructive/10 px-2 py-1 rounded-lg text-xs font-semibold"
                     >
-                      <Trash2 size={15} />
+                      <Trash2 size={14} />
+                      <span>Delete</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="text"
                       value={svc.title}
@@ -964,13 +1189,21 @@ export const HomePageSettings = () => {
                       placeholder="Service title"
                       className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-bold"
                     />
-                    <input
-                      type="text"
-                      value={svc.turnaround}
-                      onChange={e => handleUpdateServiceItem(idx, "turnaround", e.target.value)}
-                      placeholder="Turnaround (e.g. 24-48h)"
-                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
-                    />
+                    <select
+                      value={svc.icon || "Wrench"}
+                      onChange={e => handleUpdateServiceItem(idx, "icon", e.target.value)}
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-semibold"
+                    >
+                      <option value="Wrench">Wrench</option>
+                      <option value="ShieldCheck">ShieldCheck</option>
+                      <option value="Network">Network</option>
+                      <option value="CheckCircle2">CheckCircle2</option>
+                      <option value="Truck">Truck</option>
+                      <option value="Store">Store</option>
+                      <option value="Cpu">Cpu</option>
+                      <option value="Settings">Settings</option>
+                      <option value="Clock">Clock</option>
+                    </select>
                   </div>
 
                   <textarea
@@ -980,6 +1213,23 @@ export const HomePageSettings = () => {
                     placeholder="Service description"
                     className="w-full px-3 py-2 rounded-lg bg-background border border-border text-xs"
                   />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={svc.cta_text || ""}
+                      onChange={e => handleUpdateServiceItem(idx, "cta_text", e.target.value)}
+                      placeholder="Link label (e.g. View Service Center)"
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-semibold"
+                    />
+                    <input
+                      type="text"
+                      value={svc.link || ""}
+                      onChange={e => handleUpdateServiceItem(idx, "link", e.target.value)}
+                      placeholder="Link URL (e.g. /service-center)"
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -1281,27 +1531,24 @@ export const HomePageSettings = () => {
                         type="text"
                         value={item.link}
                         onChange={e => handleUpdateProductItem(idx, "link", e.target.value)}
-                        placeholder="e.g. /solutions/enterprise-it-datacenter-solutions"
+                        placeholder={`e.g. /solutions/${toSolutionSlug(item.title || "solution")}`}
                         className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
                       />
                     </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setEditingDetailCardIdx(idx)}
+                    className="mt-3 w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors"
+                  >
+                    <FileEdit size={13} />
+                    <span>Edit Full Detail Page</span>
+                  </button>
                 </div>
               ))}
             </div>
             )}
-          </div>
-
-          <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-between">
-            <div className="text-xs text-muted-foreground">
-              To add or edit specific deep architecture pages (Datacenter, Surveillance, Telecom, etc.), manage them under the <strong className="text-foreground">Company Solutions</strong> admin page.
-            </div>
-            <Link
-              to="/admin/solutions"
-              className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground font-bold text-xs uppercase tracking-wider shrink-0"
-            >
-              Manage Solutions
-            </Link>
           </div>
         </div>
       )}
@@ -1383,6 +1630,156 @@ export const HomePageSettings = () => {
           </div>
         </div>
       )}
+      {/* Card Detail Page Modal Editor */}
+      {editingDetailCardIdx !== null && (formData.products_items || [])[editingDetailCardIdx] && (() => {
+        const activeCard = (formData.products_items || [])[editingDetailCardIdx];
+        const fallbackDefaults = buildDefaultDetailPage(
+          activeCard.title,
+          activeCard.desc,
+          activeCard.image
+        );
+        const currentDetailPage: Required<ProductDetailPage> = {
+          hero_image: activeCard.detail_page?.hero_image || fallbackDefaults.hero_image,
+          breadcrumb_parent:
+            activeCard.detail_page?.breadcrumb_parent || fallbackDefaults.breadcrumb_parent,
+          overview_heading:
+            activeCard.detail_page?.overview_heading || fallbackDefaults.overview_heading,
+          overview_intro:
+            activeCard.detail_page?.overview_intro || fallbackDefaults.overview_intro,
+          overview_continuation:
+            activeCard.detail_page?.overview_continuation ||
+            fallbackDefaults.overview_continuation,
+          detail_sections:
+            Array.isArray(activeCard.detail_page?.detail_sections)
+              ? activeCard.detail_page.detail_sections
+              : fallbackDefaults.detail_sections,
+        };
+
+        return (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-4xl w-full shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-border pb-4">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                    Enterprise IT Solution Detail Page
+                  </span>
+                  <h3 className="text-lg font-black text-foreground">
+                    {activeCard.title} — Page Content Builder
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEditingDetailCardIdx(null)}
+                  className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <DetailPageBuilderFields
+                value={currentDetailPage}
+                onChange={(updated) => handleUpdateCardDetailPage(editingDetailCardIdx, updated)}
+                uploadPrefix={`home/solutions_detail_${toSolutionSlug(activeCard.title)}`}
+              />
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
+                <button
+                  type="button"
+                  onClick={() => setEditingDetailCardIdx(null)}
+                  className="px-4 py-2 rounded-xl bg-accent text-foreground text-xs font-bold"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={async () => {
+                    await handleSave();
+                    setEditingDetailCardIdx(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md disabled:opacity-50"
+                >
+                  <Save size={14} />
+                  <span>{saving ? "Saving..." : "Save Detail Page"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Service Dropdown Detail Page Modal Builder */}
+      {editingServiceNavIdx !== null &&
+        formData.services_nav_pages?.[editingServiceNavIdx] && (() => {
+          const activeNav = formData.services_nav_pages[editingServiceNavIdx];
+          const fallbackNav = buildDefaultServiceNavPage(activeNav.title);
+          const currentDetailPage: Required<ProductDetailPage> = {
+            hero_image: activeNav.hero_image || fallbackNav.hero_image || "",
+            breadcrumb_parent:
+              activeNav.breadcrumb_parent || fallbackNav.breadcrumb_parent || "Our Expertise",
+            overview_heading: activeNav.overview_heading ?? "",
+            overview_intro: activeNav.overview_intro ?? "",
+            overview_continuation: activeNav.overview_continuation ?? "",
+            detail_sections: Array.isArray(activeNav.detail_sections)
+              ? activeNav.detail_sections
+              : fallbackNav.detail_sections || [],
+          };
+
+          return (
+            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+              <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-4xl w-full shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                      Services Dropdown Page Builder
+                    </span>
+                    <h3 className="text-lg font-black text-foreground">
+                      {activeNav.title} — Page Content &amp; Images
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setEditingServiceNavIdx(null)}
+                    className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <DetailPageBuilderFields
+                  value={currentDetailPage}
+                  onChange={(updated) =>
+                    handleUpdateServiceNavDetailPage(editingServiceNavIdx, updated)
+                  }
+                  uploadPrefix={`home/services_nav_${toSolutionSlug(activeNav.slug || activeNav.title)}`}
+                  imageFirst
+                />
+
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => setEditingServiceNavIdx(null)}
+                    className="px-4 py-2 rounded-xl bg-accent text-foreground text-xs font-bold"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={async () => {
+                      await handleSave();
+                      setEditingServiceNavIdx(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md disabled:opacity-50"
+                  >
+                    <Save size={14} />
+                    <span>{saving ? "Saving..." : "Save Service Page"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
     </div>
   );
 };

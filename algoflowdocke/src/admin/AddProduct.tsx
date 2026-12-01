@@ -214,7 +214,13 @@ function CategoryTreeNode({ cat, depth, selectedSlug, onSelect, onAddSubcategory
 const AddProduct = () => {
   const { setIsSidebarOpen } = useOutletContext<{ setIsSidebarOpen: (open: boolean) => void }>();
   const { user } = useAuth();
-  const isAdmin = user?.is_staff || user?.is_superuser;
+  const isAdmin = Boolean(
+    user?.is_staff ||
+    user?.is_superuser ||
+    user?.is_admin ||
+    user?.role === "superadmin" ||
+    user?.role === "company_admin"
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -586,7 +592,11 @@ const AddProduct = () => {
       };
 
       await productService.create(productData);
-      await queryClient.invalidateQueries({ queryKey: ["products"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["products"] }),
+        queryClient.invalidateQueries({ queryKey: ["categories"] }),
+        queryClient.invalidateQueries({ queryKey: ["category-tree"] }),
+      ]);
       toast.success("Product added successfully!");
       setSuccess(true);
       setTimeout(() => navigate("/admin/products"), 1800);

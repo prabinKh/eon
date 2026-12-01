@@ -22,6 +22,9 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { solutionService, type CompanySolution } from "@/api/solutionService";
+import { DetailPageBuilderFields } from "./components/DetailPageBuilderFields";
+import { buildDefaultDetailPage } from "@/lib/solutionPageDefaults";
+import type { ProductDetailPage } from "@/api/homeContentService";
 
 const AVAILABLE_ICONS = [
   "ShieldCheck",
@@ -72,11 +75,6 @@ export default function SolutionsManagement() {
     is_active: true,
   });
 
-  // Dynamic Array Inputs
-  const [newFeature, setNewFeature] = useState("");
-  const [newArchPoint, setNewArchPoint] = useState("");
-  const [newIndustry, setNewIndustry] = useState("");
-
   // Delete State
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -100,14 +98,21 @@ export default function SolutionsManagement() {
 
   const openCreateModal = () => {
     setEditingSolution(null);
+    const defaultPage = buildDefaultDetailPage("New Company Solution");
     setFormData({
       title: "",
-      category: "Surveillance & Security",
+      category: "Enterprise, IT Solutions",
       tagline: "",
       summary: "",
       description: "",
       icon: "ShieldCheck",
       image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80",
+      hero_image: defaultPage.hero_image,
+      breadcrumb_parent: defaultPage.breadcrumb_parent,
+      overview_heading: defaultPage.overview_heading,
+      overview_intro: defaultPage.overview_intro,
+      overview_continuation: defaultPage.overview_continuation,
+      detail_sections: defaultPage.detail_sections,
       features: [
         "24/7 High-Reliability Architecture",
         "Direct Eon Technology Warranty & SLA",
@@ -132,8 +137,17 @@ export default function SolutionsManagement() {
 
   const openEditModal = (sol: CompanySolution) => {
     setEditingSolution(sol);
+    const defaults = buildDefaultDetailPage(sol.title, sol.summary || sol.description, sol.image);
     setFormData({
       ...sol,
+      hero_image: sol.hero_image || defaults.hero_image,
+      breadcrumb_parent: sol.breadcrumb_parent || sol.category || defaults.breadcrumb_parent,
+      overview_heading: sol.overview_heading || defaults.overview_heading,
+      overview_intro: sol.overview_intro || sol.summary || defaults.overview_intro,
+      overview_continuation: sol.overview_continuation || sol.description || defaults.overview_continuation,
+      detail_sections: Array.isArray(sol.detail_sections) && sol.detail_sections.length > 0
+        ? sol.detail_sections
+        : defaults.detail_sections,
       features: sol.features || [],
       architecture_points: sol.architecture_points || [],
       target_industries: sol.target_industries || [],
@@ -196,34 +210,6 @@ export default function SolutionsManagement() {
     }
   };
 
-  // Helper Array Modifiers
-  const addFeature = () => {
-    if (!newFeature.trim()) return;
-    setFormData(prev => ({ ...prev, features: [...(prev.features || []), newFeature.trim()] }));
-    setNewFeature("");
-  };
-  const removeFeature = (idx: number) => {
-    setFormData(prev => ({ ...prev, features: (prev.features || []).filter((_, i) => i !== idx) }));
-  };
-
-  const addArchPoint = () => {
-    if (!newArchPoint.trim()) return;
-    setFormData(prev => ({ ...prev, architecture_points: [...(prev.architecture_points || []), newArchPoint.trim()] }));
-    setNewArchPoint("");
-  };
-  const removeArchPoint = (idx: number) => {
-    setFormData(prev => ({ ...prev, architecture_points: (prev.architecture_points || []).filter((_, i) => i !== idx) }));
-  };
-
-  const addIndustry = () => {
-    if (!newIndustry.trim()) return;
-    setFormData(prev => ({ ...prev, target_industries: [...(prev.target_industries || []), newIndustry.trim()] }));
-    setNewIndustry("");
-  };
-  const removeIndustry = (idx: number) => {
-    setFormData(prev => ({ ...prev, target_industries: (prev.target_industries || []).filter((_, i) => i !== idx) }));
-  };
-
   const filteredSolutions = useMemo(() => {
     return solutions.filter(sol => {
       const matchesSearch = !search.trim() || 
@@ -263,7 +249,7 @@ export default function SolutionsManagement() {
             to="/admin/home-settings?tab=products"
             className="px-3.5 py-2.5 rounded-xl border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
           >
-            Edit Homepage Solution Cards
+            Enterprise IT Solutions
           </Link>
           <button
             onClick={fetchSolutions}
@@ -277,7 +263,7 @@ export default function SolutionsManagement() {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:bg-primary/90 transition-all"
           >
             <Plus size={16} />
-            <span>Add Solution</span>
+            <span>Create Company Solution</span>
           </button>
         </div>
       </div>
@@ -417,14 +403,14 @@ export default function SolutionsManagement() {
       {/* Modal: Create / Edit Solution */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-150 overflow-y-auto">
-          <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+          <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-4xl w-full shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-border pb-4">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-primary/10 text-primary rounded-xl">
                   <Layers size={18} />
                 </div>
                 <h3 className="text-lg font-black text-foreground">
-                  {editingSolution ? "Edit Solution Architecture" : "Add New Solution Architecture"}
+                  {editingSolution ? "Edit Company Solution Page" : "Create Company Solution Page"}
                 </h3>
               </div>
               <button
@@ -435,18 +421,18 @@ export default function SolutionsManagement() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4">
-              {/* Title & Category */}
+            <form onSubmit={handleSave} className="space-y-5">
+              {/* Title, Category & Card Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">Solution Title *</label>
+                  <label className="block text-xs font-bold text-foreground mb-1">Solution Title (Breadcrumb & Heading) *</label>
                   <input
                     type="text"
                     required
                     value={formData.title || ""}
                     onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                    placeholder="e.g. AI Smart Surveillance"
-                    className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
+                    placeholder="e.g. Storage"
+                    className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none font-bold"
                   />
                 </div>
 
@@ -458,7 +444,7 @@ export default function SolutionsManagement() {
                     list="category-suggestions"
                     value={formData.category || ""}
                     onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
-                    placeholder="e.g. Surveillance & Security"
+                    placeholder="e.g. Enterprise, IT Solutions"
                     className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
                   />
                   <datalist id="category-suggestions">
@@ -467,33 +453,9 @@ export default function SolutionsManagement() {
                 </div>
               </div>
 
-              {/* Tagline */}
-              <div>
-                <label className="block text-xs font-bold text-foreground mb-1">Tagline</label>
-                <input
-                  type="text"
-                  value={formData.tagline || ""}
-                  onChange={(e) => setFormData(prev => ({ ...prev, tagline: e.target.value }))}
-                  placeholder="e.g. High-Density 4K AI Cameras with Deep Learning Analytics"
-                  className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
-                />
-              </div>
-
-              {/* Icon & Banner Image */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">Icon</label>
-                  <select
-                    value={formData.icon || "ShieldCheck"}
-                    onChange={(e) => setFormData(prev => ({ ...prev, icon: e.target.value }))}
-                    className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none font-semibold"
-                  >
-                    {AVAILABLE_ICONS.map(i => <option key={i} value={i}>{i}</option>)}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-foreground mb-1">Banner Image URL</label>
+                  <label className="block text-xs font-bold text-foreground mb-1">Card Cover Image URL</label>
                   <input
                     type="text"
                     value={formData.image || ""}
@@ -502,121 +464,42 @@ export default function SolutionsManagement() {
                     className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
                   />
                 </div>
-              </div>
 
-              {/* Summary */}
-              <div>
-                <label className="block text-xs font-bold text-foreground mb-1">Short Summary (Cards)</label>
-                <textarea
-                  rows={2}
-                  value={formData.summary || ""}
-                  onChange={(e) => setFormData(prev => ({ ...prev, summary: e.target.value }))}
-                  placeholder="Brief overview displayed on solution cards..."
-                  className="w-full p-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none resize-none"
-                />
-              </div>
-
-              {/* Description */}
-              <div>
-                <label className="block text-xs font-bold text-foreground mb-1">Full Architecture Description</label>
-                <textarea
-                  rows={4}
-                  value={formData.description || ""}
-                  onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="Detailed architectural breakdown, system performance specs, and topology..."
-                  className="w-full p-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none resize-none"
-                />
-              </div>
-
-              {/* Key Features (Array) */}
-              <div className="space-y-2 border-t border-border pt-3">
-                <label className="block text-xs font-bold text-foreground">Technical Capabilities / Features</label>
-                <div className="flex gap-2">
+                <div>
+                  <label className="block text-xs font-bold text-foreground mb-1">Short Card Summary</label>
                   <input
                     type="text"
-                    value={newFeature}
-                    onChange={(e) => setNewFeature(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addFeature(); }}}
-                    placeholder="Add feature e.g. 24/7 4K WizSense AI"
-                    className="flex-1 h-9 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
+                    value={formData.summary || ""}
+                    onChange={(e) => setFormData(prev => ({ ...prev, summary: e.target.value }))}
+                    placeholder="Brief overview displayed on solution cards..."
+                    className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
                   />
-                  <button
-                    type="button"
-                    onClick={addFeature}
-                    className="px-3.5 h-9 rounded-xl bg-primary text-primary-foreground text-xs font-bold"
-                  >
-                    Add
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {(formData.features || []).map((feat, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-accent text-[11px] font-medium border border-border">
-                      <span>{feat}</span>
-                      <button type="button" onClick={() => removeFeature(idx)} className="text-muted-foreground hover:text-destructive">×</button>
-                    </span>
-                  ))}
                 </div>
               </div>
 
-              {/* Architecture Components (Array) */}
-              <div className="space-y-2 border-t border-border pt-3">
-                <label className="block text-xs font-bold text-foreground">Architecture Blueprint Components</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newArchPoint}
-                    onChange={(e) => setNewArchPoint(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addArchPoint(); }}}
-                    placeholder="Add component e.g. Gigabit Managed PoE Switch"
-                    className="flex-1 h-9 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={addArchPoint}
-                    className="px-3.5 h-9 rounded-xl bg-primary text-primary-foreground text-xs font-bold"
-                  >
-                    Add
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {(formData.architecture_points || []).map((point, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-accent text-[11px] font-medium border border-border">
-                      <span>{point}</span>
-                      <button type="button" onClick={() => removeArchPoint(idx)} className="text-muted-foreground hover:text-destructive">×</button>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Target Industries (Array) */}
-              <div className="space-y-2 border-t border-border pt-3">
-                <label className="block text-xs font-bold text-foreground">Target Industries</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newIndustry}
-                    onChange={(e) => setNewIndustry(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addIndustry(); }}}
-                    placeholder="Add industry e.g. Banking, Hospitals, Schools"
-                    className="flex-1 h-9 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={addIndustry}
-                    className="px-3.5 h-9 rounded-xl bg-primary text-primary-foreground text-xs font-bold"
-                  >
-                    Add
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {(formData.target_industries || []).map((ind, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-accent text-[11px] font-medium border border-border">
-                      <span>{ind}</span>
-                      <button type="button" onClick={() => removeIndustry(idx)} className="text-muted-foreground hover:text-destructive">×</button>
-                    </span>
-                  ))}
-                </div>
-              </div>
+              {/* Neoteric-Style Full Detail Page Builder */}
+              <DetailPageBuilderFields
+                value={{
+                  hero_image: formData.hero_image || "",
+                  breadcrumb_parent: formData.breadcrumb_parent || formData.category || "Enterprise, IT Solutions",
+                  overview_heading: formData.overview_heading || "Overview",
+                  overview_intro: formData.overview_intro || "",
+                  overview_continuation: formData.overview_continuation || "",
+                  detail_sections: Array.isArray(formData.detail_sections) ? formData.detail_sections : [],
+                } satisfies Required<ProductDetailPage>}
+                onChange={(updated) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    hero_image: updated.hero_image,
+                    breadcrumb_parent: updated.breadcrumb_parent,
+                    overview_heading: updated.overview_heading,
+                    overview_intro: updated.overview_intro,
+                    overview_continuation: updated.overview_continuation,
+                    detail_sections: updated.detail_sections,
+                  }))
+                }
+                uploadPrefix="solutions/company"
+              />
 
               {/* Order & Contact & Active */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-border pt-3">

@@ -878,6 +878,124 @@ class CompanySolutionDetailView(generics.RetrieveAPIView):
         return qs
 
 
+DEFAULT_SERVICE_NAV_HERO = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85"
+
+DEFAULT_SERVICE_NAV_PAGES_SEED = [
+    {
+        "id": "value-added-distribution",
+        "title": "Value Added Distribution",
+        "slug": "value-added-distribution",
+        "hero_image": DEFAULT_SERVICE_NAV_HERO,
+        "breadcrumb_parent": "Our Expertise",
+        "overview_heading": "",
+        "overview_intro": "",
+        "overview_continuation": "",
+        "detail_sections": [
+            {
+                "heading": "Distribution",
+                "description": "EON Technology connects over 500 channel partners across Nepal spanning IT Hardware, Surveillance, Networking, Gaming, and Enterprise Systems. Our nationwide partner ecosystem supports commercial dealers, system integrators, and government deployments with direct manufacturer-authorized distribution.",
+                "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
+            },
+            {
+                "heading": "Retail and Online",
+                "description": "EON Technology empowers both nationwide offline retail showrooms and modern B2B/D2C e-commerce platforms across Nepal. Partners and business buyers receive authentic serial-traceable IT hardware, transparent MRP pricing, and priority stock availability across key technology hubs.",
+                "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80",
+                "cta_text": "View Details",
+                "cta_link": "/category/all",
+            },
+            {
+                "heading": "Logistic and Supply Chain",
+                "description": "EON Technology manages complete customs import, bonded warehousing, inventory allocation, and nation-wide dispatch across all 7 provinces — delivering fast order fulfillment backed by dedicated channel account managers and real-time shipment coordination.",
+                "image": "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=80",
+            },
+            {
+                "heading": "EON IT Warranty & Repair Service",
+                "description": "Our Authorized Service Center at Ganabahal, Kathmandu delivers certified component-level repairs, BGA rework, direct manufacturer RMA fulfillment, and original spare-part replacements for monitors, surveillance recorders, cameras, networking hardware, and peripherals.",
+                "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+            },
+            {
+                "heading": "Consulting, Installation & Maintenance Service",
+                "description": "From pre-sales BOM sizing and enterprise surveillance architecture to on-site installation, fiber splicing, and annual SLA maintenance contracts, EON Technology's engineering team keeps your mission-critical IT infrastructure running at peak performance.",
+                "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+            },
+        ],
+    },
+    {
+        "id": "managed-service-and-support",
+        "title": "Managed Service And Support",
+        "slug": "managed-service-and-support",
+        "hero_image": DEFAULT_SERVICE_NAV_HERO,
+        "breadcrumb_parent": "Our Expertise",
+        "overview_heading": "Overview",
+        "overview_intro": "EON Technology's Managed Service & Support team delivers proactive SLA monitoring, on-site preventative hardware maintenance, firmware lifecycle upgrades, and priority spares replacement across enterprise IT and security deployments.",
+        "overview_continuation": "",
+        "detail_sections": [
+            {
+                "heading": "24/7 Infrastructure Support & Diagnostics",
+                "description": "Certified engineers troubleshoot multi-site NVR/XVR clusters, managed PoE switches, servers, and commercial workstation rollouts with strict turnaround SLAs.",
+                "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80",
+            },
+            {
+                "heading": "Structured Cabling & Commissioning",
+                "description": "Complete physical deployment support including rack assembly, Cat6/fiber termination, power budgeting, and hand-over documentation.",
+                "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
+            },
+        ],
+    },
+    {
+        "id": "channel-campaigns-and-offers",
+        "title": "Channel Campaigns & Offers",
+        "slug": "channel-campaigns-and-offers",
+        "hero_image": DEFAULT_SERVICE_NAV_HERO,
+        "breadcrumb_parent": "Our Expertise",
+        "overview_heading": "Overview",
+        "overview_intro": "Quarterly dealer incentive programs, volume tier rebates, launch bundles, and co-branded festive campaigns engineered to accelerate partner sell-through across Nepal.",
+        "overview_continuation": "",
+        "detail_sections": [
+            {
+                "heading": "Seasonal Partner Schemes & Bundles",
+                "description": "Exclusive multi-brand distributor bundles across Dahua, CP Plus, Intex, Ant Esports, and Bestor maximizing margin potential for registered dealers.",
+                "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+            },
+        ],
+    },
+    {
+        "id": "enterprise-b2b-marketing-services",
+        "title": "Enterprise B2B Marketing Services",
+        "slug": "enterprise-b2b-marketing-services",
+        "hero_image": DEFAULT_SERVICE_NAV_HERO,
+        "breadcrumb_parent": "Our Expertise",
+        "overview_heading": "Overview",
+        "overview_intro": "Joint go-to-market demand generation, technical workshops, dealer roadshows, and solution enablement kits helping global brands scale across Nepal.",
+        "overview_continuation": "",
+        "detail_sections": [
+            {
+                "heading": "Partner Roadshows & Product Enablement",
+                "description": "City-wide channel training seminars, live product demo stations, and co-marketing collateral tailored for Nepal's regional IT markets.",
+                "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+            },
+        ],
+    },
+    {
+        "id": "warranty-and-rma-financing",
+        "title": "Warranty & RMA Financing",
+        "slug": "warranty-and-rma-financing",
+        "hero_image": DEFAULT_SERVICE_NAV_HERO,
+        "breadcrumb_parent": "Our Expertise",
+        "overview_heading": "Overview",
+        "overview_intro": "Transparent serial-tracked official warranty verification, rapid DOA exchanges, and structured B2B partner procurement terms supporting long-term channel growth.",
+        "overview_continuation": "",
+        "detail_sections": [
+            {
+                "heading": "Direct Manufacturer Warranty Assurance",
+                "description": "Every serialized unit distributed by EON Technology carries verified manufacturer warranty and streamlined local RMA swap pathways.",
+                "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+            },
+        ],
+    },
+]
+
+
 class HomePageContentView(views.APIView):
     permission_classes = (permissions.AllowAny,)
 
@@ -905,13 +1023,20 @@ class HomePageContentView(views.APIView):
                 {"title": "Dedicated B2B Channel Support", "desc": "Pre-sales engineering consultations, solution architecture, and prompt quotation.", "tag": "Partner First", "icon": "Users"}
             ]
             changed = True
-        if not content.services_items:
+        if created and not content.services_items:
             content.services_items = [
                 {"title": "Component-Level Micro Repair", "desc": "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.", "turnaround": "24-48h Priority", "icon": "Wrench"},
                 {"title": "Enterprise Surveillance SLA", "desc": "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.", "turnaround": "Same-Day Dispatch", "icon": "ShieldCheck"},
                 {"title": "Structured Cabling & Fiber Splicing", "desc": "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.", "turnaround": "Scheduled Deployment", "icon": "Network"},
                 {"title": "Official Warranty & RMA Processing", "desc": "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.", "turnaround": "Rapid Exchange", "icon": "CheckCircle2"}
             ]
+            changed = True
+        if created and not content.services_nav_pages:
+            content.services_nav_pages = DEFAULT_SERVICE_NAV_PAGES_SEED
+            changed = True
+        if created and not content.corporate_nav_pages:
+            from .corporate_defaults import DEFAULT_CORPORATE_NAV_PAGES_SEED
+            content.corporate_nav_pages = DEFAULT_CORPORATE_NAV_PAGES_SEED
             changed = True
         if not content.counters:
             content.counters = [

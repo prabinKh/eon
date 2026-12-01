@@ -73,7 +73,10 @@ import ServiceCenterPage from "./frontend/ServiceCenterPage";
 import HistoryPage from "./frontend/customer/History";
 import SolutionsPage from "./frontend/SolutionsPage";
 import SolutionDetailPage from "./frontend/SolutionDetailPage";
+import ServiceDetailPage from "./frontend/ServiceDetailPage";
+import CorporatePage from "./frontend/CorporatePage";
 import SolutionsManagement from "./admin/SolutionsManagement";
+import CorporatePagesManagement from "./admin/CorporatePagesManagement";
 import OfferPage from "./frontend/OfferPage";
 import OfferSettings from "./admin/OfferSettings";
 import AboutPage from "./frontend/AboutPage";
@@ -176,8 +179,10 @@ function AppContent() {
       <Route path="/track-orders" element={<TrackOrdersPage />} />
       <Route path="/solutions" element={<SolutionsPage />} />
       <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
+      <Route path="/services/:slug" element={<ServiceDetailPage />} />
+      <Route path="/corporate/:slug" element={<CorporatePage />} />
       <Route path="/offers" element={<OfferPage />} />
-      <Route path="/about" element={<AboutPage />} />
+      <Route path="/about" element={<CorporatePage defaultSlug="about-us" />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/service-center" element={<ServiceCenterPage />} />
       <Route path="/customer/history" element={<HistoryPage />} />
@@ -186,6 +191,8 @@ function AppContent() {
       <Route element={<AdminLayout />}>
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/solutions" element={<SolutionsManagement />} />
+        <Route path="/admin/corporate" element={<CorporatePagesManagement />} />
+        <Route path="/admin/corporate/:slug" element={<CorporatePagesManagement />} />
         <Route path="/admin/home-settings" element={<HomePageSettings />} />
         <Route path="/admin/orders" element={<NewOrders />} />
         <Route path="/admin/orders/pending" element={<PendingOrders />} />

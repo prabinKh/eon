@@ -19,9 +19,13 @@ import {
   FolderTree,
   Layers,
   Tag,
-  FileText
+  FileText,
+  Server,
+  Building2
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
+import { DEFAULT_CORPORATE_NAV_PAGES } from "@/lib/corporatePageDefaults";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -40,6 +44,19 @@ interface MenuItem {
 const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
   const location = useLocation();
   const [openMenus, setOpenMenus] = useState<string[]>([]);
+  const { content: homeContent } = useHomeContent();
+
+  const corporateSidebarChildren: MenuItem[] = [
+    { label: "All Corporate Pages", path: "/admin/corporate" },
+    ...((Array.isArray(homeContent?.corporate_nav_pages) &&
+    homeContent.corporate_nav_pages.length > 0
+      ? homeContent.corporate_nav_pages
+      : DEFAULT_CORPORATE_NAV_PAGES
+    ).map((cp) => ({
+      label: cp.title,
+      path: `/admin/corporate/${cp.slug}`,
+    }))),
+  ];
 
   const toggleMenu = (label: string) => {
     setOpenMenus(prev => 
@@ -49,7 +66,15 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     );
   };
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    if (path.includes("?")) {
+      return `${location.pathname}${location.search}` === path;
+    }
+    if (path === "/admin/home-settings" && location.search.includes("tab=")) {
+      return false;
+    }
+    return location.pathname === path;
+  };
   const isParentActive = (children: MenuItem[]) => children.some(child => 
     isActive(child.path) || (child.children && isParentActive(child.children))
   );
@@ -83,6 +108,14 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     },
     { icon: FolderTree, label: "Categories", path: "/admin/categories" },
     { icon: Tag, label: "Brands", path: "/admin/brands" },
+    { icon: Server, label: "Enterprise IT Solutions", path: "/admin/home-settings?tab=products" },
+    { icon: Wrench, label: "Services Dropdown Pages", path: "/admin/home-settings?tab=services" },
+    {
+      icon: Building2,
+      label: "Corporate",
+      path: "/admin/corporate",
+      children: corporateSidebarChildren,
+    },
     { icon: Layers, label: "Company Solutions", path: "/admin/solutions" },
     { icon: Users, label: "Customers", path: "/admin/customers" },
     { 
