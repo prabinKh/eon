@@ -1,4 +1,5 @@
 
+import { useRef } from "react";
 import {
   ShieldCheck,
   ArrowRight,
@@ -15,6 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
+import { useSplitTextReveal } from "@/hooks/useGSAP";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Clock,
@@ -82,6 +84,10 @@ export const WhyChooseUsSection = () => {
   const ctaText = content?.why_cta_text || "Learn About Authorized Warranty";
   const ctaLink = content?.why_cta_link || "/service-center";
 
+  const headerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+
   // Keep Line 1 on one line and Line 2 directly underneath for every screen size
   const headingLines: [string, string] =
     subtitle && subtitle.trim().length > 0
@@ -93,14 +99,30 @@ export const WhyChooseUsSection = () => {
         ]
       : [title, ""];
 
+  const headerVisible = useSplitTextReveal({
+    containerRef: headerRef,
+    titleRef: headingRef,
+    descRef,
+    threshold: 0.22,
+    deps: [headingLines[0], headingLines[1], description],
+  });
+
   return (
     <section className="relative w-full min-h-screen bg-white text-slate-900 overflow-hidden flex flex-col justify-center py-12 sm:py-16 lg:py-20">
       <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-14 xl:px-20">
 
         {/* Header */}
-        <div className="text-center space-y-4 mb-10 sm:mb-12 lg:mb-14">
+        <div
+          ref={headerRef}
+          className={`text-center space-y-4 mb-10 sm:mb-12 lg:mb-14 ${
+            !headerVisible ? "split-reveal-pending" : ""
+          }`}
+        >
 
-          <h2 className="text-[clamp(13.5px,3.8vw,52px)] font-extrabold tracking-tight text-[#C87A24] max-w-full mx-auto leading-[1.15]">
+          <h2
+            ref={headingRef}
+            className="split-reveal-item text-[clamp(13.5px,3.8vw,52px)] font-extrabold tracking-tight text-[#C87A24] max-w-full mx-auto leading-[1.15]"
+          >
             <span className="block whitespace-nowrap">
               {headingLines[0]}
             </span>
@@ -112,7 +134,11 @@ export const WhyChooseUsSection = () => {
             )}
           </h2>
 
-          <p className="text-slate-700 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto font-normal leading-relaxed pt-3 sm:pt-5">
+          <p
+            ref={descRef}
+            style={{ perspective: "500px" }}
+            className="split-reveal-item text-slate-700 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto font-normal leading-relaxed pt-3 sm:pt-5"
+          >
             {description}
           </p>
         </div>
