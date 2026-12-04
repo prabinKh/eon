@@ -10,7 +10,7 @@ This app is **already** built as a proper multi-tenant SaaS:
 - One Django backend, one database.
 - Every company is a row in the `Company` table (`backend/company/models.py`).
 - A request is routed to the right company primarily by **subdomain**
-  (e.g. `aalu.localhost:3000`, or `aalu.yourdomain.com` in production)
+  (e.g. `aalu.localhost:3300`, or `aalu.yourdomain.com` in production)
   — resolved in `Company.resolve_from_request()`. It also supports a
   `company` query param, an `X-Company-Slug` header, and the JWT's
   `company_id` claim as fallbacks — read in
@@ -32,11 +32,11 @@ one domain. Onboarding company #2, #50, #500 is just an API call to
 | `nginx/algoflow-ssl.conf.example` | **new** | HTTPS version of the config, for when you have a real domain + Certbot cert (see "Going to HTTPS") |
 | `nginx/proxy_params.conf` | **new** | Shared proxy headers (Host, X-Forwarded-Proto, etc.), included by `algoflow.conf` |
 | `entrypoint.sh` | **replaced** | Was **0 bytes** in this repo — the container would exit immediately. Now runs DB wait → `migrate` → `collectstatic` → starts the app directly via `node dist/server.mjs`. Original empty file kept as `entrypoint.sh.original.empty.bak`. |
-| `docker-compose.yml` | **replaced** | Original only had a single `algoflow` service (SQLite, no nginx). New version adds `nginx`, `db` (Postgres), `redis`, and publishes port 3000 (needed because the app generates subdomain URLs that hit Node directly). Original kept as `docker-compose.yml.original.bak`. |
+| `docker-compose.yml` | **replaced** | The app publishes the frontend on port 3300 and Django on port 8800, alongside Postgres and Redis. |
 | `Dockerfile` | **modified** | `pip install` now uses `--break-system-packages --no-cache-dir --retries 10 --timeout 120` (fixes PEP 668 partial-install bug and PyPI timeout flakiness). Added `curl` so the healthcheck works. |
 | `server.ts` | **modified** | Fixed misleading `http://0.0.0.0:PORT` log message. **More importantly:** turned off `changeOrigin` on the Django proxy and explicitly forwards the original `Host` as `X-Forwarded-Host` — without this, multi-tenant subdomain detection silently breaks (see Troubleshooting). |
 | `run_backend.ts` | **modified** | Applied the same `--break-system-packages` fix to its fallback pip install path. |
-| `backend/fixitall_backend/settings.py` | **modified** | `CSRF_TRUSTED_ORIGINS` now also generates a `:3000` port variant for wildcard subdomain hosts — needed because subdomain requests hit Node on port 3000 directly, and Django's CSRF check requires an exact port match. |
+| `backend/fixitall_backend/settings.py` | **modified** | `CSRF_TRUSTED_ORIGINS` includes the frontend's `:3300` port for wildcard subdomain hosts. |
 | `.env.production.example` | **new** | Env var template for the new compose stack, defaulting `DJANGO_ALLOWED_HOSTS` to allow `*.localhost` subdomains for local testing. Your existing `.env.example` is untouched — that one is for AI Studio/Gemini secrets, a different purpose. |
 | `index.html` | **modified** | Added a boot-time fallback UI that shows a real error message (instead of a blank white page) if React fails to mount, a script error fires, or nothing renders within 8 seconds. |
 | `src/main.tsx` | **modified** | Added global `unhandledrejection`/`error` listeners so silent async failures show up in the console with a clear prefix — `ErrorBoundary` alone can't catch these. |
@@ -90,12 +90,9 @@ docker compose logs -f
 ```
 
 Once it's running:
-- **Frontend + everything**: `http://localhost/` (or your server's
-  public IP if running remotely)
-- Do **not** visit port `3000` or `8001` directly — those aren't
-  published to your host on purpose; nginx (port 80) is the only
-  public entry point. See "Troubleshooting" below if you need to
-  debug them directly.
+- **Frontend**: `http://localhost:3300/` (or `http://<server-ip>:3300/`)
+- **Django API/admin**: `http://localhost:8800/` (or
+  `http://<server-ip>:8800/`)
 
 ### 3. Create your superadmin user
 
@@ -123,7 +120,7 @@ curl -X POST http://localhost/api/superadmin/companies/ \
   }'
 ```
 
-Visit `http://techstore-nepal.localhost:3000/` — that company's
+Visit `http://techstore-nepal.localhost:3300/` — that company's
 storefront is now live (subdomains resolve to `127.0.0.1`
 automatically in your browser, no setup needed — see
 "Troubleshooting" if it doesn't load).
@@ -243,7 +240,7 @@ docker compose build --no-cache app
 docker compose up -d
 ```
 
-### `ERR_ADDRESS_INVALID` when visiting `http://0.0.0.0:8001`
+### `ERR_ADDRESS_INVALID` when visiting `http://0.0.0.0:8800`
 
 `0.0.0.0` is a **bind address** (means "listen on every network
 interface"), not something you can visit in a browser. Use instead:
@@ -251,16 +248,14 @@ interface"), not something you can visit in a browser. Use instead:
 | Setup | Visit |
 |---|---|
 | `docker compose up` stack | `http://localhost` (nginx, port 80) or `https://yourdomain.com` in production |
-| Running `npm run start` directly, no Docker | `http://localhost:3000` |
+| Running `npm run start` directly, no Docker | `http://localhost:3300` |
 
-Port `8001` (raw Django/gunicorn) is intentionally **not** exposed to
-your browser in the Docker setup — nginx and Node are the only public
-entry points. If you need to hit Django directly while debugging
-locally, temporarily add under the `app:` service in
-`docker-compose.yml`:
+The app publishes Django/gunicorn on port `8800` for direct API/admin
+access. For production, restrict this port at the server firewall if
+all browser traffic should go through the frontend proxy.
 ```yaml
     ports:
-      - "127.0.0.1:8001:8001"   # debug only - remove before production
+      - "127.0.0.1:8800:8800"
 ```
 
 ### `./entrypoint.sh: line N: exec: npm: not found`
@@ -279,28 +274,28 @@ removing the dependency on `npm` at runtime entirely:
 exec node dist/server.mjs
 ```
 
-### `http://aalu.localhost:3000/` → `ERR_CONNECTION_REFUSED` when visiting a company's generated URL
+### `http://aalu.localhost:3300/` → `ERR_CONNECTION_REFUSED` when visiting a company's generated URL
 
 **This app generates subdomain-based company URLs** (see
 `backend/company/admin.py`, `backend/account/views.py`,
-`backend/efrontend/views.py`) like `aalu.localhost:3000` — not the
+`backend/efrontend/views.py`) like `aalu.localhost:3300` — not the
 path-based `/store/{slug}/` URLs assumed earlier in this doc. Good
 news: `*.localhost` automatically resolves to `127.0.0.1` in every
 modern browser and on macOS (RFC 6761) — **no `/etc/hosts` edit
 needed.** The connection refusal had two real causes, both fixed:
 
-1. **Port 3000 wasn't published to the host.** The compose setup
+1. **Port 3300 wasn't published to the host.** The compose setup
    originally only used `expose` (container-to-container only) for
-   ports 3000 and 8001, assuming nginx (port 80) was the only public
+   ports 3300 and 8800, assuming nginx (port 80) was the only public
    door. But this app's own backend code hardcodes links straight at
-   port 3000, bypassing nginx entirely. **Fixed:** `docker-compose.yml`
-   now publishes `3000:3000` to your host, so
-   `http://aalu.localhost:3000` actually reaches something.
+   port 3300, bypassing nginx entirely. **Fixed:** `docker-compose.yml`
+   now publishes `3300:3300` to your host, so
+   `http://aalu.localhost:3300` actually reaches something.
 
 2. **Even once reachable, tenant detection would have silently
    broken.** `server.ts` proxies `/api`, `/django-admin`, etc. to
    Django with `changeOrigin: true`, which rewrites the `Host` header
-   to the internal target (`127.0.0.1:8001`) before Django ever sees
+   to the internal target (`127.0.0.1:8800`) before Django ever sees
    it. Django's tenant resolution (`Company.resolve_from_request` in
    `backend/company/models.py`) reads the `Host` header to detect
    which company subdomain a request came from — losing it meant
@@ -319,7 +314,7 @@ needed.** The connection refusal had two real causes, both fixed:
    DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,.localhost
    ```
    `.env.production.example` now ships with this for local dev.
-   `settings.py` was also patched to add the `:3000` port variant to
+   `settings.py` was also patched to add the `:3300` port variant to
    `CSRF_TRUSTED_ORIGINS` for wildcard hosts — without it, logging in
    from any company subdomain would fail CSRF validation.
 
@@ -380,7 +375,7 @@ name; `collectstatic` keeps the first one found based on
 `"django.contrib.admin"` in `settings.py`, which is the correct order
 — no further action needed.
 
-### Company storefront shows a blank white page (e.g. `daraz.localhost:3000/`)
+### Company storefront shows a blank white page (e.g. `daraz.localhost:3300/`)
 
 A white page means the browser successfully loaded the HTML and JS
 bundle (otherwise you'd see a 404 or connection error), but the React

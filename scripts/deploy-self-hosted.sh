@@ -69,7 +69,8 @@ run_migrations() {
 start_app() {
   echo "Starting production server (frontend + backend proxy)..."
   export NODE_ENV=production
-  export PORT="${PORT:-3000}"
+  export PORT="${PORT:-3300}"
+  export DJANGO_PORT="${DJANGO_PORT:-8800}"
 
   # Ensure log directory exists before starting
   mkdir -p "$LOG_DIR"

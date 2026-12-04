@@ -14,7 +14,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or "django-insecure-fallback-key-for-dev-only"
 DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3300")
 
 # Database configuration using DATABASE_URL or individual Postgres variables
 env_db_url = os.getenv("DATABASE_URL", "").strip()
@@ -149,8 +149,8 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS = ["Content-Type", "X-CSRFToken"]
 
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
+    "http://localhost:3300",
+    "http://127.0.0.1:3300",
     "http://localhost:8081",
     "http://127.0.0.1:8081",
     "https://*.run.app",
@@ -167,7 +167,7 @@ for host in ALLOWED_HOSTS:
         else:
             CSRF_TRUSTED_ORIGINS.append(f"https://*{host}")
             CSRF_TRUSTED_ORIGINS.append(f"http://*{host}")
-            CSRF_TRUSTED_ORIGINS.append(f"http://*{host}:3000")
+            CSRF_TRUSTED_ORIGINS.append(f"http://*{host}:3300")
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_COOKIE_HTTPONLY = False

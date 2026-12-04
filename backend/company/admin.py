@@ -179,7 +179,7 @@ class CompanyAdmin(admin.ModelAdmin):
 
     def storefront_url(self, obj):
         from django.conf import settings
-        url = getattr(settings, 'FRONTEND_URL', 'http://localhost:3000').rstrip('/')
+        url = getattr(settings, 'FRONTEND_URL', 'http://localhost:3300').rstrip('/')
         return format_html('<a href="{}" target="_blank">{}</a>', url, url)
 
     storefront_url.short_description = 'Store URL'

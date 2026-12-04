@@ -1,7 +1,6 @@
 services:
   # ===================================================================
-  # app - Single-company Node + Django container exposed directly on port 3000
-  # (accessible on http://localhost:3000 or http://<server-ip>:3000 without nginx)
+  # app - Node frontend on 3300 and Django on 8800
   # ===================================================================
   app:
     build: .
@@ -9,14 +8,14 @@ services:
     container_name: algoflow-app
     restart: always
     ports:
-      - "3000:3000"
-    expose:
-      - "8001"
+      - "3300:3300"
+      - "8800:8800"
     env_file:
       - .env
     environment:
       - NODE_ENV=production
-      - PORT=3000
+      - PORT=3300
+      - DJANGO_PORT=8800
       - DATABASE_URL=postgresql://algoflow_user:${POSTGRES_PASSWORD:-admin}@db:5432/algoflow
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
@@ -30,7 +29,7 @@ services:
       redis:
         condition: service_started
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 0"]
+      test: ["CMD-SHELL", "curl -f http://localhost:3300/api/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10

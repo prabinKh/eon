@@ -12,7 +12,7 @@ describe('normalizeApiUrl', () => {
   });
 
   it('adds /api prefix for direct Django host base URLs', () => {
-    expect(normalizeApiUrl('/account/login/', 'http://127.0.0.1:8001')).toBe(
+    expect(normalizeApiUrl('/account/login/', 'http://127.0.0.1:8800')).toBe(
       '/api/account/login/'
     );
   });

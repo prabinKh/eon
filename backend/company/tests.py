@@ -48,11 +48,11 @@ class SingleCompanyTestCase(TestCase):
 
     def test_current_company_and_products_list(self):
         """Test that localhost returns the single company and its products."""
-        comp_res = self.client.get("/api/store/current-company/", HTTP_HOST="localhost:3000")
+        comp_res = self.client.get("/api/store/current-company/", HTTP_HOST="localhost:3300")
         self.assertEqual(comp_res.status_code, status.HTTP_200_OK)
         self.assertEqual(comp_res.data["name"], "Eon Technology")
 
-        prod_res = self.client.get("/api/store/products/", HTTP_HOST="localhost:3000")
+        prod_res = self.client.get("/api/store/products/", HTTP_HOST="localhost:3300")
         self.assertEqual(prod_res.status_code, status.HTTP_200_OK)
         data = prod_res.data.get("results", prod_res.data) if isinstance(prod_res.data, dict) else prod_res.data
         self.assertEqual(len(data), 2)

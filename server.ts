@@ -10,7 +10,8 @@ dotenv.config();
 
 async function startServer() {
   const app = express();
-  const PORT = process.env.PORT || 3000;
+  const PORT = process.env.PORT || 3300;
+  const DJANGO_PORT = process.env.DJANGO_PORT || "8800";
 
   console.log(`[${new Date().toISOString()}] Starting server on port ${PORT}...`);
 
@@ -47,8 +48,8 @@ async function startServer() {
   app.use(
     ["/api", "/django-admin"],
     createProxyMiddleware({
-      target: "http://127.0.0.1:8001",
-      // Forward API and admin requests directly to the local Django backend on port 8001.
+      target: `http://127.0.0.1:${DJANGO_PORT}`,
+      // Forward API and admin requests directly to the local Django backend.
       changeOrigin: false,
       pathFilter: (reqPath) => reqPath !== "/api/health",
       pathRewrite: (path, req) => {

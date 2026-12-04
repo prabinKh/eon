@@ -67,10 +67,11 @@ RUN sed -i '1s/^\xEF\xBB\xBF//' entrypoint.sh && \
     chmod +x entrypoint.sh
 
 ENV NODE_ENV=production
-ENV PORT=3000
+ENV PORT=3300
+ENV DJANGO_PORT=8800
 ENV PYTHONUNBUFFERED=1
 
-EXPOSE 3000
-EXPOSE 8001
+EXPOSE 3300
+EXPOSE 8800
 
 ENTRYPOINT ["/bin/sh", "./entrypoint.sh"]

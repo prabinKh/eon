@@ -30,7 +30,7 @@ const AdminLayout = () => {
         const tenant = getActiveTenantSlug();
         toast.error(
           user?.company
-            ? `You are signed in to ${user.company.name}. Open ${user.company.slug}.localhost:3000/admin`
+            ? `You are signed in to ${user.company.name}. Open ${user.company.slug}.localhost:3300/admin`
             : `You do not have access to ${tenant || "this"} store admin.`
         );
         logout();

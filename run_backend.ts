@@ -5,6 +5,7 @@ import fs from "fs";
 export function startDjango() {
   console.log("startDjango function called (run_backend.ts)");
   const backendDir = path.join(process.cwd(), "backend");
+  const djangoPort = process.env.DJANGO_PORT || "8800";
   
   const runCommand = (cmd: string, args: string[]) => {
     const commandStr = `Running: ${cmd} ${args.join(" ")}`;
@@ -39,7 +40,12 @@ export function startDjango() {
   };
 
   const start = async () => {
-    const pythonCmd = "python3";
+    const pythonPaths = process.platform === "win32"
+      ? ["venv\\Scripts\\python.exe", ".venv\\Scripts\\python.exe"]
+      : ["venv/bin/python", ".venv/bin/python"];
+    const pythonCmd = process.env.PYTHON_BIN
+      || pythonPaths.map((relativePath) => path.join(backendDir, relativePath)).find(fs.existsSync)
+      || "python3";
     
     // Minimal checks - deployment script handles installation
     console.log("Checking for Django...");
@@ -49,20 +55,20 @@ export function startDjango() {
       await runCommand(pythonCmd, ["-m", "pip", "install", "--break-system-packages", "-r", "requirements.txt"]);
     }
 
-    console.log("Starting Gunicorn server on 8001...");
+    const serverArgs = process.platform === "win32"
+      ? ["manage.py", "runserver", `0.0.0.0:${djangoPort}`]
+      : [
+          "-m", "gunicorn",
+          "fixitall_backend.wsgi:application",
+          "--bind", `0.0.0.0:${djangoPort}`,
+          "--workers", "3",
+          "--timeout", "120",
+          "--access-logfile", "-",
+          "--error-logfile", "-"
+        ];
+    console.log(`Starting Django server on ${djangoPort}...`);
     const logStream = fs.createWriteStream(path.join(process.cwd(), 'backend.log'), { flags: 'a' });
-    
-    const wsgiApp = "fixitall_backend.wsgi:application";
-
-    const server = spawn(pythonCmd, [
-      "-m", "gunicorn",
-      wsgiApp,
-      "--bind", "0.0.0.0:8001",
-      "--workers", "3",
-      "--timeout", "120",
-      "--access-logfile", "-",
-      "--error-logfile", "-"
-    ], {
+    const server = spawn(pythonCmd, serverArgs, {
       cwd: backendDir,
       stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, PYTHONUNBUFFERED: "1" }

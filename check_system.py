@@ -2,14 +2,14 @@
 """
 System Health & Integrity Verification Script for Eon Technology Platform.
 Checks:
-  1. Backend Server (port 8001)
-  2. Frontend Server (port 3000)
+  1. Backend Server (port 8800)
+  2. Frontend Server (port 3300)
   3. Database & Company (Eon Technology Pvt. Ltd.)
   4. Admin Credentials & Superuser Status (prabin@gmail.com)
   5. Django Admin Portal (/django-admin/)
   6. Frontend Store APIs (/api/store/categories, products, brands)
   7. Frontend Admin APIs (/api/admin/products, categories, orders, customers)
-  8. Frontend Vite Proxy routing (/api, /django-admin via port 3000)
+  8. Frontend Vite Proxy routing (/api, /django-admin via port 3300)
   9. Category & Subcategory Catalog Matching
 
 Usage:
@@ -94,8 +94,8 @@ def main():
     print(f"{BOLD}{CYAN}  EON TECHNOLOGY PLATFORM - COMPREHENSIVE SYSTEM CHECK{RESET}")
     print(f"{BOLD}{CYAN}{'=' * 65}{RESET}\n")
 
-    backend_url = "http://127.0.0.1:8001"
-    frontend_url = "http://localhost:3000"
+    backend_url = "http://127.0.0.1:8800"
+    frontend_url = "http://localhost:3300"
     admin_email = "prabin@gmail.com"
     admin_password = "Prabin@1234"
 
@@ -103,14 +103,14 @@ def main():
     # 1. SERVER CONNECTIVITY CHECKS
     # -------------------------------------------------------------
     print(f"{BOLD}1. Server Connectivity Checks{RESET}")
-    # Backend 8001
+    # Backend 8800
     status, _, err = http_get(f"{backend_url}/api/store/current-company/")
     if status in (200, 301, 302):
         record_pass(f"Django Backend is running at {backend_url}", f"Status {status}")
     else:
         record_fail(f"Django Backend is reachable at {backend_url}", err)
 
-    # Frontend 3000
+    # Frontend 3300
     status, _, err = http_get(f"{frontend_url}/")
     if status == 200:
         record_pass(f"Vite Frontend is running at {frontend_url}", "Status 200 OK")
@@ -118,9 +118,9 @@ def main():
         record_fail(f"Vite Frontend is reachable at {frontend_url}", err)
 
     # -------------------------------------------------------------
-    # 2. VITE PROXY ROUTING CHECKS (via port 3000)
+    # 2. VITE PROXY ROUTING CHECKS (via port 3300)
     # -------------------------------------------------------------
-    print(f"\n{BOLD}2. Frontend Proxy Routing (port 3000 -> 8001){RESET}")
+    print(f"\n{BOLD}2. Frontend Proxy Routing (port 3300 -> 8800){RESET}")
     # Proxy /api
     status, _, body = http_get(f"{frontend_url}/api/store/current-company/")
     if status == 200:

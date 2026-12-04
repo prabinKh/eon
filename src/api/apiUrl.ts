@@ -32,7 +32,7 @@ export function normalizeApiUrl(url: string, baseURL = '/api'): string {
     return url.slice(4);
   }
 
-  // Direct Django host (e.g. http://127.0.0.1:8001) needs the /api prefix.
+  // Direct Django host (e.g. http://127.0.0.1:8800) needs the /api prefix.
   if (!baseHasApi && url.startsWith('/') && !url.startsWith('/api/')) {
     return `/api${url}`;
   }
