@@ -25,23 +25,78 @@ jobs:
       - name: Execute Deployment Commands via SSH
         uses: appleboy/ssh-action@v1.0.3
         env:
-          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY || 'django-insecure-prod-key-algoflow-2026' }}
+          DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SSH_PASS: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
+          SSH_PASS: ${{ secrets.SSH_PASSWORD }}
           REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
         with:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
-          password: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
+          password: ${{ secrets.SSH_PASSWORD }}
           envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN
           script: |
             set -e
-            echo "Starting deployment on server..."
+            if [ -z "$SSH_PASS" ]; then
+              echo "ERROR: Configure the SSH_PASSWORD GitHub Actions secret."
+              exit 1
+            fi
+            if [ -z "$DJANGO_SECRET_KEY" ]; then
+              echo "ERROR: Configure the DJANGO_SECRET_KEY GitHub Actions secret."
+              exit 1
+            fi
+            echo "Backing up the existing deployment before creating the separate Eon project..."
 
-            APP_DIR="$HOME/algoflow"
-            mkdir -p $APP_DIR
-            cd $APP_DIR
+            LEGACY_APP_DIR="$HOME/algoflow"
+            APP_DIR="$HOME/eon-deploy"
+            BACKUP_DIR="$HOME/algoflow-backups"
+            PROJECT_NAME="eon-deploy"
+            mkdir -p "$BACKUP_DIR"
+            chmod 700 "$BACKUP_DIR"
+
+            if [ ! -f "$LEGACY_APP_DIR/docker-compose.yml" ] || [ ! -f "$LEGACY_APP_DIR/.env" ]; then
+              echo "ERROR: Existing deployment or its server .env was not found at $LEGACY_APP_DIR."
+              exit 1
+            fi
+            cd "$LEGACY_APP_DIR"
+
+            CODE_BACKUP_FILE="$BACKUP_DIR/eon-before-separation-code.tar.gz"
+            if [ ! -s "$CODE_BACKUP_FILE" ]; then
+              CODE_BACKUP_TMP="$CODE_BACKUP_FILE.tmp"
+              tar --exclude=.git --exclude=node_modules --exclude=backend/venv \
+                -czf "$CODE_BACKUP_TMP" -C "$LEGACY_APP_DIR" .
+              mv "$CODE_BACKUP_TMP" "$CODE_BACKUP_FILE"
+              chmod 600 "$CODE_BACKUP_FILE"
+              if [ ! -s "$CODE_BACKUP_FILE" ]; then
+                echo "ERROR: Existing project code backup is empty."
+                exit 1
+              fi
+            fi
+
+            DB_BACKUP_FILE="$BACKUP_DIR/eon-before-separation-database.sql"
+            if [ ! -s "$DB_BACKUP_FILE" ]; then
+              DB_BACKUP_TMP="$DB_BACKUP_FILE.tmp"
+              echo "$SSH_PASS" | sudo -S docker compose -p algoflow -f docker-compose.yml exec -T db pg_dump -U algoflow_user -d algoflow > "$DB_BACKUP_TMP"
+              mv "$DB_BACKUP_TMP" "$DB_BACKUP_FILE"
+              chmod 600 "$DB_BACKUP_FILE"
+              if [ ! -s "$DB_BACKUP_FILE" ]; then
+                echo "ERROR: Existing database backup is empty."
+                exit 1
+              fi
+            fi
+
+            MEDIA_BACKUP_DIR="$BACKUP_DIR/eon-before-separation-media"
+            MEDIA_BACKUP_MARKER="$BACKUP_DIR/eon-before-separation-media.done"
+            if [ ! -f "$MEDIA_BACKUP_MARKER" ]; then
+              mkdir -p "$MEDIA_BACKUP_DIR"
+              echo "$SSH_PASS" | sudo -S docker cp algoflow-app:/app/backend/media/. "$MEDIA_BACKUP_DIR"
+              touch "$MEDIA_BACKUP_MARKER"
+              chmod 600 "$MEDIA_BACKUP_MARKER"
+            fi
+
+            echo "Existing project code and database backups are ready."
+            cd "$HOME"
+
             AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
             git_with_token() {
               GIT_CONFIG_COUNT=1 \
@@ -50,16 +105,30 @@ jobs:
                 git "$@"
             }
 
-            if [ ! -d ".git" ]; then
+            if [ -e "$APP_DIR" ] && [ ! -d "$APP_DIR/.git" ]; then
+              echo "ERROR: $APP_DIR already exists and is not the Eon Git checkout; refusing to overwrite it."
+              exit 1
+            fi
+
+            if [ ! -d "$APP_DIR/.git" ]; then
               echo "Cloning repository..."
-              git_with_token clone "https://github.com/$REPO.git" .
+              git_with_token clone "https://github.com/$REPO.git" "$APP_DIR"
             else
-              echo "Fetching latest changes..."
+              cd "$APP_DIR"
+              if [ "$(git remote get-url origin)" != "https://github.com/$REPO.git" ]; then
+                echo "ERROR: $APP_DIR is not configured for $REPO; refusing to reset it."
+                exit 1
+              fi
+              echo "Updating the separate Eon checkout..."
               git remote set-url origin "https://github.com/$REPO.git"
               git_with_token fetch origin main
               git reset --hard origin/main
             fi
 
+            cd "$APP_DIR"
+            if [ ! -f .env ]; then
+              cp "$LEGACY_APP_DIR/.env" .env
+            fi
             if [ ! -f .env ] || ! grep -q '^POSTGRES_PASSWORD=' .env; then
               echo "ERROR: Set POSTGRES_PASSWORD in $APP_DIR/.env to the existing database password."
               exit 1
@@ -71,38 +140,65 @@ jobs:
             fi
             chmod 600 .env
 
-            # Keep the database credential on the server instead of sending it through GitHub Actions.
+            REPLACE_GEMINI_API_KEY=0
+            if [ -n "$GEMINI_API_KEY" ]; then
+              REPLACE_GEMINI_API_KEY=1
+            fi
+            ENV_FILE_TMP=".env.deploy.tmp"
+            awk -F= -v replace_gemini="$REPLACE_GEMINI_API_KEY" '
+              BEGIN {
+                overridden["POSTGRES_PASSWORD"] = 1
+                overridden["DJANGO_SECRET_KEY"] = 1
+                overridden["DJANGO_ALLOWED_HOSTS"] = 1
+                overridden["FRONTEND_URL"] = 1
+                overridden["FRONTEND_HOST_PORT"] = 1
+                overridden["DJANGO_HOST_PORT"] = 1
+              }
+              $1 in overridden { next }
+              replace_gemini && $1 == "GEMINI_API_KEY" { next }
+              { print }
+            ' .env > "$ENV_FILE_TMP"
             {
               printf '%s\n' "$POSTGRES_PASSWORD_LINE"
               printf 'DJANGO_SECRET_KEY=%s\n' "$DJANGO_SECRET_KEY"
               printf 'DJANGO_ALLOWED_HOSTS=*,.localhost,144.91.72.44\n'
-              printf 'FRONTEND_URL=http://144.91.72.44:3300\n'
-              printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY"
-            } > .env
+              printf 'FRONTEND_URL=http://144.91.72.44:3301\n'
+              printf 'FRONTEND_HOST_PORT=3301\n'
+              printf 'DJANGO_HOST_PORT=8801\n'
+              if [ "$REPLACE_GEMINI_API_KEY" = "1" ]; then
+                printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY"
+              fi
+            } >> "$ENV_FILE_TMP"
+            mv "$ENV_FILE_TMP" .env
+            chmod 600 .env
 
-            echo "Building and starting Docker containers..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml down --remove-orphans || true
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml build --no-cache
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d --wait --wait-timeout 300 db redis
-            echo "Aligning the database role password with the server .env..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T db sh -c 'printf "%s\n%s\n" "$POSTGRES_PASSWORD" "$POSTGRES_PASSWORD" | psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres -c "\password $POSTGRES_USER"'
-            echo "Starting the application and waiting for migrations and health checks..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d --wait --wait-timeout 300 app
+            echo "Building and starting the isolated Eon Compose project..."
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml down --remove-orphans || true
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml build --no-cache
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml up -d --wait --wait-timeout 300 db redis
 
-            echo "Backing up the production database before restoring page data..."
-            RESTORE_BACKUP_DIR="$HOME/algoflow-backups"
-            mkdir -p "$RESTORE_BACKUP_DIR"
-            chmod 700 "$RESTORE_BACKUP_DIR"
-            DB_BACKUP_FILE="$RESTORE_BACKUP_DIR/pre-restore-$(date +%Y%m%d-%H%M%S).sql"
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T db pg_dump -U algoflow_user -d algoflow > "$DB_BACKUP_FILE"
-            chmod 600 "$DB_BACKUP_FILE"
-            if [ ! -s "$DB_BACKUP_FILE" ]; then
-              echo "ERROR: Production database backup is empty; refusing to restore."
-              exit 1
+            DB_RESTORE_MARKER="$BACKUP_DIR/eon-deploy-database-restored"
+            DB_HAS_MIGRATIONS=$(echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T db psql -At -U algoflow_user -d algoflow -c "SELECT to_regclass('public.django_migrations') IS NOT NULL")
+            if [ ! -f "$DB_RESTORE_MARKER" ] || [ "$DB_HAS_MIGRATIONS" != "t" ]; then
+              echo "Restoring the backed-up database into the separate Eon database..."
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml cp "$DB_BACKUP_FILE" db:/tmp/eon-database.sql
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T db psql -v ON_ERROR_STOP=1 --single-transaction -U algoflow_user -d algoflow -f /tmp/eon-database.sql
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T db rm -f /tmp/eon-database.sql
+              touch "$DB_RESTORE_MARKER"
+              chmod 600 "$DB_RESTORE_MARKER"
             fi
-            echo "Production database backup saved to $DB_BACKUP_FILE"
 
-            echo "Restoring all_page_data_json into the additional Eon company..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py restore_all_data --keep-existing-company-active'
+            echo "Starting Eon on ports 3301 and 8801; leaving the existing algoflow project untouched..."
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml up -d --wait --wait-timeout 300 app
 
-            echo "=== Deployment Completed Successfully! ==="
+            MEDIA_RESTORE_MARKER="$BACKUP_DIR/eon-deploy-media-restored"
+            if [ ! -f "$MEDIA_RESTORE_MARKER" ] && [ -n "$(find "$MEDIA_BACKUP_DIR" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml cp "$MEDIA_BACKUP_DIR/." app:/app/backend/media
+              touch "$MEDIA_RESTORE_MARKER"
+              chmod 600 "$MEDIA_RESTORE_MARKER"
+            fi
+
+            curl --fail --silent --show-error --max-time 15 http://127.0.0.1:3301/api/health > /dev/null
+            curl --fail --silent --show-error --max-time 15 http://127.0.0.1:8801/api/store/products/ > /dev/null
+
+            echo "=== Separate Eon deployment completed successfully! ==="

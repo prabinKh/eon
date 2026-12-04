@@ -36,7 +36,7 @@ one domain. Onboarding company #2, #50, #500 is just an API call to
 | `Dockerfile` | **modified** | `pip install` now uses `--break-system-packages --no-cache-dir --retries 10 --timeout 120` (fixes PEP 668 partial-install bug and PyPI timeout flakiness). Added `curl` so the healthcheck works. |
 | `server.ts` | **modified** | Fixed misleading `http://0.0.0.0:PORT` log message. **More importantly:** turned off `changeOrigin` on the Django proxy and explicitly forwards the original `Host` as `X-Forwarded-Host` — without this, multi-tenant subdomain detection silently breaks (see Troubleshooting). |
 | `run_backend.ts` | **modified** | Applied the same `--break-system-packages` fix to its fallback pip install path. |
-| `backend/fixitall_backend/settings.py` | **modified** | `CSRF_TRUSTED_ORIGINS` includes the frontend's `:3300` port for wildcard subdomain hosts. |
+| `backend/fixitall_backend/settings.py` | **modified** | `CSRF_TRUSTED_ORIGINS` includes the configured frontend origin from `FRONTEND_URL`. |
 | `.env.production.example` | **new** | Env var template for the new compose stack, defaulting `DJANGO_ALLOWED_HOSTS` to allow `*.localhost` subdomains for local testing. Your existing `.env.example` is untouched — that one is for AI Studio/Gemini secrets, a different purpose. |
 | `index.html` | **modified** | Added a boot-time fallback UI that shows a real error message (instead of a blank white page) if React fails to mount, a script error fires, or nothing renders within 8 seconds. |
 | `src/main.tsx` | **modified** | Added global `unhandledrejection`/`error` listeners so silent async failures show up in the console with a clear prefix — `ErrorBoundary` alone can't catch these. |
@@ -54,13 +54,21 @@ containing URL-reserved characters are not misparsed.
 
 The Postgres data volume persists across deployments. Changing
 `POSTGRES_PASSWORD` does not change the password stored in an existing
-database. The deployment workflow keeps this value in the server's
-`~/algoflow/.env` file and does not send it through GitHub Actions. Set it
-to the password the app should use; deployments stop before restarting
-containers if it is missing. Before starting the app, deployment updates
-the `algoflow_user` role password through a local database connection.
-This keeps the existing data volume intact. Do not remove the volume to
-work around an authentication error, as that deletes database data.
+database. The deployment keeps the password in the server-side `.env`
+file and does not send it through GitHub Actions.
+
+The GitHub deployment preserves the existing `~/algoflow` project and
+its containers. Before deploying, it backs up that checkout and database
+under `~/algoflow-backups`, then deploys this repository in
+`~/eon-deploy` as a separate Compose project. The new project uses host
+ports 3301 and 8801 and a separate Postgres volume populated from the
+database backup. The old project remains on ports 3300 and 8800.
+Compose host ports are configurable with `FRONTEND_HOST_PORT` and
+`DJANGO_HOST_PORT`; their local defaults remain 3300 and 8800.
+Before triggering the GitHub Actions deployment, configure repository
+secrets `SSH_PASSWORD` and `DJANGO_SECRET_KEY` (and optionally
+`GEMINI_API_KEY`). The database password is read from the existing
+server-side `.env`; do not add it to GitHub Actions secrets.
 
 **If you want to keep SQLite for now** (e.g. you're still testing),
 remove the `db:` service from `docker-compose.yml`, remove

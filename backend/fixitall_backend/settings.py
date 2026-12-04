@@ -158,6 +158,10 @@ CSRF_TRUSTED_ORIGINS = [
     "https://*.google.com",
 ]
 
+frontend_origin = FRONTEND_URL.rstrip("/")
+if frontend_origin and frontend_origin not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append(frontend_origin)
+
 # Dynamically add allowed hosts to trusted origins
 for host in ALLOWED_HOSTS:
     if host and host != "*":
