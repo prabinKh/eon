@@ -48,17 +48,23 @@ The original `docker-compose.yml` bind-mounted `backend/db.sqlite3`
 directly — fine for development, risky for production with concurrent
 writes across multiple companies. Your `backend/requirements.txt`
 already includes `psycopg2-binary` and `dj-database-url`, and
-`settings.py` already reads `DATABASE_URL` to configure the DB — so
-Postgres was already supported by the code, just not wired into
-`docker-compose.yml`. The new compose file adds a `db` (Postgres)
-service and points `DATABASE_URL` at it.
+`settings.py` already supports `DATABASE_URL` and individual Postgres
+variables. Compose passes the database fields separately so passwords
+containing URL-reserved characters are not misparsed.
+
+The Postgres data volume persists across deployments. Changing
+`POSTGRES_PASSWORD` does not change the password stored in an existing
+database; keep the deployment secret matching that database, or rotate
+the database role password before changing the secret. Do not remove the
+volume to work around an authentication error, as that deletes database
+data.
 
 **If you want to keep SQLite for now** (e.g. you're still testing),
 remove the `db:` service from `docker-compose.yml`, remove
-`depends_on: db` from the `app` service, and remove the
-`DATABASE_URL` line under `app: environment:` — the app will fall back
-to SQLite exactly like before. You can switch to Postgres later
-without any code changes.
+`depends_on: db` from the `app` service, remove the `POSTGRES_*` entries
+under `app: environment:`, and set `DATABASE_URL=sqlite:///db.sqlite3` —
+the app will use SQLite. You can switch to Postgres later without any
+code changes.
 
 ## Setup steps
 
