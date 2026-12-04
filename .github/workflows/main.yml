@@ -10,6 +10,9 @@ concurrency:
   group: ssh-deploy-main
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: Deploy to VPS Server (144.91.72.44)
@@ -27,11 +30,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SSH_PASS: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
           REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
           password: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
-          envs: POSTGRES_PASSWORD,DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO
+          envs: POSTGRES_PASSWORD,DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN
           script: |
             set -e
             echo "Starting deployment on server..."
@@ -39,13 +43,20 @@ jobs:
             APP_DIR="$HOME/algoflow"
             mkdir -p $APP_DIR
             cd $APP_DIR
+            AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+            git_with_token() {
+              GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0=http.extraheader \
+              GIT_CONFIG_VALUE_0="$AUTH_HEADER" \
+                git "$@"
+            }
 
             if [ ! -d ".git" ]; then
               echo "Cloning repository..."
-              git clone https://github.com/$REPO.git .
+              git_with_token clone "https://github.com/$REPO.git" .
             else
               echo "Fetching latest changes..."
-              git fetch --all
+              git_with_token fetch origin main
               git reset --hard origin/main
             fi
 
@@ -57,20 +68,6 @@ jobs:
               echo "FRONTEND_URL=http://144.91.72.44:3300"
               echo "GEMINI_API_KEY=$GEMINI_API_KEY"
             } > .env
-
-            echo "Stopping ALL running containers across the server..."
-            RUNNING_IDS=$(echo "$SSH_PASS" | sudo -S docker ps -aq)
-            if [ -n "$RUNNING_IDS" ]; then
-              echo "$SSH_PASS" | sudo -S docker stop $RUNNING_IDS || true
-            fi
-
-            echo "Stopping host web servers (nginx, apache2, caddy)..."
-            echo "$SSH_PASS" | sudo -S systemctl stop nginx apache2 caddy lighttpd || true
-
-            echo "Force killing ports 80, 3300, and 8800..."
-            echo "$SSH_PASS" | sudo -S fuser -k -9 80/tcp || true
-            echo "$SSH_PASS" | sudo -S fuser -k -9 3300/tcp || true
-            echo "$SSH_PASS" | sudo -S fuser -k -9 8800/tcp || true
 
             echo "Building and starting Docker containers..."
             echo "$SSH_PASS" | sudo -S docker compose down --remove-orphans || true
