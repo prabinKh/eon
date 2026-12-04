@@ -55,7 +55,7 @@ COPY backend ./backend
 RUN pip install --no-cache-dir --break-system-packages \
     --retries 10 \
     --timeout 120 \
-    -r backend/requirements.txt gunicorn
+    -r backend/requirements.txt
 
 # Bake admin static assets into the image (nginx + Node serve from this path)
 ENV DJANGO_SECRET_KEY=build-time-collectstatic-key
