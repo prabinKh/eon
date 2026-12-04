@@ -18,7 +18,7 @@ services:
       DJANGO_PORT: "8800"
       POSTGRES_DB: algoflow
       POSTGRES_USER: algoflow_user
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the server .env file}"
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
       CELERY_BROKER_URL: redis://redis:6379/0
@@ -51,7 +51,7 @@ services:
     environment:
       POSTGRES_DB: algoflow
       POSTGRES_USER: algoflow_user
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the server .env file}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

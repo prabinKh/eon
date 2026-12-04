@@ -54,10 +54,13 @@ containing URL-reserved characters are not misparsed.
 
 The Postgres data volume persists across deployments. Changing
 `POSTGRES_PASSWORD` does not change the password stored in an existing
-database; keep the deployment secret matching that database, or rotate
-the database role password before changing the secret. Do not remove the
-volume to work around an authentication error, as that deletes database
-data.
+database. The deployment workflow keeps this value in the server's
+`~/algoflow/.env` file and does not send it through GitHub Actions. Set it
+to the password the app should use; deployments stop before restarting
+containers if it is missing. Before starting the app, deployment updates
+the `algoflow_user` role password through a local database connection.
+This keeps the existing data volume intact. Do not remove the volume to
+work around an authentication error, as that deletes database data.
 
 **If you want to keep SQLite for now** (e.g. you're still testing),
 remove the `db:` service from `docker-compose.yml`, remove

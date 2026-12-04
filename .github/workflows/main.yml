@@ -25,7 +25,6 @@ jobs:
       - name: Execute Deployment Commands via SSH
         uses: appleboy/ssh-action@v1.0.3
         env:
-          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD || 'admin' }}
           DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY || 'django-insecure-prod-key-algoflow-2026' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SSH_PASS: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
@@ -35,7 +34,7 @@ jobs:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
           password: ${{ secrets.SSH_PASSWORD || 'Prabin@1234#' }}
-          envs: POSTGRES_PASSWORD,DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN
+          envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN
           script: |
             set -e
             echo "Starting deployment on server..."
@@ -61,20 +60,33 @@ jobs:
               git reset --hard origin/main
             fi
 
-            # Write .env using env vars (safe for special characters in passwords)
+            if [ ! -f .env ] || ! grep -q '^POSTGRES_PASSWORD=' .env; then
+              echo "ERROR: Set POSTGRES_PASSWORD in $APP_DIR/.env to the existing database password."
+              exit 1
+            fi
+            POSTGRES_PASSWORD_LINE=$(grep '^POSTGRES_PASSWORD=' .env | tail -n 1)
+            if [ -z "${POSTGRES_PASSWORD_LINE#POSTGRES_PASSWORD=}" ]; then
+              echo "ERROR: POSTGRES_PASSWORD in $APP_DIR/.env is empty."
+              exit 1
+            fi
+            chmod 600 .env
+
+            # Keep the database credential on the server instead of sending it through GitHub Actions.
             {
-              echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD"
-              echo "DJANGO_SECRET_KEY=$DJANGO_SECRET_KEY"
-              echo "DJANGO_ALLOWED_HOSTS=*,.localhost,144.91.72.44"
-              echo "FRONTEND_URL=http://144.91.72.44:3300"
-              echo "GEMINI_API_KEY=$GEMINI_API_KEY"
+              printf '%s\n' "$POSTGRES_PASSWORD_LINE"
+              printf 'DJANGO_SECRET_KEY=%s\n' "$DJANGO_SECRET_KEY"
+              printf 'DJANGO_ALLOWED_HOSTS=*,.localhost,144.91.72.44\n'
+              printf 'FRONTEND_URL=http://144.91.72.44:3300\n'
+              printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY"
             } > .env
 
             echo "Building and starting Docker containers..."
             echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml down --remove-orphans || true
             echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml build --no-cache
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d
-            echo "Running database migrations..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T app bash -c "cd backend && python3 manage.py migrate --noinput"
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d db redis
+            echo "Aligning the database role password with the server .env..."
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T db sh -c 'printf "%s\n%s\n" "$POSTGRES_PASSWORD" "$POSTGRES_PASSWORD" | psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres -c "\password $POSTGRES_USER"'
+            echo "Starting the application and waiting for migrations and health checks..."
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d --wait --wait-timeout 300 app
 
             echo "=== Deployment Completed Successfully! ==="
