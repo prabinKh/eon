@@ -89,4 +89,20 @@ jobs:
             echo "Starting the application and waiting for migrations and health checks..."
             echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml up -d --wait --wait-timeout 300 app
 
+            echo "Backing up the production database before restoring page data..."
+            RESTORE_BACKUP_DIR="$HOME/algoflow-backups"
+            mkdir -p "$RESTORE_BACKUP_DIR"
+            chmod 700 "$RESTORE_BACKUP_DIR"
+            DB_BACKUP_FILE="$RESTORE_BACKUP_DIR/pre-restore-$(date +%Y%m%d-%H%M%S).sql"
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T db pg_dump -U algoflow_user -d algoflow > "$DB_BACKUP_FILE"
+            chmod 600 "$DB_BACKUP_FILE"
+            if [ ! -s "$DB_BACKUP_FILE" ]; then
+              echo "ERROR: Production database backup is empty; refusing to restore."
+              exit 1
+            fi
+            echo "Production database backup saved to $DB_BACKUP_FILE"
+
+            echo "Restoring all_page_data_json into the additional Eon company..."
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py restore_all_data'
+
             echo "=== Deployment Completed Successfully! ==="

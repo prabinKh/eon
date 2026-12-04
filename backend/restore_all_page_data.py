@@ -124,11 +124,7 @@ def sync_page_files_into_homepage() -> None:
 
 
 def reset_db_sequences() -> None:
-    models_to_reset = [
-        apps.get_model("company", "Company"),
-        apps.get_model("company", "FooterSettings"),
-    ]
-    sequence_sql = connection.ops.sequence_reset_sql(no_style(), models_to_reset)
+    sequence_sql = connection.ops.sequence_reset_sql(no_style(), apps.get_models())
     if sequence_sql:
         with connection.cursor() as cursor:
             for sql in sequence_sql:
