@@ -41,10 +41,18 @@ PAGES_DIR = DATA_DIR / "pages"
 EONPRODUCT_DIR = DATA_DIR / "eonproduct"
 
 
-def restore_model_file(path: Path, defer_user_company: bool = False) -> tuple[int, list[tuple]]:
+def restore_model_file(
+    path: Path,
+    defer_user_company: bool = False,
+    id_remap: dict[tuple[str, object], object] | None = None,
+    keep_existing_company_active: bool = False,
+) -> tuple[int, list[tuple]]:
     raw = path.read_text(encoding="utf-8").strip()
     if not raw or raw == "[]":
         return 0, []
+
+    if id_remap is None:
+        id_remap = {}
 
     deferred_user_companies: list[tuple] = []
     restored = 0
@@ -53,6 +61,22 @@ def restore_model_file(path: Path, defer_user_company: bool = False) -> tuple[in
         obj = deserialized.object
         model_cls = type(obj)
 
+        for field in model_cls._meta.concrete_fields:
+            if not field.is_relation:
+                continue
+            related_model = field.remote_field.model
+            related_pk = getattr(obj, field.attname)
+            remapped_pk = id_remap.get((related_model._meta.label_lower, related_pk), related_pk)
+            if remapped_pk != related_pk:
+                setattr(obj, field.attname, remapped_pk)
+
+        for field_name, values in deserialized.m2m_data.items():
+            related_model = model_cls._meta.get_field(field_name).remote_field.model
+            deserialized.m2m_data[field_name] = [
+                id_remap.get((related_model._meta.label_lower, value), value)
+                for value in values
+            ]
+
         # Defer MyUser.company until Companies exist on a fresh DB
         if defer_user_company and model_cls._meta.label == "account.MyUser":
             comp_id = getattr(obj, "company_id", None)
@@ -60,12 +84,19 @@ def restore_model_file(path: Path, defer_user_company: bool = False) -> tuple[in
                 deferred_user_companies.append((obj.pk, comp_id))
                 obj.company_id = None
 
+        if keep_existing_company_active and model_cls is Company:
+            if Company.objects.filter(is_active=True).exclude(pk=obj.pk).exists():
+                obj.is_active = False
+        if model_cls is Company:
+            obj.admin_password = ""
+
         # Handle OneToOneField models safely (FooterSettings / HomePageContent)
         if model_cls in (FooterSettings, HomePageContent):
             comp_id = getattr(obj, "company_id", None)
             if comp_id:
                 existing = model_cls.objects.filter(company_id=comp_id).first()
                 if existing and existing.pk != obj.pk:
+                    id_remap[(model_cls._meta.label_lower, obj.pk)] = existing.pk
                     for f in model_cls._meta.concrete_fields:
                         if f.primary_key or f.name == "company":
                             continue
@@ -78,6 +109,7 @@ def restore_model_file(path: Path, defer_user_company: bool = False) -> tuple[in
         if model_cls in (Category, Brand, Product):
             existing = model_cls.objects.filter(company_id=obj.company_id, slug=obj.slug).first()
             if existing and existing.pk != obj.pk:
+                id_remap[(model_cls._meta.label_lower, obj.pk)] = existing.pk
                 for f in model_cls._meta.concrete_fields:
                     if f.primary_key or f.name == "company":
                         continue
@@ -135,6 +167,7 @@ def restore_all(
     sync_pages: bool = False,
     from_eonproduct: bool = False,
     download_media: bool = False,
+    keep_existing_company_active: bool = False,
 ) -> None:
     if not DB_BACKUP_DIR.exists():
         raise FileNotFoundError(f"Backup directory not found: {DB_BACKUP_DIR}")
@@ -144,6 +177,7 @@ def restore_all(
 
     total_records = 0
     deferred_users: list[tuple] = []
+    id_remap: dict[tuple[str, object], object] = {}
 
     # Skip external HTTP media downloads inside model.save() during offline/fast restore
     orig_loc_prod = media_utils.localize_product_media
@@ -159,7 +193,14 @@ def restore_all(
                 if from_eonproduct and fpath.name.startswith("06_products"):
                     continue
                 is_users = fpath.name.startswith("01_users")
-                count, deferred = restore_model_file(fpath, defer_user_company=is_users)
+                count, deferred = restore_model_file(
+                    fpath,
+                    defer_user_company=is_users,
+                    id_remap=id_remap,
+                    keep_existing_company_active=(
+                        keep_existing_company_active and fpath.name.startswith("02_companies")
+                    ),
+                )
                 deferred_users.extend(deferred)
                 total_records += count
                 if count > 0:

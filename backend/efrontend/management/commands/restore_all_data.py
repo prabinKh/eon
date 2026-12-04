@@ -20,6 +20,11 @@ class Command(BaseCommand):
             action="store_true",
             help="Download external product images/docs locally during import",
         )
+        parser.add_argument(
+            "--keep-existing-company-active",
+            action="store_true",
+            help="Keep any currently active company active while importing the backup company",
+        )
 
     def handle(self, *args, **options):
         import restore_all_page_data
@@ -28,4 +33,5 @@ class Command(BaseCommand):
             sync_pages=options["sync_pages"],
             from_eonproduct=options["from_eonproduct"],
             download_media=options["download_media"],
+            keep_existing_company_active=options["keep_existing_company_active"],
         )

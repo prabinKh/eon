@@ -103,6 +103,6 @@ jobs:
             echo "Production database backup saved to $DB_BACKUP_FILE"
 
             echo "Restoring all_page_data_json into the additional Eon company..."
-            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py restore_all_data'
+            echo "$SSH_PASS" | sudo -S docker compose -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py restore_all_data --keep-existing-company-active'
 
             echo "=== Deployment Completed Successfully! ==="
