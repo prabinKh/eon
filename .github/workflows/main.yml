@@ -30,11 +30,12 @@ jobs:
           SSH_PASS: ${{ secrets.SSH_PASSWORD }}
           REPO: ${{ github.repository }}
           GITHUB_TOKEN: ${{ github.token }}
+          RUN_PAGE_DATA_RESTORE: "true"
         with:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
           password: ${{ secrets.SSH_PASSWORD }}
-          envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN
+          envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN,RUN_PAGE_DATA_RESTORE
           script: |
             set -e
             if [ -z "$SSH_PASS" ]; then
@@ -196,6 +197,26 @@ jobs:
               echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml cp "$MEDIA_BACKUP_DIR/." app:/app/backend/media
               touch "$MEDIA_RESTORE_MARKER"
               chmod 600 "$MEDIA_RESTORE_MARKER"
+            fi
+
+            PAGE_DATA_RESTORE_MARKER="$BACKUP_DIR/eon-page-data-json-restored-v1"
+            if [ "$RUN_PAGE_DATA_RESTORE" = "true" ] && [ ! -f "$PAGE_DATA_RESTORE_MARKER" ]; then
+              PAGE_DATA_DB_BACKUP="$BACKUP_DIR/eon-deploy-before-page-data-restore-$(date +%Y%m%d-%H%M%S).sql"
+              PAGE_DATA_DB_BACKUP_TMP="$PAGE_DATA_DB_BACKUP.tmp"
+              echo "Backing up the isolated Eon database before restoring page data..."
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T db pg_dump -U algoflow_user -d algoflow > "$PAGE_DATA_DB_BACKUP_TMP"
+              if [ ! -s "$PAGE_DATA_DB_BACKUP_TMP" ]; then
+                echo "ERROR: Eon database backup is empty; refusing to restore page data."
+                exit 1
+              fi
+              mv "$PAGE_DATA_DB_BACKUP_TMP" "$PAGE_DATA_DB_BACKUP"
+              chmod 600 "$PAGE_DATA_DB_BACKUP"
+
+              echo "Restoring all_page_data_json into the isolated Eon database..."
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py restore_all_data'
+              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T app sh -c "cd /app/backend && python manage.py shell -c 'from company.models import Company; eon = Company.objects.get(slug=\"eon-technology\"); Company.objects.exclude(pk=eon.pk).update(is_active=False); eon.is_active = True; eon.logo = \"/eontechnology-logo.png\"; eon.save(update_fields=[\"is_active\", \"logo\"]); print(\"Eon company activated and default logo set\")'"
+              touch "$PAGE_DATA_RESTORE_MARKER"
+              chmod 600 "$PAGE_DATA_RESTORE_MARKER"
             fi
 
             curl --fail --silent --show-error --max-time 15 http://127.0.0.1:3301/api/health > /dev/null
