@@ -1,0 +1,27 @@
+{
+  "urls": [
+    "/corporate/sitemap"
+  ],
+  "page": "Sitemap",
+  "slug": "sitemap",
+  "data": {
+    "id": "sitemap",
+    "title": "Sitemap",
+    "slug": "sitemap",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "EON Technology Site Directory",
+    "overview_intro": "Quick navigation index across EON Technology's hardware catalog, enterprise solutions, authorized services, service center, and corporate portal.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Products, Brands & Enterprise Solutions",
+        "description": "Browse all hardware categories under /category/all, explore Dahua, CP Plus, Ant Esports, Intex, and Bestor collections, or configure enterprise IT deployments under /solutions.",
+        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "Browse Catalog",
+        "cta_link": "/category/all"
+      }
+    ]
+  }
+}

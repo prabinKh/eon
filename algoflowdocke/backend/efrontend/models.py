@@ -549,6 +549,8 @@ class HomePageContent(models.Model):
     products_cta_text = models.CharField(max_length=100, default="View More")
     products_cta_link = models.CharField(max_length=255, default="/solutions")
     products_items = models.JSONField(default=list, blank=True)
+    channel_partner_page = models.JSONField(default=dict, blank=True)
+    legacy_section = models.JSONField(default=dict, blank=True)
 
     # 5. Live Numbers / Impact Counters
     counters = models.JSONField(default=list, blank=True)

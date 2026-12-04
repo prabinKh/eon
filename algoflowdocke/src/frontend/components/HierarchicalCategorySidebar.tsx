@@ -162,6 +162,8 @@ export const HierarchicalCategorySidebar: React.FC<Props> = ({
         ? cat.product_count
         : 0;
 
+    if (displayCount === 0) return null;
+
     return (
       <div key={cat.id || cat.slug} className="select-none">
         <div

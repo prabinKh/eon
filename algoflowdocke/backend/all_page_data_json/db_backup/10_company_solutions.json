@@ -1,0 +1,44 @@
+[
+  {
+    "model": "efrontend.companysolution",
+    "pk": "e88ae8f1-88ea-4fd4-b88c-8af69fe6e904",
+    "fields": {
+      "company": 1,
+      "title": "nvme",
+      "slug": "nvme",
+      "category": "Storage & Cloud Solutions",
+      "tagline": "nvme",
+      "summary": "sfklsdfksd",
+      "description": "Experience ultra-fast performance and reliable storage with **Dahua, INTEX, and HEXA NVMe SSDs**, designed to accelerate modern computing and business applications. Whether you are upgrading your desktop, laptop, or workstation, NVMe solid-state drives deliver high-speed data transfer, faster boot times, quicker application loading, and improved system responsiveness. Built with advanced PCIe interface technology and available in multiple storage capacities, these NVMe solutions provide efficient performance for multitasking, professional workloads, gaming, and everyday computing – helping you maximize productivity with speed, reliability, and dependable storage.",
+      "icon": "ShieldCheck",
+      "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80",
+      "hero_image": null,
+      "breadcrumb_parent": "Enterprise, IT Solutions",
+      "overview_heading": "Overview",
+      "overview_intro": "",
+      "overview_continuation": "",
+      "detail_sections": [],
+      "features": [
+        "24/7 High-Reliability Architecture",
+        "Direct Eon Technology Warranty & SLA",
+        "Tested for High-Density Enterprise Operations"
+      ],
+      "architecture_points": [
+        "Core Aggregation Switch",
+        "End-Point Hardware Nodes",
+        "Central Management Controller"
+      ],
+      "target_industries": [
+        "Commercial Facilities",
+        "Corporate Offices"
+      ],
+      "recommended_products": [],
+      "contact_email": "solutions@eontechnology.com",
+      "contact_phone": "+977 1-4567890",
+      "is_active": true,
+      "order": 1,
+      "created_at": "2026-12-01T05:44:46.928Z",
+      "updated_at": "2026-12-01T05:44:46.928Z"
+    }
+  }
+]

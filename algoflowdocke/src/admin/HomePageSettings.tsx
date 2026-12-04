@@ -17,31 +17,35 @@ import {
   ArrowLeft,
   ArrowRight,
   FileEdit,
-  X
+  X,
+  Landmark
 } from "lucide-react";
-import { homeContentService, type HomePageContent, type FeatureItem, type WhyItem, type ServiceItem, type CounterItem, type ProductItem, type ProductDetailPage, type ServiceNavPage } from "@/api/homeContentService";
+import { homeContentService, DEFAULT_LEGACY_SECTION, type HomePageContent, type LegacySectionConfig, type FeatureItem, type WhyItem, type ServiceItem, type CounterItem, type ProductItem, type ProductDetailPage, type ServiceNavPage } from "@/api/homeContentService";
 import { uploadService } from "@/api/uploadService";
 import { toast } from "sonner";
 import { Link, useSearchParams } from "react-router-dom";
 import { DetailPageBuilderFields } from "./components/DetailPageBuilderFields";
-import { buildDefaultDetailPage, buildDefaultServiceNavPage, DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
+import { buildDefaultDetailPage, buildDefaultServiceCenterCardPage, buildDefaultServiceNavPage, DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
+import { MEDIA_ACCEPT, MediaAsset } from "@/components/MediaAsset";
 
 export const HomePageSettings = () => {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const initialTab = searchParams.get("tab");
-  const validTabs = ["about", "why", "services", "catalog", "products", "counters"] as const;
+  const validTabs = ["about", "legacy", "why", "services", "catalog", "products", "counters"] as const;
   const resolvedTab = validTabs.includes(initialTab as (typeof validTabs)[number])
     ? (initialTab as (typeof validTabs)[number])
     : "about";
-  const [activeTab, setActiveTab] = useState<"about" | "why" | "services" | "catalog" | "products" | "counters">(resolvedTab);
+  const [activeTab, setActiveTab] = useState<"about" | "legacy" | "why" | "services" | "catalog" | "products" | "counters">(resolvedTab);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadingSecondary, setUploadingSecondary] = useState(false);
+  const [uploadingLegacy, setUploadingLegacy] = useState(false);
   const [uploadingCardIdx, setUploadingCardIdx] = useState<number | null>(null);
   const [editingDetailCardIdx, setEditingDetailCardIdx] = useState<number | null>(null);
   const [editingServiceNavIdx, setEditingServiceNavIdx] = useState<number | null>(null);
+  const [editingServiceCardIdx, setEditingServiceCardIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const tabParam = searchParams.get("tab");
@@ -65,6 +69,7 @@ export const HomePageSettings = () => {
     about_cta_link: "/solutions",
     about_secondary_cta_text: "Contact EON Technology",
     about_secondary_cta_link: "/service-center",
+    legacy_section: DEFAULT_LEGACY_SECTION,
 
     why_badge: "ENTERPRISE EXCELLENCE",
     why_title: "Why Nepal’s Technology Channel Chooses",
@@ -198,6 +203,10 @@ export const HomePageSettings = () => {
           services_nav_pages: Array.isArray(data.services_nav_pages) ? data.services_nav_pages : prev.services_nav_pages,
           products_items: Array.isArray(data.products_items) ? data.products_items : prev.products_items,
           counters: (data.counters && data.counters.length > 0) ? data.counters : prev.counters,
+          legacy_section:
+            data.legacy_section && Object.keys(data.legacy_section).length > 0
+              ? { ...DEFAULT_LEGACY_SECTION, ...data.legacy_section }
+              : prev.legacy_section,
         }));
       }
     } catch (err) {
@@ -255,6 +264,35 @@ export const HomePageSettings = () => {
     }
   };
 
+  const updateLegacyField = <K extends keyof LegacySectionConfig>(
+    field: K,
+    value: LegacySectionConfig[K]
+  ) => {
+    setFormData(prev => ({
+      ...prev,
+      legacy_section: {
+        ...(prev.legacy_section || DEFAULT_LEGACY_SECTION),
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleLegacyMediaUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingLegacy(true);
+      const url = await uploadService.uploadImage(file, `home/legacy_${Date.now()}`);
+      updateLegacyField("background_image", url);
+      toast.success("Legacy section media uploaded");
+    } catch {
+      toast.error("Failed to upload media");
+    } finally {
+      setUploadingLegacy(false);
+      e.target.value = "";
+    }
+  };
+
   // Feature item helpers
   const handleAddFeature = () => {
     setFormData(prev => ({
@@ -303,17 +341,23 @@ export const HomePageSettings = () => {
 
   // Services Item helpers
   const handleAddServiceItem = () => {
+    const num = (formData.services_items || []).length + 1;
+    const defaultTitle = `Service Card ${num}`;
+    const slug = `${toSolutionSlug(defaultTitle)}-${Date.now()}`;
     setFormData(prev => ({
       ...prev,
       services_items: [
         ...prev.services_items,
         {
-          title: "Service Title",
-          desc: "Service description",
+          id: slug,
+          slug,
+          title: defaultTitle,
+          desc: "Describe diagnostic workflow, RMA coverage, and repair capabilities.",
           turnaround: "24-48h",
           icon: "Wrench",
-          cta_text: "View Service Center",
-          link: "/service-center"
+          cta_text: "View Service Details",
+          link: `/service-center/${slug}`,
+          detail_page: buildDefaultServiceCenterCardPage(defaultTitle),
         }
       ]
     }));
@@ -322,7 +366,33 @@ export const HomePageSettings = () => {
   const handleUpdateServiceItem = (index: number, field: keyof ServiceItem, value: string) => {
     setFormData(prev => {
       const updated = [...prev.services_items];
-      updated[index] = { ...updated[index], [field]: value };
+      const current = updated[index];
+      if (!current) return prev;
+      const next: ServiceItem = { ...current, [field]: value };
+      if (field === "title") {
+        const oldAutoSlug = toSolutionSlug(current.title || "");
+        const currentSlug = current.slug || oldAutoSlug;
+        if (!current.slug || currentSlug === oldAutoSlug) {
+          const newSlug = toSolutionSlug(value);
+          next.slug = newSlug;
+          if (!current.link || current.link === "/service-center" || current.link === `/service-center/${oldAutoSlug}`) {
+            next.link = `/service-center/${newSlug}`;
+          }
+        }
+      }
+      updated[index] = next;
+      return { ...prev, services_items: updated };
+    });
+  };
+
+  const handleUpdateServiceCardDetailPage = (index: number, detailPage: Required<ProductDetailPage>) => {
+    setFormData(prev => {
+      const updated = [...prev.services_items];
+      if (!updated[index]) return prev;
+      updated[index] = {
+        ...updated[index],
+        detail_page: detailPage,
+      };
       return { ...prev, services_items: updated };
     });
   };
@@ -416,6 +486,26 @@ export const HomePageSettings = () => {
     });
   };
 
+  const persistProductItems = async (
+    nextItems: ProductItem[],
+    prevItems: ProductItem[],
+    successMessage: string
+  ) => {
+    try {
+      setSaving(true);
+      await homeContentService.update({ products_items: nextItems });
+      await queryClient.invalidateQueries({ queryKey: ["home-content"] });
+      window.dispatchEvent(new CustomEvent("home-content-updated"));
+      toast.success(successMessage);
+    } catch (err) {
+      console.error(err);
+      setFormData(prev => ({ ...prev, products_items: prevItems }));
+      toast.error("Failed to save deletion on server; changes reverted");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleUpdateProductItem = (index: number, field: keyof ProductItem, value: string) => {
     setFormData(prev => {
       const updated = [...(prev.products_items || [])];
@@ -424,11 +514,19 @@ export const HomePageSettings = () => {
     });
   };
 
-  const handleRemoveProductItem = (index: number) => {
+  const handleRemoveProductItem = async (index: number) => {
+    const prevItems = formData.products_items || [];
+    const nextItems = prevItems.filter((_, i) => i !== index);
     setFormData(prev => ({
       ...prev,
-      products_items: (prev.products_items || []).filter((_, i) => i !== index)
+      products_items: nextItems
     }));
+    if (editingDetailCardIdx === index) {
+      setEditingDetailCardIdx(null);
+    } else if (editingDetailCardIdx !== null && editingDetailCardIdx > index) {
+      setEditingDetailCardIdx(editingDetailCardIdx - 1);
+    }
+    await persistProductItems(nextItems, prevItems, "Solution card deleted and saved!");
   };
 
   const handleMoveProductItem = (index: number, direction: -1 | 1) => {
@@ -534,6 +632,18 @@ export const HomePageSettings = () => {
         >
           <Building2 size={16} />
           <span>Brand Foundation / About</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab("legacy")}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all ${
+            activeTab === "legacy"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:bg-accent hover:text-foreground"
+          }`}
+        >
+          <Landmark size={16} />
+          <span>Legacy / Organization</span>
         </button>
 
         <button
@@ -654,11 +764,11 @@ export const HomePageSettings = () => {
             />
           </div>
 
-          {/* Two About Images & Previews */}
+          {/* Two About Media Slots & Previews (Image or Video) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Image 1 (Primary Background Image)
+                Media 1 (Primary Background Image or Video)
               </label>
               <div className="flex flex-col sm:flex-row items-center gap-2">
                 <input
@@ -666,14 +776,14 @@ export const HomePageSettings = () => {
                   value={formData.about_image}
                   onChange={e => setFormData({ ...formData, about_image: e.target.value })}
                   className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
-                  placeholder="Primary Image URL"
+                  placeholder="Primary Image or Video URL"
                 />
                 <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent/80 border border-border text-xs font-bold cursor-pointer shrink-0">
                   <Upload size={14} />
-                  <span>{uploading ? "Uploading..." : "Upload Image 1"}</span>
+                  <span>{uploading ? "Uploading..." : "Upload Media 1"}</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={MEDIA_ACCEPT}
                     onChange={handleImageUpload}
                     disabled={uploading}
                     className="hidden"
@@ -682,14 +792,14 @@ export const HomePageSettings = () => {
               </div>
               {formData.about_image && (
                 <div className="mt-2 w-48 h-28 rounded-xl overflow-hidden border border-border">
-                  <img src={formData.about_image} alt="Primary preview" className="w-full h-full object-cover" />
+                  <MediaAsset src={formData.about_image} alt="Primary preview" className="w-full h-full object-cover" />
                 </div>
               )}
             </div>
 
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Image 2 (Overlapping Foreground Image)
+                Media 2 (Overlapping Foreground Image or Video)
               </label>
               <div className="flex flex-col sm:flex-row items-center gap-2">
                 <input
@@ -697,14 +807,14 @@ export const HomePageSettings = () => {
                   value={formData.about_secondary_image || ""}
                   onChange={e => setFormData({ ...formData, about_secondary_image: e.target.value })}
                   className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
-                  placeholder="Secondary Image URL"
+                  placeholder="Secondary Image or Video URL"
                 />
                 <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent/80 border border-border text-xs font-bold cursor-pointer shrink-0">
                   <Upload size={14} />
-                  <span>{uploadingSecondary ? "Uploading..." : "Upload Image 2"}</span>
+                  <span>{uploadingSecondary ? "Uploading..." : "Upload Media 2"}</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={MEDIA_ACCEPT}
                     onChange={handleSecondaryImageUpload}
                     disabled={uploadingSecondary}
                     className="hidden"
@@ -713,7 +823,7 @@ export const HomePageSettings = () => {
               </div>
               {formData.about_secondary_image && (
                 <div className="mt-2 w-48 h-28 rounded-xl overflow-hidden border border-border">
-                  <img src={formData.about_secondary_image} alt="Secondary preview" className="w-full h-full object-cover" />
+                  <MediaAsset src={formData.about_secondary_image} alt="Secondary preview" className="w-full h-full object-cover" />
                 </div>
               )}
             </div>
@@ -812,6 +922,155 @@ export const HomePageSettings = () => {
           </div>
         </div>
       )}
+
+      {/* Tab 1b: Legacy / Organization Banner (Below Brand Foundation) */}
+      {activeTab === "legacy" && (() => {
+        const legacy = formData.legacy_section || DEFAULT_LEGACY_SECTION;
+        return (
+          <div className="bg-card rounded-2xl border border-border p-6 space-y-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  Century Legacy Banner (Shown Below Brand Foundation)
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Customize the Golchha Organization / Legacy full-width section below Brand Foundation on the Home page.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent/50 border border-border text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={legacy.enabled !== false}
+                  onChange={e => updateLegacyField("enabled", e.target.checked)}
+                  className="rounded border-border"
+                />
+                <span>Show on Home Page</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Pill Badge Text
+                </label>
+                <input
+                  type="text"
+                  value={legacy.badge}
+                  onChange={e => updateLegacyField("badge", e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-semibold"
+                  placeholder="e.g. Golchha Organization"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Subtitle / Trust Tagline
+                </label>
+                <input
+                  type="text"
+                  value={legacy.subtitle}
+                  onChange={e => updateLegacyField("subtitle", e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-semibold"
+                  placeholder="e.g. 100 Years of Trust"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Main Heading Title
+              </label>
+              <input
+                type="text"
+                value={legacy.title}
+                onChange={e => updateLegacyField("title", e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
+                placeholder="e.g. Carrying A Century Old Legacy"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Narrative Description
+              </label>
+              <textarea
+                rows={4}
+                value={legacy.description}
+                onChange={e => updateLegacyField("description", e.target.value)}
+                className="w-full px-4 py-3 rounded-xl bg-accent/40 border border-border text-sm leading-relaxed"
+                placeholder="Write the organization heritage story..."
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-border">
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Button Text
+                </label>
+                <input
+                  type="text"
+                  value={legacy.cta_text}
+                  onChange={e => updateLegacyField("cta_text", e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm font-bold"
+                  placeholder="e.g. Learn More"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Button Link / Route
+                </label>
+                <input
+                  type="text"
+                  value={legacy.cta_link}
+                  onChange={e => updateLegacyField("cta_link", e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+                  placeholder="e.g. /about"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-border">
+              <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Background Image or Video
+              </label>
+              <div className="flex flex-col sm:flex-row items-center gap-2">
+                <input
+                  type="text"
+                  value={legacy.background_image}
+                  onChange={e => updateLegacyField("background_image", e.target.value)}
+                  className="flex-1 w-full px-4 py-2.5 rounded-xl bg-accent/40 border border-border text-sm"
+                  placeholder="/legacy-campus.jpg or uploaded image/video URL"
+                />
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer shrink-0">
+                  <Upload size={14} />
+                  <span>{uploadingLegacy ? "Uploading..." : "Upload Media"}</span>
+                  <input
+                    type="file"
+                    accept={MEDIA_ACCEPT}
+                    onChange={handleLegacyMediaUpload}
+                    disabled={uploadingLegacy}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              {legacy.background_image && (
+                <div className="mt-2 relative w-full max-w-md h-44 rounded-2xl overflow-hidden border border-border bg-slate-950">
+                  <MediaAsset
+                    src={legacy.background_image}
+                    fallbackSrc="/legacy-campus.jpg"
+                    alt="Legacy banner preview"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent pointer-events-none flex items-end p-4">
+                    <span className="text-white text-xs font-bold">{legacy.title || "Preview"}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Tab 2: Why Choose Us */}
       {activeTab === "why" && (
@@ -1151,34 +1410,60 @@ export const HomePageSettings = () => {
 
           {/* Service Cards */}
           <div className="space-y-4 pt-4 border-t border-border">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-                Service Offerings ({formData.services_items.length})
-              </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  Service Center Cards &amp; Individual Pages ({formData.services_items.length})
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Every card created here displays on the Homepage &amp; Service Center and opens its own dedicated page at <code className="font-mono">/service-center/&lt;slug&gt;</code>.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={handleAddServiceItem}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-primary/90 px-3 py-1.5 rounded-lg shadow-sm"
               >
                 <Plus size={14} />
-                <span>Add Service</span>
+                <span>Add Service Card</span>
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {formData.services_items.map((svc, idx) => (
+              {formData.services_items.map((svc, idx) => {
+                const cardSlug = toSolutionSlug(svc.slug || svc.id || svc.title);
+                const cardLink =
+                  svc.link && svc.link.trim() && svc.link.trim() !== "/service-center"
+                    ? svc.link
+                    : `/service-center/${cardSlug}`;
+
+                return (
                 <div key={idx} className="p-4 rounded-xl bg-accent/30 border border-border space-y-3 relative">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase text-primary">Service #{idx + 1}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveServiceItem(idx)}
-                      title="Delete Service Card"
-                      className="inline-flex items-center gap-1 text-destructive hover:bg-destructive/10 px-2 py-1 rounded-lg text-xs font-semibold"
-                    >
-                      <Trash2 size={14} />
-                      <span>Delete</span>
-                    </button>
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-black uppercase text-primary">Service #{idx + 1}</span>
+                      <p className="text-[10px] font-mono text-muted-foreground">{cardLink}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <a
+                        href={cardLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent hover:bg-accent/80 text-foreground text-[11px] font-bold"
+                      >
+                        <Eye size={12} />
+                        <span>View</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveServiceItem(idx)}
+                        title="Delete Service Card"
+                        className="inline-flex items-center gap-1 text-destructive hover:bg-destructive/10 px-2 py-1 rounded-lg text-xs font-semibold"
+                      >
+                        <Trash2 size={14} />
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1214,24 +1499,46 @@ export const HomePageSettings = () => {
                     className="w-full px-3 py-2 rounded-lg bg-background border border-border text-xs"
                   />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input
+                      type="text"
+                      value={svc.turnaround || ""}
+                      onChange={e => handleUpdateServiceItem(idx, "turnaround", e.target.value)}
+                      placeholder="Turnaround (e.g. 24-48h)"
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
+                    />
                     <input
                       type="text"
                       value={svc.cta_text || ""}
                       onChange={e => handleUpdateServiceItem(idx, "cta_text", e.target.value)}
-                      placeholder="Link label (e.g. View Service Center)"
+                      placeholder="Link label (e.g. View Service Details)"
                       className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-semibold"
                     />
                     <input
                       type="text"
-                      value={svc.link || ""}
+                      value={svc.link || cardLink}
                       onChange={e => handleUpdateServiceItem(idx, "link", e.target.value)}
-                      placeholder="Link URL (e.g. /service-center)"
-                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
+                      placeholder={`/service-center/${cardSlug}`}
+                      className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-mono"
                     />
                   </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-border/60">
+                    <span className="text-[11px] text-muted-foreground">
+                      {(svc.detail_page?.detail_sections || []).length} detail rows configured
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setEditingServiceCardIdx(idx)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
+                    >
+                      <FileEdit size={13} />
+                      <span>Edit Individual Card Page</span>
+                    </button>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -1469,16 +1776,14 @@ export const HomePageSettings = () => {
                       </div>
                     </div>
 
-                    {/* Image Preview, URL & Upload */}
+                    {/* Media Preview (Image or Video), URL & Upload */}
                     <div className="space-y-1.5">
                       <div className="aspect-[16/10] w-full rounded-lg overflow-hidden bg-muted border border-border/80">
-                        <img
+                        <MediaAsset
                           src={item.image}
                           alt={item.title}
                           className="w-full h-full object-cover"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80";
-                          }}
+                          fallbackSrc="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
                         />
                       </div>
                       <div className="flex gap-1.5">
@@ -1486,7 +1791,7 @@ export const HomePageSettings = () => {
                           type="text"
                           value={item.image}
                           onChange={e => handleUpdateProductItem(idx, "image", e.target.value)}
-                          placeholder="Image URL"
+                          placeholder="Image or Video URL"
                           className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
                         />
                         <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-background hover:bg-accent border border-border text-[11px] font-bold cursor-pointer shrink-0">
@@ -1494,7 +1799,7 @@ export const HomePageSettings = () => {
                           <span>{uploadingCardIdx === idx ? "..." : "Upload"}</span>
                           <input
                             type="file"
-                            accept="image/*"
+                            accept={MEDIA_ACCEPT}
                             className="hidden"
                             disabled={uploadingCardIdx === idx}
                             onChange={(e) => handleProductCardImageUpload(idx, e)}
@@ -1639,15 +1944,15 @@ export const HomePageSettings = () => {
           activeCard.image
         );
         const currentDetailPage: Required<ProductDetailPage> = {
-          hero_image: activeCard.detail_page?.hero_image || fallbackDefaults.hero_image,
+          hero_image: activeCard.detail_page?.hero_image ?? fallbackDefaults.hero_image,
           breadcrumb_parent:
-            activeCard.detail_page?.breadcrumb_parent || fallbackDefaults.breadcrumb_parent,
+            activeCard.detail_page?.breadcrumb_parent ?? fallbackDefaults.breadcrumb_parent,
           overview_heading:
-            activeCard.detail_page?.overview_heading || fallbackDefaults.overview_heading,
+            activeCard.detail_page?.overview_heading ?? fallbackDefaults.overview_heading,
           overview_intro:
-            activeCard.detail_page?.overview_intro || fallbackDefaults.overview_intro,
+            activeCard.detail_page?.overview_intro ?? fallbackDefaults.overview_intro,
           overview_continuation:
-            activeCard.detail_page?.overview_continuation ||
+            activeCard.detail_page?.overview_continuation ??
             fallbackDefaults.overview_continuation,
           detail_sections:
             Array.isArray(activeCard.detail_page?.detail_sections)
@@ -1679,6 +1984,17 @@ export const HomePageSettings = () => {
               <DetailPageBuilderFields
                 value={currentDetailPage}
                 onChange={(updated) => handleUpdateCardDetailPage(editingDetailCardIdx, updated)}
+                onSectionDeleted={async (updated) => {
+                  const prevItems = formData.products_items || [];
+                  const nextItems = prevItems.map((card, i) =>
+                    i === editingDetailCardIdx ? { ...card, detail_page: updated } : card
+                  );
+                  await persistProductItems(
+                    nextItems,
+                    prevItems,
+                    "Showcase row deleted and saved!"
+                  );
+                }}
                 uploadPrefix={`home/solutions_detail_${toSolutionSlug(activeCard.title)}`}
               />
 
@@ -1774,6 +2090,81 @@ export const HomePageSettings = () => {
                   >
                     <Save size={14} />
                     <span>{saving ? "Saving..." : "Save Service Page"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+      {/* Individual Service Center Card Page Modal Builder */}
+      {editingServiceCardIdx !== null &&
+        formData.services_items?.[editingServiceCardIdx] && (() => {
+          const activeCard = formData.services_items[editingServiceCardIdx];
+          const defaults = buildDefaultServiceCenterCardPage(activeCard.title, activeCard.desc);
+          const currentDetailPage: Required<ProductDetailPage> = {
+            hero_image: activeCard.detail_page?.hero_image || defaults.hero_image,
+            breadcrumb_parent:
+              activeCard.detail_page?.breadcrumb_parent || defaults.breadcrumb_parent,
+            overview_heading:
+              activeCard.detail_page?.overview_heading || defaults.overview_heading,
+            overview_intro:
+              activeCard.detail_page?.overview_intro || defaults.overview_intro,
+            overview_continuation:
+              activeCard.detail_page?.overview_continuation || defaults.overview_continuation,
+            detail_sections: Array.isArray(activeCard.detail_page?.detail_sections)
+              ? activeCard.detail_page.detail_sections
+              : defaults.detail_sections,
+          };
+
+          return (
+            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+              <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 max-w-4xl w-full shadow-2xl space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                      Individual Service Center Card Page
+                    </span>
+                    <h3 className="text-lg font-black text-foreground">
+                      {activeCard.title} — Page Content &amp; Images
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setEditingServiceCardIdx(null)}
+                    className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <DetailPageBuilderFields
+                  value={currentDetailPage}
+                  onChange={(updated) =>
+                    handleUpdateServiceCardDetailPage(editingServiceCardIdx, updated)
+                  }
+                  uploadPrefix={`home/service_center_${toSolutionSlug(activeCard.slug || activeCard.title)}`}
+                />
+
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => setEditingServiceCardIdx(null)}
+                    className="px-4 py-2 rounded-xl bg-accent text-foreground text-xs font-bold"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={async () => {
+                      await handleSave();
+                      setEditingServiceCardIdx(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md disabled:opacity-50"
+                  >
+                    <Save size={14} />
+                    <span>{saving ? "Saving..." : "Save Service Card Page"}</span>
                   </button>
                 </div>
               </div>

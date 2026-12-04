@@ -1,0 +1,67 @@
+{
+  "hierarchy": {
+    "category": "Enterprise Solutions",
+    "category_url": "",
+    "subcategory": "Storage",
+    "subcategory_url": "",
+    "series": "S809 Series",
+    "series_url": "",
+    "tab_title": "Storage",
+    "tab_id": "dhi-usb-s809-32-512gb",
+    "breadcrumbs": [
+      "Enterprise Solutions",
+      "Storage",
+      "Dahua",
+      "DHI-USB-S809-32-512GB"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dhi-usb-s809-32-512gb",
+    "product_name": "DHI-USB-S809-32-512GB",
+    "product_title": "Dahua DHI-USB-S809-32-512GB 512GB Dual USB-A & Type-C Solid State Flash Drive",
+    "product_url": "https://www.dahuasecurity.com/products/All-Products/Dahua-Memory/USB-Flash-Drives/S809/USB-S809-32-512GB",
+    "card_image": "http://eontechnology.com.np/media/lg3bv5ik/1_0_99_80_10404_104775631_thumb-1.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Dahua DHI-USB-S809-32-512GB 512GB Dual USB-A & Type-C Solid State Flash Drive",
+    "model": "DHI-USB-S809-32-512GB",
+    "brand": "Dahua",
+    "overview": "512GB USB 3.2 Gen 2 dual-interface (Type-A + Type-C) solid-state flash drive in zinc-alloy magnetic-flip housing, up to 540 MB/s read.",
+    "features": [
+      "DAHUA-USB Flash Drive-USB3.2 Gen2-TypeA-Metal-Gray",
+      "Elegant and sleek, the streamline zinc alloy housing is sturdy and has strong heat dissipation capabilities.",
+      "With its flip-design, it is both stylish and convenient to use.",
+      "It is compatible across multiple operating systems, and supports multiple storage capacities including 128G, 256G and 512G.",
+      "Easy to use, it has high-speed read/write capabilities."
+    ],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/lg3bv5ik/1_0_99_80_10404_104775631_thumb-1.png",
+        "alt": "DHI-USB-S809-32-512GB"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Technical": {
+        "Capacity": "512 GB",
+        "Interface": "USB 3.2 Gen 2 (USB Type-A + USB Type-C)",
+        "Sequential Read": "Up to 540 MB/s",
+        "Sequential Write": "Up to 520 MB/s",
+        "File System": "exFAT",
+        "Material": "Zinc Alloy with Magnetic Flip Cover",
+        "Dimensions": "69 x 20 x 7.5 mm",
+        "Weight": "~33 g",
+        "Warranty": "3 Years"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.dahuasecurity.com/products/All-Products/Dahua-Memory/USB-Flash-Drives/S809/USB-S809-32-512GB"
+  }
+}

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { AboutSection } from "@/frontend/components/AboutSection";
 import { WhyChooseUsSection } from "@/frontend/components/WhyChooseUsSection";
 import { ServicesSection } from "@/frontend/components/ServicesSection";
@@ -27,6 +28,13 @@ export const AboutPage = () => {
       </Helmet>
 
       <Header />
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "About Us" },
+        ]}
+      />
 
       <main className="flex-1">
         {/* Page Hero Header */}

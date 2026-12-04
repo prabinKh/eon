@@ -1,0 +1,117 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Barcode Scanners & Printers",
+    "subcategory_url": "",
+    "series": "POS Hardware Series",
+    "series_url": "",
+    "tab_title": "Barcode Scanners & Printers",
+    "tab_id": "cd-3602u-b",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Barcode Scanners & Printers",
+      "Posiflex",
+      "CD-3602U-B"
+    ]
+  },
+  "card_info": {
+    "product_id": "posiflex-cd-3602u-b",
+    "product_name": "CD-3602U-B",
+    "product_title": "CD-3602U/CD-3602R",
+    "product_url": "https://www.posiflex.com/product-detail/cd-3602u_3602r/",
+    "card_image": "https://www.posiflex.com/upload/catalog_b/CD-3602U_3602R_F__24B26i9l4C.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "CD-3602U/CD-3602R",
+    "model": "CD-3602U-B",
+    "brand": "Posiflex",
+    "overview": "CD-3602U/CD-3602R",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/CD-3602U_3602R_F__24B26i9l4C.png",
+        "alt": "CD-3602U_3602R_F",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/CD-3602U_3602R_FL__24B26MWh5P.png",
+        "alt": "CD-3602U_3602R_FL",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_s/CD-3602U_3602R_F__24B26i9l4C.png",
+        "alt": "CD-3602U_3602R_F",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_s/CD-3602U_3602R_FL__24B26MWh5P.png",
+        "alt": "CD-3602U_3602R_FL",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/public/loading_type/loading_big.gif",
+        "alt": "CD-3602U-B",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/public/loading_type/loading_text.png",
+        "alt": "CD-3602U-B",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 6,
+    "specifications": {
+      "General": {
+        "Interface": "USB (CD-3602U) or RS232 (CD-3602R)",
+        "Form Factor": "Presentation 2D Barcode Scanner",
+        "Light Source": "White light LED",
+        "Resolution": "640 (H) x 480 (V) pixels",
+        "Depth of Field": "30 – 170 mm (15 mil QR code)",
+        "Reading Pitch Angle": "-60 to 0°, 0 to +60°",
+        "Reading Skew Angle": "-60 to 0°, 0 to +60°",
+        "Scan Method": "CMOS array sensor",
+        "Scan Angle": "Horizontal: 42°; Vertical: 31.5°",
+        "Scan Rate": "Up to 100 fps",
+        "Decode Capability": "• BARCODE (1D): EAN-13, EAN-8, Codabar, Code 11, Code 39, UPC-A, UPC-E, Code 93, Code 128, GS1 DataBar, Interleaved 2 of 5, ITF-6, ITF-14, ISBN, ISSN, Matrix 2 of 5, Industrial 2 of 5, Standard 2 of 5, Plessey, MSI-Plessey, UCC/EAN-128 • BARCODE (2D): QR code, Micro QR, PDF417, Data Matrix",
+        "Min. Resolution": "3 mil",
+        "Input Voltage": "5Vdc",
+        "Operating current": "138mA (typ)",
+        "Operating temperature": "-20°C to 55°C",
+        "Storage temperature": "-40°C to 70°C",
+        "Ambient light": "Natural light: 100,000lux max.",
+        "Drop resistance": "120 cm",
+        "Dimension (W x D x H in mm)": "69 x 61 x 72",
+        "Weight (N.W. in kg)": "116.7",
+        "System Supported": "Scanner stand (ST-3600B)",
+        "Options": "Scanner stand (ST-3600B)",
+        "Operation Temp.": "-"
+      }
+    },
+    "downloads": [
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/driver/UM_CD-3x02U_R_A0_24042413633.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/QSG_CD-3602(U_R)_A0_24013009310.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/catalogues/Pos Peripherals Solution Guide_A4_2022_0805_22080513639.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/catalogues/Pos Peripherals Solution Guide_A4_2022_0805_22080513639.pdf"
+      }
+    ],
+    "source_url": "https://www.posiflex.com/product-detail/cd-3602u_3602r/"
+  }
+}

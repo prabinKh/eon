@@ -1,0 +1,27 @@
+{
+  "url": "/services/managed-service-and-support",
+  "page": "Managed Service And Support",
+  "slug": "managed-service-and-support",
+  "data": {
+    "id": "managed-service-and-support",
+    "title": "Managed Service And Support",
+    "slug": "managed-service-and-support",
+    "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Our Expertise",
+    "overview_heading": "Overview",
+    "overview_intro": "EON Technology's Managed Service & Support team delivers proactive SLA monitoring, on-site preventative hardware maintenance, firmware lifecycle upgrades, and priority spares replacement across enterprise IT and security deployments.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "24/7 Infrastructure Support & Diagnostics",
+        "description": "Certified engineers troubleshoot multi-site NVR/XVR clusters, managed PoE switches, servers, and commercial workstation rollouts with strict turnaround SLAs.",
+        "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "heading": "Structured Cabling & Commissioning",
+        "description": "Complete physical deployment support including rack assembly, Cat6/fiber termination, power budgeting, and hand-over documentation.",
+        "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

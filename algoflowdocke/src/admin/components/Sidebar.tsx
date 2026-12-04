@@ -52,10 +52,15 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     homeContent.corporate_nav_pages.length > 0
       ? homeContent.corporate_nav_pages
       : DEFAULT_CORPORATE_NAV_PAGES
-    ).map((cp) => ({
-      label: cp.title,
-      path: `/admin/corporate/${cp.slug}`,
-    }))),
+    )
+      .filter((cp) => {
+        const slugNorm = (cp.slug || cp.title || "").toLowerCase().trim();
+        return slugNorm !== "about-us" && slugNorm !== "about";
+      })
+      .map((cp) => ({
+        label: cp.title,
+        path: `/admin/corporate/${cp.slug}`,
+      }))),
   ];
 
   const toggleMenu = (label: string) => {
@@ -110,19 +115,22 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     { icon: Tag, label: "Brands", path: "/admin/brands" },
     { icon: Server, label: "Enterprise IT Solutions", path: "/admin/home-settings?tab=products" },
     { icon: Wrench, label: "Services Dropdown Pages", path: "/admin/home-settings?tab=services" },
+    { icon: FileText, label: "About Page", path: "/admin/corporate/about-us" },
+    { icon: Building2, label: "Legacy / Organization", path: "/admin/home-settings?tab=legacy" },
     {
       icon: Building2,
       label: "Corporate",
       path: "/admin/corporate",
       children: corporateSidebarChildren,
     },
-    { icon: Layers, label: "Company Solutions", path: "/admin/solutions" },
+    { icon: Layers, label: "Channel Partner & Solutions", path: "/admin/solutions" },
     { icon: Users, label: "Customers", path: "/admin/customers" },
     { 
       icon: Wrench, 
       label: "Service Center", 
       path: "/admin/service-submissions",
       children: [
+        { label: "Service Cards & Pages", path: "/admin/home-settings?tab=services" },
         { label: "All Submissions", path: "/admin/service-submissions" },
         { label: "New Requests", path: "/admin/service-submissions/new" },
         { label: "Repair Process", path: "/admin/service-submissions/active" },

@@ -47,13 +47,8 @@ class UserRegistrationView(APIView):
     
     def post(self, request):
         try:
-            from company.tenant_utils import resolve_tenant
-            tenant = resolve_tenant(request, fallback=False)
-            if not tenant:
-                return Response({
-                    'success': False,
-                    'message': 'Please register from a company store URL (e.g. daraz.localhost:3000/signup).',
-                }, status=status.HTTP_400_BAD_REQUEST)
+            from company.models import Company
+            tenant = Company.resolve_from_request(request)
 
             serializer = UserRegistrationSerializer(
                 data=request.data,

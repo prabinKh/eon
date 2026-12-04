@@ -1,0 +1,121 @@
+{
+  "hierarchy": {
+    "category": "Laptops",
+    "category_url": "",
+    "subcategory": "Lenovo Laptops",
+    "subcategory_url": "",
+    "series": "IdeaPad Slim 3 Series",
+    "series_url": "",
+    "tab_title": "Lenovo Laptops",
+    "tab_id": "ips3-r3-7320u",
+    "breadcrumbs": [
+      "Laptops",
+      "Lenovo Laptops",
+      "Lenovo",
+      "IPS3 R3-7320U"
+    ]
+  },
+  "card_info": {
+    "product_id": "lenovo-ips3-r3-7320u",
+    "product_name": "IPS3 R3-7320U",
+    "product_title": "Lenovo IdeaPad Slim 3 15AMN8 AMD Ryzen 3 7320U 15.6\" FHD Laptop",
+    "product_url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AMN8/IdeaPad_Slim_3_15AMN8_Spec.html",
+    "card_image": "https://psref.lenovo.com/syspool/Sys/PDF\\IdeaPad\\IdeaPad_Slim_3_15AMN8\\IdeaPad_Slim_3_15AMN8_OverViewPic.jpg",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false,
+    "price": "NPR 75000.0"
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Lenovo IdeaPad Slim 3 15AMN8 AMD Ryzen 3 7320U 15.6\" FHD Laptop",
+    "model": "IPS3 R3-7320U",
+    "brand": "Lenovo",
+    "overview": "Thin and light 15.6-inch FHD consumer laptop powered by AMD Ryzen 3 7320U, 8GB LPDDR5-5500 RAM, M.2 NVMe SSD, Wi-Fi 6, and 47Wh battery.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF\\IdeaPad\\IdeaPad_Slim_3_15AMN8\\IdeaPad_Slim_3_15AMN8_OverViewPic.jpg",
+        "alt": "Lenovo::IPS3 R3-7320U"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Specifications": {
+        "1.": "Round tip power connector | 5. | Headphone / microphone combo jack (3.5mm)",
+        "2.": "USB 3.2 Gen 1 | 6. | Card reader",
+        "3.": "HDMI | 7. | USB 3.2 Gen 1",
+        "4.": "USB-C 3.2 Gen 1",
+        "Processor Name": "Cores | Threads | Base Frequency | Max Frequency | Cache | Processor Graphics",
+        "AMD Athlon™ Gold 7220U": "2 | 4 | 2.4GHz | 3.7GHz | 1MB L2 / 4MB L3 | AMD Radeon™ 610M",
+        "AMD Athlon™ Silver 10": "2 | 2 | 2.4GHz | 3.5GHz | 1MB L2 / 2MB L3 | AMD Radeon™ 610M",
+        "AMD Athlon™ Silver 7120U": "2 | 2 | 2.4GHz | 3.5GHz | 1MB L2 / 2MB L3 | AMD Radeon™ 610M",
+        "AMD Ryzen™ 3 30": "4 | 8 | 2.4GHz | 4.1GHz | 2MB L2 / 4MB L3 | AMD Radeon™ 610M",
+        "AMD Ryzen™ 3 7320U": "4 | 8 | 2.4GHz | 4.1GHz | 2MB L2 / 4MB L3 | AMD Radeon™ 610M",
+        "AMD Ryzen™ 5 40": "4 | 8 | 2.8GHz | 4.3GHz | 2MB L2 / 4MB L3 | AMD Radeon™ 610M",
+        "AMD Ryzen™ 5 7520U": "4 | 8 | 2.8GHz | 4.3GHz | 2MB L2 / 4MB L3 | AMD Radeon™ 610M",
+        "Graphics": "Type | Memory | Key Features",
+        "AMD Radeon™ 610M": "Integrated | Shared | DirectX® 12",
+        "Disk Type": "Interface | Offering",
+        "M.2 2242 SSD": "PCIe® NVMe®, PCIe® 4.0 x4 [4] | 256GB / 512GB / 1TB",
+        "[1] The storage capacity supported is based on the test results with current Len": "[2] The actual data transfer rate of the following PCIe® interface also depends on the capabilities of the connected PCIe® device. The listed values represent theoretical maximums. PCIe® 3.0 (x2 / x4): 2 GB/s (16 Gbps) / 4 GB/s (32 Gbps); PCIe® 4.0 (x2 / x4): 4 GB/s (32 Gbps) / 8 GB/s (64 Gbps); PCIe® 5.0 (x2 / x4): 8 GB/s (64 Gbps) / 16 GB/s (128 Gbps). Classification Default | [3] The SSD with PCIe® 3.0x4 is downgraded to closer to PCIe® 3.0x2 due to the AMD platform limitations. FeatureValue ",
+        "[2] The actual data transfer rate of the following PCIe® interface also depends ": "[3] The SSD with PCIe® 3.0x4 is downgraded to closer to PCIe® 3.0x2 due to the AMD platform limitations. FeatureValue | [4] The SSD with PCIe® 4.0x4 is downgraded to closer to PCIe® 3.0x2 due to the AMD platform limitations. FeatureValue",
+        "[3] The SSD with PCIe® 3.0x4 is downgraded to closer to PCIe® 3.0x2 due to the A": "[4] The SSD with PCIe® 4.0x4 is downgraded to closer to PCIe® 3.0x2 due to the AMD platform limitations. FeatureValue",
+        "Size": "Resolution | Touch | Type | Brightness | Surface | Aspect Ratio | Contrast Ratio | Color Gamut | Viewing Angle (L/R/U/D)",
+        "15.6\"": "FHD (1920x1080) | Non-touch | IPS [2] | 300nits | Anti-glare | 16:9 | 800:1 | 45% NTSC | 85° / 85° / 85° / 85°",
+        "[1] The system dimensions may vary depending on configurations. Feature Default": "[2] The system weight is approximate and based on results in Lenovo® lab, which varies depending on the source of component, variance of the distribution of each component, and manufacturing process. It may not be the exact weight for each specific model. Feature Default",
+        "[1] The items listed under the \"Green Certifications\" section may not only refer": "[2] EPEAT registration and ENERGY STAR® certification are optional and only available on the models with preloaded OS. Please visit epeat.net and energystar.gov for more information. Classification Default | [3] EPEAT is registered where applicable, please visit epeat.net for registration status by country. FeatureValue",
+        "[2] EPEAT registration and ENERGY STAR® certification are optional and only avai": "[3] EPEAT is registered where applicable, please visit epeat.net for registration status by country. FeatureValue"
+      },
+      "General": {
+        "Performance": "Processor Processor Family Processor Operating System Operating System Graphics Graphics Monitor Support Monitor Support Chipset Chipset Memory Max Memory Memory Slots Memory Type Storage Max Storage Support Storage Slot Storage Type Removable Storage Card Reader Multi-Media Audio Chip Speakers Microphone Camera Battery Battery Max Battery Life Power Adapter Power Adapter",
+        "Processor": "Processor Family Processor",
+        "Processor Family": "Operating System",
+        "Operating System": "Operating System",
+        "Graphics": "Graphics",
+        "Monitor Support": "Monitor Support",
+        "Chipset": "Chipset",
+        "Memory": "Max Memory Memory Slots Memory Type",
+        "Max Memory": "Display Touchscreen Screen-to-Body Ratio",
+        "Memory Slots": "Pen Keyboard Keyboard Backlight Touchpad",
+        "Memory Type": "Dimensions (WxDxH) Weight Case Color Case Material Surface Treatment",
+        "Storage": "Max Storage Support Storage Slot Storage Type",
+        "Max Storage Support": "WLAN + Bluetooth WWAN Ethernet",
+        "Storage Slot": "Standard Ports",
+        "Storage Type": "Security Security Chip Fingerprint Reader BIOS Security Other Security",
+        "Removable Storage": "Card Reader",
+        "Card Reader": "Warranty Base Warranty",
+        "Multi-Media": "Audio Chip Speakers Microphone Camera",
+        "Audio Chip": "Bundled Accessories Bundled Accessories",
+        "Speakers": "Bundled Accessories",
+        "Microphone": "Operating Environment Temperature Relative Humidity Altitude",
+        "Camera": "Temperature Relative Humidity Altitude",
+        "Battery": "Battery Max Battery Life",
+        "Max Battery Life": "Mil-Spec Test Other Certifications",
+        "Power Adapter": "Power Adapter",
+        "Display": "Display Touchscreen Screen-to-Body Ratio",
+        "Input Device": "Pen Keyboard Keyboard Backlight Touchpad",
+        "Mechanical": "Dimensions (WxDxH) Weight Case Color Case Material Surface Treatment",
+        "Network": "WLAN + Bluetooth WWAN Ethernet",
+        "Ports": "Standard Ports",
+        "Security": "Security Chip Fingerprint Reader BIOS Security Other Security",
+        "Warranty": "Base Warranty",
+        "Bundled Accessories": "Bundled Accessories",
+        "Operating Environment": "Temperature Relative Humidity Altitude",
+        "Green Certifications": "Green Certifications",
+        "Other Certifications": "Mil-Spec Test Other Certifications"
+      }
+    },
+    "downloads": [
+      {
+        "title": "IdeaPad_Slim_3_15AMN8_Spec.pdf",
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AMN8/IdeaPad_Slim_3_15AMN8_Spec.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AMN8/IdeaPad_Slim_3_15AMN8_Spec.html"
+  }
+}

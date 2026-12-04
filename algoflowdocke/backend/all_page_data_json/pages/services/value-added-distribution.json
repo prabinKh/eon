@@ -1,0 +1,44 @@
+{
+  "url": "/services/value-added-distribution",
+  "page": "Value Added Distribution",
+  "slug": "value-added-distribution",
+  "data": {
+    "id": "value-added-distribution",
+    "title": "Value Added Distribution",
+    "slug": "value-added-distribution",
+    "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Our Expertise",
+    "overview_heading": "",
+    "overview_intro": "",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Distribution",
+        "description": "EON Technology connects over 500 channel partners across Nepal spanning IT Hardware, Surveillance, Networking, Gaming, and Enterprise Systems. Our nationwide partner ecosystem supports commercial dealers, system integrators, and government deployments with direct manufacturer-authorized distribution.",
+        "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "heading": "Retail and Online",
+        "description": "EON Technology empowers both nationwide offline retail showrooms and modern B2B/D2C e-commerce platforms across Nepal. Partners and business buyers receive authentic serial-traceable IT hardware, transparent MRP pricing, and priority stock availability across key technology hubs.",
+        "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "View Details",
+        "cta_link": "/category/all"
+      },
+      {
+        "heading": "Logistic and Supply Chain",
+        "description": "EON Technology manages complete customs import, bonded warehousing, inventory allocation, and nation-wide dispatch across all 7 provinces — delivering fast order fulfillment backed by dedicated channel account managers and real-time shipment coordination.",
+        "image": "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "heading": "EON IT Warranty & Repair Service",
+        "description": "Our Authorized Service Center at Ganabahal, Kathmandu delivers certified component-level repairs, BGA rework, direct manufacturer RMA fulfillment, and original spare-part replacements for monitors, surveillance recorders, cameras, networking hardware, and peripherals.",
+        "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        "heading": "Consulting, Installation & Maintenance Service",
+        "description": "From pre-sales BOM sizing and enterprise surveillance architecture to on-site installation, fiber splicing, and annual SLA maintenance contracts, EON Technology's engineering team keeps your mission-critical IT infrastructure running at peak performance.",
+        "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

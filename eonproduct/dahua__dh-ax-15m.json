@@ -1,0 +1,65 @@
+{
+  "hierarchy": {
+    "category": "Networking",
+    "category_url": "https://www.dahuasecurity.com/products/transmission",
+    "subcategory": "Wi-Fi Routers & Adapters",
+    "subcategory_url": "https://www.dahuasecurity.com/products/transmission/it-channel-products",
+    "series": "Wireless Router",
+    "series_url": "https://www.dahuasecurity.com/products/transmission/it-channel-products/wireless-router",
+    "tab_title": "Wi-Fi Routers & Adapters",
+    "tab_id": "16397",
+    "breadcrumbs": [
+      "Networking",
+      "Wi-Fi Routers & Adapters",
+      "Dahua",
+      "DH-AX-15M"
+    ]
+  },
+  "card_info": {
+    "product_id": "130577",
+    "product_name": "AX15M",
+    "product_title": "AX1500 Wireless Router",
+    "product_url": "https://transmission.dahuasecurity.com/en/product-list/home/routers/wirelessrouter/ax15m",
+    "card_image": "https://material.dahuasecurity.com/uploads/image/20240306/ax15_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": "transmission/products/ax15m.html",
+  "detail": {
+    "title": "AX1500 Wireless Router",
+    "model": "AX15M",
+    "brand": "Dahua",
+    "overview": "AX1500 Wireless Router",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://material.dahuasecurity.com/uploads/image/20240306/ax15_thumb.png",
+        "alt": "AX15M",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Wireless": {
+        "Wi-Fi Standard": "Wi-Fi 6 (IEEE 802.11ax/ac/n/g/b)",
+        "Wireless Speed": "1500 Mbps (2.4 GHz: 300 Mbps, 5 GHz: 1201 Mbps)",
+        "Antennas": "4 External Antennas (5 dBi)",
+        "Technologies": "160/80 MHz, OFDMA, 1024-QAM, MU-MIMO, Beamforming"
+      },
+      "Hardware & Ports": {
+        "Memory": "128 MB Flash, 128 MB RAM",
+        "WAN Port": "1x 10/100/1000 Mbps",
+        "LAN Ports": "2x 10/100/1000 Mbps"
+      },
+      "Security & Management": {
+        "Encryption": "WPA-PSK, WPA2-PSK, WPA3-AES",
+        "Features": "Parental Control, QoS, Web UI / WiLynk App"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://transmission.dahuasecurity.com/en/product-list/home/routers/wirelessrouter/ax15m"
+  }
+}

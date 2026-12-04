@@ -1,0 +1,175 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "NVRs, XVRs & DVRs",
+    "subcategory_url": "",
+    "series": "Products Series",
+    "series_url": "",
+    "tab_title": "NVRs, XVRs & DVRs",
+    "tab_id": "dh-xvr4216an-i",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "NVRs, XVRs & DVRs",
+      "Dahua",
+      "DH-XVR4216AN-I"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-xvr4216an-i",
+    "product_name": "DH-XVR4216AN-I",
+    "product_title": "16CH Penta-brid 1080N/720P 1U 2HDDs WizSense Digital Video Recorder",
+    "product_url": "https://www.dahuasecurity.com/bd/products/All-Products/Discontinued-Products/HDCVI-Recorders/XVR4216AN-I=V2",
+    "card_image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_01_15622/ProductImage/1_0_01_01_15622_1084810443_crop_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": true
+  },
+  "html_file": null,
+  "detail": {
+    "title": "16CH Penta-brid 1080N/720P 1U 2HDDs WizSense Digital Video Recorder",
+    "model": "DH-XVR4216AN-I",
+    "brand": "Dahua",
+    "overview": "Discontinued Favourite XVR4216AN-I 16CH Penta-brid 1080N/720P 1U 2HDDs WizSense Digital Video Recorder Key Points • 16-ch Analog Video Input, Max. 1080N/720p@15fps Encoding Capability • Max. 18-ch IP Video Input (Up to 6MP) • AI Functions: 8-ch SMD, 16-ch AI Coding • 2 Bays. Up to 16TB for Each HDD Storage Capacity Sales Enquiry Datasheet",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_01_15622/ProductImage/1_0_01_01_15622_1084810443_crop_thumb.png",
+        "alt": "XVR4216AN-I_View_45left-logo.png",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_01_15622/ProductImage/1_0_01_01_15622_1084810444_crop_thumb.png",
+        "alt": "XVR4216AN-I_View_Front-logo.png",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://materialfile.dahuasecurity.com/uploads/image/20250403/1_0_01_01_14754_529949371_crop_thumb.png",
+        "alt": "XVR4216AN-I_View_Rear-logo.png",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 3,
+    "specifications": {
+      "System": {
+        "Main Processor": "Industrial-grade processor",
+        "Operating System": "Embedded Linux",
+        "Operating Interface": "Web; Local GUI"
+      },
+      "SMD Plus": {
+        "SMD Plus by Recorder": "8 channels: Secondary filtering for human and vehicle, reducing false alarms caused by leaves, rain and lighting condition change"
+      },
+      "Audio and Video": {
+        "Analog Camera Input": "16 BNC ports, supports HDCVI/AHD/TVI/CVBS auto-detect",
+        "Camera Input": "1. CVI: 1080p@25/30 fps; 720p@25/30 fps. 2. TVI: 1080p@25/30 fps; 720p@25/30 fps. 3. AHD: 1080p@25/30 fps; 720p@25/30 fps.",
+        "IP Camera Input": "Up to 18 channels of IPC access 2 IP channels by default + 16 channels (analog channels are converted to IP channels) Incoming bandwidth: 64 Mbps, recording bandwidth: 64 Mbps and outgoing bandwidth: 64 Mbps *After IP extension is enabled, the AI Function (SMD) will be disabled.",
+        "Encoding Capacity": "Main stream: the 1st channel 1080N/720p@(1 fps–25/30 fps), others 1080N/720p@(1 fps–15 fps); 960H/D1/CIF@(1 fps–25/30 fps) Sub stream: CIF@(1 fps–7 fps)",
+        "Dual-stream": "Yes",
+        "Video Bit Rate": "32 kbps–4096 kbps",
+        "Audio Sampling": "8 kHz, 16 bit",
+        "Audio Bit Rate": "64 kbps",
+        "Video Output": "1 HDMI, 1 VGA HDMI: 1920 × 1080, 1280 × 1024, 1280 × 720 VGA: 1920 × 1080, 1280 × 1024, 1280 × 720",
+        "Multi-screen Display": "When IP extension mode not enabled: 1/4/8/9/16 When IP extension mode enabled: 1/4/8/9/16/25",
+        "Third-party Camera Access": "Panasonic; Sony; Hanwha; Axis; Arecont; ONVIF"
+      },
+      "Compression Standard": {
+        "Video Compression": "AI Coding; Smart H.265+; H.265; Smart H.264+; H.264",
+        "Audio Compression": "G.711a; G.711u; PCM"
+      },
+      "Network": {
+        "Network Protocol": "HTTP; HTTPS; TCP/IP; IPv4; IPv6; RTSP; UDP; NTP; DHCP; DNS; SMTP; UPnP; IP Filter; FTP; DDNS; SNMP; Alarm Server; P2P; Auto Registration; IP Search (Supports IP camera, DVR, NVS, etc.)",
+        "Mobile Phone Access": "iOS; Android",
+        "Interoperability": "ONVIF 22.12 (Profile T; Profile S; Profile G); CGI; SDK",
+        "Browser": "Chrome; IE; Safari; Edge; Firefox"
+      },
+      "Recording Playback": {
+        "Record Mode": "General; alarm; motion detection",
+        "Recording Playback": "1/4/9/16",
+        "Backup Method": "USB device and network",
+        "Playback Mode": "Instant playback; general playback; event playback; tag playback; smart playback"
+      },
+      "Storage": {
+        "Disk Group": "Yes"
+      },
+      "Alarm": {
+        "General Alarm": "Motion detection; alarm box; HDCVI alarm; camera external alarm; network alarm; PIR alarm",
+        "Anomaly Alarm": "Error (no disk, disk error, low space, low quota space; network disconnection; IP conflict; MAC conflict); video loss; video tampering; camera offline",
+        "Intelligent Alarm": "SMD Plus",
+        "Alarm Linkage": "Record; snapshot (panoramic); IPC external alarm output; audio; buzzer; log; preset; email"
+      },
+      "Ports": {
+        "Audio Input": "1-channel RCA 16-channel BNC (Coaxial Audio)",
+        "Audio Output": "1-channel RCA",
+        "Two-way Talk": "Yes (share the same audio input with the first channel)",
+        "Disk Interface": "2 SATA ports. Each disk can contain up to 16 TB. This limit varies depending on the environment temperature.",
+        "RS-485": "1",
+        "USB": "2 (1 front USB 2.0 port, 1 rear USB 2.0 port)",
+        "HDMI": "1",
+        "VGA": "1",
+        "Network Port": "1 (10/100 Mbps Ethernet port, RJ-45)"
+      },
+      "General": {
+        "Power Supply": "12 VDC, 4 A",
+        "Power Consumption": "<10 W (without HDD)",
+        "Net Weight": "1.61 kg (3.55 lb)",
+        "Gross Weight": "2.86 kg (6.30 lb)",
+        "Product Dimensions": "375.0 mm × 289.6 mm × 53.0 mm (14.76\" × 11.40\" × 2.09\") (W × D × H)",
+        "Packaging Dimensions": "433.0 mm × 141.0 mm × 366.0 mm (17.05\" × 5.55\" × 14.41\" ) (W × D × H)",
+        "Operating Temperature": "–10 °C to +55 °C (+14 °F to +131 °F)",
+        "Storage Temperature": "–20 °C to +60 °C (–4 °F to +140 °F)",
+        "Operating Humidity": "10%–90% (RH), non-condensing",
+        "Installation": "Desktop",
+        "Certifications": "CE-LVD: IEC 62368-1:2014 CE-EMC: EN IEC 61000-3-2:2019, EN 61000-3-3:2013+A1:2019, EN 55032:2015+A11:2020, EN 55035:2017+A11:2020, EN 55024:2010+A1:2015, EN 50130-4:2011+A1:2014 FCC: 47 CFR Part 15, Subpart B"
+      }
+    },
+    "downloads": [
+      {
+        "name": "Assets & Documentation",
+        "url": "https://www.dahuasecurity.com/bd/products/software/software-downloads"
+      },
+      {
+        "name": "Download Center",
+        "url": "https://www.dahuasecurity.com/bd/download-center"
+      },
+      {
+        "name": "Download",
+        "url": "https://www.dahuasecurity.com"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/XVR4216AN-I_V2_datasheet_20240229.pdf"
+      },
+      {
+        "name": "2025-08-29 #User Manual Dahua AI Digital Video Recorder_User Manual_V2.6.1 Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/86190/user_manual/Dahua_AI_Digital_Video_Recorder_User_Manual_V2.6.1.pdf"
+      },
+      {
+        "name": "2025-08-29 #User Manual Digital Video Recorder_Quick Start Guide_V1.0.0 Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/7517/user_manual/Digital_Video_Recorder_Quick_Start_Guide_V1.0.0.pdf"
+      },
+      {
+        "name": "2025-08-29 #User Manual Compact&MINI_ HDD INSTALLATION GUIDE_V1.0.2 Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/86190/user_manual/Compact_26MINI__HDD_INSTALLATION_GUIDE_V1.0.2.pdf"
+      },
+      {
+        "name": "2024-02-29 #Drawings XVR4216AN-I_PORT Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/78187/drawings/XVR4216AN-I_PORT.pdf"
+      },
+      {
+        "name": "2024-01-17 #Drawings XVR4216AN-I_DIMENSIONS Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/78187/drawings/XVR4216AN-I_DIMENSIONS.pdf"
+      },
+      {
+        "name": "2026-03-15 #Firmware DH_XVR4x16-I3(V2.0)_MultiLang_V4.004.0000001.1.R.260304 Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/78197/firmware/DH_XVR4x16-I3(V2.0)_MultiLang_V4.004.0000001.1.R.260304.zip"
+      },
+      {
+        "name": "Download",
+        "url": "https://app.dahuasecurity.com/download.html"
+      }
+    ],
+    "source_url": "https://www.dahuasecurity.com/bd/products/All-Products/Discontinued-Products/HDCVI-Recorders/XVR4216AN-I=V2"
+  }
+}

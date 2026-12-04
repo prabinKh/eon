@@ -23,6 +23,7 @@ import {
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { HierarchicalCategorySidebar } from "@/frontend/components/HierarchicalCategorySidebar";
 import { categoryService } from "@/api/categoryService";
@@ -243,28 +244,14 @@ export const CatalogPage = () => {
 
       <Header />
 
+      <ChevronBreadcrumb
+        items={breadcrumbs.map((crumb) => ({
+          label: crumb.label,
+          to: crumb.url || undefined,
+        }))}
+      />
+
       <main className="neo-container py-4 sm:py-6">
-        {/* Dynamic Breadcrumbs Bar */}
-        <nav className="flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto py-2.5 px-4 mb-6 bg-card border border-border/70 rounded-2xl shadow-sm scrollbar-none">
-          {breadcrumbs.map((crumb, idx) => (
-            <React.Fragment key={crumb.url || crumb.label + idx}>
-              {idx > 0 && <ChevronRight size={13} className="text-muted-foreground/40 shrink-0" />}
-              {crumb.url ? (
-                <Link
-                  to={crumb.url}
-                  className="whitespace-nowrap hover:text-primary transition-colors font-medium flex items-center gap-1"
-                >
-                  {idx === 0 && <Folder size={12} className="text-primary/70" />}
-                  <span>{crumb.label}</span>
-                </Link>
-              ) : (
-                <span className="whitespace-nowrap font-bold text-foreground truncate max-w-[280px]">
-                  {crumb.label}
-                </span>
-              )}
-            </React.Fragment>
-          ))}
-        </nav>
 
         {/* Main Grid: Sidebar + Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">

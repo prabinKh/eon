@@ -5,6 +5,7 @@ import { repairService } from "@/api/repairService";
 import { userActivityService } from "@/api/userActivityService";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { motion, AnimatePresence } from "motion/react";
 import { Package, Clock, CheckCircle2, Truck, XCircle, ShoppingBag, ArrowRight, History as HistoryIcon, Search, Filter, Calendar, LucideIcon } from "lucide-react";
 import { formatPrice, safeToDate } from "@/lib/utils";
@@ -125,6 +126,12 @@ export default function HistoryPage() {
     return (
       <div className="min-h-screen bg-background flex flex-col">
         <Header />
+        <ChevronBreadcrumb
+          items={[
+            { label: "Home", to: "/" },
+            { label: "Account History" },
+          ]}
+        />
         <main className="flex-1 flex items-center justify-center p-6">
           <div className="text-center space-y-4">
             <div className="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto">
@@ -147,6 +154,12 @@ export default function HistoryPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Account History" },
+        ]}
+      />
       
       <main className="flex-1 py-12">
         <div className="neo-container">

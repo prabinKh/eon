@@ -48,16 +48,7 @@ async function startServer() {
     ["/api", "/django-admin"],
     createProxyMiddleware({
       target: "http://127.0.0.1:8001",
-      // IMPORTANT: changeOrigin is OFF on purpose. With changeOrigin:true,
-      // http-proxy-middleware rewrites the outgoing Host header to match
-      // the target (127.0.0.1:8001), which destroys the original
-      // hostname the browser sent (e.g. "aalu.localhost:3000"). Django's
-      // multi-tenant resolution (Company.resolve_from_request, see
-      // backend/company/models.py) reads that Host header to figure out
-      // which company's subdomain the request came from. Losing it
-      // silently breaks tenant detection and falls back to "first
-      // company in the DB" for unauthenticated requests - a real
-      // cross-tenant data leak, not just a cosmetic bug.
+      // Forward API and admin requests directly to the local Django backend on port 8001.
       changeOrigin: false,
       pathFilter: (reqPath) => reqPath !== "/api/health",
       pathRewrite: (path, req) => {

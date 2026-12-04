@@ -1,0 +1,64 @@
+{
+  "hierarchy": {
+    "category": "Networking",
+    "category_url": "https://www.dahuasecurity.com/products/transmission",
+    "subcategory": "PoE & Ethernet Switches",
+    "subcategory_url": "https://www.dahuasecurity.com/products/transmission/poe-switches",
+    "series": "Desktop PoE Switch",
+    "series_url": "https://www.dahuasecurity.com/products/transmission/poe-switches/desktop-poe-switch",
+    "tab_title": "PoE & Ethernet Switches",
+    "tab_id": "8367",
+    "breadcrumbs": [
+      "Networking",
+      "PoE & Ethernet Switches",
+      "Dahua",
+      "DH-S3218-16ET-135"
+    ]
+  },
+  "card_info": {
+    "product_id": "142591",
+    "product_name": "S3218-16ET-135",
+    "product_title": "18-Port Unmanaged Desktop Switch with 16-Port PoE",
+    "product_url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/s3218-16et-135",
+    "card_image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_20_11413/ProductImage/1_0_01_20_11413_520518721_crop_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": "transmission/products/s3218-16et-135.html",
+  "detail": {
+    "title": "18-Port Unmanaged Desktop Switch with 16-Port PoE",
+    "model": "S3218-16ET-135",
+    "brand": "Dahua",
+    "overview": "18-Port Unmanaged Desktop Switch with 16-Port PoE",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_20_11413/ProductImage/1_0_01_20_11413_520518721_crop_thumb.png",
+        "alt": "S3218-16ET-135",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Hardware & Ports": {
+        "Type": "18-Port Unmanaged Desktop PoE Switch",
+        "PoE Ports": "16x 10/100 Mbps RJ-45 PoE",
+        "Uplink Ports": "2x Gigabit RJ-45/SFP Combo"
+      },
+      "PoE": {
+        "PoE Standard": "IEEE 802.3af / at / bt / Hi-PoE",
+        "Total PoE Budget": "135W",
+        "DIP Switch Modes": "PoE Watchdog, 250m Long-Distance PoE, VIP Priority (Ports 1-8), Port Isolation"
+      },
+      "General": {
+        "Casing": "Metal Casing",
+        "Operating Temp": "-10°C to +55°C"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/s3218-16et-135"
+  }
+}

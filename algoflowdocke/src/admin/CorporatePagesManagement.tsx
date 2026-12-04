@@ -591,6 +591,60 @@ export const CorporatePagesManagement = () => {
                 ))}
               </div>
             </div>
+
+            {/* 5. Who We Are Bottom Section */}
+            <div className="bg-card rounded-2xl border border-border p-5 space-y-4">
+              <h3 className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                5. Bottom "Who We Are" Section & Team Photo
+              </h3>
+              <input
+                type="text"
+                value={about.who_we_are_heading || ""}
+                onChange={(e) => updateAbout({ who_we_are_heading: e.target.value })}
+                placeholder="Heading (e.g. Who We Are)"
+                className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+              />
+              <textarea
+                rows={4}
+                value={(about.who_we_are_paragraphs || []).join("\n\n")}
+                onChange={(e) =>
+                  updateAbout({
+                    who_we_are_paragraphs: e.target.value
+                      .split(/\n\s*\n/)
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  })
+                }
+                placeholder="Who We Are paragraphs (blank line separated)..."
+                className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs leading-relaxed"
+              />
+              <div className="flex flex-wrap gap-2 items-center">
+                <input
+                  type="text"
+                  value={about.who_we_are_image || ""}
+                  onChange={(e) => updateAbout({ who_we_are_image: e.target.value })}
+                  placeholder="Team photo URL (e.g. /eon-team-who-we-are.jpg)"
+                  className="flex-1 min-w-[240px] px-3 py-2 rounded-xl bg-background border border-border text-xs"
+                />
+                <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-accent text-xs font-bold cursor-pointer">
+                  <Upload size={13} />
+                  <span>{uploadingKey === "who_img" ? "Uploading..." : "Upload Photo"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) {
+                        handleUploadImage("who_img", f, (url) =>
+                          updateAbout({ who_we_are_image: url })
+                        );
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
           </div>
         )}
 

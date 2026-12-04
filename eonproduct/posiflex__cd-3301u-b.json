@@ -1,0 +1,128 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Barcode Scanners & Printers",
+    "subcategory_url": "",
+    "series": "POS Hardware Series",
+    "series_url": "",
+    "tab_title": "Barcode Scanners & Printers",
+    "tab_id": "cd-3301u-b",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Barcode Scanners & Printers",
+      "Posiflex",
+      "CD-3301U-B"
+    ]
+  },
+  "card_info": {
+    "product_id": "posiflex-cd-3301u-b",
+    "product_name": "CD-3301U-B",
+    "product_title": "CD-3301U/CD-3301UB",
+    "product_url": "https://www.posiflex.com/product-detail/cd-3301u_3301ub/",
+    "card_image": "https://www.posiflex.com/upload/catalog_b/CD-3301U_3301UB_RR__24B26bOJrR.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "CD-3301U/CD-3301UB",
+    "model": "CD-3301U-B",
+    "brand": "Posiflex",
+    "overview": "CD-3301U/CD-3301UB",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/CD-3301U_3301UB_RR__24B26bOJrR.png",
+        "alt": "CD-3301U_3301UB_RR",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/CD-3301U_3301UB_RR_Stand__24B26wckcG.png",
+        "alt": "CD-3301U_3301UB_RR_Stand",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/CD-3301U_3301UB_FR__24B26JOSrd.png",
+        "alt": "CD-3301U_3301UB_FR",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_s/CD-3301U_3301UB_RR__24B26bOJrR.png",
+        "alt": "CD-3301U_3301UB_RR",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_s/CD-3301U_3301UB_RR_Stand__24B26wckcG.png",
+        "alt": "CD-3301U_3301UB_RR_Stand",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_s/CD-3301U_3301UB_FR__24B26JOSrd.png",
+        "alt": "CD-3301U_3301UB_FR",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/public/loading_type/loading_big.gif",
+        "alt": "CD-3301U-B",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/public/loading_type/loading_text.png",
+        "alt": "CD-3301U-B",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 8,
+    "specifications": {
+      "General": {
+        "Specification": "CD-3301UB",
+        "Interface": "USB/ Bluetooth 4.0/ Wireless (With USB dongle)",
+        "Form Factor": "Handheld 2D Barcode Scanner",
+        "Light Source": "White light LED",
+        "Resolution": "640 (H) x 480 (V) pixels",
+        "Depth of Field": "25-300mm @ EAN 13mil PCS=100%； 30-350mm @ QR 20mil PCS=100%",
+        "Reading Pitch Angle": "-55 to 0°, 0 to +55°",
+        "Reading Skew Angle": "-55 to 0°, 0 to +55°",
+        "Scan Method": "CMOS array sensor",
+        "Scan Angle": "Horizontal: 45°; Vertical: 34°",
+        "Scan Rate": "N/A",
+        "Decode Capability": "1D: UPC/EAN/JAN,UPC-A & UPC-E, EAN-8 & EAN-13, JAN-8 &JAN-13, ISBN/ISSN, Code 39 (with full ASCII), Codabar (NW7), Code 128 & EAN 128,Code 93, Interleaved 2 of 5 (ITF),Addendum 2 of 5, IATA Code, MSI/Plessy, China Postal Code,Code 32 (Italian Pharmacode)，RSS-14、RSS-Limited、RSS-Expand, etc. 2D: QR Code, Data Matrix, PDF417, Aztec, Maxicode，Dotcode, GS1 DataBar stack, etc.",
+        "Min. Resolution": "N/A",
+        "Input Voltage": "5.0 +/- 0.5VDC",
+        "Operating current": "400mA max.",
+        "Operating temperature": "-30°C to 60°C",
+        "Storage temperature": "-40°C to 70°C",
+        "Ambient light": "Direct Sun light: 0~100,000 lux max.",
+        "Drop resistance": "150 cm",
+        "Dimension (W x D x H in mm)": "66 x 94 x 173",
+        "Weight (N.W. in kg)": "203 (with battery)",
+        "System Supported": "Scanner stand",
+        "Options": "Scanner stand (ST-3300BK-B)",
+        "Operation Temp.": "Temp： 0~50ﾟ Humidity : 20%~85%RH"
+      }
+    },
+    "downloads": [
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/QSG_CD-3301U_A0_26021215580.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/QSG_CD-3301UB_A0_24040916805.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/UM_CD-3x04U_R_CD-3301U_A0_23101716253.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/UM_CD-3301UB_A0_23112815809.pdf"
+      }
+    ],
+    "source_url": "https://www.posiflex.com/product-detail/cd-3301u_3301ub/"
+  }
+}

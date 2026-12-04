@@ -1,0 +1,22 @@
+{
+  "url": "/services/enterprise-b2b-marketing-services",
+  "page": "Enterprise B2B Marketing Services",
+  "slug": "enterprise-b2b-marketing-services",
+  "data": {
+    "id": "enterprise-b2b-marketing-services",
+    "title": "Enterprise B2B Marketing Services",
+    "slug": "enterprise-b2b-marketing-services",
+    "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Our Expertise",
+    "overview_heading": "Overview",
+    "overview_intro": "Joint go-to-market demand generation, technical workshops, dealer roadshows, and solution enablement kits helping global brands scale across Nepal.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Partner Roadshows & Product Enablement",
+        "description": "City-wide channel training seminars, live product demo stations, and co-marketing collateral tailored for Nepal's regional IT markets.",
+        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { wishlistStore } from "@/stores/wishlist";
 import { ChevronRight, Heart } from "lucide-react";
@@ -17,12 +18,13 @@ const WishlistPage = () => {
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Wishlist" },
+        ]}
+      />
       <main className="neo-container py-4 sm:py-6">
-        <nav className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground mb-4 sm:mb-6 gsap-reveal">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <span className="text-foreground">Wishlist</span>
-        </nav>
 
         <div className="flex items-center gap-3 mb-6 gsap-reveal">
           <div className="w-1 h-6 bg-destructive rounded-full" />

@@ -1,0 +1,101 @@
+{
+  "hierarchy": {
+    "category": "Laptops",
+    "category_url": "",
+    "subcategory": "Lenovo Laptops",
+    "subcategory_url": "",
+    "series": "Lenovo Laptop Series",
+    "series_url": "",
+    "tab_title": "Lenovo Laptops",
+    "tab_id": "lenovo-ideapad-slim-3-amd-ryzen-5-7535hs-16gb-ram-512gb-ssd-amd-radeon-15-3-inch-wuxga-1920-1200-ips-display",
+    "breadcrumbs": [
+      "Laptops",
+      "Lenovo Laptops",
+      "Lenovo",
+      "IPS3 R5-7535HS"
+    ]
+  },
+  "card_info": {
+    "product_id": "lenovo-ideapad-slim-3-amd-ryzen-5-7535hs-16gb-ram-512gb-ssd-amd-radeon-15-3-inch-wuxga-1920-1200-ips-display",
+    "product_name": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display",
+    "product_title": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display",
+    "product_url": "https://www.neostore.com.np/product/lenovo-ideapad-slim-3-amd-ryzen-5-7535hs-16gb-ram-512gb-ssd-amd-radeon-15-3-inch-wuxga-1920-1200-ips-display",
+    "card_image": "https://www.neostore.com.np/assets/uploads/lenovo-ideapad-slim-3-15arp10-ryzen-5-7235hs-cplanetnp-nepal-1-4a2c342c_(2).webp",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false,
+    "price": {
+      "currency": "NPR",
+      "symbol": "Rs.",
+      "amount": 138000,
+      "display": "Rs. 138,000",
+      "original_price": null,
+      "original_display": null,
+      "discount_percentage": null
+    }
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display",
+    "model": "IPS3 R5-7535HS",
+    "brand": "Lenovo",
+    "overview": "Powered by the AMD Ryzen™ 5 7535HS processor with 6 cores, 12 threads, and boost speeds up to 4.55GHz, this laptop delivers smooth performance for multitasking, productivity, content consumption, and everyday computing tasks. Enjoy responsive performance with 16GB DDR5 4800MHz RAM and a 512GB PCIe Gen4 NVMe SSD . Applications load quickly, files transfer faster, and multitasking feels effortless. The 15.3-inch WUXGA (1920 × 1200) IPS display offers sharp visuals, wide viewing angles, and a comfortable viewing experience. Its anti-glare coating and 300 nits brightness help reduce reflections for improved productivity. Equipped with AMD Radeon™ 660M Graphics , the laptop handles everyday graphics tasks, multimedia, casual gaming, and creative workloads with ease. Stay connected with Wi-Fi 6 and Bluetooth 5.3 . A versatile selection of ports includes USB-C with Power Delivery and DisplayPort support, USB-A ports, HDMI, SD card reader, and a headphone/microphone combo jack. Weighing approximately 1.63kg , this laptop is easy to carry for work, study, or travel. The built-in 720p HD camera with privacy shutter adds convenience and security for online meetings. A 60Wh battery paired with a 65W charger provides reliable power throughout your day, helping you stay productive wherever you go.",
+    "features": [
+      "AMD Ryzen™ 5 7535HS Processor",
+      "16GB RAM for seamless multitasking",
+      "512GB SSD for fast performance and storage",
+      "AMD Radeon™ Graphics",
+      "15.3\" WUXGA (1920 × 1200) IPS Display",
+      "Crisp visuals with wide viewing angles",
+      "Slim & lightweight design",
+      "Ideal for work, study, and everyday use"
+    ],
+    "gallery_images": [
+      {
+        "url": "https://www.neostore.com.np/assets/uploads/lenovo-ideapad-slim-3-15arp10-ryzen-5-7235hs-cplanetnp-nepal-1-4a2c342c_(2).webp",
+        "alt": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display - Image 1",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.neostore.com.np/assets/uploads/ideapad-slim-3-price_12.jpg",
+        "alt": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display - Image 2",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.neostore.com.np/assets/uploads/idepad-slim-3-15-13420h_12.jpg",
+        "alt": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display - Image 3",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.neostore.com.np/assets/uploads/lenovo-ideapad-slim-3-14irh10-front_12.jpg",
+        "alt": "Lenovo Ideapad Slim 3 AMD Ryzen 5 7535HS | 16GB RAM | 512GB SSD | AMD Radeon | 15.3 Inch WUXGA (1920×1200) IPS Display - Image 4",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 4,
+    "specifications": {
+      "General": {
+        "Processor": "AMD Ryzen 5 7535HS (Max. Turbo Upto 4.55GHz, 16MB L3 Cache)",
+        "Chipset": "AMD SoC Platform",
+        "Graphics": "Integrated AMD Radeon 660M Graphics",
+        "Memory": "16GB DDR5 4800MHz",
+        "Memory Slots": "One Memory Soldered to Systemboard, One DDR5 SODIMM Slot",
+        "Storage": "512GB M.2 PCIe Gen4 NVMe SSD",
+        "Camera": "720P HD Camera with Privacy Shutter",
+        "Battery": "60 Wh",
+        "Power Adapter": "65W (3-Pin)",
+        "Display": "15.3\" WUXGA (1920x1200) IPS 300nits Anti-glare, 45% NTSC, 60Hz",
+        "Keyboard": "Non-Backlit, English",
+        "Weight": "Approx. 1.63 KG",
+        "WLAN + Bluetooth": "Wi-Fi 6, 802.11ax 2x2 + BT5.3 Wireless Card",
+        "Standard Ports": "2x USB-A (USB 5Gbps / USB 3.2 Gen 1)",
+        "Fingerprint Reader": "None",
+        "Warranty": "1 Year Warranty against Manufacturing Defect"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.neostore.com.np/product/lenovo-ideapad-slim-3-amd-ryzen-5-7535hs-16gb-ram-512gb-ssd-amd-radeon-15-3-inch-wuxga-1920-1200-ips-display"
+  }
+}

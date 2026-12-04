@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { ChevronBreadcrumb } from "./components/ChevronBreadcrumb";
 import { solutionService, type CompanySolution, type SolutionDetailBlock } from "@/api/solutionService";
 import { homeContentService, type ProductItem } from "@/api/homeContentService";
-import { buildDefaultDetailPage, toSolutionSlug } from "@/lib/solutionPageDefaults";
+import { useCategories } from "@/hooks/useCategories";
+import {
+  buildDefaultDetailPage,
+  resolveCategorySlugForBlock,
+  toSolutionSlug,
+} from "@/lib/solutionPageDefaults";
+import { MediaAsset } from "@/components/MediaAsset";
 
 interface NormalizedDetailView {
   title: string;
@@ -20,6 +27,7 @@ interface NormalizedDetailView {
 
 export default function SolutionDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { categories } = useCategories();
   const [pageData, setPageData] = useState<NormalizedDetailView | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -70,19 +78,18 @@ export default function SolutionDetailPage() {
             matchedCard.image
           );
           const dp = matchedCard.detail_page || {};
-          const sections =
-            Array.isArray(dp.detail_sections) && dp.detail_sections.length > 0
-              ? dp.detail_sections
-              : defaults.detail_sections;
+          const sections = Array.isArray(dp.detail_sections)
+            ? dp.detail_sections
+            : defaults.detail_sections;
 
           setPageData({
             title: matchedCard.title,
             heroImage: dp.hero_image || defaults.hero_image,
-            breadcrumbParent: dp.breadcrumb_parent || defaults.breadcrumb_parent,
-            overviewHeading: dp.overview_heading || defaults.overview_heading,
-            overviewIntro: dp.overview_intro || defaults.overview_intro,
+            breadcrumbParent: dp.breadcrumb_parent ?? defaults.breadcrumb_parent,
+            overviewHeading: dp.overview_heading ?? defaults.overview_heading,
+            overviewIntro: dp.overview_intro ?? defaults.overview_intro,
             overviewContinuation:
-              dp.overview_continuation || defaults.overview_continuation,
+              dp.overview_continuation ?? defaults.overview_continuation,
             detailSections: sections,
           });
         } else if (sol) {
@@ -203,65 +210,22 @@ export default function SolutionDetailPage() {
       <main className="flex-1 bg-white">
         {/* 1. Full-Width Hero Banner */}
         <section className="w-full h-[240px] sm:h-[330px] lg:h-[400px] relative overflow-hidden bg-[#04160e]">
-          <img
+          <MediaAsset
             src={pageData.heroImage}
             alt={pageData.title}
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-emerald-950/20 to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-emerald-950/20 to-black/30 pointer-events-none" />
         </section>
 
-        {/* 2. Green Chevron Breadcrumb Bar */}
-        <div className="w-full bg-white border-b border-slate-200 overflow-x-auto no-scrollbar">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-            <nav
-              aria-label="Breadcrumb"
-              className="inline-flex items-center text-xs sm:text-[13px] font-semibold whitespace-nowrap"
-            >
-              <Link
-                to="/"
-                className="relative z-40 inline-flex items-center bg-[#187A18] hover:bg-[#146814] text-white pl-4 pr-7 py-2 transition-colors"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%)",
-                }}
-              >
-                Home
-              </Link>
-
-              <Link
-                to="/solutions"
-                className="relative z-30 -ml-3 inline-flex items-center bg-[#219221] hover:bg-[#1C7F1C] text-white pl-7 pr-7 py-2 transition-colors"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                Our Solutions
-              </Link>
-
-              <span
-                className="relative z-20 -ml-3 inline-flex items-center bg-[#29AC29] text-white pl-7 pr-7 py-2"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                {pageData.breadcrumbParent}
-              </span>
-
-              <span
-                className="relative z-10 -ml-3 inline-flex items-center bg-[#9ED89E] text-[#14532D] font-bold pl-7 pr-7 py-2"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                {pageData.title}
-              </span>
-            </nav>
-          </div>
-        </div>
+        <ChevronBreadcrumb
+          items={[
+            { label: "Home", to: "/" },
+            { label: "Our Solutions", to: "/solutions" },
+            { label: pageData.breadcrumbParent },
+            { label: pageData.title },
+          ]}
+        />
 
         {/* 3. Centered Overview Section */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-12">
@@ -295,6 +259,15 @@ export default function SolutionDetailPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 space-y-14 sm:space-y-20">
           {pageData.detailSections.map((sec, idx) => {
             const isImageLeft = idx % 2 === 1;
+            const resolvedCategorySlug = resolveCategorySlugForBlock(
+              sec.heading,
+              categories,
+              toSolutionSlug(slug || pageData.title),
+              sec.category_slug
+            );
+            const targetLink = sec.cta_link?.trim() || `/category/${resolvedCategorySlug}`;
+            const buttonLabel = sec.cta_text?.trim() || "View Product";
+
             return (
               <div
                 key={idx}
@@ -312,6 +285,15 @@ export default function SolutionDetailPage() {
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
                     {sec.description}
                   </p>
+                  <div className="pt-2">
+                    <Link
+                      to={targetLink}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all hover:gap-2.5"
+                    >
+                      <span>{buttonLabel}</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
                 </div>
 
                 {/* Elevated White Image Frame */}

@@ -12,7 +12,15 @@ export const BrandStrip = () => {
 
   useEffect(() => {
     brandService.getAll(undefined, { company: companySlug }).then(data => {
-      setBrands(Array.isArray(data) ? data.filter(b => b.is_active !== false) : []);
+      setBrands(
+        Array.isArray(data)
+          ? data.filter(
+              (b) =>
+                b.is_active !== false &&
+                (typeof b.product_count !== "number" || b.product_count > 0)
+            )
+          : []
+      );
       setLoading(false);
     });
   }, [companySlug]);

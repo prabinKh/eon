@@ -173,25 +173,13 @@ class CompanyAdmin(admin.ModelAdmin):
         }),
     )
 
+    def has_add_permission(self, request):
+        # Single-company setup: allow adding only if no company exists yet
+        return not Company.objects.exists()
+
     def storefront_url(self, obj):
-        if not obj.slug:
-            return '-'
-        from urllib.parse import urlparse
         from django.conf import settings
-        
-        frontend_url = getattr(settings, 'FRONTEND_URL', 'http://localhost:3000')
-        parsed = urlparse(frontend_url)
-        hostname = parsed.hostname or ''
-        scheme = parsed.scheme or 'http'
-        port = f':{parsed.port}' if parsed.port else ''
-
-        is_ip = hostname.replace('.', '').isdigit()
-        
-        if is_ip:
-            url = f"{scheme}://{hostname}{port}/?company={obj.slug}"
-        else:
-            url = f"{scheme}://{obj.slug}.{hostname}{port}"
-
+        url = getattr(settings, 'FRONTEND_URL', 'http://localhost:3000').rstrip('/')
         return format_html('<a href="{}" target="_blank">{}</a>', url, url)
 
     storefront_url.short_description = 'Store URL'

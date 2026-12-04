@@ -1,0 +1,133 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "HDCVI & Analog Cameras",
+    "subcategory_url": "",
+    "series": "Lite Series",
+    "series_url": "",
+    "tab_title": "HDCVI & Analog Cameras",
+    "tab_id": "dh-hac-hfw1209cp-led",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "HDCVI & Analog Cameras",
+      "Dahua",
+      "DH-HAC-HFW1209CP-LED"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-hac-hfw1209cp-led",
+    "product_name": "DH-HAC-HFW1209CP-LED",
+    "product_title": "DH-HAC-HFW1209CP-LED 2MP Full-color Starlight HDCVI Bullet Camera",
+    "product_url": "https://www.dahuasecurity.com/in/products/All-Products/HDCVI-Cameras/Lite-Series/1080P/Full-color/HAC-HFW1209CP-LED",
+    "card_image": "http://eontechnology.com.np/media/yazowjne/dh-hac-hfw1209cp-led-1.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "DH-HAC-HFW1209CP-LED 2MP Full-color Starlight HDCVI Bullet Camera",
+    "model": "DH-HAC-HFW1209CP-LED",
+    "brand": "Dahua",
+    "overview": "2MP Full-color Starlight HDCVI bullet camera with 1/2.8\" CMOS, F1.6 aperture, 20m warm LED, and IP67 casing.",
+    "features": [
+      "Full-color starlight",
+      "20m LED distance",
+      "Max. 30fps@1080P",
+      "CVI/CVBS/AHD/TVI Switchable",
+      "3.6mm fixed lens (2.8mm Optional)",
+      "IP67, DC12V±30% DC",
+      "Metal Casing\""
+    ],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/yazowjne/dh-hac-hfw1209cp-led-1.png",
+        "alt": "DH-HAC-HFW1209CP-LED"
+      },
+      {
+        "index": 1,
+        "url": "https://material.dahuasecurity.com/uploads/image/20220519/DH-HAC-HFW1209CP-LED-Image_thumb.png",
+        "alt": "2MP Full-color Starlight HDCVI Bullet Camera"
+      }
+    ],
+    "all_images_count": 2,
+    "specifications": {
+      "Camera": {
+        "Image Sensor": "1/2.8\" CMOS",
+        "Effective Pixels": "1920(H)×1080(V), 2MP",
+        "Scanning System": "Progressive",
+        "Electronic Shutter Speed": "PAL: 1/25~1/100000s NTSC: 1/30~1/100000s",
+        "Minimum Illumination": "0.01Lux/F1.6, 0Lux white light on",
+        "S/N Ratio": "More than 65dB",
+        "IR Distance": "Distance up to 20 m (65.61 ft)",
+        "IR On/Off Control": "Auto / Manual",
+        "IR LEDs": "1"
+      },
+      "Lens": {
+        "Lens Type": "Fixed lens / Fixed iris",
+        "Mount Type": "M12",
+        "Focal Length": "3.6mm (2.8mm Optional)",
+        "Max Aperture": "F1.6",
+        "Angle of View": "2.8 mm: 126.2° × 106° × 56.5° (diagonal × horizontal × vertical); 3.6 mm: 103.6° × 86.9° × 46.3° (diagonal × horizontal × vertical)",
+        "Focus Control": "N/A",
+        "Close Focus Distance": "2.8 mm: 0.6 m (1.97 ft); 3.6 mm: 1.2 m (3.94 ft)"
+      },
+      "Note: The DORI distance is a “general proximity” of distance": {
+        "DORI Definition": "Distance",
+        "Detect": "25px/m (8px/ft) | 2.8mm: 38.6 m (126.6 ft) 3.6mm: 55.2 m (181.1 ft)",
+        "Observe": "63px/m (19px/ft) | 2.8mm: 15.4 m (50.5 ft) 3.6mm: 22.1 m (72.5 ft)",
+        "Recognize": "125px/m (38px/ft) | 2.8mm: 7.7 m (26.3 ft) 3.6mm: 11.0 m (36.1 ft)",
+        "Identify": "250ppm (76px/ft) | 2.8mm: 3.9 m (12.8 ft) 3.6mm: 5.5 m (18.0 ft)"
+      },
+      "Pan / Tilt / Rotation": {
+        "Pan/Tilt/Rotation": "Pan: 0° ~ 360° Tilt: 0° ~ 90° Rotation: 0° ~ 360°"
+      },
+      "Video": {
+        "Resolution": "1080P (1920 × 1080); 720P (1280 × 720); 960H (960 × 576/960 × 480",
+        "Frame Rate": "CVI: PAL: 1080P@25fps; 720P@25fps; NTSC: 1080P@30fps; 720P@30fps; AHD: PAL: 1080P@25fps; NTSC: 1080P@30fps TVI: PAL: 1080P@25fps; NTSC: 1080P@30fps CVBS: PAL: 960H; NTSC: 960H",
+        "Video Output": "1-channel BNC high definition video output / CVBS video output (Can switch)",
+        "Day/Night": "Auto (ICR) / Manual",
+        "OSD Menu": "Multi-language",
+        "BLC Mode": "BLC / HLC / DWDR",
+        "WDR": "DWDR",
+        "Gain Contro l": "AGC",
+        "Noise Reduction": "2D",
+        "White Balance": "Auto / Manual",
+        "Smart IR": "Auto / Manual"
+      },
+      "Certifications": {
+        "Certifications": "CE (EN55032, EN55024, EN50130-4) FCC (CFR 47 FCC Part 15 subpartB, ANSI C63.4-2014) UL (UL60950-1+CAN/CSA C22.2 No.60950-1)"
+      },
+      "Interface": {
+        "Audio Interface": "N/A"
+      },
+      "Eelectrical": {
+        "Power Suppl y": "12V DC ±30%",
+        "Power Consumption": "Max 3.0W (12V DC, IR on)"
+      },
+      "Environmental": {
+        "Operating Conditions": "-40°C ~ +60°C (-40°F ~ +140°F) / Less than 95% RH * Start up should be done at above -40°C (-40°F)",
+        "Storage Conditions": "-40°C ~ +60°C (-40°F ~ +140°F) / Less than 95% RH",
+        "Ingress Protection & Vandal Resistance": "IP67"
+      },
+      "Construction": {
+        "Casing": "Metal front cover + plastic main body + plastic bracket",
+        "Dimensions": "161.3 mm × 69.7 mm × 70.0 mm (6.35\" × 2.75\" × 2.75\")",
+        "Net Weight": "0.20 Kg (0.44 lb)",
+        "Gross Weight": "0.28 Kg (0.62 lb)"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Datasheet",
+        "url": "https://material.dahuasecurity.com/uploads/soft/20220519/DH-HAC-HFW1209CP-LED_datasheet_20220519.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://www.dahuasecurity.com/in/products/All-Products/HDCVI-Cameras/Lite-Series/1080P/Full-color/HAC-HFW1209CP-LED"
+  }
+}

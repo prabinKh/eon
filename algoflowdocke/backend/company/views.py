@@ -60,29 +60,21 @@ class CompanyViewSet(viewsets.ModelViewSet):
         return [permissions.IsAuthenticated()]
 
     def get_queryset(self):
-        return Company.objects.filter(is_active=True).prefetch_related('gallery_images')
+        company = Company.objects.filter(is_active=True).first() or Company.objects.first()
+        if not company:
+            return Company.objects.none()
+        return Company.objects.filter(pk=company.pk).prefetch_related('gallery_images')
 
-    def perform_create(self, serializer):
-        from django.contrib.auth.models import Group, Permission
-        user = self.request.user
-        serializer.save(owner=user)
-        if not user.is_staff:
-            user.is_staff = True
-            user.save(update_fields=['is_staff'])
-        vendor_group, created = Group.objects.get_or_create(name='Vendors')
-        user.groups.add(vendor_group)
-
-    @action(detail=False, methods=['GET'], permission_classes=[permissions.IsAuthenticated])
-    def my_companies(self, request):
-        companies = Company.objects.filter(owner=request.user).prefetch_related('gallery_images')
-        serializer = self.get_serializer(companies, many=True)
-        return Response(serializer.data)
+    def create(self, request, *args, **kwargs):
+        return Response(
+            {'detail': 'Multi-vendor company creation is disabled. Only a single company is supported.'},
+            status=status.HTTP_403_FORBIDDEN,
+        )
 
     @action(detail=True, methods=['GET'], permission_classes=[permissions.AllowAny], url_path='public')
     def public_info(self, request, slug=None):
-        try:
-            company = Company.objects.get(slug=slug, is_active=True)
-        except Company.DoesNotExist:
+        company = Company.objects.filter(is_active=True).first()
+        if not company or (slug and company.slug != slug):
             return Response({'detail': 'Store not found or inactive.'}, status=status.HTTP_404_NOT_FOUND)
         serializer = CompanyPublicSerializer(company)
         return Response(serializer.data)

@@ -5,6 +5,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { useCategories } from "@/hooks/useCategories";
 import { type Product } from "@/lib/types";
@@ -502,13 +503,13 @@ const CategoryPage = () => {
         </script>
       </Helmet>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: title },
+        ]}
+      />
       <main className="neo-container py-4 sm:py-6">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground mb-4 sm:mb-6 gsap-reveal">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <span className="text-foreground">{title}</span>
-        </nav>
 
         {/* Active Filters (Brand-only) */}
         {hasActiveFilters && (

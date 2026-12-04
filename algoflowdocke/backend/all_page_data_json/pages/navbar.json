@@ -1,0 +1,423 @@
+{
+  "url": "/*",
+  "page": "Frontend Navigation Bar",
+  "products_mega_columns": [
+    {
+      "heading": "Enterprise Solutions",
+      "slug": "enterprise-solutions",
+      "product_count": 44,
+      "items": [
+        {
+          "label": "All Enterprise Solutions",
+          "slug": "enterprise-solutions",
+          "href": "/category/enterprise-solutions",
+          "product_count": 44
+        },
+        {
+          "label": "Memory Cards & Enclosures",
+          "slug": "enterprise-solutions-memory-cards-enclosures",
+          "href": "/category/enterprise-solutions-memory-cards-enclosures",
+          "product_count": 5
+        },
+        {
+          "label": "NVMe & M.2 SSDs",
+          "slug": "enterprise-solutions-nvme-m2-ssds",
+          "href": "/category/enterprise-solutions-nvme-m2-ssds",
+          "product_count": 9
+        },
+        {
+          "label": "RAM",
+          "slug": "enterprise-solutions-ram",
+          "href": "/category/enterprise-solutions-ram",
+          "product_count": 13
+        },
+        {
+          "label": "SATA & Portable SSDs",
+          "slug": "enterprise-solutions-sata-portable-ssds",
+          "href": "/category/enterprise-solutions-sata-portable-ssds",
+          "product_count": 8
+        },
+        {
+          "label": "Storage",
+          "slug": "enterprise-solutions-storage",
+          "href": "/category/enterprise-solutions-storage",
+          "product_count": 9
+        }
+      ]
+    },
+    {
+      "heading": "Laptops",
+      "slug": "laptops",
+      "product_count": 15,
+      "items": [
+        {
+          "label": "All Laptops",
+          "slug": "laptops",
+          "href": "/category/laptops",
+          "product_count": 15
+        },
+        {
+          "label": "Acer Laptops",
+          "slug": "laptops-acer-laptops",
+          "href": "/category/laptops-acer-laptops",
+          "product_count": 4
+        },
+        {
+          "label": "HP Laptops",
+          "slug": "laptops-hp-laptops",
+          "href": "/category/laptops-hp-laptops",
+          "product_count": 2
+        },
+        {
+          "label": "Lenovo Laptops",
+          "slug": "laptops-lenovo-laptops",
+          "href": "/category/laptops-lenovo-laptops",
+          "product_count": 9
+        }
+      ]
+    },
+    {
+      "heading": "Monitors & Gaming",
+      "slug": "monitors-gaming",
+      "product_count": 62,
+      "items": [
+        {
+          "label": "All Monitors & Gaming",
+          "slug": "monitors-gaming",
+          "href": "/category/monitors-gaming",
+          "product_count": 62
+        },
+        {
+          "label": "Frameless & Curved Monitors",
+          "slug": "monitors-gaming-frameless-curved-monitors",
+          "href": "/category/monitors-gaming-frameless-curved-monitors",
+          "product_count": 5
+        },
+        {
+          "label": "Gaming Cabinets & Coolers",
+          "slug": "monitors-gaming-gaming-cabinets-coolers",
+          "href": "/category/monitors-gaming-gaming-cabinets-coolers",
+          "product_count": 14
+        },
+        {
+          "label": "Gaming Keyboards & Mice",
+          "slug": "monitors-gaming-gaming-keyboards-mice",
+          "href": "/category/monitors-gaming-gaming-keyboards-mice",
+          "product_count": 15
+        },
+        {
+          "label": "Monitors",
+          "slug": "monitors-gaming-monitors",
+          "href": "/category/monitors-gaming-monitors",
+          "product_count": 13
+        },
+        {
+          "label": "Power Supply Units",
+          "slug": "monitors-gaming-power-supply-units",
+          "href": "/category/monitors-gaming-power-supply-units",
+          "product_count": 15
+        }
+      ]
+    },
+    {
+      "heading": "Networking",
+      "slug": "networking",
+      "product_count": 21,
+      "items": [
+        {
+          "label": "All Networking",
+          "slug": "networking",
+          "href": "/category/networking",
+          "product_count": 21
+        },
+        {
+          "label": "LAN & Fiber Cables",
+          "slug": "networking-lan-fiber-cables",
+          "href": "/category/networking-lan-fiber-cables",
+          "product_count": 5
+        },
+        {
+          "label": "PoE & Ethernet Switches",
+          "slug": "networking-poe-ethernet-switches",
+          "href": "/category/networking-poe-ethernet-switches",
+          "product_count": 13
+        },
+        {
+          "label": "Wi-Fi Routers & Adapters",
+          "slug": "networking-wi-fi-routers-adapters",
+          "href": "/category/networking-wi-fi-routers-adapters",
+          "product_count": 3
+        }
+      ]
+    },
+    {
+      "heading": "POS & Mobile",
+      "slug": "pos-mobile",
+      "product_count": 32,
+      "items": [
+        {
+          "label": "All POS & Mobile",
+          "slug": "pos-mobile",
+          "href": "/category/pos-mobile",
+          "product_count": 32
+        },
+        {
+          "label": "Barcode Scanners & Printers",
+          "slug": "pos-mobile-barcode-scanners-printers",
+          "href": "/category/pos-mobile-barcode-scanners-printers",
+          "product_count": 12
+        },
+        {
+          "label": "Feature Phones",
+          "slug": "pos-mobile-feature-phones",
+          "href": "/category/pos-mobile-feature-phones",
+          "product_count": 4
+        },
+        {
+          "label": "POS Keyboards & Cash Drawers",
+          "slug": "pos-mobile-pos-keyboards-cash-drawers",
+          "href": "/category/pos-mobile-pos-keyboards-cash-drawers",
+          "product_count": 4
+        },
+        {
+          "label": "POS Systems",
+          "slug": "pos-mobile-pos-systems",
+          "href": "/category/pos-mobile-pos-systems",
+          "product_count": 5
+        },
+        {
+          "label": "Touch POS Terminals",
+          "slug": "pos-mobile-touch-pos-terminals",
+          "href": "/category/pos-mobile-touch-pos-terminals",
+          "product_count": 7
+        }
+      ]
+    },
+    {
+      "heading": "Surveillance & Security",
+      "slug": "surveillance-security",
+      "product_count": 78,
+      "items": [
+        {
+          "label": "All Surveillance & Security",
+          "slug": "surveillance-security",
+          "href": "/category/surveillance-security",
+          "product_count": 78
+        },
+        {
+          "label": "HDCVI & Analog Cameras",
+          "slug": "surveillance-security-hdcvi-analog-cameras",
+          "href": "/category/surveillance-security-hdcvi-analog-cameras",
+          "product_count": 5
+        },
+        {
+          "label": "NVRs, XVRs & DVRs",
+          "slug": "surveillance-security-nvrs-xvrs-dvrs",
+          "href": "/category/surveillance-security-nvrs-xvrs-dvrs",
+          "product_count": 18
+        },
+        {
+          "label": "Network IP Cameras",
+          "slug": "surveillance-security-network-ip-cameras",
+          "href": "/category/surveillance-security-network-ip-cameras",
+          "product_count": 28
+        },
+        {
+          "label": "PTZ & Wi-Fi Cameras",
+          "slug": "surveillance-security-ptz-wi-fi-cameras",
+          "href": "/category/surveillance-security-ptz-wi-fi-cameras",
+          "product_count": 16
+        },
+        {
+          "label": "SMPS, Racks & Cables",
+          "slug": "surveillance-security-smps-racks-cables",
+          "href": "/category/surveillance-security-smps-racks-cables",
+          "product_count": 9
+        },
+        {
+          "label": "Surveillance Products",
+          "slug": "surveillance-security-surveillance-products",
+          "href": "/category/surveillance-security-surveillance-products",
+          "product_count": 2
+        }
+      ]
+    },
+    {
+      "heading": "Computer Accessories",
+      "slug": "computer-accessories",
+      "product_count": 15,
+      "items": [
+        {
+          "label": "All Computer Accessories",
+          "slug": "computer-accessories",
+          "href": "/category/computer-accessories",
+          "product_count": 15
+        },
+        {
+          "label": "Keyboards & Mice",
+          "slug": "keyboards-mice",
+          "href": "/category/keyboards-mice",
+          "product_count": 6
+        },
+        {
+          "label": "Laptop Coolers & Stands",
+          "slug": "computer-accessories-laptop-coolers-stands",
+          "href": "/category/computer-accessories-laptop-coolers-stands",
+          "product_count": 1
+        },
+        {
+          "label": "Motherboards",
+          "slug": "motherboards",
+          "href": "/category/motherboards",
+          "product_count": 3
+        },
+        {
+          "label": "Speakers & Audio",
+          "slug": "speakers-audio",
+          "href": "/category/speakers-audio",
+          "product_count": 4
+        },
+        {
+          "label": "Writing Tablets & Stands",
+          "slug": "writing-tablets-stands",
+          "href": "/category/writing-tablets-stands",
+          "product_count": 1
+        }
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "id": "b7b525dc-7a18-4387-9d86-53a3ec22611e",
+      "name": "Acer",
+      "slug": "acer",
+      "logo": "/brands/acer.svg",
+      "product_count": 4,
+      "href": "/brand/acer"
+    },
+    {
+      "id": "ab61f4ab-f39b-4510-b1fb-4e3797212a10",
+      "name": "Ant Esports",
+      "slug": "ant-esports",
+      "logo": "/brands/ant-esports.png",
+      "product_count": 45,
+      "href": "/brand/ant-esports"
+    },
+    {
+      "id": "f362a636-ef7b-4ec9-8b06-396ab632e37f",
+      "name": "CP Plus",
+      "slug": "cp-plus",
+      "logo": "/brands/cp-plus.png",
+      "product_count": 17,
+      "href": "/brand/cp-plus"
+    },
+    {
+      "id": "672de1d4-20d1-4baf-8a3a-781e4cf7e8bc",
+      "name": "Dahua",
+      "slug": "dahua",
+      "logo": "/brands/dahua.svg",
+      "product_count": 129,
+      "href": "/brand/dahua"
+    },
+    {
+      "id": "2e82e0c3-7263-4565-8c2d-3aea5e502e6d",
+      "name": "HP",
+      "slug": "hp",
+      "logo": null,
+      "product_count": 2,
+      "href": "/brand/hp"
+    },
+    {
+      "id": "3840b59e-8953-41a1-a1cc-bffe48ccf6e9",
+      "name": "Intex",
+      "slug": "intex",
+      "logo": "/brands/intex.svg",
+      "product_count": 37,
+      "href": "/brand/intex"
+    },
+    {
+      "id": "b261e741-62fe-47c4-b98b-7815ba6aa420",
+      "name": "Lenovo",
+      "slug": "lenovo",
+      "logo": "/brands/lenovo.svg",
+      "product_count": 9,
+      "href": "/brand/lenovo"
+    },
+    {
+      "id": "6b7e61a1-aa89-4062-a0ea-7a83e55e3ece",
+      "name": "Posiflex",
+      "slug": "posiflex",
+      "logo": null,
+      "product_count": 17,
+      "href": "/brand/posiflex"
+    },
+    {
+      "id": "172fc7dd-ec4b-403a-8b0b-5d43768a8dec",
+      "name": "Sunson IoT",
+      "slug": "sunson-iot",
+      "logo": null,
+      "product_count": 7,
+      "href": "/brand/sunson-iot"
+    }
+  ],
+  "services_menu": [
+    {
+      "label": "Value Added Distribution",
+      "href": "/services/value-added-distribution"
+    },
+    {
+      "label": "Managed Service And Support",
+      "href": "/services/managed-service-and-support"
+    },
+    {
+      "label": "Channel Campaigns & Offers",
+      "href": "/services/channel-campaigns-and-offers"
+    },
+    {
+      "label": "Enterprise B2B Marketing Services",
+      "href": "/services/enterprise-b2b-marketing-services"
+    },
+    {
+      "label": "Warranty & RMA Financing",
+      "href": "/services/warranty-and-rma-financing"
+    }
+  ],
+  "corporate_menu": [
+    {
+      "label": "Vacancies",
+      "href": "/corporate/vacancies"
+    },
+    {
+      "label": "News and Events",
+      "href": "/corporate/news-and-events"
+    },
+    {
+      "label": "Blogs",
+      "href": "/corporate/blogs"
+    },
+    {
+      "label": "Relations",
+      "href": "/corporate/relations"
+    },
+    {
+      "label": "Philanthropy",
+      "href": "/corporate/philanthropy"
+    },
+    {
+      "label": "Edu-Tech",
+      "href": "/corporate/edu-tech"
+    },
+    {
+      "label": "Social Get back",
+      "href": "/corporate/social-get-back"
+    },
+    {
+      "label": "EON Foundation",
+      "href": "/corporate/eon-foundation"
+    },
+    {
+      "label": "Sitemap",
+      "href": "/corporate/sitemap"
+    }
+  ]
+}

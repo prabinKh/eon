@@ -1,0 +1,109 @@
+{
+  "hierarchy": {
+    "category": "Laptops",
+    "category_url": "",
+    "subcategory": "Lenovo Laptops",
+    "subcategory_url": "",
+    "series": "Lenovo V15 G4 Series",
+    "series_url": "",
+    "tab_title": "Lenovo Laptops",
+    "tab_id": "amd-athlon-silver-10",
+    "breadcrumbs": [
+      "Laptops",
+      "Lenovo Laptops",
+      "Lenovo",
+      "AMD Athlon Silver 10"
+    ]
+  },
+  "card_info": {
+    "product_id": "lenovo-amd-athlon-silver-10",
+    "product_name": "AMD Athlon Silver 10",
+    "product_title": "Lenovo V15 G4 AMN AMD Athlon Silver 7120U 15.6\" FHD Laptop",
+    "product_url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_AMN/Lenovo_V15_G4_AMN_Spec.html",
+    "card_image": "https://psref.lenovo.com/syspool/Sys/PDF\\Lenovo\\Lenovo_V15_G4_AMN\\Lenovo_V15_G4_AMN_OverViewPic.jpg",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Lenovo V15 G4 AMN AMD Athlon Silver 7120U 15.6\" FHD Laptop",
+    "model": "AMD Athlon Silver 10",
+    "brand": "Lenovo",
+    "overview": "Entry-level 15.6-inch FHD business laptop (V15 G4 AMN / 82YU) featuring AMD Athlon Silver 7120U, LPDDR5-5500 RAM, NVMe SSD, and RJ-45 Ethernet.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF\\Lenovo\\Lenovo_V15_G4_AMN\\Lenovo_V15_G4_AMN_OverViewPic.jpg",
+        "alt": "Lenovo::AMD Athlon Silver 10"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Specifications": {
+        "1. USB 3.2 Gen 1": "5. USB 3.2 Gen 1",
+        "2. Ethernet (RJ-45)": "6. HDMI",
+        "3. Kensington Nano Security Slot": "7. USB-C 3.2 Gen 1",
+        "4. Power connector": "8. Headphone / microphone combo jack (3.5mm)",
+        "Processor Name": "Cores | Threads | Base Frequency | Max Frequency | Cache | Processor Graphics",
+        "AMD Athlon Silver 7120U": "2 | 2 | 2.4GHz | 3.5GHz | 1MB L2 / 2MB L3 | AMD Radeon™ 610M Graphics",
+        "AMD Athlon Gold 7220U": "2 | 4 | 2.4GHz | 3.7GHz | 1MB L2 / 4MB L3 | AMD Radeon 610M Graphics",
+        "AMD Ryzen 3 7320U": "4 | 8 | 2.4GHz | 4.1GHz | 2MB L2 / 4MB L3 | AMD Radeon 610M Graphics",
+        "AMD Ryzen 5 7520U": "4 | 8 | 2.8GHz | 4.3GHz | 2MB L2 / 4MB L3 | AMD Radeon 610M Graphics",
+        "Graphics": "Type | Memory | TGP | Key Features",
+        "AMD Radeon 610M": "Integrated | Shared | Share CPU TDP | DirectX® 12",
+        "Disk Type": "Interface | Offering",
+        "M.2 2242 SSD": "PCIe NVMe, PCIe 4.0 x4 | 256GB / 512GB",
+        "Size": "Resolution | Touch | Type | Brightness | Surface | Aspect Ratio | Contrast Ratio | Color Gamut | Viewing Angle (L/R/U/D)",
+        "15.6\"": "FHD (1920x1080) | None | IPS | 300 nits | Anti-glare | 16:9 | 800:1 | 45% NTSC | 85°/85°/85°/85°"
+      },
+      "General": {
+        "Performance": "Processor Processor Family Processor Operating System Operating System Graphics Graphics Monitor Support Monitor Support Chipset Chipset Memory Max Memory Memory Slots Memory Type Storage Storage Support Storage Slot Storage Type Removable Storage Card Reader Multi-Media Audio Chip Speakers Microphone Camera Battery Battery Max Battery Life Power Adapter Power Adapter",
+        "Processor": "Processor Family Processor",
+        "Processor Family": "Operating System",
+        "Operating System": "Operating System",
+        "Graphics": "Graphics",
+        "Monitor Support": "Monitor Support",
+        "Chipset": "Chipset",
+        "Memory": "Max Memory Memory Slots Memory Type",
+        "Max Memory": "Display Touchscreen",
+        "Memory Slots": "Keyboard Keyboard Backlight Touchpad",
+        "Memory Type": "Dimensions (WxDxH) Weight Case Color Surface Treatment Case Material",
+        "Storage": "Storage Support Storage Slot Storage Type",
+        "Storage Support": "Ethernet WLAN + Bluetooth",
+        "Storage Slot": "Standard Ports",
+        "Storage Type": "Security Security Chip Physical Locks Fingerprint Reader BIOS Security Other Security",
+        "Removable Storage": "Card Reader",
+        "Card Reader": "Warranty Base Warranty",
+        "Multi-Media": "Audio Chip Speakers Microphone Camera",
+        "Audio Chip": "Operating Environment Temperature Humidity Altitude",
+        "Speakers": "Temperature Humidity Altitude",
+        "Microphone": "Green Certifications Green Certifications Other Certifications Mil-Spec Test Other Certifications",
+        "Camera": "Green Certifications",
+        "Battery": "Battery Max Battery Life",
+        "Power Adapter": "Power Adapter",
+        "Display": "Display Touchscreen",
+        "Input Device": "Keyboard Keyboard Backlight Touchpad",
+        "Mechanical": "Dimensions (WxDxH) Weight Case Color Surface Treatment Case Material",
+        "Network": "Ethernet WLAN + Bluetooth",
+        "Ports": "Standard Ports",
+        "Security": "Security Chip Physical Locks Fingerprint Reader BIOS Security Other Security",
+        "Warranty": "Base Warranty",
+        "Operating Environment": "Temperature Humidity Altitude",
+        "Green Certifications": "Green Certifications",
+        "Other Certifications": "Mil-Spec Test Other Certifications"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Lenovo_V15_G4_AMN_Spec.pdf",
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_AMN/Lenovo_V15_G4_AMN_Spec.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_AMN/Lenovo_V15_G4_AMN_Spec.html"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "PTZ & Wi-Fi Cameras",
+    "subcategory_url": "",
+    "series": "WizSense Series",
+    "series_url": "",
+    "tab_title": "PTZ & Wi-Fi Cameras",
+    "tab_id": "dh-sd49225gb-hnr",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "PTZ & Wi-Fi Cameras",
+      "Dahua",
+      "DH-SD49225GB-HNR"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-sd49225gb-hnr",
+    "product_name": "DH-SD49225GB-HNR",
+    "product_title": "DH-SD49225GB-HNR 2MP 25x Starlight IR WizSense Network PTZ Camera",
+    "product_url": "https://www.dahuasecurity.com/ar/products/All-Products/PTZ-Cameras/WizSense-Series/SD4/SD49225GB-HNR",
+    "card_image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_07_14843/ProductImage/1_0_01_07_14843_886831689_crop_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "DH-SD49225GB-HNR 2MP 25x Starlight IR WizSense Network PTZ Camera",
+    "model": "DH-SD49225GB-HNR",
+    "brand": "Dahua",
+    "overview": "2MP 25x optical zoom Starlight IR WizSense PTZ camera with 100m IR, Face Detection, Perimeter Protection, SMD 4.0, and IP66.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_07_14843/ProductImage/1_0_01_07_14843_886831689_crop_thumb.png",
+        "alt": "2MP 25x Starlight IR Network PTZ Camera"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Camera": {
+        "Image Sensor": "1/2.8\" CMOS",
+        "Pixel": "2 MP",
+        "Max. Resolution": "1920 (H) × 1080 (V)",
+        "ROM": "4 GB",
+        "RAM": "1 GB",
+        "Electronic Shutter Speed": "1/1 s–1/30,000 s",
+        "Scanning System": "Progressive",
+        "Min. Illumination": "Color: 0.005 lux@F1.6 B/W: 0.0005 lux@F1.6 0 lux@F1.6 (IR light on)",
+        "Illumination Distance": "100 m (328.08 ft) (IR)",
+        "Illuminator On/Off Control": "Zoom Prio; Manual; Smart IR; Off",
+        "Illuminator Number": "4 (IR)"
+      },
+      "Lens": {
+        "Focal Length": "4.8 mm–120 mm",
+        "Max. Aperture": "F1.6–F3.5",
+        "Field of View": "H: 58.5°–2.8°; V: 33.2°–1.5°; D: 67.5°–3.2°",
+        "Optical Zoom": "25×",
+        "Focus Control": "Auto; semi-auto; manual",
+        "Close Focus Distance": "0.1 m–1.5 m (0.33 ft–4.92 ft)",
+        "Iris Control": "Auto",
+        "DORI Distance": "Detect | Observe | Recognize | Identify",
+        "1613 m (5291.99 ft)": "646 m (2119.42 ft) | 323 m (1059.71 ft) | 161 m (528.22 ft)"
+      },
+      "PTZ": {
+        "Pan/Tilt Range": "Pan: 0° to 360° endless Tilt: –15° to +90°, auto flip 180°",
+        "Manual Control Speed": "Pan: 0.1°–200°/s Tilt: 0.1°–120°/s",
+        "Preset Speed": "Pan: 240°/s Tilt: 200°/s",
+        "Preset": "300",
+        "Tour": "8 (up to 32 presets per tour)",
+        "Pattern": "5",
+        "Scan": "5",
+        "Power-off Memory": "Yes",
+        "Idle Motion": "Pattern; Preset; Scan; Tour",
+        "PTZ Protocol": "DH-SD Pelco-P/D(Auto recognition)"
+      },
+      "Intelligence": {
+        "IVS (Perimeter Protection)": "Tripwire; intrusion; crossing fence detection; loitering detection; abandoned/missing object; fast moving; parking detection; people gathering; Vehicle/Human Alarm Classification",
+        "Face Detection": "Supports face detection, optimization, tracking, capturing pictures, uploading high-quality face snapshots, and face enhancement; Supports attributes extraction. 6 attributes and 8 expressions: Gender, age, glasses, expressions (angry, sad, hate, scary, surprise, calm, happy and confused), mask, mustache; Supports face cutout: Face, one-inch photo. Capturing strategies include real-time capturing, optimization, and quality first",
+        "SMD": "SMD 4.0",
+        "Quick Pick": "Yes",
+        "Acupick": "Uses deep learning algorithms and works with backend devices to accurately match targets, such as people and motor vehicles, and search through live and recorded videos to quickly locate targets",
+        "Auto Patrol": "It triggers the IVS rule when a target is detected and makes the camera link with the PTZ to rotate to the position of the target and patrol based on its presets"
+      },
+      "Video": {
+        "Video Compression": "H.264H; H.264B; Smart H.265+; H.264; H.265; MJPEG(Sub Stream); Smart H.264+",
+        "Streaming Capability": "3 streams",
+        "Resolution": "1080p (1920 × 1080); 1.3M (1280 × 960);720p (1280 × 720); D1 (704 × 576/704 × 480); CIF (352 × 288/352 × 240)",
+        "Video Frame Rate": "Main stream: 1080p/1.3M/720p @(1–50/60 fps) Sub stream 1: D1/CIF@ (1–25/30 fps) Sub stream 2: 1080p/1.3M/720p @(1–25/30 fps)",
+        "Bit Rate Control": "CBR/VBR",
+        "Video Bit Rate": "H264: 64–10,496 Kbps H265: 25–6,400 Kbps",
+        "Day/Night": "Auto (ICR)/Color/B/W",
+        "BLC": "Yes",
+        "WDR": "120 dB",
+        "HLC": "Yes",
+        "White Balance": "Auto; indoor; outdoor; ATW; manual; sodium lamp; natural light; street lamp",
+        "Gain Control": "Auto; manual",
+        "Noise Reduction": "2D NR; 3D NR",
+        "Motion Detection": "Yes",
+        "Region of Interest (RoI)": "Yes",
+        "Image Stabilization": "Electronic (EIS)",
+        "Defog": "Electronic",
+        "Digital Zoom": "16×",
+        "Image Rotation": "180°",
+        "Privacy Masking": "Up to 24 areas can be set, with up to 8 areas in the same view",
+        "S/N Ratio": "≥ 55 dB"
+      },
+      "Audio": {
+        "Audio Compression": "PCM; G.711a; G.711Mu; G.726; MPEG2-Layer2; G722.1; G729; G723"
+      },
+      "Network": {
+        "Network Port": "1 × RJ-45 (10/100 Base-T)",
+        "Network Protocol": "FTP; RTMP; IPv6; Bonjour; IPv4; DNS; RTCP; PPPoE; NTP; RTP; 802.1x; HTTPS; SNMP; TCP/IP; DDNS; UPnP; NFS; ICMP; UDP; IGMP; HTTP; SSL; DHCP; SMTP; Qos; RTSP; ARP",
+        "Interoperability": "RTMP; CGI; SDK; ONVIF (Profile S&G&T); P2P",
+        "Streaming Method": "Unicast/Multicast",
+        "User/Host": "20 (total bandwidth: 64 M)",
+        "Storage": "Micro SD card (512 GB); FTP/SFTP; NAS",
+        "Browser": "IE 9 and later versions Chrome 41 and later versions Firefox 50 and later versions iOS 10 and later versions",
+        "Management Software": "DMSS; DSS Pro",
+        "Mobile Client": "iOS; Android"
+      },
+      "Certification": {
+        "Certifications": "CE-EMC: EN 55032; EN 61000-3-3; EN 61000-3-2; EN 50130-4; EN 55035 CE-LVD: EN 62368-1 FCC: 47 CFR FCC Part15, Subpart B, NSI C63.4 UL: UL62368-1"
+      },
+      "Port": {
+        "Audio Input": "1 channel (LINE IN, bare wire)",
+        "Audio Output": "1 channel (LINE OUT,bare wire)",
+        "Alarm Linkage": "Capture; recording; send email; preset; tour; pattern; alarm digital input",
+        "Alarm Event": "Motion/Tampering detection; audio detection; network disconnection detection; IP conflict detection; memory card state detection; memory space detection",
+        "Alarm I/O": "2/1",
+        "Audio I/O": "1/1"
+      },
+      "Power": {
+        "Power Supply": "12 VDC/3A±10% PoE (802.3at)",
+        "Power Consumption": "Basic: 9 W Max.: 20 W (Illuminator + alarm + PTZ)"
+      },
+      "Environment": {
+        "Operating Temperature": "–40 °C to +70 °C (–40 °F to +158 °F)",
+        "Operating Humidity": "≤ 95%",
+        "Storage Temperature": "–40 °C to +70 °C (–40 °F to +158 °F)",
+        "Storage Humidity": "≤ 95%",
+        "Protection": "IP66, TVS 6000 V lightning proof; surge protection; voltage transient protection"
+      },
+      "Structure": {
+        "Product Dimensions": "270.4 mm × Φ160 mm (10.65\" × Φ6.30\")",
+        "Net Weight": "2.4 kg (5.29 lb)",
+        "Gross Weight": "3.9 kg (8.60 lb)"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Datenblatt",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/SD49225GB-HNR_S0_datasheet_20250115.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2026-10-25 #Benutzerhandbuch Network Camera(Hertz-SD49)_Installation Guide_V1.0.0_multilingual Herunterladen",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/47097/user_manual/Network_Camera(Hertz-SD49)_Installation_Guide_V1.0.0_multilingual.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2026-10-25 #Benutzerhandbuch Dahua Network PTZ Camera Web 5.0_User Manual_V3.0.1 Herunterladen",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/85032/user_manual/Dahua_Network_PTZ_Camera_Web_5.0_User_Manual_V3.0.1.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2026-10-25 #Benutzerhandbuch Network Speed Dome & PTZ Camera_Installation Manual_V1.0.2 Herunterladen",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/43967/user_manual/Network_Speed_Dome__26_PTZ_Camera_Installation_Manual_V1.0.2.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2022-12-07 #Zeichnungen SD49225GB-HNR_INSTALLATION_METHOD_EN Herunterladen",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/26147/drawings/SD49425XB-HNR-S3_INSTALLATION_METHOD_EN.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2022-12-07 #Zeichnungen SD49225GB-HNR_DIMENSIONS Herunterladen",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/5327/drawings/SD49225-HC-LA_DIMENSIONS.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://www.dahuasecurity.com/ar/products/All-Products/PTZ-Cameras/WizSense-Series/SD4/SD49225GB-HNR"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "urls": [
+    "/corporate/social-get-back"
+  ],
+  "page": "Social Get back",
+  "slug": "social-get-back",
+  "data": {
+    "id": "social-get-back",
+    "title": "Social Get back",
+    "slug": "social-get-back",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "Social Responsibility & Green IT",
+    "overview_intro": "Championing responsible hardware lifecycle management, repair-first component sustainability at our RMA hub, and community outreach initiatives.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Repair-First E-Waste Reduction",
+        "description": "Extending product lifespans through precision component-level micro-soldering and official spare parts replacement instead of premature board disposal.",
+        "image": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

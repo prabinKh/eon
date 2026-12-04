@@ -1,0 +1,25 @@
+{
+  "urls": [
+    "/corporate/philanthropy"
+  ],
+  "page": "Philanthropy",
+  "slug": "philanthropy",
+  "data": {
+    "id": "philanthropy",
+    "title": "Philanthropy",
+    "slug": "philanthropy",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "Community & Philanthropy",
+    "overview_intro": "EON Technology believes sustainable business growth goes hand-in-hand with uplifting local communities, supporting youth technical skills, and expanding digital literacy across Nepal.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Digital Access for Community Schools",
+        "description": "Providing IT lab computers, structured networking gear, and classroom display hardware to under-resourced schools and vocational training centers.",
+        "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { offerService, SpecialOffer } from "@/api/offerService";
 import BlurryTextSpin from "./BlurryTextSpin";
+import { MediaAsset } from "@/components/MediaAsset";
 import { 
   Sparkles, Tag, ArrowRight, Copy, Check, ChevronLeft, ChevronRight, 
   Flame, ShieldCheck
@@ -204,9 +205,9 @@ export default function OfferBanner() {
 
         {/* Right Content: Expansive Larger Banner Showcase */}
         <div className="flex-1 w-full max-w-[560px] lg:max-w-[640px] flex flex-col items-center">
-          {/* Main Large Hero Image Frame */}
+          {/* Main Large Hero Media Frame */}
           <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[280px] sm:min-h-[350px] lg:min-h-[390px] rounded-3xl overflow-hidden border-2 border-[#F28BF2]/40 bg-accent/40 shadow-2xl group/img">
-            <img
+            <MediaAsset
               src={activeImage}
               alt={currentOffer.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105"
@@ -224,7 +225,7 @@ export default function OfferBanner() {
             )}
           </div>
 
-          {/* Multi-Image Gallery Thumbnails */}
+          {/* Multi-Media Gallery Thumbnails */}
           {allImages.length > 1 && (
             <div className="flex items-center gap-3 mt-4 overflow-x-auto py-1.5 max-w-full">
               {allImages.map((img, idx) => (
@@ -237,7 +238,7 @@ export default function OfferBanner() {
                       : "border-border/70 hover:border-[#F28BF2]/60 opacity-70 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <MediaAsset
                     src={img}
                     alt={`Offer view ${idx + 1}`}
                     className="w-full h-full object-cover"

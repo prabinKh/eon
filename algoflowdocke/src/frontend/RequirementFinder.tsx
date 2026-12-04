@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { useProducts } from "@/hooks/useProducts";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { GoogleGenAI, Type } from "@google/genai";
@@ -93,7 +94,14 @@ const RequirementFinder = () => {
         <meta name="description" content="Use our AI-powered tech consultant to find the perfect electronic items based on your specific requirements and budget." />
       </Helmet>
       <Header />
-      
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "AI Requirement Finder" },
+        ]}
+      />
+
       <main className="neo-container py-8 sm:py-16">
         <div className="max-w-5xl mx-auto">
           {/* Hero Header */}

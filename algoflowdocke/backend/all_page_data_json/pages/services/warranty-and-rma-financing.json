@@ -1,0 +1,22 @@
+{
+  "url": "/services/warranty-and-rma-financing",
+  "page": "Warranty & RMA Financing",
+  "slug": "warranty-and-rma-financing",
+  "data": {
+    "id": "warranty-and-rma-financing",
+    "title": "Warranty & RMA Financing",
+    "slug": "warranty-and-rma-financing",
+    "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Our Expertise",
+    "overview_heading": "Overview",
+    "overview_intro": "Transparent serial-tracked official warranty verification, rapid DOA exchanges, and structured B2B partner procurement terms supporting long-term channel growth.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Direct Manufacturer Warranty Assurance",
+        "description": "Every serialized unit distributed by EON Technology carries verified manufacturer warranty and streamlined local RMA swap pathways.",
+        "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

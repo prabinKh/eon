@@ -1,0 +1,102 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Touch POS Terminals",
+    "subcategory_url": "",
+    "series": "SP Series",
+    "series_url": "",
+    "tab_title": "Touch POS Terminals",
+    "tab_id": "sp01",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Touch POS Terminals",
+      "Sunson IoT",
+      "SP01"
+    ]
+  },
+  "card_info": {
+    "product_id": "sunson-iot-sp01",
+    "product_name": "SP01",
+    "product_title": "SP01B Double Screen Touch Screen POS-Desktop Terminal-Xiamen Sunson Technology Co.,Ltd",
+    "product_url": "http://www.sunsoniot.com/list_54/11.html",
+    "card_image": "http://www.sunsoniot.com/static/upload/image/20220228/1646026807464291.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "SP01B Double Screen Touch Screen POS-Desktop Terminal-Xiamen Sunson Technology Co.,Ltd",
+    "model": "SP01",
+    "brand": "Sunson IoT",
+    "overview": "1. 机身小巧，外观时尚 2. 支持页边距、行间距调整 3. 250mm/s 高速打印 4. 支持人声警报功能、NFC功能 5. 前出纸上出纸随心切换",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646026807464291.png",
+        "alt": "Sunson IoT::SP01"
+      },
+      {
+        "index": 1,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646018117336993.png",
+        "alt": "Sunson IoT::SP01"
+      },
+      {
+        "index": 2,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646018345588911.png",
+        "alt": "Sunson IoT::SP01"
+      },
+      {
+        "index": 3,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646017839709290.png",
+        "alt": "Sunson IoT::SP01"
+      },
+      {
+        "index": 4,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220311/1646981300263576.jpg",
+        "alt": "Sunson IoT::SP01"
+      },
+      {
+        "index": 5,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220302/1646188487687712.png",
+        "alt": "Sunson IoT::SP01"
+      }
+    ],
+    "all_images_count": 6,
+    "specifications": {
+      "Specifications": {
+        "Item #": "SP01B",
+        "Mother Board": "Industrial grade motherboard J1800 (Upgrade optional for J1900 / i3 / i5 )",
+        "CPU": "Intel celeron J1800 dual-core 2.41GHZ (Upgrade optional for CPU J1900 / i3 / i5)",
+        "OS": "Android / Windows",
+        "Memory": "Android: 2G/4G/8G",
+        "Hard Disk": "SSD 32GB/64GB/128GB/256GB",
+        "Touch Screen": "Capacitive touch screen",
+        "Display Screen": "Double touch screen, 15.6 inch + 11.6 inch",
+        "Customer Display": "11.6 inch touch screen",
+        "Resolution Ratio": "1366*768 / 1920*1080",
+        "Printer": "Type | Built-in 80mm thermal printer with auto cutter",
+        "Print Speed": "300mm/s",
+        "Paper Width": "80mm",
+        "Paper roll size": "80×100mm",
+        "Color": "Black/White/Grey",
+        "Scanning （ Optional ）": "Built-in 2D scanning modular",
+        "Power Supply": "Input: 110-240V ， AC/50-60Hz/1.5A",
+        "Interface": "6×USB",
+        "Work Environment": "0 ℃ ~40 ℃",
+        "Storage Environment": "-20 ℃ ~60 ℃",
+        "Size": "L×W×H: 38.9×18 × 41.5cm",
+        "Weight": "9.0KG"
+      },
+      "General": {
+        "en": "en es cn"
+      }
+    },
+    "downloads": [],
+    "source_url": "http://www.sunsoniot.com/list_54/11.html"
+  }
+}

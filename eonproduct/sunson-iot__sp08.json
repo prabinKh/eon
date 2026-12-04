@@ -1,0 +1,97 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Touch POS Terminals",
+    "subcategory_url": "",
+    "series": "SP Series",
+    "series_url": "",
+    "tab_title": "Touch POS Terminals",
+    "tab_id": "sp08",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Touch POS Terminals",
+      "Sunson IoT",
+      "SP08"
+    ]
+  },
+  "card_info": {
+    "product_id": "sunson-iot-sp08",
+    "product_name": "SP08",
+    "product_title": "SP08C Double Screen POS Terminal-Desktop Terminal-Xiamen Sunson Technology Co.,Ltd",
+    "product_url": "http://www.sunsoniot.com/list_54/68.html",
+    "card_image": "http://www.sunsoniot.com/static/upload/image/20220228/1646026807464291.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "SP08C Double Screen POS Terminal-Desktop Terminal-Xiamen Sunson Technology Co.,Ltd",
+    "model": "SP08",
+    "brand": "Sunson IoT",
+    "overview": "1. Flat 10-Point Capacitive Touch Panel, 15.6\"+11.6\"2. Refined Aesthetic Appearance, easily use, quickly cash collection3. Support OEM/ODM service4. Use 100% brand new motherboard, run fast",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646026807464291.png",
+        "alt": "Sunson IoT::SP08"
+      },
+      {
+        "index": 1,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646018117336993.png",
+        "alt": "Sunson IoT::SP08"
+      },
+      {
+        "index": 2,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646018345588911.png",
+        "alt": "Sunson IoT::SP08"
+      },
+      {
+        "index": 3,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220228/1646017839709290.png",
+        "alt": "Sunson IoT::SP08"
+      },
+      {
+        "index": 4,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220311/1646981300263576.jpg",
+        "alt": "Sunson IoT::SP08"
+      },
+      {
+        "index": 5,
+        "url": "http://www.sunsoniot.com/static/upload/image/20220302/1646188487687712.png",
+        "alt": "Sunson IoT::SP08"
+      }
+    ],
+    "all_images_count": 6,
+    "specifications": {
+      "Specifications": {
+        "Item #": "SP08C",
+        "Mother Board": "Industrial grade motherboard J1800 (Upgrade optional for J1900 / i3 / i5 )",
+        "CPU": "Intel celeron J1800 dual-core 2.41GHZ (Upgrade optional for CPU J1900 / i3 / i5)",
+        "OS": "Android / Windows",
+        "Memory": "Android: 2G/4G/8G",
+        "Hard Disk": "SSD 32GB/64GB/128GB/256GB",
+        "Touch Screen": "10 points capacitive touch screen",
+        "Display Screen": "Double screen,15.6 inch + 15.6 inch",
+        "Customer Display": "15.6 inch touch screen",
+        "Resolution Ratio": "1366*768 / 1920*1080",
+        "Color": "Black/White",
+        "Power Supply": "Input: 110-240V ， AC/50-60Hz/1.0A",
+        "Interface": "6×USB",
+        "Work Environment": "0 ℃ ~40 ℃",
+        "Storage Environment": "-20 ℃ ~60 ℃",
+        "Size": "L×W×H: 39×25.5 × 32.5cm",
+        "Weight": "5.3KG"
+      },
+      "General": {
+        "en": "en es cn"
+      }
+    },
+    "downloads": [],
+    "source_url": "http://www.sunsoniot.com/list_54/68.html"
+  }
+}

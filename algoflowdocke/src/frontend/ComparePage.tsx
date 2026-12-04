@@ -4,6 +4,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { compareStore } from "@/stores/compare";
 import { ChevronRight, X, Star, GitCompareArrows, Eye } from "lucide-react";
 import { toast } from "sonner";
@@ -20,12 +21,13 @@ const ComparePage = () => {
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Compare Products" },
+        ]}
+      />
       <main className="neo-container py-4 sm:py-6">
-        <nav className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground mb-4 sm:mb-6 gsap-reveal">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <span className="text-foreground">Compare Products</span>
-        </nav>
 
         <div className="flex items-center justify-between mb-6 gsap-reveal">
           <div className="flex items-center gap-3">

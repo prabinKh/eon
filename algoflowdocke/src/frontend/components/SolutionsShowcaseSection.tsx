@@ -5,6 +5,7 @@ import { solutionService, type CompanySolution } from "@/api/solutionService";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
 import { toSolutionSlug } from "@/lib/solutionPageDefaults";
+import { MediaAsset } from "@/components/MediaAsset";
 
 interface DisplaySolutionItem {
   id?: string;
@@ -29,18 +30,6 @@ interface CardTheme {
 
 const CARD_THEMES: CardTheme[] = [
   {
-    cardBg: "bg-gradient-to-b from-indigo-50/90 via-white to-indigo-50/40",
-    border: "border-indigo-200/80",
-    hoverBorder: "hover:border-indigo-500",
-    hoverShadow: "hover:shadow-[0_20px_40px_-12px_rgba(79,70,229,0.24)]",
-    topBar: "from-indigo-500 via-blue-400 to-indigo-600",
-    badgeText: "text-indigo-600",
-    divider: "bg-indigo-300/70 group-hover:bg-indigo-600",
-    titleHover: "group-hover:text-indigo-600",
-    btnBg: "bg-indigo-50 border-indigo-200 text-indigo-700",
-    btnHover: "group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600",
-  },
-  {
     cardBg: "bg-gradient-to-b from-orange-50/90 via-white to-amber-50/40",
     border: "border-orange-200/80",
     hoverBorder: "hover:border-[#CB792C]",
@@ -51,54 +40,6 @@ const CARD_THEMES: CardTheme[] = [
     titleHover: "group-hover:text-[#CB792C]",
     btnBg: "bg-orange-50 border-orange-200 text-[#CB792C]",
     btnHover: "group-hover:bg-[#CB792C] group-hover:text-white group-hover:border-[#CB792C]",
-  },
-  {
-    cardBg: "bg-gradient-to-b from-sky-50/90 via-white to-cyan-50/40",
-    border: "border-sky-200/80",
-    hoverBorder: "hover:border-sky-500",
-    hoverShadow: "hover:shadow-[0_20px_40px_-12px_rgba(2,132,199,0.24)]",
-    topBar: "from-sky-500 via-cyan-400 to-sky-600",
-    badgeText: "text-sky-600",
-    divider: "bg-sky-300/70 group-hover:bg-sky-600",
-    titleHover: "group-hover:text-sky-600",
-    btnBg: "bg-sky-50 border-sky-200 text-sky-700",
-    btnHover: "group-hover:bg-sky-600 group-hover:text-white group-hover:border-sky-600",
-  },
-  {
-    cardBg: "bg-gradient-to-b from-violet-50/90 via-white to-purple-50/40",
-    border: "border-violet-200/80",
-    hoverBorder: "hover:border-violet-500",
-    hoverShadow: "hover:shadow-[0_20px_40px_-12px_rgba(124,58,237,0.24)]",
-    topBar: "from-violet-500 via-purple-400 to-violet-600",
-    badgeText: "text-violet-600",
-    divider: "bg-violet-300/70 group-hover:bg-violet-600",
-    titleHover: "group-hover:text-violet-600",
-    btnBg: "bg-violet-50 border-violet-200 text-violet-700",
-    btnHover: "group-hover:bg-violet-600 group-hover:text-white group-hover:border-violet-600",
-  },
-  {
-    cardBg: "bg-gradient-to-b from-emerald-50/90 via-white to-teal-50/40",
-    border: "border-emerald-200/80",
-    hoverBorder: "hover:border-emerald-500",
-    hoverShadow: "hover:shadow-[0_20px_40px_-12px_rgba(5,150,105,0.24)]",
-    topBar: "from-emerald-500 via-teal-400 to-emerald-600",
-    badgeText: "text-emerald-600",
-    divider: "bg-emerald-300/70 group-hover:bg-emerald-600",
-    titleHover: "group-hover:text-emerald-600",
-    btnBg: "bg-emerald-50 border-emerald-200 text-emerald-700",
-    btnHover: "group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600",
-  },
-  {
-    cardBg: "bg-gradient-to-b from-amber-50/90 via-white to-yellow-50/40",
-    border: "border-amber-200/80",
-    hoverBorder: "hover:border-amber-500",
-    hoverShadow: "hover:shadow-[0_20px_40px_-12px_rgba(217,119,6,0.24)]",
-    topBar: "from-amber-500 via-yellow-400 to-amber-600",
-    badgeText: "text-amber-600",
-    divider: "bg-amber-300/70 group-hover:bg-amber-600",
-    titleHover: "group-hover:text-amber-600",
-    btnBg: "bg-amber-50 border-amber-200 text-amber-700",
-    btnHover: "group-hover:bg-amber-600 group-hover:text-white group-hover:border-amber-600",
   },
 ];
 
@@ -210,7 +151,10 @@ export const SolutionsShowcaseSection = () => {
   }, [refetchHomeContent]);
 
   const displayList: DisplaySolutionItem[] = (() => {
-    if (content?.products_items && Array.isArray(content.products_items) && content.products_items.length > 0) {
+    if (content && Array.isArray(content.products_items)) {
+      if (content.products_items.length === 0) {
+        return [];
+      }
       return content.products_items.map((item, idx) => {
         const slug = toSolutionSlug(item.id || item.title);
         const resolvedLink =
@@ -235,10 +179,6 @@ export const SolutionsShowcaseSection = () => {
         image: sol.image || FALLBACK_SOLUTIONS[idx % FALLBACK_SOLUTIONS.length].image,
         link: sol.slug ? `/solutions/${sol.slug}` : "/solutions"
       }));
-    }
-
-    if (content && Array.isArray(content.products_items) && content.products_items.length === 0) {
-      return [];
     }
 
     return FALLBACK_SOLUTIONS;
@@ -325,109 +265,108 @@ export const SolutionsShowcaseSection = () => {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 h-full items-stretch">
 
-          {/* ── LEFT COLUMN: Distinct Dark-Slate & Indigo/Copper Featured Banner ── */}
-          <div className="lg:col-span-3 xl:col-span-3 rounded-3xl relative overflow-hidden bg-gradient-to-br from-slate-900 via-[#131d36] to-[#1e293b] text-white p-6 sm:p-8 flex flex-col justify-between shadow-xl border border-slate-700/80 min-h-[540px] lg:h-full group">
-
-            {/* Ambient Tech Glows & Concentric Circuit Rings */}
+          {/* ── LEFT COLUMN: Warm Cream-to-Bronze Featured Banner (Black Text, Responsive Fit) ── */}
+          <div className="lg:col-span-3 xl:col-span-3 relative overflow-hidden bg-gradient-to-br from-[#FFF0E3] via-[#DDA477] to-[#9A542E] text-black p-5 sm:p-6 lg:p-5 xl:p-7 flex flex-col justify-between gap-3 sm:gap-4 shadow-xl border border-white/80 rounded-3xl min-h-[440px] lg:min-h-0 lg:h-full group">
+            {/* Ambient Warm Glows & Concentric Circuit Rings */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
-              <div className="absolute -top-20 -left-20 w-72 h-72 bg-indigo-500/20 rounded-full blur-[90px]" />
-              <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#CB792C]/20 rounded-full blur-[100px]" />
+              <div className="absolute -top-20 -left-20 w-72 h-72 bg-white/35 rounded-full blur-[90px]" />
+              <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#9A542E]/25 rounded-full blur-[100px]" />
 
               <svg
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] opacity-25 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] xl:w-[380px] xl:h-[380px] opacity-25 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"
                 viewBox="0 0 400 400"
                 fill="none"
                 stroke="currentColor"
               >
-                <circle cx="200" cy="200" r="185" stroke="#818CF8" strokeWidth="1" className="opacity-35" />
-                <circle cx="200" cy="200" r="125" stroke="#CB792C" strokeWidth="1.2" className="opacity-45" />
-                <circle cx="200" cy="200" r="65" stroke="#38BDF8" strokeWidth="1.2" className="opacity-40" />
+                <circle cx="200" cy="200" r="185" stroke="#7c3e1d" strokeWidth="1" className="opacity-35" />
+                <circle cx="200" cy="200" r="125" stroke="#9A542E" strokeWidth="1.2" className="opacity-45" />
+                <circle cx="200" cy="200" r="65" stroke="#ffffff" strokeWidth="1.2" className="opacity-45" />
               </svg>
 
               {/* Top-Right Orbiting Tech Icons */}
-              <div className="absolute top-7 right-6 p-2.5 rounded-full bg-slate-800/90 border border-indigo-400/30 text-indigo-300 backdrop-blur-sm shadow-md">
-                <Brain size={17} />
+              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-white/60 border border-black/15 text-black backdrop-blur-sm shadow-sm">
+                <Brain size={15} />
               </div>
-              <div className="absolute top-[86px] right-6 p-2.5 rounded-full bg-slate-800/90 border border-sky-400/30 text-sky-300 backdrop-blur-sm shadow-md">
-                <Database size={16} />
+              <div className="absolute top-[60px] right-4 sm:top-[68px] sm:right-5 p-2 rounded-full bg-white/60 border border-black/15 text-black backdrop-blur-sm shadow-sm">
+                <Database size={14} />
               </div>
             </div>
 
             {/* Top Header */}
-            <div className="relative z-10 pr-14 pt-1 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CB792C]/20 border border-[#CB792C]/50 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#CB792C] animate-pulse" />
-                <span className="text-orange-200 font-extrabold text-[10px] uppercase tracking-[0.22em]">
+            <div className="relative z-10 pr-12 pt-0.5 space-y-2.5 shrink-0">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/65 border border-[#9A542E]/35 shadow-xs max-w-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#9A542E] animate-pulse shrink-0" />
+                <span className="text-black font-extrabold text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] truncate">
                   {badge}
                 </span>
               </div>
 
-              <h2 className="font-display text-2xl sm:text-[27px] lg:text-[29px] font-black text-white leading-[1.15] tracking-[-0.02em]">
+              <h2 className="font-display text-xl sm:text-2xl lg:text-[22px] xl:text-[27px] font-black text-black leading-[1.15] tracking-[-0.02em] break-words">
                 {title}
               </h2>
             </div>
 
-            {/* Center Paragraph with Generous Spacing & Letter Spacing */}
-            <div className="relative z-10 flex-1 flex flex-col justify-center py-6">
-              <p className="font-body text-[13.5px] sm:text-[14px] text-slate-300 leading-[2.15] tracking-[0.02em]">
+            {/* Center Paragraph (Responsive & Scroll-Safe on Short Viewports) */}
+            <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center py-1 sm:py-2 overflow-y-auto no-scrollbar">
+              <p className="font-body text-xs sm:text-[13px] xl:text-[14px] text-black/85 font-medium leading-[1.7] xl:leading-[1.9] tracking-[0.015em]">
                 {description}
               </p>
             </div>
 
             {/* Bottom Icons Row + Divider + Branding */}
-            <div className="relative z-10 space-y-4">
-              <div className="flex items-center justify-between pb-1">
-                <div className="p-2.5 rounded-full bg-slate-800/90 border border-emerald-400/30 text-emerald-300 backdrop-blur-sm shadow-md">
-                  <Cpu size={16} />
-                </div>
-                <div className="p-2.5 rounded-full bg-slate-800/90 border border-[#CB792C]/40 text-orange-300 backdrop-blur-sm shadow-md">
-                  <Network size={17} />
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-slate-700/70 space-y-4">
-              {isDesktop && maxScroll > 0 && (
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                    <span>
-                      {progressPct < 100
-                        ? `Scroll to reveal all ${displayList.length} cards`
-                        : `All ${displayList.length} cards shown`}
-                    </span>
-                    <span className="text-orange-300">{progressPct}%</span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#CB792C] to-amber-300 transition-all duration-150 rounded-full"
-                      style={{ width: `${progressPct}%` }}
-                    />
-                  </div>
-                </div>
-              )}
-
+            <div className="relative z-10 space-y-2.5 sm:space-y-3 shrink-0">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-sm">
-                    <ShieldCheck size={22} className="text-[#CB792C]" />
-                  </div>
-                  <div>
-                    <span className="block text-white font-bold text-sm tracking-wide">
-                      {companyName}
-                    </span>
-                    <span className="block text-[11px] text-slate-400">
-                      Authorized National Distributor
-                    </span>
-                  </div>
+                <div className="p-2 rounded-full bg-white/60 border border-black/15 text-black backdrop-blur-sm shadow-sm">
+                  <Cpu size={15} />
                 </div>
-
-                <Link
-                  to="/solutions"
-                  aria-label="View all enterprise IT solutions"
-                  className="p-2.5 rounded-full bg-[#CB792C] hover:bg-[#b86922] text-white transition-all hover:scale-110 shadow-md"
-                >
-                  <ArrowRight size={16} />
-                </Link>
+                <div className="p-2 rounded-full bg-white/60 border border-black/15 text-black backdrop-blur-sm shadow-sm">
+                  <Network size={15} />
+                </div>
               </div>
+
+              <div className="pt-3 sm:pt-4 border-t border-black/15 space-y-3">
+                {isDesktop && maxScroll > 0 && (
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[10px] xl:text-[11px] font-bold uppercase tracking-wider text-black/80">
+                      <span className="truncate">
+                        {progressPct < 100
+                          ? `Scroll to reveal all ${displayList.length} cards`
+                          : `All ${displayList.length} cards shown`}
+                      </span>
+                      <span className="text-black font-black shrink-0">{progressPct}%</span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-black/15 overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#9A542E] to-black transition-all duration-150 rounded-full"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-white/75 border border-black/15 flex items-center justify-center shadow-xs shrink-0">
+                      <ShieldCheck size={20} className="text-black" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-black font-extrabold text-xs sm:text-sm tracking-wide truncate">
+                        {companyName}
+                      </span>
+                      <span className="block text-[10.5px] sm:text-[11px] text-black/75 font-medium truncate">
+                        Authorized National Distributor
+                      </span>
+                    </div>
+                  </div>
+
+                  <Link
+                    to="/solutions"
+                    aria-label="View all enterprise IT solutions"
+                    className="p-2 sm:p-2.5 rounded-full bg-black hover:bg-black/85 text-white transition-all hover:scale-105 shadow-md shrink-0"
+                  >
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -462,9 +401,9 @@ export const SolutionsShowcaseSection = () => {
                       className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${theme.topBar} opacity-80 group-hover:opacity-100 transition-opacity duration-300`}
                     />
 
-                    {/* 1. Image Section (Compact, Clean Aspect) */}
+                    {/* 1. Image or Video Section (Compact, Clean Aspect) */}
                     <div className="w-full h-36 sm:h-40 rounded-xl overflow-hidden bg-white border border-slate-200/80 relative shrink-0 mt-1 shadow-sm">
-                      <img
+                      <MediaAsset
                         src={item.image}
                         alt={item.title}
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"

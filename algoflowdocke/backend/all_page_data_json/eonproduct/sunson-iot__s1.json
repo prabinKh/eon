@@ -1,0 +1,50 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Touch POS Terminals",
+    "subcategory_url": "",
+    "series": "S Series",
+    "series_url": "",
+    "tab_title": "Touch POS Terminals",
+    "tab_id": "s1",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Touch POS Terminals",
+      "Sunson IoT",
+      "S1"
+    ]
+  },
+  "card_info": {
+    "product_id": "sunson-iot-s1",
+    "product_name": "S1",
+    "product_title": "Sunson IoT S1 POS Terminal / Scanner Module",
+    "product_url": "https://www.sunsoniot.com/",
+    "card_image": "",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": true
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Sunson IoT S1 POS Terminal / Scanner Module",
+    "model": "S1",
+    "brand": "Sunson IoT",
+    "overview": "Sunson S1 compact POS terminal / modular Easy-Port 2D barcode & QR scanner subsystem for retail and self-service checkout.",
+    "features": [],
+    "gallery_images": [],
+    "all_images_count": 0,
+    "specifications": {
+      "General": {
+        "Brand": "Sunson IoT",
+        "Model": "S1",
+        "Category": "POS Terminal / Peripheral Module",
+        "Application": "Retail POS & Self-Service Payment"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.sunsoniot.com/"
+  }
+}

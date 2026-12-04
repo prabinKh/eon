@@ -24,12 +24,10 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3000,
       host: "0.0.0.0",
+      allowedHosts: true,
       proxy: {
         '/api': {
           target: 'http://127.0.0.1:8001',
-          // changeOrigin is OFF on purpose - same reason as server.ts.
-          // Rewriting the Host header to the target breaks Django's
-          // subdomain-based tenant detection (Company.resolve_from_request).
           changeOrigin: false,
         },
         '/django-admin': {

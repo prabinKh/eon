@@ -1,0 +1,110 @@
+{
+  "hierarchy": {
+    "category": "Laptops",
+    "category_url": "",
+    "subcategory": "Lenovo Laptops",
+    "subcategory_url": "",
+    "series": "Lenovo V15 G4 Series",
+    "series_url": "",
+    "tab_title": "Lenovo Laptops",
+    "tab_id": "v15-ci3-1315u",
+    "breadcrumbs": [
+      "Laptops",
+      "Lenovo Laptops",
+      "Lenovo",
+      "V15 Ci3-1315U"
+    ]
+  },
+  "card_info": {
+    "product_id": "lenovo-v15-ci3-1315u",
+    "product_name": "V15 Ci3-1315U",
+    "product_title": "Lenovo V15 G4 IRU Intel Core i3-1315U 15.6\" FHD Laptop",
+    "product_url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_IRU/Lenovo_V15_G4_IRU_Spec.html",
+    "card_image": "https://psref.lenovo.com/syspool/Sys/PDF\\Lenovo\\Lenovo_V15_G4_IRU\\Lenovo_V15_G4_IRU_OverViewPic.jpg",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Lenovo V15 G4 IRU Intel Core i3-1315U 15.6\" FHD Laptop",
+    "model": "V15 Ci3-1315U",
+    "brand": "Lenovo",
+    "overview": "Product Specifications - Lenovo PSREF",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF\\Lenovo\\Lenovo_V15_G4_IRU\\Lenovo_V15_G4_IRU_OverViewPic.jpg",
+        "alt": "Lenovo::V15 Ci3-1315U"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Specifications": {
+        "1. Power connector": "5. Headphone / microphone combo jack (3.5mm)",
+        "2. USB 3.2 Gen 1": "6. Ethernet (RJ-45)",
+        "3. HDMI": "7. USB 2.0",
+        "4. USB-C 3.2 Gen 1": "8. Kensington Nano Security Slot",
+        "Processor Name": "Cores | Threads | Max Frequency | Cache | Processor Graphics",
+        "Core i3-1315U": "6 (2 P-core + 4 E-core) | 8 | P-core 4.5GHz / E-core 3.3GHz | 10MB | Intel UHD Graphics",
+        "Core i5-1335U": "10 (2 P-core + 8 E-core) | 12 | P-core 4.6GHz / E-core 3.4GHz | 12MB | Intel Iris® Xe Graphics",
+        "Core i7-1355U": "10 (2 P-core + 8 E-core) | 12 | P-core 5.0GHz / E-core 3.7GHz | 12MB | Intel Iris Xe Graphics",
+        "Graphics": "Type | Memory | TGP | Key Features",
+        "Intel UHD Graphics": "Integrated | Shared | Share CPU TDP | DirectX® 12.1",
+        "Intel Iris Xe Graphics": "Integrated | Shared | Share CPU TDP | DirectX 12.1",
+        "Disk Type": "Interface | RPM | Offering",
+        "2.5\" SATA HDD": "SATA 6Gb/s | 5.4K | 1TB",
+        "M.2 2242 SSD": "PCIe NVMe, PCIe 4.0 x4 | - | 256GB / 512GB",
+        "Size": "Resolution | Touch | Type | Brightness | Surface | Aspect Ratio | Contrast Ratio | Color Gamut | Viewing Angle (L/R/U/D)",
+        "15.6\"": "FHD (1920x1080) | None | IPS | 300 nits | Anti-glare | 16:9 | 800:1 | 45% NTSC | 85°/85°/85°/85°"
+      },
+      "General": {
+        "Performance": "Processor Processor Family Processor Operating System Operating System Graphics Graphics Monitor Support Monitor Support Chipset Chipset Memory Max Memory Memory Slots Memory Type Storage Storage Support Storage Slot Storage Type Removable Storage Card Reader Multi-Media Audio Chip Speakers Microphone Camera Battery Battery Max Battery Life Power Adapter Power Adapter",
+        "Processor": "Processor Family Processor",
+        "Processor Family": "Operating System",
+        "Operating System": "Operating System",
+        "Graphics": "Graphics",
+        "Monitor Support": "Monitor Support",
+        "Chipset": "Chipset",
+        "Memory": "Max Memory Memory Slots Memory Type",
+        "Max Memory": "Display Touchscreen",
+        "Memory Slots": "Keyboard Keyboard Backlight Touchpad",
+        "Memory Type": "Dimensions (WxDxH) Weight Case Color Surface Treatment Case Material",
+        "Storage": "Storage Support Storage Slot Storage Type",
+        "Storage Support": "Ethernet WLAN + Bluetooth",
+        "Storage Slot": "Standard Ports",
+        "Storage Type": "Security Security Chip Physical Locks Fingerprint Reader BIOS Security Other Security",
+        "Removable Storage": "Card Reader",
+        "Card Reader": "Warranty Base Warranty",
+        "Multi-Media": "Audio Chip Speakers Microphone Camera",
+        "Audio Chip": "Operating Environment Temperature Humidity Altitude",
+        "Speakers": "Temperature Humidity Altitude",
+        "Microphone": "Green Certifications Green Certifications Other Certifications Mil-Spec Test Other Certifications",
+        "Camera": "Green Certifications",
+        "Battery": "Battery Max Battery Life",
+        "Power Adapter": "Power Adapter",
+        "Display": "Display Touchscreen",
+        "Input Device": "Keyboard Keyboard Backlight Touchpad",
+        "Mechanical": "Dimensions (WxDxH) Weight Case Color Surface Treatment Case Material",
+        "Network": "Ethernet WLAN + Bluetooth",
+        "Ports": "Standard Ports",
+        "Security": "Security Chip Physical Locks Fingerprint Reader BIOS Security Other Security",
+        "Warranty": "Base Warranty",
+        "Operating Environment": "Temperature Humidity Altitude",
+        "Green Certifications": "Green Certifications",
+        "Other Certifications": "Mil-Spec Test Other Certifications"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Lenovo_V15_G4_IRU_Spec.pdf",
+        "url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_IRU/Lenovo_V15_G4_IRU_Spec.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://psref.lenovo.com/syspool/Sys/PDF/Lenovo/Lenovo_V15_G4_IRU/Lenovo_V15_G4_IRU_Spec.html"
+  }
+}

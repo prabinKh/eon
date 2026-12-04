@@ -1,0 +1,116 @@
+{
+  "hierarchy": {
+    "category": "Monitors & Gaming",
+    "category_url": "",
+    "subcategory": "Power Supply Units",
+    "subcategory_url": "",
+    "series": "VS Series",
+    "series_url": "",
+    "tab_title": "Power Supply Units",
+    "tab_id": "vs500l",
+    "breadcrumbs": [
+      "Monitors & Gaming",
+      "Power Supply Units",
+      "ANT Esports",
+      "VS500L"
+    ]
+  },
+  "card_info": {
+    "product_id": "ant-esports-vs500l",
+    "product_name": "VS500L",
+    "product_title": "Ant Esports VS500L SMPS",
+    "product_url": "http://eontechnology.com.np/products/ant-esports-power-supply/",
+    "card_image": "http://eontechnology.com.np/media/hj2lbh4h/vs500l-1.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false,
+    "price": "NPR 6000.0"
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Ant Esports VS500L SMPS",
+    "model": "VS500L",
+    "brand": "ANT Esports",
+    "overview": "Value Series 500W Black Power Supply. Reliable 500W Rated Power Output Delivers stable and consistent power for office PCs, home systems, and basic gaming builds.. 120mm Silent Cooling Fan Ensures efficient heat dissipation with low noise, ideal for long-hour usage.",
+    "features": [
+      "Value Series 500W Black Power Supply",
+      "Reliable 500W Rated Power Output Delivers stable and consistent power for office PCs, home systems, and basic gaming builds.",
+      "120mm Silent Cooling Fan Ensures efficient heat dissipation with low noise, ideal for long-hour usage.",
+      "High-Quality Build Components Engineered with durable internal components for long-lasting and stable performance.",
+      "Multiple Safety Protections Includes OVP, OCP, OPP, SCP & UVP to keep your components safe from electrical faults.",
+      "Universal Compatibility Supports standard motherboards, HDDs/SSDs, and entry-level GPUs with essential connectors.",
+      "Value Series Efficiency Optimized for dependable performance with reduced energy consumption."
+    ],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/hj2lbh4h/vs500l-1.png",
+        "alt": "Power Supply VS 500L"
+      },
+      {
+        "index": 1,
+        "url": "https://cosmiccomputing.com.np/web/image/product.product/3287/image_1920?unique=8e9dab6",
+        "alt": "Ant Esports VS500L SMPS"
+      },
+      {
+        "index": 2,
+        "url": "https://cosmiccomputing.com.np/web/image/product.template/3665/image_1024?unique=5f81c2c",
+        "alt": "Ant Esports VS500L SMPS"
+      },
+      {
+        "index": 3,
+        "url": "https://cosmiccomputing.com.np/web/image/product.template/3669/image_128",
+        "alt": "Ant Esports VS500L SMPS"
+      },
+      {
+        "index": 4,
+        "url": "https://cosmiccomputing.com.np/web/image/product.template/3484/image_128",
+        "alt": "Ant Esports VS500L SMPS"
+      },
+      {
+        "index": 5,
+        "url": "https://cosmiccomputing.com.np/web/image/product.product/3287/image_1024/%5BSMPS%20VS500L%5D%20Ant%20Esports%20VS500L%20SMPS?unique=8e9dab6",
+        "alt": "Ant Esports VS500L SMPS"
+      },
+      {
+        "index": 6,
+        "url": "https://cosmiccomputing.com.np/web/image/product.template/3665/image_128",
+        "alt": "Ant Esports VS500L SMPS"
+      }
+    ],
+    "all_images_count": 7,
+    "specifications": {
+      "Color": {
+        "Color": "Black"
+      },
+      "Brand": {
+        "Brand": "Ant Esports"
+      },
+      "Others": {
+        "Model": "VS500L",
+        "Series": "Value Series",
+        "Product Type": "SMPS / Power Supply Unit (PSU)",
+        "Power Output": "500W",
+        "Form Factor": "ATX",
+        "ATX Version": "ATX 2.3",
+        "Modular": "No / Non-Modular",
+        "Input Voltage": "200–240V AC",
+        "Input Current": "5A",
+        "Input Frequency": "50–60Hz",
+        "Power Rail": "Single 12V Rail",
+        "Cooling Fan": "120mm Silent Fan",
+        "Fan Airflow": "Up to 80 CFM",
+        "PCIe Connector": "1 × 6+2 Pin PCIe",
+        "Motherboard Connector": "1 × 20+4 Pin",
+        "CPU Connector": "1 × 4+4 Pin",
+        "Efficiency": "Other / Not 80 PLUS certified according to manufacturer's listing",
+        "Protections": "Over Voltage, Under Voltage, Short Circuit & Over Power Protection",
+        "Recommended Use": "Home, Office & Entry/Mid-Level Gaming PCs"
+      }
+    },
+    "downloads": [],
+    "source_url": "http://eontechnology.com.np/products/ant-esports-power-supply/"
+  }
+}

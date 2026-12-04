@@ -5,6 +5,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { HierarchicalCategorySidebar } from "@/frontend/components/HierarchicalCategorySidebar";
 import { useProducts } from "@/hooks/useProducts";
@@ -118,38 +119,28 @@ const BrandPage = () => {
         <title>{`${title} Products | ${company?.name || "Eon Technology"}`}</title>
       </Helmet>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          {
+            label: title,
+            to: selectedCategorySlug ? `/brand/${slug}` : undefined,
+            onClick: selectedCategorySlug ? () => updateParams("category", null) : undefined,
+          },
+          ...(selectedCategorySlug
+            ? [
+                {
+                  label:
+                    activeCategoryObj?.name ||
+                    selectedCategorySlug
+                      .replace(/-/g, " ")
+                      .replace(/\b\w/g, (l) => l.toUpperCase()),
+                },
+              ]
+            : []),
+        ]}
+      />
       <main className="neo-container py-4 sm:py-6">
-        {/* Dynamic Breadcrumbs Bar */}
-        <nav className="flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto py-2.5 px-4 mb-6 bg-card border border-border/70 rounded-2xl shadow-sm scrollbar-none">
-          <Link
-            to="/"
-            className="whitespace-nowrap hover:text-primary transition-colors font-medium flex items-center gap-1"
-          >
-            <Folder size={12} className="text-primary/70" />
-            <span>Home</span>
-          </Link>
-          <ChevronRight size={13} className="text-muted-foreground/40 shrink-0" />
-          <Link
-            to={`/brand/${slug}`}
-            onClick={() => updateParams("category", null)}
-            className={`whitespace-nowrap transition-colors font-medium ${
-              !selectedCategorySlug ? "font-bold text-foreground" : "hover:text-primary"
-            }`}
-          >
-            {title}
-          </Link>
-          {selectedCategorySlug && (
-            <>
-              <ChevronRight size={13} className="text-muted-foreground/40 shrink-0" />
-              <span className="whitespace-nowrap font-bold text-foreground truncate max-w-[280px]">
-                {activeCategoryObj?.name ||
-                  selectedCategorySlug
-                    .replace(/-/g, " ")
-                    .replace(/\b\w/g, (l) => l.toUpperCase())}
-              </span>
-            </>
-          )}
-        </nav>
 
         {/* Main Grid: Sidebar + Products Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">

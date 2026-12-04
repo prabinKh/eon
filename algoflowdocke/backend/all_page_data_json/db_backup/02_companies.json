@@ -1,0 +1,31 @@
+[
+  {
+    "model": "company.company",
+    "pk": 1,
+    "fields": {
+      "name": "Eon Technology Pvt. Ltd.",
+      "category": "Electronics & Technology",
+      "slug": "eon-technology",
+      "description": "Authorized Distributor of CCTV, Security Surveillance, Networking & IT Hardware Products.",
+      "logo": "http://demo.neoteric.com.np/media/bnejumgd/eontechnology-logo.png",
+      "banner": "",
+      "email": "sales@eontechnology.com.np",
+      "phone": "9823636680",
+      "address": "Ganabahal, Kathmandu, Nepal",
+      "website": "",
+      "business_registration": "",
+      "ip_address": null,
+      "domain_name": "localhost",
+      "theme_color": "#6366f1",
+      "theme_color_secondary": "#c2410c",
+      "admin_name": "admin",
+      "admin_email": "admin@gmail.com",
+      "admin_password": "Prabin@1234",
+      "owner": "048f361b-b8d8-4edf-a35b-c426c2a6c034",
+      "is_active": true,
+      "plan": "free",
+      "created_at": "2026-11-27T09:39:33.069Z",
+      "updated_at": "2026-12-04T07:20:21.185Z"
+    }
+  }
+]

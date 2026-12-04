@@ -3,10 +3,13 @@ import { ArrowDown, ArrowUp, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import type { ProductDetailBlock, ProductDetailPage } from "@/api/homeContentService";
 import { uploadService } from "@/api/uploadService";
+import { useCategories } from "@/hooks/useCategories";
+import { MEDIA_ACCEPT, MediaAsset } from "@/components/MediaAsset";
 
 interface DetailPageBuilderFieldsProps {
   value: Required<ProductDetailPage>;
   onChange: (updated: Required<ProductDetailPage>) => void;
+  onSectionDeleted?: (updated: Required<ProductDetailPage>) => void | Promise<void>;
   uploadPrefix?: string;
   imageFirst?: boolean;
 }
@@ -14,11 +17,13 @@ interface DetailPageBuilderFieldsProps {
 export const DetailPageBuilderFields = ({
   value,
   onChange,
+  onSectionDeleted,
   uploadPrefix = "solutions/detail",
   imageFirst = false,
 }: DetailPageBuilderFieldsProps) => {
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingSectionIdx, setUploadingSectionIdx] = useState<number | null>(null);
+  const { categories } = useCategories();
 
   const sections = Array.isArray(value.detail_sections) ? value.detail_sections : [];
 
@@ -61,6 +66,15 @@ export const DetailPageBuilderFields = ({
     onChange({ ...value, detail_sections: nextSections });
   };
 
+  const handleUpdateSectionPatch = (
+    idx: number,
+    patch: Partial<ProductDetailBlock>
+  ) => {
+    const nextSections = [...sections];
+    nextSections[idx] = { ...nextSections[idx], ...patch };
+    onChange({ ...value, detail_sections: nextSections });
+  };
+
   const handleMoveSection = (idx: number, dir: -1 | 1) => {
     const targetIdx = idx + dir;
     if (targetIdx < 0 || targetIdx >= sections.length) return;
@@ -73,10 +87,14 @@ export const DetailPageBuilderFields = ({
   };
 
   const handleRemoveSection = (idx: number) => {
-    onChange({
+    const updated: Required<ProductDetailPage> = {
       ...value,
       detail_sections: sections.filter((_, i) => i !== idx),
-    });
+    };
+    onChange(updated);
+    if (onSectionDeleted) {
+      void onSectionDeleted(updated);
+    }
   };
 
   const handleSectionImageUpload = async (
@@ -116,14 +134,11 @@ export const DetailPageBuilderFields = ({
               Hero Banner Image
             </label>
             <div className="h-28 w-full rounded-xl overflow-hidden border border-border bg-muted">
-              <img
+              <MediaAsset
                 src={value.hero_image}
                 alt="Hero preview"
                 className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src =
-                    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
-                }}
+                fallbackSrc="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
               />
             </div>
             <div className="flex gap-2">
@@ -131,7 +146,7 @@ export const DetailPageBuilderFields = ({
                 type="text"
                 value={value.hero_image}
                 onChange={(e) => onChange({ ...value, hero_image: e.target.value })}
-                placeholder="https://... or uploaded image URL"
+                placeholder="https://... or uploaded image / video URL"
                 className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-background border border-border text-xs"
               />
               <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer shrink-0">
@@ -139,7 +154,7 @@ export const DetailPageBuilderFields = ({
                 <span>{uploadingHero ? "..." : "Upload"}</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept={MEDIA_ACCEPT}
                   className="hidden"
                   disabled={uploadingHero}
                   onChange={handleHeroUpload}
@@ -311,38 +326,62 @@ export const DetailPageBuilderFields = ({
                       placeholder="Detailed product/series description..."
                       className="w-full px-3 py-2 rounded-lg bg-background border border-border text-xs leading-relaxed"
                     />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                      <input
-                        type="text"
-                        value={sec.cta_text || ""}
-                        onChange={(e) =>
-                          handleUpdateSection(idx, "cta_text", e.target.value)
-                        }
-                        placeholder="Optional CTA Button Text (e.g. View Details)"
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px]"
-                      />
-                      <input
-                        type="text"
-                        value={sec.cta_link || ""}
-                        onChange={(e) =>
-                          handleUpdateSection(idx, "cta_link", e.target.value)
-                        }
-                        placeholder="Optional CTA Link (e.g. /products)"
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px]"
-                      />
+                    <div className="space-y-2 pt-1">
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          Linked Product Category ("View Product" Button)
+                        </label>
+                        <select
+                          value={sec.category_slug || ""}
+                          onChange={(e) => {
+                            const selectedSlug = e.target.value;
+                            handleUpdateSectionPatch(idx, {
+                              category_slug: selectedSlug,
+                              cta_link: selectedSlug ? `/category/${selectedSlug}` : "",
+                              cta_text: sec.cta_text || "View Product",
+                            });
+                          }}
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px] font-semibold"
+                        >
+                          <option value="">-- Auto-match category from row heading --</option>
+                          {categories.map((cat) => (
+                            <option key={cat.slug} value={cat.slug}>
+                              {cat.parent_name ? `${cat.parent_name} → ${cat.name}` : cat.name} (/category/{cat.slug})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={sec.cta_text || ""}
+                          onChange={(e) =>
+                            handleUpdateSection(idx, "cta_text", e.target.value)
+                          }
+                          placeholder="Button Text (default: View Product)"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px]"
+                        />
+                        <input
+                          type="text"
+                          value={sec.cta_link || ""}
+                          onChange={(e) =>
+                            handleUpdateSection(idx, "cta_link", e.target.value)
+                          }
+                          placeholder="Target URL (auto-filled when category selected)"
+                          className="w-full px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px]"
+                        />
+                      </div>
                     </div>
                   </div>
 
                   <div className="md:col-span-5 space-y-2">
                     <div className="h-28 w-full rounded-lg overflow-hidden bg-white border border-border flex items-center justify-center p-2">
-                      <img
+                      <MediaAsset
                         src={sec.image}
                         alt={sec.heading}
                         className="max-h-full max-w-full object-contain"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src =
-                            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80";
-                        }}
+                        fallbackSrc="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
                       />
                     </div>
                     <div className="flex gap-1.5">
@@ -352,7 +391,7 @@ export const DetailPageBuilderFields = ({
                         onChange={(e) =>
                           handleUpdateSection(idx, "image", e.target.value)
                         }
-                        placeholder="Image URL"
+                        placeholder="Image or Video URL"
                         className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-background border border-border text-[11px]"
                       />
                       <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-background hover:bg-accent border border-border text-[11px] font-bold cursor-pointer shrink-0">
@@ -360,7 +399,7 @@ export const DetailPageBuilderFields = ({
                         <span>{uploadingSectionIdx === idx ? "..." : "Upload"}</span>
                         <input
                           type="file"
-                          accept="image/*"
+                          accept={MEDIA_ACCEPT}
                           className="hidden"
                           disabled={uploadingSectionIdx === idx}
                           onChange={(e) => handleSectionImageUpload(idx, e)}

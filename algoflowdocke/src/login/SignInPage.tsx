@@ -29,11 +29,7 @@ const SignInPage = () => {
 
   useEffect(() => {
       if (!authLoading && user && !userMatchesActiveTenant(user)) {
-        toast.error(
-          user?.company
-            ? `You are signed in to ${user.company.name}. Use ${user.company.slug}.localhost:3000/signin`
-            : "This account cannot access this store."
-        );
+        toast.error("This account cannot access this store.");
         logout();
       }
   }, [user, authLoading, logout]);

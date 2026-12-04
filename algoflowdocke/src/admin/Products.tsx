@@ -48,7 +48,12 @@ const AdminProducts = () => {
     if (window.confirm("Are you sure you want to delete this product?")) {
       try {
         await productService.delete(id);
-        await queryClient.invalidateQueries({ queryKey: ['products'] });
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: ['products'] }),
+          queryClient.invalidateQueries({ queryKey: ['categories'] }),
+          queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+          queryClient.invalidateQueries({ queryKey: ['brands'] }),
+        ]);
         toast.success("Product deleted successfully");
       } catch (error) {
         toast.error("Failed to delete product");
@@ -186,7 +191,12 @@ const AdminProducts = () => {
     setParsedProducts([]);
     setBulkInput("");
     setUploadingBulk(false);
-    await queryClient.invalidateQueries({ queryKey: ['products'] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['products'] }),
+      queryClient.invalidateQueries({ queryKey: ['categories'] }),
+      queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+      queryClient.invalidateQueries({ queryKey: ['brands'] }),
+    ]);
   };
 
   const loadExampleData = () => {

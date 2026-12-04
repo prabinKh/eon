@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { 
   Layers, 
   Plus, 
@@ -18,13 +19,17 @@ import {
   Building2,
   RefreshCw,
   Eye,
-  EyeOff
+  EyeOff,
+  Save,
+  Handshake,
+  ChevronDown,
+  MessageSquare
 } from "lucide-react";
 import { toast } from "sonner";
 import { solutionService, type CompanySolution } from "@/api/solutionService";
 import { DetailPageBuilderFields } from "./components/DetailPageBuilderFields";
-import { buildDefaultDetailPage } from "@/lib/solutionPageDefaults";
-import type { ProductDetailPage } from "@/api/homeContentService";
+import { buildDefaultDetailPage, DEFAULT_CHANNEL_PARTNER_CONFIG } from "@/lib/solutionPageDefaults";
+import { homeContentService, type ChannelPartnerPageConfig, type ProductDetailPage } from "@/api/homeContentService";
 
 const AVAILABLE_ICONS = [
   "ShieldCheck",
@@ -47,10 +52,16 @@ const PRESET_CATEGORIES = [
 ];
 
 export default function SolutionsManagement() {
+  const queryClient = useQueryClient();
   const [solutions, setSolutions] = useState<CompanySolution[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
+  const [partnerSettingsOpen, setPartnerSettingsOpen] = useState(true);
+  const [partnerConfig, setPartnerConfig] = useState<Required<ChannelPartnerPageConfig>>(
+    DEFAULT_CHANNEL_PARTNER_CONFIG
+  );
+  const [savingPartnerConfig, setSavingPartnerConfig] = useState(false);
 
   // Modal State
   const [modalOpen, setModalOpen] = useState(false);
@@ -82,13 +93,52 @@ export default function SolutionsManagement() {
   const fetchSolutions = async () => {
     setLoading(true);
     try {
-      const data = await solutionService.adminGetAll();
+      const [data, homeData] = await Promise.all([
+        solutionService.adminGetAll(),
+        homeContentService.getAdmin().catch(() => null),
+      ]);
       setSolutions(data);
+      if (homeData?.channel_partner_page) {
+        const raw = homeData.channel_partner_page;
+        setPartnerConfig({
+          hero_badge: raw.hero_badge || DEFAULT_CHANNEL_PARTNER_CONFIG.hero_badge,
+          hero_title: raw.hero_title || DEFAULT_CHANNEL_PARTNER_CONFIG.hero_title,
+          hero_description:
+            raw.hero_description || DEFAULT_CHANNEL_PARTNER_CONFIG.hero_description,
+          hero_cta_text:
+            raw.hero_cta_text || DEFAULT_CHANNEL_PARTNER_CONFIG.hero_cta_text,
+          solutions_heading:
+            raw.solutions_heading || DEFAULT_CHANNEL_PARTNER_CONFIG.solutions_heading,
+          solutions_subheading:
+            raw.solutions_subheading || DEFAULT_CHANNEL_PARTNER_CONFIG.solutions_subheading,
+          benefits:
+            Array.isArray(raw.benefits) && raw.benefits.length > 0
+              ? raw.benefits
+              : DEFAULT_CHANNEL_PARTNER_CONFIG.benefits,
+          form_badge: raw.form_badge || DEFAULT_CHANNEL_PARTNER_CONFIG.form_badge,
+          form_heading: raw.form_heading || DEFAULT_CHANNEL_PARTNER_CONFIG.form_heading,
+          form_description:
+            raw.form_description || DEFAULT_CHANNEL_PARTNER_CONFIG.form_description,
+        });
+      }
     } catch (err) {
       toast.error("Failed to load solutions");
       console.error(err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSavePartnerPage = async () => {
+    try {
+      setSavingPartnerConfig(true);
+      await homeContentService.update({ channel_partner_page: partnerConfig });
+      await queryClient.invalidateQueries({ queryKey: ["home-content"] });
+      toast.success("Channel Partner & /solutions page settings saved!");
+    } catch {
+      toast.error("Failed to save Channel Partner page settings");
+    } finally {
+      setSavingPartnerConfig(false);
     }
   };
 
@@ -245,6 +295,22 @@ export default function SolutionsManagement() {
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
+          <a
+            href="/solutions"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-border bg-accent/50 hover:bg-accent text-foreground text-xs font-bold transition-colors"
+          >
+            <Eye size={14} />
+            <span>Preview /solutions</span>
+          </a>
+          <Link
+            to="/admin/messages"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold transition-colors"
+          >
+            <MessageSquare size={14} />
+            <span>Partner Applications</span>
+          </Link>
           <Link
             to="/admin/home-settings?tab=products"
             className="px-3.5 py-2.5 rounded-xl border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
@@ -266,6 +332,206 @@ export default function SolutionsManagement() {
             <span>Create Company Solution</span>
           </button>
         </div>
+      </div>
+
+      {/* Become an EON Channel Partner & /solutions Page Settings */}
+      <div className="bg-card rounded-2xl border border-emerald-500/25 overflow-hidden shadow-sm">
+        <button
+          type="button"
+          onClick={() => setPartnerSettingsOpen((v) => !v)}
+          className="w-full px-6 py-4 flex items-center justify-between bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors text-left"
+        >
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-emerald-600 text-white">
+              <Handshake size={18} />
+            </div>
+            <div>
+              <h2 className="text-sm font-black text-foreground">
+                Become an EON Channel Partner &amp; "/solutions" Page Content
+              </h2>
+              <p className="text-[11px] text-muted-foreground">
+                Edit the hero banner, Channel Partner benefits, Solutions heading, and onboarding form on /solutions.
+              </p>
+            </div>
+          </div>
+          <ChevronDown
+            size={18}
+            className={`text-muted-foreground transition-transform ${
+              partnerSettingsOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+
+        {partnerSettingsOpen && (
+          <div className="p-6 space-y-5 border-t border-border">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                  Hero Pre-Title Badge
+                </label>
+                <input
+                  type="text"
+                  value={partnerConfig.hero_badge}
+                  onChange={(e) =>
+                    setPartnerConfig({ ...partnerConfig, hero_badge: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                  Main Hero Heading
+                </label>
+                <input
+                  type="text"
+                  value={partnerConfig.hero_title}
+                  onChange={(e) =>
+                    setPartnerConfig({ ...partnerConfig, hero_title: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                  Primary Button Text
+                </label>
+                <input
+                  type="text"
+                  value={partnerConfig.hero_cta_text}
+                  onChange={(e) =>
+                    setPartnerConfig({ ...partnerConfig, hero_cta_text: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                Hero Description
+              </label>
+              <textarea
+                rows={2}
+                value={partnerConfig.hero_description}
+                onChange={(e) =>
+                  setPartnerConfig({ ...partnerConfig, hero_description: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                  Solutions Grid Heading
+                </label>
+                <input
+                  type="text"
+                  value={partnerConfig.solutions_heading}
+                  onChange={(e) =>
+                    setPartnerConfig({ ...partnerConfig, solutions_heading: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                  Partner Form Heading
+                </label>
+                <input
+                  type="text"
+                  value={partnerConfig.form_heading}
+                  onChange={(e) =>
+                    setPartnerConfig({ ...partnerConfig, form_heading: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                />
+              </div>
+            </div>
+
+            {/* Channel Partner Benefits */}
+            <div className="space-y-2.5 pt-2 border-t border-border">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-foreground">
+                  Channel Partner Benefit Cards ({partnerConfig.benefits.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPartnerConfig({
+                      ...partnerConfig,
+                      benefits: [
+                        ...partnerConfig.benefits,
+                        { title: "New Partner Advantage", desc: "Describe benefit for channel dealers." },
+                      ],
+                    })
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent hover:bg-accent/80 text-xs font-bold"
+                >
+                  <Plus size={12} />
+                  <span>Add Benefit</span>
+                </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {partnerConfig.benefits.map((b, bIdx) => (
+                  <div
+                    key={bIdx}
+                    className="p-3 rounded-xl bg-accent/30 border border-border space-y-2"
+                  >
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={b.title}
+                        onChange={(e) => {
+                          const next = [...partnerConfig.benefits];
+                          next[bIdx] = { ...next[bIdx], title: e.target.value };
+                          setPartnerConfig({ ...partnerConfig, benefits: next });
+                        }}
+                        className="flex-1 px-2.5 py-1 rounded-lg bg-background border border-border text-xs font-bold"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPartnerConfig({
+                            ...partnerConfig,
+                            benefits: partnerConfig.benefits.filter((_, i) => i !== bIdx),
+                          })
+                        }
+                        className="p-1 text-destructive hover:bg-destructive/10 rounded-lg"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={b.desc}
+                      onChange={(e) => {
+                        const next = [...partnerConfig.benefits];
+                        next[bIdx] = { ...next[bIdx], desc: e.target.value };
+                        setPartnerConfig({ ...partnerConfig, benefits: next });
+                      }}
+                      className="w-full px-2.5 py-1 rounded-lg bg-background border border-border text-xs"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                disabled={savingPartnerConfig}
+                onClick={handleSavePartnerPage}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+              >
+                <Save size={14} />
+                <span>
+                  {savingPartnerConfig ? "Saving..." : "Save Channel Partner Page"}
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Filters Bar */}

@@ -93,10 +93,18 @@ export const CategorySidebar = () => {
 
   const [megaMenuData, setMegaMenuData] = useState<Record<string, MegaMenuItem>>({});
 
+  const visibleCategories = useMemo(
+    () =>
+      categories.filter(
+        (cat) => typeof cat.product_count !== "number" || cat.product_count > 0
+      ),
+    [categories]
+  );
+
   const dynamicMegaMenu = useMemo(() => {
     const menu: Record<string, MegaMenuItem> = { ...megaMenuData };
 
-    categories.forEach(cat => {
+    visibleCategories.forEach(cat => {
       if (!menu[cat.slug]) {
         // Build dynamic menu for this category
         const catProducts = dbProducts.filter(p => p.category === cat.name || p.categorySlug === cat.slug);
@@ -188,7 +196,7 @@ export const CategorySidebar = () => {
       <nav className="w-full lg:w-56 h-full shrink-0 bg-card border border-border rounded-[var(--radius-outer)] p-2 shadow-[var(--shadow-sm)] group/sidebar flex flex-col transition-all duration-500">
         <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-all duration-300">Categories</p>
         <ul className="space-y-0.5 transition-all duration-500 flex-1">
-          {categories.map(cat => {
+          {visibleCategories.map(cat => {
             const isActive = location.pathname.includes(cat.slug);
             const isHovered = hoveredSlug === cat.slug;
             

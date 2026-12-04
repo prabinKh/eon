@@ -5,6 +5,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { type Product } from "@/lib/types";
 import { useProducts } from "@/hooks/useProducts";
@@ -105,12 +106,13 @@ const SearchPage = () => {
         <link rel="canonical" href={window.location.href} />
       </Helmet>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: query ? `Search: "${query}"` : "Search" },
+        ]}
+      />
       <main className="neo-container py-4 sm:py-6">
-        <nav className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground mb-4 sm:mb-6 gsap-reveal">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight size={12} />
-          <span className="text-foreground">Search: "{query}"</span>
-        </nav>
 
         <div className="flex gap-6 sm:gap-8">
           {/* Sidebar Filters */}

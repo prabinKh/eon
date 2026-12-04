@@ -1,0 +1,5354 @@
+[
+  {
+    "model": "efrontend.category",
+    "pk": "da078df1-ff7b-4cf6-bba1-e6f4c6bcfef7",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Accessories",
+      "slug": "accessories",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.787Z",
+      "updated_at": "2026-12-03T09:27:40.787Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1a230681-2425-401c-9564-be0f397ac361",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Enterprise Solutions",
+      "slug": "enterprise-solutions",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.328Z",
+      "updated_at": "2026-12-04T06:04:43.328Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Gaming Gear",
+      "slug": "gaming-gear",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.486Z",
+      "updated_at": "2026-12-03T09:27:40.486Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "IT Accessories",
+      "slug": "it-accessories",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.375Z",
+      "updated_at": "2026-12-03T09:27:40.375Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dff4eb65-df61-49e0-b3db-63fb08256c95",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Laptops",
+      "slug": "laptops",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Acer",
+        "HP",
+        "Lenovo"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.385Z",
+      "updated_at": "2026-12-04T06:04:47.293Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c136983d-418b-4c7d-894e-c2532215c4f9",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Lifestyle Tech",
+      "slug": "lifestyle-tech",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.720Z",
+      "updated_at": "2026-12-03T09:27:40.720Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "84e07170-a113-4396-a0c2-e7b44acae474",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Monitors & Gaming",
+      "slug": "monitors-gaming",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports",
+        "CP Plus",
+        "Dahua",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.562Z",
+      "updated_at": "2026-12-04T06:04:46.098Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a51c2a9d-7c2b-48ff-aef4-1b8f486b4369",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Network Products",
+      "slug": "network-products",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.221Z",
+      "updated_at": "2026-12-03T09:27:41.221Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5dec7b9c-02b1-49b5-bf17-0583effe9b5f",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Network Video Recorder (NVR)",
+      "slug": "network-video-recorder-nvr",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.855Z",
+      "updated_at": "2026-12-03T09:27:40.855Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "71121f0f-7e00-4461-a92e-f824f35fb8ad",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Networking",
+      "slug": "networking",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus",
+        "Dahua",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.425Z",
+      "updated_at": "2026-12-04T06:04:46.981Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "PC Components",
+      "slug": "pc-components",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.407Z",
+      "updated_at": "2026-12-03T09:27:40.407Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "POS & Mobile",
+      "slug": "pos-mobile",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "Intex",
+        "Posiflex",
+        "Sunson IoT"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.131Z",
+      "updated_at": "2026-12-04T06:04:47.974Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d53897d6-c6f1-4523-97f7-567b71904199",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Surveillance & Security",
+      "slug": "surveillance-security",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 0,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus",
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.295Z",
+      "updated_at": "2026-12-04T06:04:41.173Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "f4d41a47-99b0-4119-aa7b-f34f6d4ec19c",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "10 Lac Clicks Button Cycle",
+      "slug": "it-accessories-10-lac-clicks-button-cycle",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.975Z",
+      "updated_at": "2026-12-03T09:27:40.975Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "96af667e-9a74-4956-b94b-d60689e1f940",
+    "fields": {
+      "company": 1,
+      "parent": "5dec7b9c-02b1-49b5-bf17-0583effe9b5f",
+      "name": "16 Ch.",
+      "slug": "network-video-recorder-nvr-16-ch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.934Z",
+      "updated_at": "2026-12-03T09:27:40.934Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b56190d5-bd67-497d-abcf-323083c5051c",
+    "fields": {
+      "company": 1,
+      "parent": "5dec7b9c-02b1-49b5-bf17-0583effe9b5f",
+      "name": "4 Ch.",
+      "slug": "network-video-recorder-nvr-4-ch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.876Z",
+      "updated_at": "2026-12-03T09:27:40.876Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "bb126c8c-2379-4e0a-970e-17f2a49bfa02",
+    "fields": {
+      "company": 1,
+      "parent": "5dec7b9c-02b1-49b5-bf17-0583effe9b5f",
+      "name": "8 Ch.",
+      "slug": "network-video-recorder-nvr-8-ch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.904Z",
+      "updated_at": "2026-12-03T09:27:40.904Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "4ec1d033-99c6-4973-a2a6-5f298d685116",
+    "fields": {
+      "company": 1,
+      "parent": "dff4eb65-df61-49e0-b3db-63fb08256c95",
+      "name": "Acer Laptops",
+      "slug": "laptops-acer-laptops",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Acer"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.410Z",
+      "updated_at": "2026-12-04T06:04:38.410Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fb97359a-0ebb-4f7d-baa7-8e10354b4ca1",
+    "fields": {
+      "company": 1,
+      "parent": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+      "name": "Air Coolers",
+      "slug": "pc-components-air-coolers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.581Z",
+      "updated_at": "2026-12-03T09:27:40.581Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9b9c6b8d-4382-4ea9-837a-9d42e64325e4",
+    "fields": {
+      "company": 1,
+      "parent": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+      "name": "Barcode Scanners & Printers",
+      "slug": "pos-mobile-barcode-scanners-printers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex",
+        "Posiflex",
+        "Sunson IoT"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.928Z",
+      "updated_at": "2026-12-04T06:04:48.022Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b660d5ed-4b91-494a-aff1-07828b5c0a0c",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "Buy Wireless mouse online",
+      "slug": "it-accessories-buy-wireless-mouse-online",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.933Z",
+      "updated_at": "2026-12-03T09:27:41.933Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dfc59712-ca81-48f4-9071-904ef12eec19",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Storage",
+      "slug": "storage",
+      "description": "",
+      "image": "/media/categories/591a9d0630_photo-1597852074816-d933c7d2.png",
+      "icon": "HardDrive",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [
+        {
+          "name": "Desktop & Laptop RAM",
+          "slug": "desktop-laptop-ram"
+        },
+        {
+          "name": "NVMe & M.2 SSDs",
+          "slug": "nvme-m2-ssds"
+        },
+        {
+          "name": "SATA & Portable SSDs",
+          "slug": "sata-portable-ssds"
+        },
+        {
+          "name": "Memory Cards & Enclosures",
+          "slug": "memory-cards-enclosures"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.191Z",
+      "updated_at": "2026-12-01T10:01:56.577Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "f367e50d-501e-4c74-aaa9-d408dc7b10e3",
+    "fields": {
+      "company": 1,
+      "parent": "dfc59712-ca81-48f4-9071-904ef12eec19",
+      "name": "Desktop & Laptop RAM",
+      "slug": "desktop-laptop-ram",
+      "description": "",
+      "image": "/media/categories/591a9d0630_photo-1597852074816-d933c7d2.png",
+      "icon": "HardDrive",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.222Z",
+      "updated_at": "2026-12-01T10:01:56.633Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "0194cb2a-9a56-494a-8bef-6077e1729dbc",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Mobile, TV & Appliances",
+      "slug": "mobile-tv-appliances",
+      "description": "",
+      "image": "/media/categories/9fae5ff53f_photo-1511707171634-5f897ff0.png",
+      "icon": "Tv",
+      "is_active": true,
+      "order": 9,
+      "subcategories": [
+        {
+          "name": "Feature Phones",
+          "slug": "feature-phones"
+        },
+        {
+          "name": "Smart LED TVs",
+          "slug": "smart-led-tvs"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.940Z",
+      "updated_at": "2026-12-01T10:01:57.021Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e39dc0e5-ca87-4307-adc0-3823e979d721",
+    "fields": {
+      "company": 1,
+      "parent": "0194cb2a-9a56-494a-8bef-6077e1729dbc",
+      "name": "Feature Phones",
+      "slug": "feature-phones",
+      "description": "",
+      "image": "/media/categories/9fae5ff53f_photo-1511707171634-5f897ff0.png",
+      "icon": "Tv",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.957Z",
+      "updated_at": "2026-12-01T10:01:57.036Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fe61821d-70ad-42a0-9a93-2a4f73eae89e",
+    "fields": {
+      "company": 1,
+      "parent": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+      "name": "Feature Phones",
+      "slug": "pos-mobile-feature-phones",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.160Z",
+      "updated_at": "2026-12-04T06:04:46.160Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7b06adfc-aad0-4be8-81b7-0b98d69d0c90",
+    "fields": {
+      "company": 1,
+      "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+      "name": "Frameless & Curved Monitors",
+      "slug": "monitors-gaming-frameless-curved-monitors",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.596Z",
+      "updated_at": "2026-12-04T06:04:46.596Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "11b111fc-018b-41e0-b94b-1c7f900dc780",
+    "fields": {
+      "company": 1,
+      "parent": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+      "name": "Gaming Cabinet",
+      "slug": "pc-components-gaming-cabinet",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.423Z",
+      "updated_at": "2026-12-03T09:27:40.423Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Gaming",
+      "slug": "gaming",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 4,
+      "subcategories": [
+        {
+          "name": "Gaming Cabinets",
+          "slug": "gaming-cabinets"
+        },
+        {
+          "name": "Gaming Keyboards & Combos",
+          "slug": "gaming-keyboards"
+        },
+        {
+          "name": "Gaming Mice & Mousepads",
+          "slug": "gaming-mice"
+        },
+        {
+          "name": "Gaming Coolers & Fans",
+          "slug": "gaming-coolers-fans"
+        },
+        {
+          "name": "Power Supply Units (PSU)",
+          "slug": "power-supply-units"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.830Z",
+      "updated_at": "2026-12-01T10:01:56.791Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "53a8533d-430b-473a-be39-952220472d75",
+    "fields": {
+      "company": 1,
+      "parent": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+      "name": "Gaming Cabinets",
+      "slug": "gaming-cabinets",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.840Z",
+      "updated_at": "2026-12-01T10:01:56.801Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+    "fields": {
+      "company": 1,
+      "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+      "name": "Gaming Cabinets & Coolers",
+      "slug": "monitors-gaming-gaming-cabinets-coolers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.584Z",
+      "updated_at": "2026-12-04T06:04:38.584Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a03864cd-b363-4ba8-916a-6b82c4256df4",
+    "fields": {
+      "company": 1,
+      "parent": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+      "name": "Gaming Combos",
+      "slug": "gaming-gear-gaming-combos",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.627Z",
+      "updated_at": "2026-12-03T09:27:40.627Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c238754f-62a2-4e5d-b288-8413bee9df0c",
+    "fields": {
+      "company": 1,
+      "parent": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+      "name": "Gaming Headphones",
+      "slug": "gaming-gear-gaming-headphones",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.538Z",
+      "updated_at": "2026-12-03T09:27:40.538Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "175db7de-ff4b-47fc-945a-6dd0652c28ce",
+    "fields": {
+      "company": 1,
+      "parent": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+      "name": "Gaming Keyboards",
+      "slug": "gaming-gear-gaming-keyboards",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.493Z",
+      "updated_at": "2026-12-03T09:27:41.493Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+    "fields": {
+      "company": 1,
+      "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+      "name": "Gaming Keyboards & Mice",
+      "slug": "monitors-gaming-gaming-keyboards-mice",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.978Z",
+      "updated_at": "2026-12-04T06:04:47.096Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "76031fc2-309d-4df1-aafa-c1b6d1a1a30c",
+    "fields": {
+      "company": 1,
+      "parent": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+      "name": "Gaming Mouse",
+      "slug": "gaming-gear-gaming-mouse",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.518Z",
+      "updated_at": "2026-12-03T09:27:40.518Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5f8447f9-f5ce-4fd3-b612-17e92a0657c7",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "HDCVI & Analog Cameras",
+      "slug": "surveillance-security-hdcvi-analog-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.354Z",
+      "updated_at": "2026-12-04T06:04:41.354Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "35007346-4f44-4f05-a665-5a10effd1347",
+    "fields": {
+      "company": 1,
+      "parent": "dff4eb65-df61-49e0-b3db-63fb08256c95",
+      "name": "HP Laptops",
+      "slug": "laptops-hp-laptops",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "HP"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.048Z",
+      "updated_at": "2026-12-04T06:04:46.048Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "38e261bb-6861-40b0-b401-88bd76b1e369",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "IT Accessories",
+      "slug": "it-accessories-it-accessories",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.196Z",
+      "updated_at": "2026-12-03T09:27:41.196Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "8e2b68e6-9c11-4d50-a62e-2e42d23c04b6",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "Keyboard",
+      "slug": "it-accessories-keyboard",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.992Z",
+      "updated_at": "2026-12-03T09:27:40.992Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "73cd6454-4bc4-4072-a752-984823ad6e01",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Computer Accessories",
+      "slug": "computer-accessories",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 5,
+      "subcategories": [
+        {
+          "name": "Keyboards & Mice",
+          "slug": "keyboards-mice"
+        },
+        {
+          "name": "Motherboards",
+          "slug": "motherboards"
+        },
+        {
+          "name": "USB Hubs, Cables & Converters",
+          "slug": "usb-hubs-cables"
+        },
+        {
+          "name": "Speakers & Audio",
+          "slug": "speakers-audio"
+        },
+        {
+          "name": "UPS & Power Strips",
+          "slug": "ups-power-strips"
+        },
+        {
+          "name": "Writing Tablets & Stands",
+          "slug": "writing-tablets-stands"
+        }
+      ],
+      "brand_list": [
+        "Ant Esports",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.032Z",
+      "updated_at": "2026-12-04T06:04:46.198Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "59163bee-7f85-4618-bf7a-06aa043baba7",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "Keyboards & Mice",
+      "slug": "keyboards-mice",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.048Z",
+      "updated_at": "2026-12-04T06:04:46.221Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "f90f71f3-91ac-4a06-827d-af95e9f47095",
+    "fields": {
+      "company": 1,
+      "parent": "71121f0f-7e00-4461-a92e-f824f35fb8ad",
+      "name": "LAN & Fiber Cables",
+      "slug": "networking-lan-fiber-cables",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus",
+        "Dahua",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.453Z",
+      "updated_at": "2026-12-04T06:04:46.994Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "8e85e4fc-eea6-4c7a-a883-b88cb06ea047",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "LED Monitor",
+      "slug": "it-accessories-led-monitor",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.392Z",
+      "updated_at": "2026-12-03T09:27:40.392Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "64979765-b40e-49a5-b154-1da0288c9ac4",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Monitor",
+      "slug": "monitor",
+      "description": "",
+      "image": "/media/categories/a55ad32c29_photo-1527443224154-c4a3942d.png",
+      "icon": "Monitor",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [
+        {
+          "name": "LED Monitors",
+          "slug": "led-monitors"
+        },
+        {
+          "name": "Frameless & Curved Monitors",
+          "slug": "frameless-curved-monitors"
+        },
+        {
+          "name": "POS & Touch Monitors",
+          "slug": "pos-touch-monitors"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.630Z",
+      "updated_at": "2026-12-01T10:01:56.752Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c8abe400-321b-46de-bff5-b34936fa8b54",
+    "fields": {
+      "company": 1,
+      "parent": "64979765-b40e-49a5-b154-1da0288c9ac4",
+      "name": "LED Monitors",
+      "slug": "led-monitors",
+      "description": "",
+      "image": "/media/categories/a55ad32c29_photo-1527443224154-c4a3942d.png",
+      "icon": "Monitor",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.640Z",
+      "updated_at": "2026-12-01T10:01:56.761Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a5b7d7bd-46fd-41ec-b33f-b4d9cfd1a1d8",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Laptop",
+      "slug": "laptop",
+      "description": "",
+      "image": "/media/categories/447f7479a7_photo-1496181133206-80ce9b88.png",
+      "icon": "Laptop",
+      "is_active": true,
+      "order": 7,
+      "subcategories": [
+        {
+          "name": "Laptop Coolers & Stands",
+          "slug": "laptop-coolers-stands"
+        },
+        {
+          "name": "Laptop Memory & Storage",
+          "slug": "laptop-memory-storage"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.554Z",
+      "updated_at": "2026-12-01T10:01:56.961Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a56bf3bf-60da-4b04-b4a5-e557a5ec6ad8",
+    "fields": {
+      "company": 1,
+      "parent": "a5b7d7bd-46fd-41ec-b33f-b4d9cfd1a1d8",
+      "name": "Laptop Coolers & Stands",
+      "slug": "laptop-coolers-stands",
+      "description": "",
+      "image": "/media/categories/447f7479a7_photo-1496181133206-80ce9b88.png",
+      "icon": "Laptop",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.575Z",
+      "updated_at": "2026-12-01T10:01:56.971Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dd63cd28-1e06-451a-b96e-380cc654fa8f",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "Laptop Coolers & Stands",
+      "slug": "computer-accessories-laptop-coolers-stands",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.970Z",
+      "updated_at": "2026-12-04T06:04:39.970Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "4aba219f-4de1-4d73-87bb-68985f68bb9b",
+    "fields": {
+      "company": 1,
+      "parent": "dff4eb65-df61-49e0-b3db-63fb08256c95",
+      "name": "Lenovo Laptops",
+      "slug": "laptops-lenovo-laptops",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Lenovo"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.319Z",
+      "updated_at": "2026-12-04T06:04:47.319Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d60a0416-8a62-4531-8a80-68a93f1ce0d9",
+    "fields": {
+      "company": 1,
+      "parent": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+      "name": "Liquid Coolers",
+      "slug": "pc-components-liquid-coolers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.477Z",
+      "updated_at": "2026-12-03T09:27:40.477Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "75649d13-f1dd-4e40-a3e0-5b0fc004b772",
+    "fields": {
+      "company": 1,
+      "parent": "1a230681-2425-401c-9564-be0f397ac361",
+      "name": "Memory Cards & Enclosures",
+      "slug": "enterprise-solutions-memory-cards-enclosures",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.883Z",
+      "updated_at": "2026-12-04T06:04:44.883Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+    "fields": {
+      "company": 1,
+      "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+      "name": "Monitors",
+      "slug": "monitors-gaming-monitors",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports",
+        "CP Plus",
+        "Dahua",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.094Z",
+      "updated_at": "2026-12-04T06:04:46.470Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5e54d15e-040b-4120-a1f2-b381f7eb2215",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "Mouse",
+      "slug": "it-accessories-mouse",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.025Z",
+      "updated_at": "2026-12-03T09:27:41.025Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9fd9e1c5-4dbd-47d1-8788-8931d3833d2e",
+    "fields": {
+      "company": 1,
+      "parent": "1a230681-2425-401c-9564-be0f397ac361",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "enterprise-solutions-nvme-m2-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.562Z",
+      "updated_at": "2026-12-04T06:04:44.562Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "29760e53-4200-4c3d-b20b-ba8433c46017",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "NVRs, XVRs & DVRs",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus",
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.595Z",
+      "updated_at": "2026-12-04T06:04:43.031Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "98062d3e-0f23-4e59-84df-14c8884c3ec1",
+    "fields": {
+      "company": 1,
+      "parent": "a51c2a9d-7c2b-48ff-aef4-1b8f486b4369",
+      "name": "Network Cameras",
+      "slug": "network-products-network-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.240Z",
+      "updated_at": "2026-12-03T09:27:41.240Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3a460731-02b2-4103-aa68-5f00155c42bf",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Surveillance",
+      "slug": "surveillance",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [
+        {
+          "name": "Network IP Cameras",
+          "slug": "network-ip-cameras"
+        },
+        {
+          "name": "HDCVI & Analog Cameras",
+          "slug": "hdcvi-analog-cameras"
+        },
+        {
+          "name": "PTZ & Wi-Fi Cameras",
+          "slug": "ptz-wifi-cameras"
+        },
+        {
+          "name": "NVRs, XVRs & DVRs",
+          "slug": "nvrs-xvrs-dvrs"
+        },
+        {
+          "name": "CCTV SMPS, Racks & Cables",
+          "slug": "cctv-smps-racks-cables"
+        },
+        {
+          "name": "Biometric & Intercom",
+          "slug": "biometric-intercom"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.444Z",
+      "updated_at": "2026-12-01T10:01:56.671Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ae76acf0-d918-4b2c-b47f-e466b14665a6",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "Network IP Cameras",
+      "slug": "network-ip-cameras",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.460Z",
+      "updated_at": "2026-12-01T10:01:56.687Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9f082409-ca0d-42c4-82bd-0f44f02fbf06",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "Network IP Cameras",
+      "slug": "surveillance-security-network-ip-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus",
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.409Z",
+      "updated_at": "2026-12-04T06:04:41.454Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e054d6ee-fc0f-416f-99e1-c9d5ae84a601",
+    "fields": {
+      "company": 1,
+      "parent": "a51c2a9d-7c2b-48ff-aef4-1b8f486b4369",
+      "name": "Network Recorders",
+      "slug": "network-products-network-recorders",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.594Z",
+      "updated_at": "2026-12-03T09:27:41.594Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3d7757ee-cb58-4c90-9164-4d258307539f",
+    "fields": {
+      "company": 1,
+      "parent": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+      "name": "Notebook Coolers",
+      "slug": "pc-components-notebook-coolers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.555Z",
+      "updated_at": "2026-12-03T09:27:41.555Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d6502ea1-d6b1-4d97-b3c9-c1ca56b26d20",
+    "fields": {
+      "company": 1,
+      "parent": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+      "name": "POS Keyboards & Cash Drawers",
+      "slug": "pos-mobile-pos-keyboards-cash-drawers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Posiflex",
+        "Sunson IoT"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.699Z",
+      "updated_at": "2026-12-04T06:04:48.001Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "74e340d0-2cf4-4047-a3e3-ca1667138077",
+    "fields": {
+      "company": 1,
+      "parent": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+      "name": "POS Systems",
+      "slug": "pos-mobile-pos-systems",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Posiflex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.579Z",
+      "updated_at": "2026-12-04T06:04:47.579Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1e05d1b3-bbc6-42e4-9824-14eee584a226",
+    "fields": {
+      "company": 1,
+      "parent": "a51c2a9d-7c2b-48ff-aef4-1b8f486b4369",
+      "name": "PT Cameras",
+      "slug": "network-products-pt-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.390Z",
+      "updated_at": "2026-12-03T09:27:41.390Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.191Z",
+      "updated_at": "2026-12-04T06:04:41.191Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d6019ede-6a60-4253-88e6-0a03eef64793",
+    "fields": {
+      "company": 1,
+      "parent": "a51c2a9d-7c2b-48ff-aef4-1b8f486b4369",
+      "name": "PTZ Cameras",
+      "slug": "network-products-ptz-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.948Z",
+      "updated_at": "2026-12-03T09:27:41.948Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d1edfe60-abcb-4690-a1b9-f518f0f08d21",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "Network",
+      "slug": "network",
+      "description": "",
+      "image": "/media/categories/404731aece_photo-1544197150-b99a580bb7a.png",
+      "icon": "Network",
+      "is_active": true,
+      "order": 6,
+      "subcategories": [
+        {
+          "name": "PoE & Ethernet Switches",
+          "slug": "poe-ethernet-switches"
+        },
+        {
+          "name": "Wi-Fi Routers & Adapters",
+          "slug": "wifi-routers-adapters"
+        },
+        {
+          "name": "LAN & Fiber Cables",
+          "slug": "lan-fiber-cables"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.240Z",
+      "updated_at": "2026-12-01T10:01:56.921Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "798e54bd-46e8-4a4f-98ad-3832924d06f0",
+    "fields": {
+      "company": 1,
+      "parent": "d1edfe60-abcb-4690-a1b9-f518f0f08d21",
+      "name": "PoE & Ethernet Switches",
+      "slug": "poe-ethernet-switches",
+      "description": "",
+      "image": "/media/categories/404731aece_photo-1544197150-b99a580bb7a.png",
+      "icon": "Network",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.254Z",
+      "updated_at": "2026-12-01T10:01:56.932Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "eea9f090-8a94-4bf5-a636-ecb693f88060",
+    "fields": {
+      "company": 1,
+      "parent": "71121f0f-7e00-4461-a92e-f824f35fb8ad",
+      "name": "PoE & Ethernet Switches",
+      "slug": "networking-poe-ethernet-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.929Z",
+      "updated_at": "2026-12-04T06:04:40.929Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "f82c38a7-505b-4b5e-ae3a-7230260658ea",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "Power Bank",
+      "slug": "it-accessories-power-bank",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:42.074Z",
+      "updated_at": "2026-12-03T09:27:42.074Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e1d8db2b-5958-4cf1-8c3a-33c84236c995",
+    "fields": {
+      "company": 1,
+      "parent": "da078df1-ff7b-4cf6-bba1-e6f4c6bcfef7",
+      "name": "Power Supply",
+      "slug": "accessories-power-supply",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.804Z",
+      "updated_at": "2026-12-03T09:27:40.804Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "24454287-37f1-4ff0-94bd-844235269a56",
+    "fields": {
+      "company": 1,
+      "parent": "fb45782a-2dc4-4cd7-8b6a-7d7b43cef583",
+      "name": "Power Supply Units",
+      "slug": "pc-components-power-supply-units",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.643Z",
+      "updated_at": "2026-12-03T09:27:40.643Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "495dfcb3-0ac0-4952-a9a8-7b1df1bce688",
+    "fields": {
+      "company": 1,
+      "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+      "name": "Power Supply Units",
+      "slug": "monitors-gaming-power-supply-units",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports",
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.718Z",
+      "updated_at": "2026-12-04T06:04:46.115Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3411c3d2-a9ce-45d4-b358-5060c20777af",
+    "fields": {
+      "company": 1,
+      "parent": "2dfa9f9c-e9c8-47f2-a26b-39eaf6f7f078",
+      "name": "Pro Gamepads",
+      "slug": "gaming-gear-pro-gamepads",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.098Z",
+      "updated_at": "2026-12-03T09:27:41.098Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2e501721-511d-4ca1-aee9-0cefb3c9b8d6",
+    "fields": {
+      "company": 1,
+      "parent": "c136983d-418b-4c7d-894e-c2532215c4f9",
+      "name": "Projectors",
+      "slug": "lifestyle-tech-projectors",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.735Z",
+      "updated_at": "2026-12-03T09:27:40.735Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2d583bab-32a9-4aac-8553-100d80651d57",
+    "fields": {
+      "company": 1,
+      "parent": "1a230681-2425-401c-9564-be0f397ac361",
+      "name": "RAM",
+      "slug": "enterprise-solutions-ram",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.354Z",
+      "updated_at": "2026-12-04T06:04:43.354Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "8cf58757-b2c4-4501-9e77-f7827223ef0d",
+    "fields": {
+      "company": 1,
+      "parent": "da078df1-ff7b-4cf6-bba1-e6f4c6bcfef7",
+      "name": "Racks",
+      "slug": "accessories-racks",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:40.839Z",
+      "updated_at": "2026-12-03T09:27:40.839Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c92b28f9-c8ef-4140-b715-c1c843b93c32",
+    "fields": {
+      "company": 1,
+      "parent": "1a230681-2425-401c-9564-be0f397ac361",
+      "name": "SATA & Portable SSDs",
+      "slug": "enterprise-solutions-sata-portable-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.699Z",
+      "updated_at": "2026-12-04T06:04:43.699Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2b82792d-493e-44b2-8764-259a853e467e",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "SMPS, Racks & Cables",
+      "slug": "surveillance-security-smps-racks-cables",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "CP Plus"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.321Z",
+      "updated_at": "2026-12-04T06:04:40.321Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9b53eaa0-4bea-4da6-8b9a-28a5d23ece94",
+    "fields": {
+      "company": 1,
+      "parent": "1a230681-2425-401c-9564-be0f397ac361",
+      "name": "Storage",
+      "slug": "enterprise-solutions-storage",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.128Z",
+      "updated_at": "2026-12-04T06:04:45.128Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "bfd6bdf4-c627-49a8-843d-2fa4efb2c91b",
+    "fields": {
+      "company": 1,
+      "parent": "d53897d6-c6f1-4523-97f7-567b71904199",
+      "name": "Surveillance Products",
+      "slug": "surveillance-security-surveillance-products",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.204Z",
+      "updated_at": "2026-12-04T06:04:43.204Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "6eb9290b-b6e6-4967-927d-47369e081f63",
+    "fields": {
+      "company": 1,
+      "parent": null,
+      "name": "POS & Commercial Systems",
+      "slug": "pos-systems",
+      "description": "",
+      "image": "/media/categories/2bbc063f3d_photo-1556742049-0cfed4f6a45.png",
+      "icon": "Store",
+      "is_active": true,
+      "order": 8,
+      "subcategories": [
+        {
+          "name": "Touch POS Terminals",
+          "slug": "touch-pos-terminals"
+        },
+        {
+          "name": "Barcode Scanners & Thermal Printers",
+          "slug": "barcode-scanners-printers"
+        },
+        {
+          "name": "POS Keyboards & Cash Drawers",
+          "slug": "pos-keyboards-drawers"
+        }
+      ],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.740Z",
+      "updated_at": "2026-12-01T10:01:56.991Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "aa5ec139-1c37-4c80-ad91-ccf484abcfcd",
+    "fields": {
+      "company": 1,
+      "parent": "6eb9290b-b6e6-4967-927d-47369e081f63",
+      "name": "Touch POS Terminals",
+      "slug": "touch-pos-terminals",
+      "description": "",
+      "image": "/media/categories/2bbc063f3d_photo-1556742049-0cfed4f6a45.png",
+      "icon": "Store",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.750Z",
+      "updated_at": "2026-12-01T10:01:57.001Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d34c8508-9652-493d-a8e2-540593cf30e6",
+    "fields": {
+      "company": 1,
+      "parent": "311ae9c5-1598-4ce0-b57a-250f43efe168",
+      "name": "Touch POS Terminals",
+      "slug": "pos-mobile-touch-pos-terminals",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex",
+        "Posiflex",
+        "Sunson IoT"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.627Z",
+      "updated_at": "2026-12-04T06:04:48.056Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "0070261e-8386-48fb-8d83-766ba484898d",
+    "fields": {
+      "company": 1,
+      "parent": "71121f0f-7e00-4461-a92e-f824f35fb8ad",
+      "name": "Wi-Fi Routers & Adapters",
+      "slug": "networking-wi-fi-routers-adapters",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.767Z",
+      "updated_at": "2026-12-04T06:04:40.767Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c64ac7d5-2582-453c-a2f9-7fc473d2f98a",
+    "fields": {
+      "company": 1,
+      "parent": "ad117f79-b278-4c83-9a0e-aa2f5c543a12",
+      "name": "motherboard",
+      "slug": "it-accessories-motherboard",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 1,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.175Z",
+      "updated_at": "2026-12-03T09:27:41.175Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "384e6f33-32ec-47a4-9936-0acf77ac3d80",
+    "fields": {
+      "company": 1,
+      "parent": "eea9f090-8a94-4bf5-a636-ecb693f88060",
+      "name": "All-gigabit PoE Switch",
+      "slug": "networking-poe-ethernet-switches-all-gigabit-poe-switch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.574Z",
+      "updated_at": "2026-12-04T06:04:42.574Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fdd81c2d-8ae7-4b6f-a421-0c9ba38fa2f1",
+    "fields": {
+      "company": 1,
+      "parent": "6eb9290b-b6e6-4967-927d-47369e081f63",
+      "name": "Barcode Scanners & Thermal Printers",
+      "slug": "barcode-scanners-printers",
+      "description": "",
+      "image": "/media/categories/2bbc063f3d_photo-1556742049-0cfed4f6a45.png",
+      "icon": "Store",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.767Z",
+      "updated_at": "2026-12-01T10:01:57.011Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2ec91455-0181-4be2-b767-e1ae93c0bc7f",
+    "fields": {
+      "company": 1,
+      "parent": "75649d13-f1dd-4e40-a3e0-5b0fc004b772",
+      "name": "C100 microSD Card",
+      "slug": "enterprise-solutions-memory-cards-enclosures-c100-microsd-card",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.905Z",
+      "updated_at": "2026-12-04T06:04:44.905Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fc02a4da-05ed-4e11-a628-79f3bdc154de",
+    "fields": {
+      "company": 1,
+      "parent": "2d583bab-32a9-4aac-8553-100d80651d57",
+      "name": "C500",
+      "slug": "enterprise-solutions-ram-c500",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.555Z",
+      "updated_at": "2026-12-04T06:04:43.555Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "534328db-cf66-4a79-b7fa-33a36bc67da7",
+    "fields": {
+      "company": 1,
+      "parent": "c92b28f9-c8ef-4140-b715-c1c843b93c32",
+      "name": "C800A",
+      "slug": "enterprise-solutions-sata-portable-ssds-c800a",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.399Z",
+      "updated_at": "2026-12-04T06:04:44.399Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2914c26d-2a38-47df-aae3-77c75d064434",
+    "fields": {
+      "company": 1,
+      "parent": "9fd9e1c5-4dbd-47d1-8788-8931d3833d2e",
+      "name": "C900",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c900",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.587Z",
+      "updated_at": "2026-12-04T06:04:44.587Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "94e2ed52-47dc-4d0f-b0f8-d99a17c8196e",
+    "fields": {
+      "company": 1,
+      "parent": "9fd9e1c5-4dbd-47d1-8788-8931d3833d2e",
+      "name": "C900 PLUS-B",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c900-plus-b",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.692Z",
+      "updated_at": "2026-12-04T06:04:44.692Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "20b31227-502f-468f-a65c-f74819efee6c",
+    "fields": {
+      "company": 1,
+      "parent": "9fd9e1c5-4dbd-47d1-8788-8931d3833d2e",
+      "name": "C910",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c910",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.803Z",
+      "updated_at": "2026-12-04T06:04:44.803Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "98ecf624-3a84-441a-866c-f82e174d53fe",
+    "fields": {
+      "company": 1,
+      "parent": "9fd9e1c5-4dbd-47d1-8788-8931d3833d2e",
+      "name": "C970 PLUS",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c970-plus",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.750Z",
+      "updated_at": "2026-12-04T06:04:45.750Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fe487e65-6512-4e71-b1ad-08456568235f",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "CV200-White",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-cv200-white",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.686Z",
+      "updated_at": "2026-12-04T06:04:38.686Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "95030ca5-5779-4657-b8a5-36e77815daca",
+    "fields": {
+      "company": 1,
+      "parent": "f90f71f3-91ac-4a06-827d-af95e9f47095",
+      "name": "Cables",
+      "slug": "networking-lan-fiber-cables-cables",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.382Z",
+      "updated_at": "2026-12-04T06:04:42.382Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7d6f34b2-5eda-445b-ac79-5656f364c2e8",
+    "fields": {
+      "company": 1,
+      "parent": "eea9f090-8a94-4bf5-a636-ecb693f88060",
+      "name": "Cloud Managed Switches",
+      "slug": "networking-poe-ethernet-switches-cloud-managed-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.940Z",
+      "updated_at": "2026-12-04T06:04:40.940Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "17b81570-2c1b-49f0-b2c3-c1914b488c1d",
+    "fields": {
+      "company": 1,
+      "parent": "bfd6bdf4-c627-49a8-843d-2fa4efb2c91b",
+      "name": "Controllers",
+      "slug": "surveillance-security-surveillance-products-controllers",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.224Z",
+      "updated_at": "2026-12-04T06:04:43.224Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c694d188-bbd7-414f-a768-8dcc7e48dee3",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "Crystal ARC",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-crystal-arc",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.601Z",
+      "updated_at": "2026-12-04T06:04:38.601Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "bea3cec6-224e-49b9-a055-576b7c04b7f8",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "Crystal-X7",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-crystal-x7",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.646Z",
+      "updated_at": "2026-12-04T06:04:38.646Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1e79f586-3305-40ab-b634-f75da3728a1b",
+    "fields": {
+      "company": 1,
+      "parent": "eea9f090-8a94-4bf5-a636-ecb693f88060",
+      "name": "Desktop PoE Switch",
+      "slug": "networking-poe-ethernet-switches-desktop-poe-switch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.482Z",
+      "updated_at": "2026-12-04T06:04:42.482Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c5cb846e-8722-4d20-b039-50d62d10f698",
+    "fields": {
+      "company": 1,
+      "parent": "c92b28f9-c8ef-4140-b715-c1c843b93c32",
+      "name": "E10 eHDD",
+      "slug": "enterprise-solutions-sata-portable-ssds-e10-ehdd",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.727Z",
+      "updated_at": "2026-12-04T06:04:43.727Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d41d8866-0070-43da-895f-139ec88d0be1",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "ECO-6 PLUS",
+      "slug": "keyboards-mice-eco-6-plus",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.240Z",
+      "updated_at": "2026-12-04T06:04:46.240Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "0d7383a2-c31b-41a5-9c72-5679ee135bb7",
+    "fields": {
+      "company": 1,
+      "parent": "495dfcb3-0ac0-4952-a9a8-7b1df1bce688",
+      "name": "FG650",
+      "slug": "monitors-gaming-power-supply-units-fg650",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.743Z",
+      "updated_at": "2026-12-04T06:04:38.743Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "75742ba0-fe02-4639-8ccf-dc2faa21f6a4",
+    "fields": {
+      "company": 1,
+      "parent": "495dfcb3-0ac0-4952-a9a8-7b1df1bce688",
+      "name": "FG750",
+      "slug": "monitors-gaming-power-supply-units-fg750",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.817Z",
+      "updated_at": "2026-12-04T06:04:38.817Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9e5e52d7-5802-4222-98fa-bc2cfc2a2752",
+    "fields": {
+      "company": 1,
+      "parent": "495dfcb3-0ac0-4952-a9a8-7b1df1bce688",
+      "name": "FG850",
+      "slug": "monitors-gaming-power-supply-units-fg850",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.882Z",
+      "updated_at": "2026-12-04T06:04:38.882Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "950a1d0f-e5c2-484f-9bf2-f40eb8444521",
+    "fields": {
+      "company": 1,
+      "parent": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+      "name": "Floodlight Series",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-floodlight-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.051Z",
+      "updated_at": "2026-12-04T06:04:42.051Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a04e7315-6403-4e22-bda9-3aae822ee9b0",
+    "fields": {
+      "company": 1,
+      "parent": "64979765-b40e-49a5-b154-1da0288c9ac4",
+      "name": "Frameless & Curved Monitors",
+      "slug": "frameless-curved-monitors",
+      "description": "",
+      "image": "/media/categories/a55ad32c29_photo-1527443224154-c4a3942d.png",
+      "icon": "Monitor",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.660Z",
+      "updated_at": "2026-12-01T10:01:56.771Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1d46930e-6f5c-4806-9f4a-2cf00081a590",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "GENIE",
+      "slug": "keyboards-mice-genie",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.299Z",
+      "updated_at": "2026-12-04T06:04:46.299Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e2f567c7-75e7-4b00-ad00-fe7745b0a15e",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "GLIDE",
+      "slug": "keyboards-mice-glide",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.343Z",
+      "updated_at": "2026-12-04T06:04:46.343Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e58f7f45-b045-48af-bc44-853081c4a951",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GM320",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gm320",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.006Z",
+      "updated_at": "2026-12-04T06:04:39.006Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "29b3fa0a-410d-4f17-ae9e-7c5404b5b703",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GM50",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gm50",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.079Z",
+      "updated_at": "2026-12-04T06:04:39.079Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "bb03080c-b055-4e78-957e-6378f27d3257",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GM600",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gm600",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.131Z",
+      "updated_at": "2026-12-04T06:04:39.132Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fc581db9-cc65-4628-8bf0-5ed299f16999",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GM700",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gm700",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.178Z",
+      "updated_at": "2026-12-04T06:04:39.178Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d00c90e9-84c6-428a-8617-c20f2162de92",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GP110",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gp110",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.222Z",
+      "updated_at": "2026-12-04T06:04:39.222Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1528ed99-2eab-420b-8b54-93ef14711c10",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "GP110R",
+      "slug": "monitors-gaming-gaming-keyboards-mice-gp110r",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.265Z",
+      "updated_at": "2026-12-04T06:04:39.265Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "af6e6f16-114c-4e29-ba4f-7d3234a736d5",
+    "fields": {
+      "company": 1,
+      "parent": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+      "name": "Gaming Keyboards & Combos",
+      "slug": "gaming-keyboards",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.854Z",
+      "updated_at": "2026-12-01T10:01:56.811Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "18135333-127f-4471-8a29-2b53587054f4",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "Speakers & Audio",
+      "slug": "speakers-audio",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 4,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.091Z",
+      "updated_at": "2026-12-04T06:04:39.308Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "170bc604-52fb-4e58-bd53-cfe9965ce212",
+    "fields": {
+      "company": 1,
+      "parent": "18135333-127f-4471-8a29-2b53587054f4",
+      "name": "H1100",
+      "slug": "speakers-audio-h1100",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.324Z",
+      "updated_at": "2026-12-04T06:04:39.324Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d3a3fad1-b3b8-442f-9e78-74d27e4f8424",
+    "fields": {
+      "company": 1,
+      "parent": "18135333-127f-4471-8a29-2b53587054f4",
+      "name": "H530",
+      "slug": "speakers-audio-h530",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.364Z",
+      "updated_at": "2026-12-04T06:04:39.364Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a7ea90d1-e227-415b-a743-a471b1f6b373",
+    "fields": {
+      "company": 1,
+      "parent": "18135333-127f-4471-8a29-2b53587054f4",
+      "name": "H580",
+      "slug": "speakers-audio-h580",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.430Z",
+      "updated_at": "2026-12-04T06:04:39.430Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "86d0c9a7-5892-4cc1-9b3b-400efe9a1190",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "Motherboards",
+      "slug": "motherboards",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.060Z",
+      "updated_at": "2026-12-04T06:04:46.376Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "953c14c4-b959-41d5-8b97-aff4595aca89",
+    "fields": {
+      "company": 1,
+      "parent": "86d0c9a7-5892-4cc1-9b3b-400efe9a1190",
+      "name": "H61",
+      "slug": "motherboards-h61",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.407Z",
+      "updated_at": "2026-12-04T06:04:46.407Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e28d397c-7a6b-4e22-8e74-a95342c8951f",
+    "fields": {
+      "company": 1,
+      "parent": "86d0c9a7-5892-4cc1-9b3b-400efe9a1190",
+      "name": "H81",
+      "slug": "motherboards-h81",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.454Z",
+      "updated_at": "2026-12-04T06:04:46.454Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "aabdf7cd-737b-4763-a8bd-98257bbf3360",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "HDCVI & Analog Cameras",
+      "slug": "hdcvi-analog-cameras",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.470Z",
+      "updated_at": "2026-12-01T10:01:56.699Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "55f01568-e294-4776-bb3c-1b4f70dfbef4",
+    "fields": {
+      "company": 1,
+      "parent": "eea9f090-8a94-4bf5-a636-ecb693f88060",
+      "name": "Hardened PoE Switch",
+      "slug": "networking-poe-ethernet-switches-hardened-poe-switch",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.635Z",
+      "updated_at": "2026-12-04T06:04:42.635Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "825ba982-0a32-4c49-b19d-de9cd60f8337",
+    "fields": {
+      "company": 1,
+      "parent": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+      "name": "Hero Series",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-hero-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.219Z",
+      "updated_at": "2026-12-04T06:04:41.219Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "32d0754a-2205-429a-937f-3b4752a94fd7",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "ICE C120",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-ice-c120",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.592Z",
+      "updated_at": "2026-12-04T06:04:39.592Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "52aa0275-c85c-4ff7-b59b-a5e03437e70a",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "ICE C400",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-ice-c400",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.629Z",
+      "updated_at": "2026-12-04T06:04:39.629Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fb9e25b6-170f-4dea-9729-2d7757243df4",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "ICE-112",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-ice-112",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.489Z",
+      "updated_at": "2026-12-04T06:04:39.489Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b74ca842-667f-4c3c-a50f-2a9cd057fb5c",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "ICE-240",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-ice-240",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.529Z",
+      "updated_at": "2026-12-04T06:04:39.532Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "faee3c56-c95a-43f1-8369-48b51c9b6047",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "INT-65",
+      "slug": "monitors-gaming-monitors-int-65",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.507Z",
+      "updated_at": "2026-12-04T06:04:46.507Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c762fd92-9559-4e20-af09-f559eea946b8",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "INT-75",
+      "slug": "monitors-gaming-monitors-int-75",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.536Z",
+      "updated_at": "2026-12-04T06:04:46.536Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "16d70356-f662-4e4f-85a5-97a43239fd53",
+    "fields": {
+      "company": 1,
+      "parent": "1e05d1b3-bbc6-42e4-9824-14eee584a226",
+      "name": "IP PT 1 Series",
+      "slug": "network-products-pt-cameras-ip-pt-1-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.405Z",
+      "updated_at": "2026-12-03T09:27:41.405Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "74d5dc83-d128-4a64-9832-3fc10408eed9",
+    "fields": {
+      "company": 1,
+      "parent": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+      "name": "IP PT 1 Series",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-ip-pt-1-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.934Z",
+      "updated_at": "2026-12-04T06:04:41.934Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b5ec7a04-088c-4852-b0f8-576226819587",
+    "fields": {
+      "company": 1,
+      "parent": "4aba219f-4de1-4d73-87bb-68985f68bb9b",
+      "name": "IPS3 Ci3-1315U",
+      "slug": "laptops-lenovo-laptops-ips3-ci3-1315u",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Lenovo"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.365Z",
+      "updated_at": "2026-12-04T06:04:47.365Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "655afe44-68d7-4c55-8668-4dd74ab2461c",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "IT-2201",
+      "slug": "monitors-gaming-monitors-it-2201",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.696Z",
+      "updated_at": "2026-12-04T06:04:46.696Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "39497dc5-d037-4c26-9304-107c7887ff79",
+    "fields": {
+      "company": 1,
+      "parent": "7b06adfc-aad0-4be8-81b7-0b98d69d0c90",
+      "name": "IT-2201C",
+      "slug": "monitors-gaming-frameless-curved-monitors-it-2201c",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.746Z",
+      "updated_at": "2026-12-04T06:04:46.746Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "503b6697-c577-4ed8-af95-bc5806deebdb",
+    "fields": {
+      "company": 1,
+      "parent": "7b06adfc-aad0-4be8-81b7-0b98d69d0c90",
+      "name": "IT-2203F",
+      "slug": "monitors-gaming-frameless-curved-monitors-it-2203f",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:46.776Z",
+      "updated_at": "2026-12-04T06:04:46.776Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c07af230-9a9d-4c25-9b64-a28fe040c622",
+    "fields": {
+      "company": 1,
+      "parent": "9f082409-ca0d-42c4-82bd-0f44f02fbf06",
+      "name": "ITC",
+      "slug": "surveillance-security-network-ip-cameras-itc",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.908Z",
+      "updated_at": "2026-12-04T06:04:43.908Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5cf20312-a967-4185-8044-32706f4eff1c",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "KM1610",
+      "slug": "monitors-gaming-gaming-keyboards-mice-km1610",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.733Z",
+      "updated_at": "2026-12-04T06:04:39.733Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9a6ed0f6-86fc-490e-bb15-d8ef765a34a4",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "KM1650",
+      "slug": "monitors-gaming-gaming-keyboards-mice-km1650",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.795Z",
+      "updated_at": "2026-12-04T06:04:39.795Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "28d940ef-2307-4549-9a88-1e8d9b1a1678",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "KM500W",
+      "slug": "monitors-gaming-gaming-keyboards-mice-km500w",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.835Z",
+      "updated_at": "2026-12-04T06:04:39.835Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3b6c32b7-547d-4874-af46-e979264d5714",
+    "fields": {
+      "company": 1,
+      "parent": "a5b7d7bd-46fd-41ec-b33f-b4d9cfd1a1d8",
+      "name": "Laptop Memory & Storage",
+      "slug": "laptop-memory-storage",
+      "description": "",
+      "image": "/media/categories/447f7479a7_photo-1496181133206-80ce9b88.png",
+      "icon": "Laptop",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.584Z",
+      "updated_at": "2026-12-01T10:01:56.981Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fc664100-9f95-43ba-8554-9fbc38b560d4",
+    "fields": {
+      "company": 1,
+      "parent": "e054d6ee-fc0f-416f-99e1-c9d5ae84a601",
+      "name": "Lite Series",
+      "slug": "network-products-network-recorders-lite-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.610Z",
+      "updated_at": "2026-12-03T09:27:41.610Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "891abfe1-54d5-4e5a-a2e1-8ca95fe7a881",
+    "fields": {
+      "company": 1,
+      "parent": "29760e53-4200-4c3d-b20b-ba8433c46017",
+      "name": "Lite Series",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-lite-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.099Z",
+      "updated_at": "2026-12-04T06:04:44.099Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "42f12bf7-7f41-4bc7-a848-58d0acd074ed",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "MC420 Series",
+      "slug": "monitors-gaming-monitors-mc420-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.016Z",
+      "updated_at": "2026-12-04T06:04:44.016Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "d474254f-50c6-4782-b304-f97619fbf95f",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "MK1000",
+      "slug": "monitors-gaming-gaming-keyboards-mice-mk1000",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.881Z",
+      "updated_at": "2026-12-04T06:04:39.881Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b428f88d-8d87-48d0-814e-aefd625d02f6",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "MK1500",
+      "slug": "monitors-gaming-gaming-keyboards-mice-mk1500",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:39.944Z",
+      "updated_at": "2026-12-04T06:04:39.944Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1d35378d-bf73-44be-843f-bb7c42e3f725",
+    "fields": {
+      "company": 1,
+      "parent": "dd63cd28-1e06-451a-b96e-380cc654fa8f",
+      "name": "NC150",
+      "slug": "computer-accessories-laptop-coolers-stands-nc150",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.001Z",
+      "updated_at": "2026-12-04T06:04:40.001Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b358ffd5-906c-4a17-a7cc-172ed9694d5d",
+    "fields": {
+      "company": 1,
+      "parent": "5b51d594-c7e8-43d9-98b7-767c5e001151",
+      "name": "NOVA",
+      "slug": "monitors-gaming-gaming-keyboards-mice-nova",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.120Z",
+      "updated_at": "2026-12-04T06:04:47.120Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3634ec14-a470-41f2-926c-67dc3092d639",
+    "fields": {
+      "company": 1,
+      "parent": "dfc59712-ca81-48f4-9071-904ef12eec19",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "nvme-m2-ssds",
+      "description": "",
+      "image": "/media/categories/591a9d0630_photo-1597852074816-d933c7d2.png",
+      "icon": "HardDrive",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.236Z",
+      "updated_at": "2026-12-01T10:01:56.641Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7ad6121a-c838-430b-b395-40ea96aac650",
+    "fields": {
+      "company": 1,
+      "parent": "4ec1d033-99c6-4973-a2a6-5f298d685116",
+      "name": "Nitro Lite 16 Ci5-13420H",
+      "slug": "laptops-acer-laptops-nitro-lite-16-ci5-13420h",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Acer"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.455Z",
+      "updated_at": "2026-12-04T06:04:38.455Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b3122805-73b6-41fa-99ee-9f29f38d471f",
+    "fields": {
+      "company": 1,
+      "parent": "4ec1d033-99c6-4973-a2a6-5f298d685116",
+      "name": "Nitro Lite 16 Ci7-13620H",
+      "slug": "laptops-acer-laptops-nitro-lite-16-ci7-13620h",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Acer"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:38.501Z",
+      "updated_at": "2026-12-04T06:04:38.501Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ec108055-a48e-46bd-92da-976cb4a69474",
+    "fields": {
+      "company": 1,
+      "parent": "9b53eaa0-4bea-4da6-8b9a-28a5d23ece94",
+      "name": "P629",
+      "slug": "enterprise-solutions-storage-p629",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.895Z",
+      "updated_at": "2026-12-04T06:04:45.895Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dc101991-fac6-48e9-a2ea-9fb1c88232a0",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "POWER NEW",
+      "slug": "keyboards-mice-power-new",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.160Z",
+      "updated_at": "2026-12-04T06:04:47.160Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dd164a7f-0fd2-4b2d-886c-ec815060a25c",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "POWER+",
+      "slug": "keyboards-mice-power",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.198Z",
+      "updated_at": "2026-12-04T06:04:47.198Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b1fa9b30-6317-4a10-a0bc-887e8aed5542",
+    "fields": {
+      "company": 1,
+      "parent": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+      "name": "Picoo Series",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-picoo-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.109Z",
+      "updated_at": "2026-12-04T06:04:42.109Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dca5f198-7ad8-4568-85d9-fcf2b7760002",
+    "fields": {
+      "company": 1,
+      "parent": "59163bee-7f85-4618-bf7a-06aa043baba7",
+      "name": "RISE",
+      "slug": "keyboards-mice-rise",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.244Z",
+      "updated_at": "2026-12-04T06:04:47.244Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "767d4963-1a1d-4224-b01b-18e3908df6c7",
+    "fields": {
+      "company": 1,
+      "parent": "29760e53-4200-4c3d-b20b-ba8433c46017",
+      "name": "S-XVR Series",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-s-xvr-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.108Z",
+      "updated_at": "2026-12-04T06:04:43.108Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1f041058-2af8-4bfb-b223-c7b96e9bedbc",
+    "fields": {
+      "company": 1,
+      "parent": "9b53eaa0-4bea-4da6-8b9a-28a5d23ece94",
+      "name": "S809",
+      "slug": "enterprise-solutions-storage-s809",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.146Z",
+      "updated_at": "2026-12-04T06:04:45.146Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "50c85d95-6050-459c-a6ac-b9568ce686af",
+    "fields": {
+      "company": 1,
+      "parent": "0194cb2a-9a56-494a-8bef-6077e1729dbc",
+      "name": "Smart LED TVs",
+      "slug": "smart-led-tvs",
+      "description": "",
+      "image": "/media/categories/9fae5ff53f_photo-1511707171634-5f897ff0.png",
+      "icon": "Tv",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.970Z",
+      "updated_at": "2026-12-01T10:01:57.048Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e1e51140-c29a-4059-a3be-a2f310407ec5",
+    "fields": {
+      "company": 1,
+      "parent": "bfd6bdf4-c627-49a8-843d-2fa4efb2c91b",
+      "name": "Standalone",
+      "slug": "surveillance-security-surveillance-products-standalone",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.292Z",
+      "updated_at": "2026-12-04T06:04:43.292Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ffeba53f-ec1f-4e38-be44-7fdac0f4e908",
+    "fields": {
+      "company": 1,
+      "parent": "9f082409-ca0d-42c4-82bd-0f44f02fbf06",
+      "name": "Supplement Lights",
+      "slug": "surveillance-security-network-ip-cameras-supplement-lights",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.843Z",
+      "updated_at": "2026-12-04T06:04:43.843Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "224b09eb-182f-4ef4-a091-bd8cfc93bfe2",
+    "fields": {
+      "company": 1,
+      "parent": "c92b28f9-c8ef-4140-b715-c1c843b93c32",
+      "name": "T70 PSSD",
+      "slug": "enterprise-solutions-sata-portable-ssds-t70-pssd",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.634Z",
+      "updated_at": "2026-12-04T06:04:45.634Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7225f74e-4ca2-4c17-9b56-27b1877f82d2",
+    "fields": {
+      "company": 1,
+      "parent": "9b53eaa0-4bea-4da6-8b9a-28a5d23ece94",
+      "name": "U156",
+      "slug": "enterprise-solutions-storage-u156",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.272Z",
+      "updated_at": "2026-12-04T06:04:45.272Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "db8379c6-e787-43e7-a686-dde272272f6c",
+    "fields": {
+      "company": 1,
+      "parent": "4aba219f-4de1-4d73-87bb-68985f68bb9b",
+      "name": "V15 CEL N100",
+      "slug": "laptops-lenovo-laptops-v15-cel-n100",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Lenovo"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:47.486Z",
+      "updated_at": "2026-12-04T06:04:47.486Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "be0bbbef-9eac-4d5c-ac79-702d0617fe81",
+    "fields": {
+      "company": 1,
+      "parent": "31d33de1-934d-4acf-a9e4-456f3fb00f64",
+      "name": "V2 120",
+      "slug": "monitors-gaming-gaming-cabinets-coolers-v2-120",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.061Z",
+      "updated_at": "2026-12-04T06:04:40.061Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c54c51fa-3110-48c5-969f-4f7cf64b4604",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "VIEW-690",
+      "slug": "monitors-gaming-monitors-view-690",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.164Z",
+      "updated_at": "2026-12-04T06:04:40.164Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ad72bcf0-7d67-4826-b3f2-42efa557059f",
+    "fields": {
+      "company": 1,
+      "parent": "dc4ee9f6-c9f5-4e5e-b619-9a84a632d743",
+      "name": "View 515",
+      "slug": "monitors-gaming-monitors-view-515",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Ant Esports"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.122Z",
+      "updated_at": "2026-12-04T06:04:40.122Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a0e7a18d-4885-4605-85c6-d9ec54d7aaed",
+    "fields": {
+      "company": 1,
+      "parent": "d1edfe60-abcb-4690-a1b9-f518f0f08d21",
+      "name": "Wi-Fi Routers & Adapters",
+      "slug": "wifi-routers-adapters",
+      "description": "",
+      "image": "/media/categories/404731aece_photo-1544197150-b99a580bb7a.png",
+      "icon": "Network",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.270Z",
+      "updated_at": "2026-12-01T10:01:56.941Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b6078503-3000-48d9-bc92-0683439987a2",
+    "fields": {
+      "company": 1,
+      "parent": "0070261e-8386-48fb-8d83-766ba484898d",
+      "name": "Wireless Router",
+      "slug": "networking-wi-fi-routers-adapters-wireless-router",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.797Z",
+      "updated_at": "2026-12-04T06:04:40.797Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "cf9f6075-a573-4c46-912d-bc90a3a1250d",
+    "fields": {
+      "company": 1,
+      "parent": "98062d3e-0f23-4e59-84df-14c8884c3ec1",
+      "name": "WizSense 2 Series",
+      "slug": "network-products-network-cameras-wizsense-2-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.253Z",
+      "updated_at": "2026-12-03T09:27:41.253Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "b13bdf7a-6304-412e-baa5-46b2f020449d",
+    "fields": {
+      "company": 1,
+      "parent": "9f082409-ca0d-42c4-82bd-0f44f02fbf06",
+      "name": "WizSense 2 Series",
+      "slug": "surveillance-security-network-ip-cameras-wizsense-2-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.403Z",
+      "updated_at": "2026-12-04T06:04:45.403Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "126f3dbe-68ea-48dd-8d54-16fc0e7c512d",
+    "fields": {
+      "company": 1,
+      "parent": "98062d3e-0f23-4e59-84df-14c8884c3ec1",
+      "name": "WizSense 3 Series",
+      "slug": "network-products-network-cameras-wizsense-3-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.345Z",
+      "updated_at": "2026-12-03T09:27:41.345Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "f8230a83-9f2e-4a76-a07c-9daa2bc0c215",
+    "fields": {
+      "company": 1,
+      "parent": "9f082409-ca0d-42c4-82bd-0f44f02fbf06",
+      "name": "WizSense 3 Series",
+      "slug": "surveillance-security-network-ip-cameras-wizsense-3-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.869Z",
+      "updated_at": "2026-12-04T06:04:41.869Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "8de0b30b-0990-46a5-ad4a-d897b1780a00",
+    "fields": {
+      "company": 1,
+      "parent": "e054d6ee-fc0f-416f-99e1-c9d5ae84a601",
+      "name": "WizSense Series",
+      "slug": "network-products-network-recorders-wizsense-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.689Z",
+      "updated_at": "2026-12-03T09:27:41.689Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "43af20e7-acb3-4852-b10a-6aa877b7c5fc",
+    "fields": {
+      "company": 1,
+      "parent": "d6019ede-6a60-4253-88e6-0a03eef64793",
+      "name": "WizSense Series",
+      "slug": "network-products-ptz-cameras-wizsense-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.974Z",
+      "updated_at": "2026-12-03T09:27:41.974Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7d9291b9-0f00-4677-8a21-506227b6c58d",
+    "fields": {
+      "company": 1,
+      "parent": "5ff32487-e6ff-4d21-aa03-a158af9ff42d",
+      "name": "WizSense Series",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-wizsense-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.858Z",
+      "updated_at": "2026-12-04T06:04:42.858Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "3c2e1771-08ac-41ec-9a36-c0273f48d8b1",
+    "fields": {
+      "company": 1,
+      "parent": "29760e53-4200-4c3d-b20b-ba8433c46017",
+      "name": "WizSense Series",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-wizsense-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 2,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.202Z",
+      "updated_at": "2026-12-04T06:04:44.202Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "152dd164-068f-4534-a113-316d9473746a",
+    "fields": {
+      "company": 1,
+      "parent": "126f3dbe-68ea-48dd-8d54-16fc0e7c512d",
+      "name": "4G Camera",
+      "slug": "network-products-network-cameras-wizsense-3-series-4g-camera",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.364Z",
+      "updated_at": "2026-12-03T09:27:41.364Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a9500f21-a6e9-4bc2-9c43-f5c2723bc793",
+    "fields": {
+      "company": 1,
+      "parent": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+      "name": "Gaming Mice & Mousepads",
+      "slug": "gaming-mice",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.867Z",
+      "updated_at": "2026-12-01T10:01:56.821Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c4c37daa-ee49-4e83-b4fe-c6dea662aa84",
+    "fields": {
+      "company": 1,
+      "parent": "d1edfe60-abcb-4690-a1b9-f518f0f08d21",
+      "name": "LAN & Fiber Cables",
+      "slug": "lan-fiber-cables",
+      "description": "",
+      "image": "/media/categories/404731aece_photo-1544197150-b99a580bb7a.png",
+      "icon": "Network",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.281Z",
+      "updated_at": "2026-12-01T10:01:56.951Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "0b8a7e3d-1782-4c04-bde4-658be04e7dae",
+    "fields": {
+      "company": 1,
+      "parent": "95030ca5-5779-4657-b8a5-36e77815daca",
+      "name": "LAN & Fiber Cables",
+      "slug": "networking-lan-fiber-cables-cables-lan-fiber-cables",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.399Z",
+      "updated_at": "2026-12-04T06:04:42.399Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "57b22aba-8b3b-4232-869d-b9e14326a1f4",
+    "fields": {
+      "company": 1,
+      "parent": "2ec91455-0181-4be2-b767-e1ae93c0bc7f",
+      "name": "Memory Cards & Enclosures",
+      "slug": "enterprise-solutions-memory-cards-enclosures-c100-microsd-card-memory-cards-enclosures",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.928Z",
+      "updated_at": "2026-12-04T06:04:44.928Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "6febf5c1-e5aa-4889-89f4-e904096bf1fc",
+    "fields": {
+      "company": 1,
+      "parent": "42f12bf7-7f41-4bc7-a848-58d0acd074ed",
+      "name": "Monitors",
+      "slug": "monitors-gaming-monitors-mc420-series-monitors",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.025Z",
+      "updated_at": "2026-12-04T06:04:44.025Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "fecad6be-f84e-4348-af15-aa59acad14c1",
+    "fields": {
+      "company": 1,
+      "parent": "2914c26d-2a38-47df-aae3-77c75d064434",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c900-nvme-m2-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.608Z",
+      "updated_at": "2026-12-04T06:04:44.608Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "6255e382-ac98-4243-8f12-58f5409b9611",
+    "fields": {
+      "company": 1,
+      "parent": "94e2ed52-47dc-4d0f-b0f8-d99a17c8196e",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c900-plus-b-nvme-m2-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.717Z",
+      "updated_at": "2026-12-04T06:04:44.717Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "aa04e23a-237a-47b8-b1f1-bbc6d4d8fbb1",
+    "fields": {
+      "company": 1,
+      "parent": "20b31227-502f-468f-a65c-f74819efee6c",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c910-nvme-m2-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.819Z",
+      "updated_at": "2026-12-04T06:04:44.819Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "16e41bd2-5aad-483e-addb-42858cce77a9",
+    "fields": {
+      "company": 1,
+      "parent": "98ecf624-3a84-441a-866c-f82e174d53fe",
+      "name": "NVMe & M.2 SSDs",
+      "slug": "enterprise-solutions-nvme-m2-ssds-c970-plus-nvme-m2-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.767Z",
+      "updated_at": "2026-12-04T06:04:45.767Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "9e5fce29-0b59-42a7-8469-df87cc32734e",
+    "fields": {
+      "company": 1,
+      "parent": "8de0b30b-0990-46a5-ad4a-d897b1780a00",
+      "name": "NVR 4-EI Series",
+      "slug": "network-products-network-recorders-wizsense-series-nvr-4-ei-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.784Z",
+      "updated_at": "2026-12-03T09:27:41.784Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1c28915e-5a6f-4aab-8580-a6da9423f6bc",
+    "fields": {
+      "company": 1,
+      "parent": "8de0b30b-0990-46a5-ad4a-d897b1780a00",
+      "name": "NVR 5-EI Series",
+      "slug": "network-products-network-recorders-wizsense-series-nvr-5-ei-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.832Z",
+      "updated_at": "2026-12-03T09:27:41.832Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2ae32d7c-a76e-4d43-bcee-ad7a70c6a50e",
+    "fields": {
+      "company": 1,
+      "parent": "fc664100-9f95-43ba-8554-9fbc38b560d4",
+      "name": "NVR2 Series",
+      "slug": "network-products-network-recorders-lite-series-nvr2-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.626Z",
+      "updated_at": "2026-12-03T09:27:41.626Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "dc32ae69-62b4-4fc0-b2b9-6fb1f824a0b1",
+    "fields": {
+      "company": 1,
+      "parent": "8de0b30b-0990-46a5-ad4a-d897b1780a00",
+      "name": "NVR2-I2 Series",
+      "slug": "network-products-network-recorders-wizsense-series-nvr2-i2-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.705Z",
+      "updated_at": "2026-12-03T09:27:41.705Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7523c9db-0001-4ad4-b7bb-dd1d6cd00045",
+    "fields": {
+      "company": 1,
+      "parent": "fc664100-9f95-43ba-8554-9fbc38b560d4",
+      "name": "NVR4 Series",
+      "slug": "network-products-network-recorders-lite-series-nvr4-series",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.754Z",
+      "updated_at": "2026-12-03T09:27:41.754Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7fdd8457-351a-4058-98f6-06a79603cebb",
+    "fields": {
+      "company": 1,
+      "parent": "767d4963-1a1d-4224-b01b-18e3908df6c7",
+      "name": "NVRs, XVRs & DVRs",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-s-xvr-series-nvrs-xvrs-dvrs",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.129Z",
+      "updated_at": "2026-12-04T06:04:43.129Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "913518bc-05cd-4e1d-916a-abc06fe02ff8",
+    "fields": {
+      "company": 1,
+      "parent": "891abfe1-54d5-4e5a-a2e1-8ca95fe7a881",
+      "name": "NVRs, XVRs & DVRs",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-lite-series-nvrs-xvrs-dvrs",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.119Z",
+      "updated_at": "2026-12-04T06:04:44.119Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "457ff476-5e39-460c-9b32-2aebeab9def6",
+    "fields": {
+      "company": 1,
+      "parent": "3c2e1771-08ac-41ec-9a36-c0273f48d8b1",
+      "name": "NVRs, XVRs & DVRs",
+      "slug": "surveillance-security-nvrs-xvrs-dvrs-wizsense-series-nvrs-xvrs-dvrs",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.224Z",
+      "updated_at": "2026-12-04T06:04:44.224Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "347450f9-d4ad-4446-a3b9-ac1976c99317",
+    "fields": {
+      "company": 1,
+      "parent": "f8230a83-9f2e-4a76-a07c-9daa2bc0c215",
+      "name": "Network IP Cameras",
+      "slug": "surveillance-security-network-ip-cameras-wizsense-3-series-network-ip-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.892Z",
+      "updated_at": "2026-12-04T06:04:41.892Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a97c3b73-d235-414f-aabd-850abcbc504f",
+    "fields": {
+      "company": 1,
+      "parent": "ffeba53f-ec1f-4e38-be44-7fdac0f4e908",
+      "name": "Network IP Cameras",
+      "slug": "surveillance-security-network-ip-cameras-supplement-lights-network-ip-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.864Z",
+      "updated_at": "2026-12-04T06:04:43.864Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "a392e5a3-531d-4cc5-a7f2-589e39b7610a",
+    "fields": {
+      "company": 1,
+      "parent": "c07af230-9a9d-4c25-9b64-a28fe040c622",
+      "name": "Network IP Cameras",
+      "slug": "surveillance-security-network-ip-cameras-itc-network-ip-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.925Z",
+      "updated_at": "2026-12-04T06:04:43.925Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "c04717ad-eed6-4210-b553-25c518923037",
+    "fields": {
+      "company": 1,
+      "parent": "b13bdf7a-6304-412e-baa5-46b2f020449d",
+      "name": "Network IP Cameras",
+      "slug": "surveillance-security-network-ip-cameras-wizsense-2-series-network-ip-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.431Z",
+      "updated_at": "2026-12-04T06:04:45.431Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "6713bfd0-70f7-4120-bb55-f1c99c1d9073",
+    "fields": {
+      "company": 1,
+      "parent": "64979765-b40e-49a5-b154-1da0288c9ac4",
+      "name": "POS & Touch Monitors",
+      "slug": "pos-touch-monitors",
+      "description": "",
+      "image": "/media/categories/a55ad32c29_photo-1527443224154-c4a3942d.png",
+      "icon": "Monitor",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.670Z",
+      "updated_at": "2026-12-01T10:01:56.783Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "86ca95ea-694e-478d-bf60-28a6b8087467",
+    "fields": {
+      "company": 1,
+      "parent": "6eb9290b-b6e6-4967-927d-47369e081f63",
+      "name": "POS Keyboards & Cash Drawers",
+      "slug": "pos-keyboards-drawers",
+      "description": "",
+      "image": "/media/categories/2bbc063f3d_photo-1556742049-0cfed4f6a45.png",
+      "icon": "Store",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.773Z",
+      "updated_at": "2026-12-01T10:01:57.021Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "45115b79-afb6-4288-8065-7639081d753c",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "ptz-wifi-cameras",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.481Z",
+      "updated_at": "2026-12-01T10:01:56.706Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1219927a-8fca-4553-8d5a-8c9e8ad82b7e",
+    "fields": {
+      "company": 1,
+      "parent": "825ba982-0a32-4c49-b19d-de9cd60f8337",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-hero-series-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.242Z",
+      "updated_at": "2026-12-04T06:04:41.242Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5b6b5f00-e315-49cb-a155-b0ca3a390411",
+    "fields": {
+      "company": 1,
+      "parent": "74d5dc83-d128-4a64-9832-3fc10408eed9",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-ip-pt-1-series-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:41.951Z",
+      "updated_at": "2026-12-04T06:04:41.951Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "bee788b7-7939-49c2-b1f7-e15f81e0dcd2",
+    "fields": {
+      "company": 1,
+      "parent": "950a1d0f-e5c2-484f-9bf2-f40eb8444521",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-floodlight-series-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.068Z",
+      "updated_at": "2026-12-04T06:04:42.068Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ecce295f-c533-45da-9fef-448072708484",
+    "fields": {
+      "company": 1,
+      "parent": "b1fa9b30-6317-4a10-a0bc-887e8aed5542",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-picoo-series-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.128Z",
+      "updated_at": "2026-12-04T06:04:42.128Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "861b58e8-cc9f-4c1e-863f-dfe5cc187d5a",
+    "fields": {
+      "company": 1,
+      "parent": "7d9291b9-0f00-4677-8a21-506227b6c58d",
+      "name": "PTZ & Wi-Fi Cameras",
+      "slug": "surveillance-security-ptz-wi-fi-cameras-wizsense-series-ptz-wi-fi-cameras",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.891Z",
+      "updated_at": "2026-12-04T06:04:42.891Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "cc888e8e-5bdc-44be-a672-7120462b1d87",
+    "fields": {
+      "company": 1,
+      "parent": "7d6f34b2-5eda-445b-ac79-5656f364c2e8",
+      "name": "PoE & Ethernet Switches",
+      "slug": "networking-poe-ethernet-switches-cloud-managed-switches-poe-ethernet-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.972Z",
+      "updated_at": "2026-12-04T06:04:40.972Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "eeec9e64-3e57-45a2-85de-82cefa35fed7",
+    "fields": {
+      "company": 1,
+      "parent": "1e79f586-3305-40ab-b634-f75da3728a1b",
+      "name": "PoE & Ethernet Switches",
+      "slug": "networking-poe-ethernet-switches-desktop-poe-switch-poe-ethernet-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.502Z",
+      "updated_at": "2026-12-04T06:04:42.502Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "5f5ddb6b-e6ee-43de-b35d-499bd9282688",
+    "fields": {
+      "company": 1,
+      "parent": "384e6f33-32ec-47a4-9936-0acf77ac3d80",
+      "name": "PoE & Ethernet Switches",
+      "slug": "networking-poe-ethernet-switches-all-gigabit-poe-switch-poe-ethernet-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.595Z",
+      "updated_at": "2026-12-04T06:04:42.595Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7f7ec85a-d5cb-4700-b8c6-92e5d49280bc",
+    "fields": {
+      "company": 1,
+      "parent": "55f01568-e294-4776-bb3c-1b4f70dfbef4",
+      "name": "PoE & Ethernet Switches",
+      "slug": "networking-poe-ethernet-switches-hardened-poe-switch-poe-ethernet-switches",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:42.650Z",
+      "updated_at": "2026-12-04T06:04:42.650Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "7e8fd061-b90b-4a1d-b9fd-7404974ee163",
+    "fields": {
+      "company": 1,
+      "parent": "fc02a4da-05ed-4e11-a628-79f3bdc154de",
+      "name": "RAM",
+      "slug": "enterprise-solutions-ram-c500-ram",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.575Z",
+      "updated_at": "2026-12-04T06:04:43.575Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ea990007-91f2-44a1-b509-49c4c092ed59",
+    "fields": {
+      "company": 1,
+      "parent": "dfc59712-ca81-48f4-9071-904ef12eec19",
+      "name": "SATA & Portable SSDs",
+      "slug": "sata-portable-ssds",
+      "description": "",
+      "image": "/media/categories/591a9d0630_photo-1597852074816-d933c7d2.png",
+      "icon": "HardDrive",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.252Z",
+      "updated_at": "2026-12-01T10:01:56.654Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1bb2c9c7-020a-4fef-b026-4b713556d6df",
+    "fields": {
+      "company": 1,
+      "parent": "c5cb846e-8722-4d20-b039-50d62d10f698",
+      "name": "SATA & Portable SSDs",
+      "slug": "enterprise-solutions-sata-portable-ssds-e10-ehdd-sata-portable-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.759Z",
+      "updated_at": "2026-12-04T06:04:43.759Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "22116361-4a78-426a-88ca-b0de271c2742",
+    "fields": {
+      "company": 1,
+      "parent": "534328db-cf66-4a79-b7fa-33a36bc67da7",
+      "name": "SATA & Portable SSDs",
+      "slug": "enterprise-solutions-sata-portable-ssds-c800a-sata-portable-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:44.423Z",
+      "updated_at": "2026-12-04T06:04:44.423Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "90f91c25-c6a6-4043-8ac0-2db603261236",
+    "fields": {
+      "company": 1,
+      "parent": "224b09eb-182f-4ef4-a091-bd8cfc93bfe2",
+      "name": "SATA & Portable SSDs",
+      "slug": "enterprise-solutions-sata-portable-ssds-t70-pssd-sata-portable-ssds",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.661Z",
+      "updated_at": "2026-12-04T06:04:45.661Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "806dfcf4-0ec3-4763-8835-9cd1fc8c89cb",
+    "fields": {
+      "company": 1,
+      "parent": "43af20e7-acb3-4852-b10a-6aa877b7c5fc",
+      "name": "SD4",
+      "slug": "network-products-ptz-cameras-wizsense-series-sd4",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.995Z",
+      "updated_at": "2026-12-03T09:27:41.995Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "47f2abf5-3e98-4890-8cf7-d9f39777ff2b",
+    "fields": {
+      "company": 1,
+      "parent": "16d70356-f662-4e4f-85a5-97a43239fd53",
+      "name": "Single Lens",
+      "slug": "network-products-pt-cameras-ip-pt-1-series-single-lens",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.423Z",
+      "updated_at": "2026-12-03T09:27:41.423Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e08ca4d7-1915-4a3b-a2ee-10d6c11b8a91",
+    "fields": {
+      "company": 1,
+      "parent": "1f041058-2af8-4bfb-b223-c7b96e9bedbc",
+      "name": "Storage",
+      "slug": "enterprise-solutions-storage-s809-storage",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.169Z",
+      "updated_at": "2026-12-04T06:04:45.169Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ccfc73db-a093-4cc9-9eb0-880c3faae239",
+    "fields": {
+      "company": 1,
+      "parent": "7225f74e-4ca2-4c17-9b56-27b1877f82d2",
+      "name": "Storage",
+      "slug": "enterprise-solutions-storage-u156-storage",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.286Z",
+      "updated_at": "2026-12-04T06:04:45.286Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "17f3e965-ee54-4047-90cc-76484b54f234",
+    "fields": {
+      "company": 1,
+      "parent": "ec108055-a48e-46bd-92da-976cb4a69474",
+      "name": "Storage",
+      "slug": "enterprise-solutions-storage-p629-storage",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:45.916Z",
+      "updated_at": "2026-12-04T06:04:45.916Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "e25df928-0389-49c6-904e-382306452104",
+    "fields": {
+      "company": 1,
+      "parent": "17b81570-2c1b-49f0-b2c3-c1914b488c1d",
+      "name": "Surveillance Products",
+      "slug": "surveillance-security-surveillance-products-controllers-surveillance-products",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.248Z",
+      "updated_at": "2026-12-04T06:04:43.248Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1d01b447-19b8-4dc5-8f2c-2326e5275f65",
+    "fields": {
+      "company": 1,
+      "parent": "e1e51140-c29a-4059-a3be-a2f310407ec5",
+      "name": "Surveillance Products",
+      "slug": "surveillance-security-surveillance-products-standalone-surveillance-products",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:43.312Z",
+      "updated_at": "2026-12-04T06:04:43.312Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "2bae3bbc-f7f3-4f28-baf8-acc8908eda52",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "USB Hubs, Cables & Converters",
+      "slug": "usb-hubs-cables",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.070Z",
+      "updated_at": "2026-12-01T10:01:56.884Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "0903fdfd-62b1-4aa5-b53c-d11f2d81ee75",
+    "fields": {
+      "company": 1,
+      "parent": "b6078503-3000-48d9-bc92-0683439987a2",
+      "name": "Wi-Fi Routers & Adapters",
+      "slug": "networking-wi-fi-routers-adapters-wireless-router-wi-fi-routers-adapters",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-04T06:04:40.811Z",
+      "updated_at": "2026-12-04T06:04:40.811Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1656b1d7-d77e-4303-b4f4-ff1363c9c17e",
+    "fields": {
+      "company": 1,
+      "parent": "cf9f6075-a573-4c46-912d-bc90a3a1250d",
+      "name": "WizColor",
+      "slug": "network-products-network-cameras-wizsense-2-series-wizcolor",
+      "description": "",
+      "image": null,
+      "icon": "",
+      "is_active": true,
+      "order": 3,
+      "subcategories": [],
+      "brand_list": [
+        "Dahua"
+      ],
+      "sections": [],
+      "created_at": "2026-12-03T09:27:41.269Z",
+      "updated_at": "2026-12-03T09:27:41.269Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "74e35ee3-4ee0-4074-8938-d9fe1c3a8f98",
+    "fields": {
+      "company": 1,
+      "parent": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+      "name": "Gaming Coolers & Fans",
+      "slug": "gaming-coolers-fans",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 4,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.872Z",
+      "updated_at": "2026-12-01T10:01:56.835Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "de47c241-b779-45bd-8543-148ee078eea2",
+    "fields": {
+      "company": 1,
+      "parent": "dfc59712-ca81-48f4-9071-904ef12eec19",
+      "name": "Memory Cards & Enclosures",
+      "slug": "memory-cards-enclosures",
+      "description": "",
+      "image": "/media/categories/591a9d0630_photo-1597852074816-d933c7d2.png",
+      "icon": "HardDrive",
+      "is_active": true,
+      "order": 4,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.266Z",
+      "updated_at": "2026-12-01T10:01:56.666Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "33cd12b9-6ca6-4261-a49b-89cf187e839e",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "NVRs, XVRs & DVRs",
+      "slug": "nvrs-xvrs-dvrs",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 4,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.495Z",
+      "updated_at": "2026-12-01T10:01:56.721Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "cbbbd07d-2106-4cee-9f81-94f52948b9db",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "CCTV SMPS, Racks & Cables",
+      "slug": "cctv-smps-racks-cables",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 5,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.510Z",
+      "updated_at": "2026-12-01T10:01:56.731Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "db23cbac-248b-4a50-a5c1-1b0ae2cdd1d9",
+    "fields": {
+      "company": 1,
+      "parent": "2386f662-c40a-4f34-98d8-dc439b23ca84",
+      "name": "Power Supply Units (PSU)",
+      "slug": "power-supply-units",
+      "description": "",
+      "image": "/media/categories/76f8f45eb0_photo-1542751371-adc38448a05.png",
+      "icon": "Gamepad2",
+      "is_active": true,
+      "order": 5,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.889Z",
+      "updated_at": "2026-12-01T10:01:56.843Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "1112f203-ce60-49d4-a9ee-3c6e7262ec71",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "UPS & Power Strips",
+      "slug": "ups-power-strips",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 5,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.100Z",
+      "updated_at": "2026-12-01T10:01:56.901Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ad65a0c4-f298-4fae-8962-82af1fba46b1",
+    "fields": {
+      "company": 1,
+      "parent": "3a460731-02b2-4103-aa68-5f00155c42bf",
+      "name": "Biometric & Intercom",
+      "slug": "biometric-intercom",
+      "description": "",
+      "image": "/media/categories/221b767419_photo-1557597774-9d273605dfa.png",
+      "icon": "ShieldCheck",
+      "is_active": true,
+      "order": 6,
+      "subcategories": [],
+      "brand_list": [],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:51.520Z",
+      "updated_at": "2026-12-01T10:01:56.743Z"
+    }
+  },
+  {
+    "model": "efrontend.category",
+    "pk": "ec1f27e0-d034-4af8-90f9-984b4b896587",
+    "fields": {
+      "company": 1,
+      "parent": "73cd6454-4bc4-4072-a752-984823ad6e01",
+      "name": "Writing Tablets & Stands",
+      "slug": "writing-tablets-stands",
+      "description": "",
+      "image": "/media/categories/85d1064ae9_photo-1587829741301-dc798b83.png",
+      "icon": "Keyboard",
+      "is_active": true,
+      "order": 6,
+      "subcategories": [],
+      "brand_list": [
+        "Intex"
+      ],
+      "sections": [],
+      "created_at": "2026-12-01T09:39:52.115Z",
+      "updated_at": "2026-12-04T06:04:47.027Z"
+    }
+  }
+]

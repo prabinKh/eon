@@ -1,0 +1,76 @@
+{
+  "urls": [
+    "/corporate/relations"
+  ],
+  "page": "Relations",
+  "slug": "relations",
+  "data": {
+    "id": "relations",
+    "title": "Relations",
+    "slug": "relations",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "",
+    "overview_heading": "The Relation Ecosystem",
+    "overview_intro": "",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "The Relation Ecosystem",
+        "description": "At EON Technology, our strong channel relationships connect global technology manufacturers, system integrators, authorized retail dealers, and institutional end-customers across Nepal. Through continuous collaboration, joint engineering support, and honest channel ethics, our ecosystem powers digital growth nationwide.",
+        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+      }
+    ],
+    "highlight_band": {
+      "heading": "Verticals",
+      "description": "We serve Nepal's critical economic verticals including Government & Public Sector, Large Banking & Telecom Enterprises, Healthcare & Hospitality Private Sector, SMB Dealers & Retail Outlets, and Education Campuses — accelerating reliable digital infrastructure transformation across every province.",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+    },
+    "partner_heading": "Strategic Partnerships",
+    "partner_description": "EON Technology proudly represents leading international technology brands across surveillance, IT peripherals, gaming hardware, networking, storage, and commercial POS solutions.",
+    "partner_groups": [
+      {
+        "group_title": "Surveillance & Security Systems",
+        "brands": [
+          {
+            "name": "Dahua"
+          },
+          {
+            "name": "CP Plus"
+          }
+        ]
+      },
+      {
+        "group_title": "Computer Accessories, Peripherals & Gaming",
+        "brands": [
+          {
+            "name": "Ant Esports"
+          },
+          {
+            "name": "Intex"
+          },
+          {
+            "name": "Bestor"
+          },
+          {
+            "name": "Correct"
+          }
+        ]
+      },
+      {
+        "group_title": "Monitors, Computing & Enterprise",
+        "brands": [
+          {
+            "name": "Acer"
+          },
+          {
+            "name": "Lenovo"
+          },
+          {
+            "name": "Hexa"
+          }
+        ]
+      }
+    ]
+  }
+}

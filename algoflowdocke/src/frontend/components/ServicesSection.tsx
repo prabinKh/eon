@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useSplitTextReveal } from "@/hooks/useGSAP";
+import { toSolutionSlug } from "@/lib/solutionPageDefaults";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Truck,
@@ -299,8 +300,12 @@ export const ServicesSection = () => {
               {items.map((svc, idx) => {
                 const IconComponent =
                   svc.icon && ICON_MAP[svc.icon] ? ICON_MAP[svc.icon] : Wrench;
-                const cardCtaText = svc.cta_text || "View Service Center";
-                const cardLink = svc.link || "/service-center";
+                const cardSlug = toSolutionSlug(svc.slug || svc.id || svc.title);
+                const cardCtaText = svc.cta_text || "View Service Details";
+                const cardLink =
+                  svc.link && svc.link.trim() && svc.link.trim() !== "/service-center"
+                    ? svc.link
+                    : `/service-center/${cardSlug}`;
                 const cornerX = idx % 2 === 0 ? "-150px" : "150px";
                 const cornerY = idx < 2 ? "-120px" : "120px";
                 const cornerDelay = `${(0.05 + idx * 0.13).toFixed(2)}s`;

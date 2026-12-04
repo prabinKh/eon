@@ -1,0 +1,75 @@
+{
+  "urls": [
+    "/corporate/blogs",
+    "/blog",
+    "/blogs"
+  ],
+  "page": "Blogs",
+  "slug": "blogs",
+  "data": {
+    "id": "blogs",
+    "title": "Blogs",
+    "slug": "blogs",
+    "template": "cards_grid",
+    "hero_image": "",
+    "breadcrumb_parent": "Corporate",
+    "grid_kicker": "BLOGS",
+    "grid_heading": "Blogs",
+    "posts": [
+      {
+        "id": "blog-smart-storage-2025",
+        "title": "Smart Data Storage Solutions for Nepal - 2025",
+        "excerpt": "How NVMe SSDs, enterprise NAS/SAN arrays, and surveillance-grade drives transform business resilience across Nepal's growing digital offices.",
+        "content": "Modern businesses in Nepal generate unprecedented volumes of high-resolution CCTV footage, financial records, and cloud backups. Selecting the right mix of PCIe Gen4 NVMe boot drives, enterprise SATA pools, and dedicated NVR storage ensures zero frame drops and rapid recovery during power disruptions.",
+        "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Admin",
+        "date": "2/10/2025"
+      },
+      {
+        "id": "blog-poe-switch-planning",
+        "title": "Designing Reliable PoE Networks for Multi-Floor CCTV",
+        "excerpt": "Key guidelines on total PoE wattage budgets, gigabit uplinks, SFP fiber runs, and surge protection when deploying IP cameras.",
+        "content": "When scaling beyond 16 IP cameras across multiple floors, under-sizing PoE switch budgets causes night-vision IR drops and random camera reboots. Always maintain a 25% power headroom and use gigabit SFP uplinks for core NVR traffic.",
+        "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Network Engineering",
+        "date": "1/24/2025"
+      },
+      {
+        "id": "blog-pos-retail-efficiency",
+        "title": "How Touch POS Terminals Speed Up Retail Checkout",
+        "excerpt": "Upgrade billing counters with rugged dual-display POS hardware, thermal receipt printers, and high-speed 2D barcode scanners.",
+        "content": "Supermarkets, pharmacies, and restaurants rely on fast billing uptime. Pairing capacitive touch POS terminals with USB/Bluetooth 2D scanners and reliable 80mm thermal printers cuts queue times by up to 45%.",
+        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Admin",
+        "date": "1/05/2025"
+      },
+      {
+        "id": "blog-gaming-monitors-guide",
+        "title": "IPS vs Curved VA Monitors: Choosing for Creative & Gaming Setups",
+        "excerpt": "Compare refresh rates, response times, color accuracy, and connectivity ports before stocking or upgrading monitors.",
+        "content": "Whether building an architectural CAD workstation or an esports arena, understanding 144Hz-180Hz IPS color fidelity versus deep-contrast curved VA panels ensures customers get peak clarity.",
+        "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Product Desk",
+        "date": "12/14/2024"
+      },
+      {
+        "id": "blog-genuine-warranty-matters",
+        "title": "Why Official Distributor Serial Tracking Protects Your Business",
+        "excerpt": "Avoid grey-market compatibility headaches by verifying serialized official warranty coverage and genuine RMA spare support.",
+        "content": "Every hardware batch distributed by EON Technology is logged by serial number for direct manufacturer warranty authentication and prioritized local component replacement at Ganabahal, Kathmandu.",
+        "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Admin",
+        "date": "11/28/2024"
+      },
+      {
+        "id": "blog-workstation-psu-cooling",
+        "title": "Sizing 80+ Bronze & Gold PSUs for High-Load Workstations",
+        "excerpt": "Protecting GPUs, multi-core CPUs, and storage arrays starts with stable voltage rails and active airflow cabinet design.",
+        "content": "Nepal's fluctuating AC mains demand quality SMPS units with OVP, UVP, and SCP protection paired with multi-fan mesh cabinets to prevent thermal throttling.",
+        "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Hardware Lab",
+        "date": "10/30/2024"
+      }
+    ]
+  }
+}

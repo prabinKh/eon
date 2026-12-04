@@ -1,45 +1,13 @@
 services:
-
   # ===================================================================
-  # nginx - the ONLY service exposed on your public IP (ports 80/443).
-  # Everything else talks on the internal docker network only.
-  # ===================================================================
-  nginx:
-    build: ./nginx
-    container_name: algoflow-nginx
-    restart: always
-    ports:
-      - "80:80"
-      # Port 443 is commented out until you switch to the SSL config
-      # (see DEPLOYMENT.md "Going to HTTPS"). Uncomment once you have
-      # a real domain + Certbot certificate.
-      # - "443:443"
-    volumes:
-      # Static & media must be readable by nginx directly from the
-      # same volumes the app container writes to.
-      - static_data:/app/backend/staticfiles:ro
-      - media_data:/app/backend/media:ro
-    depends_on:
-      app:
-        condition: service_started
-
-  # ===================================================================
-  # app - your existing Node + Django container (built from the
-  # repo root Dockerfile, unchanged). Not exposed publicly anymore -
-  # nginx is the only thing the internet can reach.
+  # app - Single-company Node + Django container exposed directly on port 3000
+  # (accessible on http://localhost:3000 or http://<server-ip>:3000 without nginx)
   # ===================================================================
   app:
     build: .
     image: algoflow:latest
     container_name: algoflow-app
     restart: always
-    # NOTE: port 3000 IS published to the host (unlike 8001) because
-    # this app's own backend code (see backend/company/admin.py,
-    # backend/account/views.py, backend/efrontend/views.py) generates
-    # tenant URLs like "http://{slug}.localhost:3000" directly - those
-    # links need port 3000 to actually be reachable from your browser.
-    # Browsers/macOS resolve any *.localhost name to 127.0.0.1
-    # automatically (RFC 6761) - no /etc/hosts entry needed.
     ports:
       - "3000:3000"
     expose:
@@ -69,11 +37,7 @@ services:
       start_period: 120s
 
   # ===================================================================
-  # db - Postgres. Your settings.py already reads DATABASE_URL via
-  # dj_database_url, and requirements.txt already has psycopg2-binary,
-  # but no Postgres container existed before - it was silently
-  # falling back to SQLite (fine for dev, NOT fine for production
-  # with multiple companies/concurrent writers).
+  # db - Postgres database for the single-company storefront & backend
   # ===================================================================
   db:
     image: postgres:16-alpine

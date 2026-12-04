@@ -1,0 +1,60 @@
+{
+  "hierarchy": {
+    "category": "Enterprise Solutions",
+    "category_url": "",
+    "subcategory": "RAM",
+    "subcategory_url": "",
+    "series": "C500 Series",
+    "series_url": "",
+    "tab_title": "RAM",
+    "tab_id": "dhi-ddr-c500s8g56",
+    "breadcrumbs": [
+      "Enterprise Solutions",
+      "RAM",
+      "Dahua",
+      "DHI-DDR-C500S8G56"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dhi-ddr-c500s8g56",
+    "product_name": "DHI-DDR-C500S8G56",
+    "product_title": "Dahua DHI-DDR-C500S8G56 8GB DDR5 5600MHz SODIMM Laptop Memory",
+    "product_url": "https://www.dahuasecurity.com/products/memory/dram/c500/ddr-c500s8g56",
+    "card_image": "https://www.dataworld.co.ke/wp-content/uploads/2025/01/The-DAHUA-8GB-PC5-4800-Laptop-RAM.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Dahua DHI-DDR-C500S8G56 8GB DDR5 5600MHz SODIMM Laptop Memory",
+    "model": "DHI-DDR-C500S8G56",
+    "brand": "Dahua",
+    "overview": "Upgrade your system with high-performance computer memory. Shop our wide selection of DDR4, DDR5, desktop, and laptop RAM for faster speeds and multitasking.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://www.dataworld.co.ke/wp-content/uploads/2025/01/The-DAHUA-8GB-PC5-4800-Laptop-RAM.png",
+        "alt": "Dahua DHI-DDR-C500S8G56 8GB DDR5 5600MHz SODIMM"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Technical": {
+        "Memory Type": "DDR5 SDRAM",
+        "Form Factor": "SODIMM (Laptop)",
+        "Capacity": "8 GB",
+        "Frequency": "5600 MHz",
+        "CAS Latency": "CL46",
+        "Voltage": "1.1V",
+        "Features": "On-die ECC, Integrated PMIC",
+        "Warranty": "Lifetime"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.dahuasecurity.com/products/memory/dram/c500/ddr-c500s8g56"
+  }
+}

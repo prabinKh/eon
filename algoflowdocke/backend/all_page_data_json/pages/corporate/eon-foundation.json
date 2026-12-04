@@ -1,0 +1,25 @@
+{
+  "urls": [
+    "/corporate/eon-foundation"
+  ],
+  "page": "EON Foundation",
+  "slug": "eon-foundation",
+  "data": {
+    "id": "eon-foundation",
+    "title": "EON Foundation",
+    "slug": "eon-foundation",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "EON Foundation",
+    "overview_intro": "Supporting technical scholarships, hardware vocational apprenticeships, and grassroots community relief initiatives across Nepal.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Empowering Future Hardware Engineers",
+        "description": "Hands-on apprenticeship mentorship at EON Technology's Kathmandu laboratory training aspiring electronics and networking technicians.",
+        "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

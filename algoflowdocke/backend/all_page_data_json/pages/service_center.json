@@ -1,0 +1,50 @@
+{
+  "urls": [
+    "/service-center",
+    "/service-center/:slug"
+  ],
+  "page": "Service Center",
+  "services_items": [
+    {
+      "title": "Component-Level Micro Repair",
+      "desc": "Precision BGA chip rework, motherboard capacitor diagnostics, and power rail restoration.",
+      "turnaround": "24-48h Priority",
+      "icon": "Wrench",
+      "slug": "component-level-micro-repair",
+      "id": "component-level-micro-repair",
+      "link": "/service-center/component-level-micro-repair"
+    },
+    {
+      "title": "Enterprise Surveillance SLA",
+      "desc": "On-site NVR/XVR maintenance, camera calibration, optical cleaning, and firmware compliance.",
+      "turnaround": "Same-Day Dispatch",
+      "icon": "ShieldCheck",
+      "slug": "enterprise-surveillance-sla",
+      "id": "enterprise-surveillance-sla",
+      "link": "/service-center/enterprise-surveillance-sla"
+    },
+    {
+      "title": "Structured Cabling & Fiber Splicing",
+      "desc": "OTDR testing, core-alignment fusion splicing, and structured rack cabling certification.",
+      "turnaround": "Scheduled Deployment",
+      "icon": "Network",
+      "slug": "structured-cabling-fiber-splicing",
+      "id": "structured-cabling-fiber-splicing",
+      "link": "/service-center/structured-cabling-fiber-splicing"
+    },
+    {
+      "title": "Official Warranty & RMA Processing",
+      "desc": "Direct manufacturer RMA claim fulfillment, instant DOA replacements, and status tracking.",
+      "turnaround": "Rapid Exchange",
+      "icon": "CheckCircle2",
+      "slug": "official-warranty-rma-processing",
+      "id": "official-warranty-rma-processing",
+      "link": "/service-center/official-warranty-rma-processing"
+    }
+  ],
+  "service_categories": [],
+  "service_brands": [],
+  "repair_products": [],
+  "repair_product_brands": [],
+  "repair_common_issues": []
+}

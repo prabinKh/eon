@@ -1,6 +1,7 @@
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { CheckCircle2, ShoppingBag, ArrowRight, Package, Truck, Mail, MapPin, Phone, User, CreditCard } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
@@ -41,8 +42,15 @@ const OrderSuccessPage = () => {
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Checkout", to: "/checkout" },
+          { label: "Order Confirmed" },
+        ]}
+      />
       
-      <main className="neo-container py-20 pt-32 flex flex-col items-center">
+      <main className="neo-container py-16 pt-20 flex flex-col items-center">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}

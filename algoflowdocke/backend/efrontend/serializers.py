@@ -52,11 +52,18 @@ class BrandSerializer(serializers.ModelSerializer):
         source='categories'
     )
     categories = CategorySerializer(many=True, read_only=True)
+    product_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Brand
-        fields = ('id', 'name', 'slug', 'description', 'logo', 'categories', 'category_ids', 'is_active', 'created_at', 'updated_at')
+        fields = ('id', 'name', 'slug', 'description', 'logo', 'categories', 'category_ids', 'is_active', 'product_count', 'created_at', 'updated_at')
         read_only_fields = ('slug', 'created_at', 'updated_at')
+
+    def get_product_count(self, obj):
+        counts_map = self.context.get('brand_product_counts')
+        if counts_map is not None:
+            return counts_map.get(obj.id, 0)
+        return Product.objects.filter(brand=obj, is_active=True).count()
 
 
 class ProductSerializer(serializers.ModelSerializer):

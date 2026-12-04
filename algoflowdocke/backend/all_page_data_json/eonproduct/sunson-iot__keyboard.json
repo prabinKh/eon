@@ -1,0 +1,73 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "POS Keyboards & Cash Drawers",
+    "subcategory_url": "",
+    "series": "POS Peripherals",
+    "series_url": "",
+    "tab_title": "POS Keyboards & Cash Drawers",
+    "tab_id": "keyboard",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "POS Keyboards & Cash Drawers",
+      "Sunson IoT",
+      "KEYBOARD"
+    ]
+  },
+  "card_info": {
+    "product_id": "sunson-iot-keyboard",
+    "product_name": "KEYBOARD",
+    "product_title": "KEYBOARD",
+    "product_url": "http://eontechnology.com.np/products/pos-keyboard-cash-drawer/",
+    "card_image": "http://eontechnology.com.np/media/1hdnypfz/kb-6600_fr2__24b2624d4t.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "KEYBOARD",
+    "model": "KEYBOARD",
+    "brand": "Sunson IoT",
+    "overview": "> High-strength membrane keys. > Internal steel plate enhances shielding. effectiveness",
+    "features": [
+      "> High-strength membrane keys",
+      "> Internal steel plate enhances shielding",
+      "effectiveness",
+      "> 100% true spill-proof",
+      "> Warranty: 1 Years",
+      "> Key Specifications:",
+      "Total Travel: 4.0±0.4mm",
+      "Pretravel: 2.0±0.6mm",
+      "Actuation Force: 60±20 cN"
+    ],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/1hdnypfz/kb-6600_fr2__24b2624d4t.png",
+        "alt": "KEYBOARD"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "EON Specifications": {
+        "> Warranty": "1 Years",
+        "> Key Specifications": "",
+        "Total Travel": "4.0±0.4mm",
+        "Pretravel": "2.0±0.6mm",
+        "Actuation Force": "60±20 cN"
+      },
+      "General": {
+        "Brand": "Sunson IoT",
+        "Model": "KEYBOARD",
+        "Product Type": "Programmable Retail POS Keyboard",
+        "Design": "Spill-Resistant Layout, Tactile Switches"
+      }
+    },
+    "downloads": [],
+    "source_url": "http://eontechnology.com.np/products/pos-keyboard-cash-drawer/"
+  }
+}

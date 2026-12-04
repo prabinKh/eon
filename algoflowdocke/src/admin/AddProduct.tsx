@@ -596,6 +596,7 @@ const AddProduct = () => {
         queryClient.invalidateQueries({ queryKey: ["products"] }),
         queryClient.invalidateQueries({ queryKey: ["categories"] }),
         queryClient.invalidateQueries({ queryKey: ["category-tree"] }),
+        queryClient.invalidateQueries({ queryKey: ["brands"] }),
       ]);
       toast.success("Product added successfully!");
       setSuccess(true);

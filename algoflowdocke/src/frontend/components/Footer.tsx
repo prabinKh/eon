@@ -1,14 +1,9 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, Facebook, Twitter, Instagram, Youtube, Linkedin } from "lucide-react";
-import { useRef } from "react";
-import { useGSAPReveal } from "@/hooks/useGSAP";
 import { useStore } from "@/frontend/context/StoreContext";
 
 export const Footer = () => {
   const { company } = useStore();
-  const footerRef = useRef<HTMLElement>(null);
-  
-  useGSAPReveal(footerRef, ".gsap-reveal", { opacity: 0, y: 30, duration: 0.8, stagger: 0.1 });
 
   const footer = company?.footer_settings;
 
@@ -26,7 +21,7 @@ export const Footer = () => {
   ].filter(s => s.url);
 
   return (
-    <footer ref={footerRef} className="w-full bg-card border-t border-border text-muted-foreground">
+    <footer className="relative z-20 w-full bg-card border-t border-border text-muted-foreground">
       <div className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-14">
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 w-full">
           {/* Brand */}
@@ -122,7 +117,7 @@ export const Footer = () => {
               <ul className="space-y-3 text-sm sm:text-base">
                 <li><Link to="/store-locations" className="hover:text-foreground transition-colors">Store Locations</Link></li>
                 <li><Link to="/service-center" className="hover:text-foreground transition-colors">Service Center</Link></li>
-                <li><Link to="/track-orders" className="hover:text-foreground transition-colors">Track Orders</Link></li>
+                <li><Link to="/about" className="hover:text-foreground transition-colors">About Us</Link></li>
               </ul>
             </div>
           )}

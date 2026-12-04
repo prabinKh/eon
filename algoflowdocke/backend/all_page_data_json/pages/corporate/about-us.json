@@ -1,0 +1,91 @@
+{
+  "urls": [
+    "/corporate/about-us",
+    "/about",
+    "/who-we-are"
+  ],
+  "page": "About Us",
+  "slug": "about-us",
+  "data": {
+    "id": "about-us",
+    "title": "About Us",
+    "slug": "about-us",
+    "template": "about",
+    "hero_image": "https://imsmfg.ca/wp-content/uploads/2024/08/160209264_l_normal_none1-scaled-1.jpg",
+    "breadcrumb_parent": "",
+    "about_data": {
+      "intro_title": "About Us",
+      "intro_tagline": "EON Technologoy PVT Ltd Is In The Frontier Of IT Revolution",
+      "intro_subtitle": "We Are A Value Added Distributor",
+      "intro_paragraphs": [
+        "EON Technology Pvt. Ltd., a member of the Golchha Organization, is a growing technology distribution company dedicated to bringing innovative, reliable, and accessible technology solutions to Nepal. With a focus on Information Technology, security and surveillance, networking, communications, and consumer electronics, EON connects global technology brands with businesses, institutions, and consumers across the country.",
+        "Driven by a vision to make advanced technology more accessible, EON delivers a diverse portfolio of products designed to meet the evolving needs of modern businesses and individuals. From advanced CCTV and surveillance systems to computers, laptops, storage solutions, networking equipment, computer accessories, and smart technology products, the company brings together quality, performance, and innovation under one roof.",
+        "As a member of the renowned Golchha Organization, EON builds upon a legacy of business excellence, trust, and commitment. The company works with internationally recognized technology brands, including Dahua, CP PLUS, Acer, Lenovo, Ant Esports, Intex, BESTOR, and other leading technology manufacturers, bringing their products and solutions closer to the Nepali market.",
+        "EON's portfolio spans multiple technology segments, including security and surveillance solutions, IT hardware, computing devices, data storage, networking products, computer peripherals, and consumer electronics. This diverse offering enables business partners to access a wide range of technology products through a trusted distribution channel.",
+        "As a technology distribution partner, EON Technology focuses on delivering comprehensive product solutions to resellers, system integrators, corporate clients, institutional customers, and business partners. By connecting international manufacturers with Nepal's growing technology market, the company aims to create an efficient and dependable distribution ecosystem."
+      ],
+      "vision_heading": "Our Vision",
+      "vision_text": "To lead Nepal's IT & Security distribution landscape by enabling business partners and enterprises with authentic, future-ready technology infrastructure and trusted after-sales excellence.",
+      "mission_heading": "Our Mission",
+      "mission_text": "To deliver world-class hardware solutions, frictionless nationwide channel fulfillment, official warranty assurance, and long-term partner profitability across every province of Nepal.",
+      "core_values_heading": "Core Values",
+      "core_values": [
+        {
+          "title": "Positive Mindset",
+          "desc": "Approaching channel challenges with ownership, resilience, and a partner-first attitude."
+        },
+        {
+          "title": "Innovative",
+          "desc": "Embracing emerging AI, surveillance, optical networking, and modern workspace solutions."
+        },
+        {
+          "title": "Trustworthy",
+          "desc": "100% genuine serial-tracked hardware with verified manufacturer warranties and honest pricing."
+        },
+        {
+          "title": "Responsible",
+          "desc": "Standing firmly behind every partner sale with certified RMA turnaround and technical support."
+        }
+      ],
+      "history_heading": "History",
+      "history_paragraphs": [
+        "Founded with a mission to streamline B2B technology access across Nepal, EON Technology steadily expanded from core IT peripherals into an authorized multi-brand distribution powerhouse.",
+        "Today from our corporate headquarters and Authorized Service Hub in Ganabahal, Kathmandu, EON Technology serves over 500 active channel dealers, system integrators, banks, hospitality groups, and government institutions across all provinces."
+      ],
+      "history_image": "https://neoteric.com.np/media/3wehn12x/golchha-pics.png",
+      "timeline_heading": "Our Story And Journey",
+      "timeline_items": [
+        {
+          "year": "2023",
+          "text": "Established core IT hardware trading and regional channel supply in Kathmandu."
+        },
+        {
+          "year": "2023",
+          "text": "Expanded B2B dealer network across major commercial hubs outside Kathmandu Valley."
+        },
+        {
+          "year": "2024",
+          "text": "Added enterprise surveillance, IP security cameras, and structured networking product lines."
+        },
+        {
+          "year": "2024",
+          "text": "Launched dedicated Authorized Component-Level RMA & Service Hub at Ganabahal."
+        },
+        {
+          "year": "2025",
+          "text": "Expanded official portfolio with Ant Esports, Bestor, CP Plus, Dahua, and Intex lines."
+        },
+        {
+          "year": "2025",
+          "text": "Scaling 500+ active channel dealers and 4,300+ genuine SKUs nationwide with digital B2B portal."
+        }
+      ],
+      "who_we_are_heading": "Who We Are",
+      "who_we_are_paragraphs": [
+        "EON Technology Pvt. Ltd. is a technology distribution company in Nepal and a member of the Golchha Organization, bringing trusted global technology brands and innovative solutions closer to businesses and consumers. We specialize in IT products, security and surveillance systems, networking solutions, computing devices, storage, and consumer electronics.",
+        "Backed by the legacy of the Golchha Organization, we strive to make advanced technology accessible, empower businesses, and contribute to Nepal's digital transformation."
+      ],
+      "who_we_are_image": "/eon-team-who-we-are.jpg"
+    }
+  }
+}

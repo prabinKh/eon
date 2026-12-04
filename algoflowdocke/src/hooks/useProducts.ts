@@ -11,9 +11,10 @@ export const useProducts = () => {
   const { data: dbProducts = [], isLoading: loading } = useQuery({
     queryKey: ['products', companySlug],
     queryFn: () => productService.getAll({ company: companySlug }),
-    staleTime: 10 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
-    refetchOnWindowFocus: false,
+    staleTime: 0,
+    gcTime: 1000 * 60 * 30,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const allProducts = useMemo(() => {

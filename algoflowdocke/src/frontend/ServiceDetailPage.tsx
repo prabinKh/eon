@@ -3,6 +3,7 @@ import { ArrowLeft, Layers } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { ChevronBreadcrumb } from "./components/ChevronBreadcrumb";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import type { ServiceNavPage } from "@/api/homeContentService";
 import {
@@ -116,46 +117,13 @@ export default function ServiceDetailPage() {
           </div>
         </section>
 
-        {/* 2. 3-Segment Green Chevron Breadcrumb Bar */}
-        <div className="w-full bg-white border-b border-slate-200 overflow-x-auto no-scrollbar">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-            <nav
-              aria-label="Breadcrumb"
-              className="inline-flex items-center text-xs sm:text-[13px] font-semibold whitespace-nowrap"
-            >
-              <Link
-                to="/"
-                className="relative z-30 inline-flex items-center bg-[#187A18] hover:bg-[#146814] text-white pl-4 pr-7 py-2 transition-colors"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%)",
-                }}
-              >
-                Home
-              </Link>
-
-              <span
-                className="relative z-20 -ml-3 inline-flex items-center bg-[#219221] text-white pl-7 pr-7 py-2"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                {breadcrumbParent}
-              </span>
-
-              <span
-                className="relative z-10 -ml-3 inline-flex items-center bg-[#9ED89E] text-[#14532D] font-bold pl-7 pr-7 py-2"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                {matchedPage.title}
-              </span>
-            </nav>
-          </div>
-        </div>
+        <ChevronBreadcrumb
+          items={[
+            { label: "Home", to: "/" },
+            { label: breadcrumbParent },
+            { label: matchedPage.title },
+          ]}
+        />
 
         {/* 3. Optional Centered Overview Section */}
         {hasOverview && (

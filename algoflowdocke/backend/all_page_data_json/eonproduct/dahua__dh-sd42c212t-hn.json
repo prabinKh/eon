@@ -1,0 +1,80 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "PTZ & Wi-Fi Cameras",
+    "subcategory_url": "",
+    "series": "SD42 Series",
+    "series_url": "",
+    "tab_title": "PTZ & Wi-Fi Cameras",
+    "tab_id": "dh-sd42c212t-hn",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "PTZ & Wi-Fi Cameras",
+      "Dahua",
+      "DH-SD42C212T-HN"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-sd42c212t-hn",
+    "product_name": "DH-SD42C212T-HN",
+    "product_title": "DH-SD42C212T-HN",
+    "product_url": "https://www.dahuasecurity.com/th/products/All-Products/PTZ-Cameras/Lite-Series/SD4/2MP/SD42C212T-HN(-S2)",
+    "card_image": "http://eontechnology.com.np/media/44tjjtkf/dh-sd42c212t-hn.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "DH-SD42C212T-HN",
+    "model": "DH-SD42C212T-HN",
+    "brand": "Dahua",
+    "overview": "2MP 12x optical zoom Starlight recessed mini PTZ camera with 1/2.8\" STARVIS CMOS, IVS analytics, IK10, and PoE+.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/44tjjtkf/dh-sd42c212t-hn.png",
+        "alt": "DH-SD42C212T-HN"
+      },
+      {
+        "index": 1,
+        "url": "https://material.dahuasecurity.com/upfiles/SD42C212T-HN(-S2)_thumb.png",
+        "alt": "2MP 12x Starlight PTZ Network Camera"
+      }
+    ],
+    "all_images_count": 2,
+    "specifications": {
+      "Camera": {
+        "Image Sensor": "1/2.8\" 2MP STARVIS CMOS",
+        "Max. Resolution": "1920 x 1080 @ 25/30 fps",
+        "Min. Illumination": "Color: 0.005 Lux @ F1.6; B/W: 0.0005 Lux @ F1.6"
+      },
+      "Lens & PTZ": {
+        "Optical Zoom": "12x (5.3 - 64 mm)",
+        "Pan/Tilt Range": "Pan 0°-360° endless; Tilt -2°-90° (auto flip 180°)"
+      },
+      "General": {
+        "Intelligence": "IVS (Tripwire, Intrusion, Abandoned/Missing Object)",
+        "Protection": "IK10",
+        "Power": "PoE+"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Karta-katalogowa-Dahua-SD42C212T-HN-7233.pdf",
+        "url": "https://www.kamery-ip.com/zalacznik/Karta-katalogowa-Dahua-SD42C212T-HN-7233.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "Datenblatt",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/16481/datasheet/SD42C212T-HN(-S2)_datasheet_20210930.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://www.dahuasecurity.com/th/products/All-Products/PTZ-Cameras/Lite-Series/SD4/2MP/SD42C212T-HN(-S2)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "urls": [
+    "/corporate/edu-tech"
+  ],
+  "page": "Edu-Tech",
+  "slug": "edu-tech",
+  "data": {
+    "id": "edu-tech",
+    "title": "Edu-Tech",
+    "slug": "edu-tech",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "Edu-Tech Infrastructure",
+    "overview_intro": "Complete smart-classroom, interactive display, campus Wi-Fi, computer lab, and examination surveillance solutions designed for schools, colleges, and universities.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Smart Classrooms & Lab Deployments",
+        "description": "Turnkey student workstation bundles, commercial monitors, campus IP camera safety grids, and high-density Wi-Fi networking engineered for educational campuses.",
+        "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+      }
+    ]
+  }
+}

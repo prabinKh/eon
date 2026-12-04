@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { useStore } from "@/frontend/context/StoreContext";
 import axiosInstance from "@/api/axiosConfig";
 import { toast } from "sonner";
@@ -55,6 +56,13 @@ const ContactPage = () => {
       </Helmet>
 
       <Header />
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Contact Us" },
+        ]}
+      />
 
       <main className="flex-1">
         {/* Page Header */}

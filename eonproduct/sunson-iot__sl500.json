@@ -1,0 +1,49 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "Barcode Scanners & Printers",
+    "subcategory_url": "",
+    "series": "SL Series",
+    "series_url": "",
+    "tab_title": "Barcode Scanners & Printers",
+    "tab_id": "sl500",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "Barcode Scanners & Printers",
+      "Sunson IoT",
+      "SL500"
+    ]
+  },
+  "card_info": {
+    "product_id": "sunson-iot-sl500",
+    "product_name": "SL500",
+    "product_title": "Sunson IoT SL500 POS Hardware / Peripheral Unit",
+    "product_url": "https://www.sunsoniot.com/",
+    "card_image": "",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": true
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Sunson IoT SL500 POS Hardware / Peripheral Unit",
+    "model": "SL500",
+    "brand": "Sunson IoT",
+    "overview": "Sunson IoT SL500 commercial POS hardware subsystem/peripheral unit for retail point-of-sale integration.",
+    "features": [],
+    "gallery_images": [],
+    "all_images_count": 0,
+    "specifications": {
+      "General": {
+        "Brand": "Sunson IoT",
+        "Model": "SL500",
+        "Category": "POS Hardware / Peripheral Unit"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.sunsoniot.com/"
+  }
+}

@@ -24,10 +24,15 @@ export const HomeProductsSection = () => {
   const ctaText = content?.catalog_cta_text || "Explore Full Catalog";
   const ctaLink = content?.catalog_cta_link || "/category/all";
 
-  // Top-level categories for clean Category Filter buttons
+  // Top-level populated categories for clean Category Filter buttons
   const categoryTabs = useMemo(() => {
-    const roots = (categories || []).filter((c) => !c.parent);
-    return roots.length > 0 ? roots : categories || [];
+    const populated = (categories || []).filter(
+      (c) =>
+        c.is_active !== false &&
+        (typeof c.product_count !== "number" || c.product_count > 0)
+    );
+    const roots = populated.filter((c) => !c.parent);
+    return roots.length > 0 ? roots : populated;
   }, [categories]);
 
   // Filter products by selected brand, category, and quick status filter

@@ -1,0 +1,66 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "Network IP Cameras",
+    "subcategory_url": "",
+    "series": "ECO Series",
+    "series_url": "",
+    "tab_title": "Network IP Cameras",
+    "tab_id": "dh-ipc-b1e20-a",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "Network IP Cameras",
+      "Dahua",
+      "DH-IPC-B1E20-A"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-ipc-b1e20-a",
+    "product_name": "DH-IPC-B1E20-A",
+    "product_title": "Dahua DH-IPC-B1E20-A 2MP ECO Fixed-Focal Bullet Network IP Camera (30m IR, Built-In Mic, PoE)",
+    "product_url": "https://go-technologies.com/product/dahua-dh-ipc-b1e20-a-2mp-eco-fixed-focal-bullet-network-ip-camera-30m-ir-built-in-mic-poe",
+    "card_image": "https://go-technologies.com/v3/img/og-default.jpg",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Dahua DH-IPC-B1E20-A 2MP ECO Fixed-Focal Bullet Network IP Camera (30m IR, Built-In Mic, PoE)",
+    "model": "DH-IPC-B1E20-A",
+    "brand": "Dahua",
+    "overview": "GO Technologies — complete IT & technology solutions in Lebanon. New & refurbished servers, storage, networking and security hardware, plus network, CCTV, access control and data center services.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://go-technologies.com/v3/img/og-default.jpg",
+        "alt": "Dahua DH-IPC-B1E20-A 2MP ECO Fixed-Focal Bullet Network IP Camera (30m IR, Built-In Mic, PoE)"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Camera": {
+        "Image Sensor": "1/3.2\" 2MP Progressive CMOS",
+        "Max. Resolution": "1920 x 1080 @ 30 fps",
+        "IR Distance": "Up to 30 m",
+        "Audio": "Built-in Microphone (-A)"
+      },
+      "Lens": {
+        "Focal Length": "2.8 mm / 3.6 mm"
+      },
+      "Video": {
+        "Compression": "H.265, H.264, Smart H.265+, Smart H.264+"
+      },
+      "General": {
+        "Protection": "IP67",
+        "Power": "12V DC / PoE"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://go-technologies.com/product/dahua-dh-ipc-b1e20-a-2mp-eco-fixed-focal-bullet-network-ip-camera-30m-ir-built-in-mic-poe"
+  }
+}

@@ -125,6 +125,21 @@ class BrandListView(generics.ListCreateAPIView):
             return [permissions.IsAuthenticated()]
         return [permissions.AllowAny()]
 
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        from company.models import Company
+        from django.db.models import Count
+        company_obj = Company.resolve_from_request(self.request)
+        if company_obj:
+            counts = dict(
+                Product.objects.filter(company=company_obj, is_active=True, brand__isnull=False)
+                .values('brand_id')
+                .annotate(c=Count('id'))
+                .values_list('brand_id', 'c')
+            )
+            context['brand_product_counts'] = counts
+        return context
+
     def get_queryset(self):
         from company.models import Company
         company_obj = Company.resolve_from_request(self.request)
@@ -136,6 +151,11 @@ class BrandListView(generics.ListCreateAPIView):
         category = self.request.query_params.get('category')
         if category:
             queryset = queryset.filter(categories__slug=category)
+
+        has_products = self.request.query_params.get('has_products')
+        if has_products in ('true', '1'):
+            queryset = queryset.filter(products__company=company_obj, products__is_active=True)
+
         return queryset.distinct()
 
     def perform_create(self, serializer):
@@ -474,35 +494,7 @@ class OrderCreateView(views.APIView):
                 return Response({'error': 'Order items are required'}, status=status.HTTP_400_BAD_REQUEST)
 
             user = self._resolve_user(request, data)
-            tenant_company = Company.resolve_from_request(request, fallback=False)
-
-            if user and tenant_company and user.company_id:
-                if user.company_id != tenant_company.id and user.role not in ('superadmin',) and not user.is_superuser:
-                    from urllib.parse import urlparse
-                    from django.conf import settings
-                    
-                    frontend_url = getattr(settings, 'FRONTEND_URL', 'http://localhost:3000')
-                    parsed = urlparse(frontend_url)
-                    hostname = parsed.hostname or ''
-                    scheme = parsed.scheme or 'http'
-                    port = f':{parsed.port}' if parsed.port else ''
-
-                    is_ip = hostname.replace('.', '').isdigit()
-                    
-                    if is_ip:
-                        url = f"{scheme}://{hostname}{port}/?company={user.company.slug}"
-                    else:
-                        url = f"{scheme}://{user.company.slug}.{hostname}{port}"
-
-                    return Response(
-                        {
-                            'error': (
-                                f'Your account is registered with {user.company.name}. '
-                                f'Please shop and checkout at {url}'
-                            )
-                        },
-                        status=status.HTTP_403_FORBIDDEN,
-                    )
+            tenant_company = Company.resolve_from_request(request)
 
             payment_status = self._normalize_payment_status(data.get('paymentStatus'))
             payment_method = self._normalize_payment_method(data.get('paymentMethod'))

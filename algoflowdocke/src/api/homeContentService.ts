@@ -14,12 +14,15 @@ export interface WhyItem {
 }
 
 export interface ServiceItem {
+  id?: string;
+  slug?: string;
   title: string;
   desc: string;
   turnaround: string;
   icon: string;
   cta_text?: string;
   link?: string;
+  detail_page?: ProductDetailPage;
 }
 
 export interface CounterItem {
@@ -33,6 +36,7 @@ export interface ProductDetailBlock {
   heading: string;
   description: string;
   image: string;
+  category_slug?: string;
   cta_text?: string;
   cta_link?: string;
 }
@@ -87,6 +91,9 @@ export interface CorporateAboutData {
   history_image?: string;
   timeline_heading?: string;
   timeline_items?: CorporateTimelineItem[];
+  who_we_are_heading?: string;
+  who_we_are_paragraphs?: string[];
+  who_we_are_image?: string;
 }
 
 export interface CorporatePostItem {
@@ -132,6 +139,47 @@ export interface CorporateNavPage extends ProductDetailPage {
   partner_groups?: CorporatePartnerGroup[];
 }
 
+export interface ChannelPartnerBenefit {
+  title: string;
+  desc: string;
+}
+
+export interface ChannelPartnerPageConfig {
+  hero_badge?: string;
+  hero_title?: string;
+  hero_description?: string;
+  hero_cta_text?: string;
+  solutions_heading?: string;
+  solutions_subheading?: string;
+  benefits?: ChannelPartnerBenefit[];
+  form_badge?: string;
+  form_heading?: string;
+  form_description?: string;
+}
+
+export interface LegacySectionConfig {
+  enabled?: boolean;
+  badge: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  cta_text: string;
+  cta_link: string;
+  background_image: string;
+}
+
+export const DEFAULT_LEGACY_SECTION: LegacySectionConfig = {
+  enabled: true,
+  badge: "Golchha Organization",
+  title: "Carrying A Century Old Legacy",
+  subtitle: "100 Years of Trust",
+  description:
+    "The Golchha Organization, one of the most prominent and successful business conglomerates in Nepal. It was founded in the 1930s by the late Ram Lal Golchha and has since played a significant role in shaping Nepal's economy and development. The organization has been instrumental in Nepal's economic development with investment in various sectors, including manufacturing, trading, banking, insurance, and hospitality.",
+  cta_text: "Learn More",
+  cta_link: "/about",
+  background_image: "/legacy-campus.jpg",
+};
+
 export interface HomePageContent {
   id?: string;
   // About / Brand Foundation
@@ -146,6 +194,7 @@ export interface HomePageContent {
   about_cta_link: string;
   about_secondary_cta_text: string;
   about_secondary_cta_link: string;
+  legacy_section?: LegacySectionConfig;
 
   // Why Choose Us
   why_badge: string;
@@ -174,6 +223,7 @@ export interface HomePageContent {
   products_cta_text: string;
   products_cta_link: string;
   products_items: ProductItem[];
+  channel_partner_page?: ChannelPartnerPageConfig;
 
   // Featured Hardware Products Catalog
   catalog_badge: string;

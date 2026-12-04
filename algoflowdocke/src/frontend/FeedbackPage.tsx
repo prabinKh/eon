@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { MessageSquarePlus, Star, Send, ThumbsUp, CheckCircle2, Sparkles, MessageCircle, Heart } from "lucide-react";
 import { toast } from "sonner";
 
@@ -53,6 +54,13 @@ export const FeedbackPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Customer Feedback" },
+        ]}
+      />
 
       <main className="flex-1 py-12">
         <div className="neo-container space-y-12">

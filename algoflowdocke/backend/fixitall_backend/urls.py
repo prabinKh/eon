@@ -11,7 +11,6 @@ urlpatterns = [
     path('api/admin/', include('eadmin.urls')),
     path('api/chat/', include('chatapp.urls')),
     path('api/companies/', include('company.urls')),
-    path('api/superadmin/', include('superadmin.urls')),
     path('api/videos/', include('videos.urls')),
 ]
 

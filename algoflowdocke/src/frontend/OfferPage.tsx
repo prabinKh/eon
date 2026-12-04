@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { ChevronBreadcrumb } from "./components/ChevronBreadcrumb";
 import { offerService, SpecialOffer } from "@/api/offerService";
 import BlurryTextSpin from "./components/BlurryTextSpin";
 import { 
@@ -66,6 +67,13 @@ export default function OfferPage() {
       />
 
       <Header />
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Special Offers" },
+        ]}
+      />
 
       <main className="flex-1 pb-20">
         {/* Page Hero Header with #F28BF2 theme */}

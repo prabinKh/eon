@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, ArrowRight, Wrench } from "lucide-react";
 import { useHomeContent } from "@/hooks/useHomeContent";
+import { useStore } from "@/frontend/context/StoreContext";
+import { MediaAsset } from "@/components/MediaAsset";
 
 interface AboutSectionProps {
   className?: string;
@@ -12,6 +14,7 @@ const HEADER_OFFSET = 110; // Sticky desktop header height
 
 export const AboutSection = ({ className = "", showExtraImages = true }: AboutSectionProps) => {
   const { content } = useHomeContent();
+  const { company } = useStore();
 
   const sectionRef = useRef<HTMLElement>(null);
   const leftViewportRef = useRef<HTMLDivElement>(null);
@@ -20,8 +23,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth >= 1024 : true
   );
-  const [maxScroll, setMaxScroll] = useState(0);
-  const [scrollOffset, setScrollOffset] = useState(0);
+  const [revealed, setRevealed] = useState(false);
 
   const badge = "BRAND FOUNDATION";
   const title = "EON technology pvt. ltd.";
@@ -48,116 +50,145 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
   const secondaryCtaText = "Contact EON Technology";
   const secondaryCtaLink = "/contact";
 
-  // Measure left content height vs sticky viewport height
+  // Track responsive breakpoint
   useEffect(() => {
-    const updateMeasurements = () => {
-      const desktop = window.innerWidth >= 1024;
-      setIsDesktop(desktop);
-
-      if (!desktop || !leftViewportRef.current || !leftTrackRef.current) {
-        setMaxScroll(0);
-        setScrollOffset(0);
-        return;
-      }
-
-      const vpHeight = leftViewportRef.current.clientHeight;
-      const trackHeight = leftTrackRef.current.scrollHeight;
-      setMaxScroll(Math.max(0, trackHeight - vpHeight));
+    const updateBreakpoint = () => {
+      setIsDesktop(window.innerWidth >= 1024);
     };
-
-    updateMeasurements();
-    const ro = new ResizeObserver(updateMeasurements);
-    if (leftViewportRef.current) ro.observe(leftViewportRef.current);
-    if (leftTrackRef.current) ro.observe(leftTrackRef.current);
-    window.addEventListener("resize", updateMeasurements);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", updateMeasurements);
-    };
+    updateBreakpoint();
+    window.addEventListener("resize", updateBreakpoint);
+    return () => window.removeEventListener("resize", updateBreakpoint);
   }, []);
 
-  // Pin section (and right-side images) while scrolling left-side content
+  // Automatically trigger staggered letter, text & picture animations when section enters view
   useEffect(() => {
-    if (!isDesktop || maxScroll <= 0) {
-      setScrollOffset(0);
-      return;
-    }
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-    let rafId = 0;
-    const handleScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        if (!sectionRef.current) return;
-        const rect = sectionRef.current.getBoundingClientRect();
-        const raw = HEADER_OFFSET - rect.top;
-        const clamped = Math.max(0, Math.min(maxScroll, raw));
-        setScrollOffset(clamped);
-      })
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [isDesktop, maxScroll]);
+  const titleChars = Array.from(title);
+  const descWords = description.split(" ");
 
   return (
     <section
       ref={sectionRef}
       className={`w-full bg-white my-6 sm:my-8 ${className}`}
-      style={
-        isDesktop && maxScroll > 0
-          ? { height: `calc(100vh - ${HEADER_OFFSET}px + ${maxScroll + 60}px)` }
-          : undefined
-      }
     >
       <div
-        className={`w-full px-4 sm:px-8 lg:px-14 py-6 sm:py-8 flex flex-col ${
+        className={`relative w-full px-4 sm:px-8 lg:px-14 py-6 sm:py-8 flex flex-col overflow-hidden ${
           isDesktop
             ? "sticky top-[110px] h-[calc(100vh-110px)]"
             : "min-h-screen justify-center"
         }`}
       >
-        <div className="w-full max-w-[1600px] mx-auto flex flex-col flex-1 min-h-0">
+        {/* Subtle fixed transparent EON watermark inside pinned frame */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+        >
+          <img
+            src={company?.logo || "/eontechnology-logo.png"}
+            alt=""
+            className="w-[260px] sm:w-[400px] lg:w-[500px] max-w-[80vw] h-auto object-contain opacity-[0.07] select-none"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== `${window.location.origin}/eontechnology-logo.png`) {
+                target.src = "/eontechnology-logo.png";
+              }
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto flex flex-col flex-1 min-h-0">
           {/* Top Centered Pre-Title */}
-          <div className="text-center mb-6 sm:mb-8 shrink-0">
+          <div
+            className="text-center mb-4 sm:mb-6 shrink-0 will-change-transform"
+            style={{
+              opacity: revealed ? 1 : 0,
+              transform: revealed ? "translate3d(0, 0, 0)" : "translate3d(0, 14px, 0)",
+              letterSpacing: revealed ? "0.22em" : "0.12em",
+              transition: "all 600ms cubic-bezier(0.22, 1, 0.36, 1) 40ms",
+            }}
+          >
             <span className="section-pre-title text-[#4338CA] font-black tracking-[0.22em]">
               {badge}
             </span>
           </div>
 
-          {/* Main 2-Column Row: Left Scrolling Content | Right Sticky Images */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 flex-1 min-h-0 items-start">
-            {/* Left Column: All Content Scrolls on Mouse Scroll */}
+          {/* Main 2-Column Row: Auto-Animated Content | Synchronized Media */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 flex-1 min-h-0 items-center">
+            {/* Left Column: Staggered Letter, Word, Card & Button Animations */}
             <div
               ref={leftViewportRef}
-              className="lg:col-span-6 lg:h-full lg:overflow-hidden relative"
+              className="lg:col-span-6 lg:h-full lg:overflow-y-auto no-scrollbar relative flex items-center"
             >
               <div
                 ref={leftTrackRef}
-                className="space-y-8 pt-2 pb-10 will-change-transform"
-                style={
-                  isDesktop
-                    ? { transform: `translate3d(0, -${scrollOffset}px, 0)` }
-                    : undefined
-                }
+                className="space-y-5 sm:space-y-6 py-2 w-full"
               >
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-[#C87A24] leading-[1.12]">
-                  {title}
+                {/* Stage 1: Automatic Letter-by-letter Kinetic Heading */}
+                <h2
+                  aria-label={title}
+                  className="font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-extrabold tracking-tight text-[#C87A24] leading-[1.12] flex flex-wrap"
+                >
+                  {titleChars.map((ch, i) => (
+                    <span
+                      key={i}
+                      className="inline-block will-change-transform"
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed
+                          ? "translate3d(0, 0, 0) scale(1)"
+                          : "translate3d(0, 16px, 0) scale(0.9)",
+                        filter: revealed ? "blur(0px)" : "blur(3px)",
+                        transition: `all 460ms cubic-bezier(0.22, 1, 0.36, 1) ${120 + i * 24}ms`,
+                      }}
+                    >
+                      {ch === " " ? "\u00A0" : ch}
+                    </span>
+                  ))}
                 </h2>
 
-                <p className="font-body text-sm sm:text-[15px] text-slate-600 leading-[2.1] tracking-[0.01em] whitespace-pre-line pt-[40px] max-w-2xl">
-                  {description}
+                {/* Stage 2: Automatic Word-by-word Narrative Reveal */}
+                <p className="font-body text-sm sm:text-[15px] text-slate-700 leading-[1.85] tracking-[0.01em] max-w-2xl">
+                  {descWords.map((word, i) => (
+                    <span
+                      key={i}
+                      className="inline-block mr-[0.28em] will-change-transform"
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed ? "translate3d(0, 0, 0)" : "translate3d(0, 10px, 0)",
+                        transition: `all 400ms cubic-bezier(0.22, 1, 0.36, 1) ${420 + i * 18}ms`,
+                      }}
+                    >
+                      {word}
+                    </span>
+                  ))}
                 </p>
 
-                {/* Feature Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 pt-[40px] ">
+                {/* Stage 3: Feature Cards Appearing One by One */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
                   {features.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-orange-100 hover:border-[#C87A24] shadow-xs hover:shadow-md transition-all"
+                      className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-orange-100 hover:border-[#C87A24] shadow-xs hover:shadow-md will-change-transform"
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed
+                          ? "translate3d(0, 0, 0) scale(1)"
+                          : "translate3d(0, 24px, 0) scale(0.95)",
+                        transition: `all 520ms cubic-bezier(0.22, 1, 0.36, 1) ${1150 + idx * 140}ms`,
+                      }}
                     >
                       <div className="w-10 h-10 rounded-lg bg-orange-50 text-[#C87A24] border border-orange-100 flex items-center justify-center shrink-0 mt-0.5">
                         {idx === 0 ? <ShieldCheck size={18} /> : <Wrench size={18} />}
@@ -174,49 +205,92 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                   ))}
                 </div>
 
-                {/* Action Buttons */}
-                <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 pt-14">
-                  <Link
-                    to={ctaLink}
-                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#C87A24] hover:bg-[#b56b1b] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                  >
-                    <span>{ctaText}</span>
-                    <ArrowRight size={14} className="shrink-0" />
-                  </Link>
-
-                  <Link
-                    to={secondaryCtaLink}
-                    className="inline-flex items-center justify-center px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#C87A24] hover:bg-[#b56b1b] text-slate-900 font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"
-                  >
-                    <span>{secondaryCtaText}</span>
-                  </Link>
+                {/* Stage 4: Action Buttons Appearing One by One */}
+                <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 pt-2">
+                  {[
+                    {
+                      to: ctaLink,
+                      label: ctaText,
+                      textColor: "text-white",
+                      withArrow: true,
+                    },
+                    {
+                      to: secondaryCtaLink,
+                      label: secondaryCtaText,
+                      textColor: "text-slate-900",
+                      withArrow: false,
+                    },
+                  ].map((btn, bIdx) => (
+                    <Link
+                      key={bIdx}
+                      to={btn.to}
+                      className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#C87A24] hover:bg-[#b56b1b] ${btn.textColor} font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center shadow-sm hover:shadow-md will-change-transform`}
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed
+                          ? "translate3d(0, 0, 0) scale(1)"
+                          : "translate3d(0, 20px, 0) scale(0.96)",
+                        transition: `all 500ms cubic-bezier(0.22, 1, 0.36, 1) ${1420 + bIdx * 130}ms`,
+                      }}
+                    >
+                      <span>{btn.label}</span>
+                      {btn.withArrow && <ArrowRight size={14} className="shrink-0" />}
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Stuck / Pinned Two Admin-Configurable Overlapping Images & 18+ Badge */}
+            {/* Right Column: Auto-Animated Overlapping Media & 18+ Badge */}
             <div className="lg:col-span-6 relative lg:self-center">
               <div className="relative mx-auto max-w-xl lg:max-w-none pl-4 sm:pl-6">
-                {/* Image 1: Primary Background Image */}
-                <div className="relative rounded-2xl overflow-hidden shadow-xl border border-border/60 aspect-[16/10] z-10">
-                  <img src={image} alt={title} className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                {/* Media 1: Primary Background Image or Video */}
+                <div
+                  className="relative rounded-2xl overflow-hidden shadow-xl border border-border/60 aspect-[16/10] z-10 will-change-transform"
+                  style={{
+                    opacity: revealed ? 1 : 0,
+                    transform: revealed
+                      ? "translate3d(0, 0, 0) scale(1)"
+                      : "translate3d(0, 28px, 0) scale(1.05)",
+                    transition: "all 700ms cubic-bezier(0.22, 1, 0.36, 1) 240ms",
+                  }}
+                >
+                  <MediaAsset src={image} alt={title} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Image 2: Overlapping Foreground Image + Floating 18+ Badge */}
+                {/* Media 2: Overlapping Foreground Image or Video + Floating 18+ Badge */}
                 {showExtraImages && (
                   <>
-                    <div className="relative -mt-16 sm:-mt-20 ml-auto w-[78%] rounded-2xl overflow-hidden shadow-2xl border-4 border-white z-20 aspect-[16/10]">
-                      <img
+                    <div
+                      className="relative -mt-16 sm:-mt-20 ml-auto w-[78%] rounded-2xl overflow-hidden shadow-2xl border-4 border-white z-20 aspect-[16/10] will-change-transform"
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed
+                          ? "translate3d(0, 0, 0) scale(1)"
+                          : "translate3d(0, 40px, 0) scale(0.93)",
+                        transition: "all 720ms cubic-bezier(0.22, 1, 0.36, 1) 680ms",
+                      }}
+                    >
+                      <MediaAsset
                         src={secondaryImage}
                         alt="Authorized Engineering Services"
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
                     </div>
 
                     {/* Floating Achievement Badge */}
-                    <div className="absolute top-5 left-0 z-30 bg-white border border-slate-100 px-4 py-3.5 rounded-xl shadow-xl flex items-center gap-3.5">
+                    <div
+                      className="absolute top-5 left-0 z-30 bg-white border border-slate-100 px-4 py-3.5 rounded-xl shadow-xl flex items-center gap-3.5 will-change-transform"
+                      style={{
+                        opacity: revealed ? 1 : 0,
+                        transform: revealed
+                          ? "translate3d(0, 0, 0) scale(1)"
+                          : "translate3d(-18px, 0, 0) scale(0.86)",
+                        transition: "all 560ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms",
+                      }}
+                    >
                       <div className="w-11 h-11 rounded-lg bg-[#6366F1] text-white flex items-center justify-center font-black text-base shrink-0">
                         18+
                       </div>

@@ -96,11 +96,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const activeTenant = getActiveTenantSlug();
     if (activeTenant && !userMatchesActiveTenant(data.user)) {
-      throw new Error(
-        data.user?.company
-          ? `This account belongs to ${data.user.company.name}. Use ${data.user.company.slug}.localhost:3000/signin`
-          : "This account cannot access this store."
-      );
+      throw new Error("This account cannot access this store.");
     }
     authService.saveTokens(data.access, data.refresh);
     if (data.user?.company?.slug) {

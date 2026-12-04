@@ -26,6 +26,9 @@ export type FooterSettings = {
   instagram_url?: string;
   linkedin_url?: string;
   youtube_url?: string;
+  privacy_policy_content?: string;
+  return_policy_content?: string;
+  terms_content?: string;
 };
 
 export type StoreLocationData = {
@@ -159,6 +162,7 @@ export type Brand = {
   logo?: string;
   description?: string;
   is_active?: boolean;
+  product_count?: number;
 };
 
 export interface MegaMenuItem {

@@ -789,8 +789,12 @@ const EditProduct = () => {
       };
 
       await productService.update(id, productData);
-      await queryClient.invalidateQueries({ queryKey: ['products'] });
-      await queryClient.invalidateQueries({ queryKey: ['categories'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['products'] }),
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+        queryClient.invalidateQueries({ queryKey: ['brands'] }),
+      ]);
       
       setSuccess(true);
       toast.success("Product updated successfully!");

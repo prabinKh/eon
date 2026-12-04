@@ -5,6 +5,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { wishlistStore } from "@/stores/wishlist";
 import { compareStore } from "@/stores/compare";
 import { ProductCard } from "@/frontend/components/ProductCard";
@@ -357,17 +358,23 @@ const ProductDetailPage = () => {
         </script>
       </Helmet>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          ...(activeProduct?.category
+            ? [
+                {
+                  label: activeProduct.category,
+                  to: activeProduct.categorySlug ? `/category/${activeProduct.categorySlug}` : undefined,
+                },
+              ]
+            : []),
+          { label: activeProduct?.name || "Product" },
+        ]}
+      />
       
-      <main className="flex-grow pt-24 pb-20">
+      <main className="flex-grow pt-8 pb-20">
         <div className="neo-container space-y-6">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[10px] sm:text-xs text-muted-foreground flex-wrap">
-            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-            <ChevronRight size={12} />
-            <Link to={`/category/${activeProduct?.categorySlug}`} className="hover:text-primary transition-colors">{activeProduct?.category}</Link>
-            <ChevronRight size={12} />
-            <span className="text-foreground truncate max-w-[200px] sm:max-w-none">{activeProduct?.name}</span>
-          </nav>
 
           {/* Product Detail */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">

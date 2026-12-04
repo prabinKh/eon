@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -20,13 +21,17 @@ import { repairService } from "@/api/repairService";
 import { ServiceCategory, ServiceBrand, RepairRequest } from "@/types/repair";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import { useHomeContent } from "@/hooks/useHomeContent";
+import { toSolutionSlug } from "@/lib/solutionPageDefaults";
 import { chatService } from "@/api/chatService";
 import axiosInstance from "@/api/axiosConfig";
 
 const ServiceCenterPage: React.FC = () => {
   const { user } = useAuth();
+  const { content: homeContent } = useHomeContent();
   
   // State
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
@@ -722,9 +727,9 @@ const ServiceCenterPage: React.FC = () => {
                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-10">
                   <Button 
                     className="bg-primary hover:bg-primary/90 text-primary-foreground font-black rounded-2xl px-10 h-14 group transition-all shadow-lg shadow-primary/25"
-                    onClick={() => window.location.href = `/track-orders?id=${ticketId}`}
+                    onClick={() => window.location.href = "/about"}
                   >
-                    Track Status <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    About Us <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                   <Button 
                     variant="ghost" 
@@ -783,7 +788,27 @@ const ServiceCenterPage: React.FC = () => {
       </Helmet>
       
       <Header />
-      
+
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          ...(selectedCategory
+            ? [
+                {
+                  label: "Service Center",
+                  onClick: () => {
+                    setSelectedCategory(null);
+                    setSelectedBrand(null);
+                    setView("categories");
+                  },
+                },
+                { label: selectedCategory.name },
+                ...(selectedBrand ? [{ label: selectedBrand.name }] : []),
+              ]
+            : [{ label: "Service Center" }]),
+        ]}
+      />
+
       <main className="container mx-auto px-4 mt-10 mb-32 relative z-20">
         <AnimatePresence mode="wait">
           {view === 'categories' && (
@@ -828,7 +853,68 @@ const ServiceCenterPage: React.FC = () => {
                 </Card>
               </div>
 
-              <div className="bg-card text-card-foreground border-2 dark:border-white/20 border-black/10 rounded-[40px] p-8 md:p-12 shadow-xl shadow-primary/5">
+              {/* Dynamic Admin-Managed Service Center Cards -> individual /service-center/:slug pages */}
+              {Array.isArray(homeContent?.services_items) &&
+                homeContent.services_items.length > 0 && (
+                  <div className="bg-card text-card-foreground border-2 dark:border-white/20 border-black/10 rounded-[40px] p-8 md:p-12 shadow-xl shadow-primary/5 space-y-8">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-primary">
+                          {homeContent.services_badge || "AUTHORIZED TECHNICAL SERVICES"}
+                        </span>
+                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight uppercase">
+                          {homeContent.services_title || "Service Center Capabilities"}
+                        </h2>
+                        <p className="text-muted-foreground text-xs sm:text-sm max-w-2xl">
+                          {homeContent.services_description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {homeContent.services_items.map((svc, idx) => {
+                        const svcSlug = toSolutionSlug(svc.slug || svc.id || svc.title);
+                        const cardHref =
+                          svc.link && svc.link.trim() && svc.link.trim() !== "/service-center"
+                            ? svc.link
+                            : `/service-center/${svcSlug}`;
+
+                        return (
+                          <Link
+                            key={svc.id || idx}
+                            to={cardHref}
+                            className="group p-6 rounded-2xl bg-[#E3EFEA] hover:bg-[#D7EAE1] border border-emerald-200/70 hover:border-[#1B8A1B] transition-all flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-1"
+                          >
+                            <div className="space-y-2.5">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="w-10 h-10 rounded-xl bg-white text-[#1B8A1B] flex items-center justify-center shadow-2xs">
+                                  <Wrench size={18} />
+                                </span>
+                                {svc.turnaround && (
+                                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#14532D] border border-emerald-200">
+                                    {svc.turnaround}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#1B8A1B] transition-colors">
+                                {svc.title}
+                              </h3>
+                              <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                                {svc.desc}
+                              </p>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B8A1B]">
+                              <span>{svc.cta_text || "View Page"}</span>
+                              <ChevronRight size={14} />
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+              <div id="repair-directory" className="bg-card text-card-foreground border-2 dark:border-white/20 border-black/10 rounded-[40px] p-8 md:p-12 shadow-xl shadow-primary/5">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
                    <div className="space-y-2">
                      <h2 className="text-3xl font-black tracking-tight uppercase">Service <span className="text-primary text-gradient-primary">Directory</span></h2>

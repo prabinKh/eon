@@ -93,21 +93,9 @@ class Company(models.Model):
                 candidate = f'{base_slug}-{counter}'
                 counter += 1
             self.slug = candidate
-        if self.slug:
-            self.domain_name = f'{self.slug}.localhost'
+        if not self.domain_name and not Company.objects.exclude(pk=self.pk).filter(domain_name='localhost').exists():
+            self.domain_name = 'localhost'
         super().save(*args, **kwargs)
-
-    @staticmethod
-    def subdomain_from_host(host: str) -> str | None:
-        """Extract tenant slug from hosts like daraz.localhost."""
-        if not host:
-            return None
-        host = host.split(':')[0].strip().lower()
-        if host.endswith('.localhost'):
-            sub = host[: -len('.localhost')]
-            if sub and sub not in ('www', 'localhost'):
-                return sub
-        return None
 
     @property
     def product_count(self):
@@ -124,12 +112,10 @@ class Company(models.Model):
             total=Sum('total_amount'))['total']
         return float(result or 0)
 
-    _resolution_cache = {}
-
     @classmethod
     def resolve_from_request(cls, request, fallback=True):
-        # Force single-tenant: always use the first company
-        return cls.objects.first()
+        # Single-company store: always resolve to the single active company
+        return cls.objects.filter(is_active=True).first() or cls.objects.first()
 
 
 class FooterSettings(models.Model):
@@ -157,6 +143,11 @@ class FooterSettings(models.Model):
     instagram_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
     youtube_url = models.URLField(blank=True, null=True)
+
+    # Policy Page Content Overrides (optional; structured defaults used if empty)
+    privacy_policy_content = models.TextField(blank=True, default='')
+    return_policy_content = models.TextField(blank=True, default='')
+    terms_content = models.TextField(blank=True, default='')
     
     updated_at = models.DateTimeField(auto_now=True)
 

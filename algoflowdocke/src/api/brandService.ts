@@ -8,6 +8,7 @@ export interface Brand {
   logo?: string;
   categories?: unknown[];
   is_active: boolean;
+  product_count?: number;
   created_at?: string;
   updated_at?: string;
 }

@@ -1,0 +1,146 @@
+{
+  "hierarchy": {
+    "category": "POS & Mobile",
+    "category_url": "",
+    "subcategory": "POS Systems",
+    "subcategory_url": "",
+    "series": "POS Hardware Series",
+    "series_url": "",
+    "tab_title": "POS Systems",
+    "tab_id": "bt-2015",
+    "breadcrumbs": [
+      "POS & Mobile",
+      "POS Systems",
+      "Posiflex",
+      "BT-2015"
+    ]
+  },
+  "card_info": {
+    "product_id": "posiflex-bt-2015",
+    "product_name": "BT-2015",
+    "product_title": "BT-2015",
+    "product_url": "https://www.posiflex.com/product-detail/bt_2015/",
+    "card_image": "https://www.posiflex.com/upload/catalog_b/Golden19580__24L24mh5Da.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "BT-2015",
+    "model": "BT-2015",
+    "brand": "Posiflex",
+    "overview": "A Harmonious Work of EleganceEmpower Your Space with Independent ExcellenceBrilliant Modular AdvancementsTheMozart BT series achieves groundbreaking modularity, seamlessly integrating independent components including displays, host, and thermal printer, for enhanced functionality and space optimization. The thermal printer is cleverly integrated into the stand, becoming part of the POS terminal base, or it can operate independently.Maximize Space..",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19580__24L24mh5Da.png",
+        "alt": "Golden19580",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19606__24L24WNED3.png",
+        "alt": "Golden19606",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19604__24L24QOKpg.png",
+        "alt": "Golden19604",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/BT-3015A__24L24KohvX.png",
+        "alt": "BT-3015A",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19610__24L246R7DP.png",
+        "alt": "Golden19610",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19621__24L24Wa5nQ.png",
+        "alt": "Golden19621",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19598__24L24ifsgK.png",
+        "alt": "Golden19598",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19617__24L24dfbNz.png",
+        "alt": "Golden19617",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/Golden19591__24L245fkUj.png",
+        "alt": "Golden19591",
+        "type": "swiper_gallery"
+      },
+      {
+        "url": "https://www.posiflex.com/upload/catalog_b/BT-3015__24L24xBglw.png",
+        "alt": "BT-3015",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 10,
+    "specifications": {
+      "General": {
+        "System-Configuration": "BT-2015",
+        "Processor": "MTK Genio G700",
+        "System Memory": "8GB LPDDR4",
+        "Storage Device": "128GB eMMC",
+        "Power Supply": "W/O Printer: 24V/60W W/Printer: 24V/120W",
+        "OS Support": "Android 13 W/EDLA",
+        "LCD": "15\" LCD (typical 400 nits)",
+        "Resolution": "1024 x 768",
+        "Touch": "PCAP supporting multi-touch",
+        "Serial Port": "1 x DB9 + 1 x RJ50, 5V/12V support on all COM ports",
+        "Standard USB Port": "1 x USB 3.0, 1 x USB 2.0",
+        "PoweredUSB Port": "2 x 12V (option 24V)",
+        "USB Type-C Port": "1 (OTG)",
+        "LAN Port": "1 x 10/100/1000 Mb",
+        "Display Interface": "1 x USB Type-C (support POSIFLEX 2nd monitor)",
+        "CR Port": "1, control 2 x cash drawer, support 24V CR",
+        "Audio": "2 x internal speaker, 1 x MIC",
+        "Expansion Slot": "1 x M.2 2230 for Wi-Fi/BT",
+        "Extend Storage": "1 x TF card slot, up to 1TB",
+        "Dimension (W x D x H in mm)": "345 x 465 x 247",
+        "Operating Condition": "0°C - 40°C, 20%RH - 90%RH",
+        "Storage Condition": "-20°C - 70°C, 10%RH - 90%RH",
+        "WLAN/BT": "WiFi 6/ BT 5.2",
+        "Camera": "1MP Wide angle (FF)",
+        "POS Monitor": "Non Touch TFT LCD: 10.1\"(Landscape / Portrait) PCAP touch TFT LCD: 10.1\"(Landscape / Portrait) Non Touch TFT LCD: 15\" PCAP touch TFT LCD: 15\" PCAP touch TFT LCD: 15.6\" (Landscape / Portrait)",
+        "Accessories": "BA-103 i-BTN BA-104 2D BCR BA-105 2D Sanner + Fingerprint BA-106 RFID + I-Button BA-301 MSR/RFID/FPU 3 in 1 BA-303 MSR/RFID/i-BTN 3 in 1",
+        "BCR": "CD-3301U、CD-3301UB、Handheld stand",
+        "Printer": "PP-7900BT"
+      }
+    },
+    "downloads": [
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/UM_BT-2xxx_C0_25091209430.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/UM_TM_LM-5011LC_PC_D0_25080614840.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/UM_TM_LM-BT15_16_C0_25070409266.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/QIG_PP-7900BT_A0_24062610881.pdf"
+      },
+      {
+        "name": "Datasheet",
+        "url": "https://download.posiflex.com/upload/website/download/manual_uinstall_guide/QIG_EPSON_BT_A0_24092316837.pdf"
+      }
+    ],
+    "source_url": "https://www.posiflex.com/product-detail/bt_2015/"
+  }
+}

@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, Calendar, Layers, User, X } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
+import gsap from "gsap";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+import { ChevronBreadcrumb, type ChevronBreadcrumbItem } from "./components/ChevronBreadcrumb";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useBrands } from "@/hooks/useBrands";
+import { useStore } from "@/frontend/context/StoreContext";
 import type { CorporateNavPage, CorporatePostItem } from "@/api/homeContentService";
 import {
   DEFAULT_CORPORATE_HERO_IMAGE,
@@ -17,12 +20,54 @@ interface CorporatePageProps {
   defaultSlug?: string;
 }
 
+const renderWordSafeChars = (text: string, charClassName: string) => {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return words.map((word, wIdx) => (
+    <span key={wIdx}>
+      <span className="inline-block whitespace-nowrap">
+        {Array.from(word).map((ch, cIdx) => (
+          <span
+            key={cIdx}
+            className={`${charClassName} inline-block will-change-transform`}
+          >
+            {ch}
+          </span>
+        ))}
+      </span>
+      {wIdx < words.length - 1 ? " " : ""}
+    </span>
+  ));
+};
+
+const renderAnimatedWords = (text: string, wordClassName: string) => {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return words.map((word, wIdx) => (
+    <span key={wIdx}>
+      <span className={`${wordClassName} inline-block will-change-transform`}>
+        {word}
+      </span>
+      {wIdx < words.length - 1 ? " " : ""}
+    </span>
+  ));
+};
+
 export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
   const { slug: paramSlug } = useParams<{ slug: string }>();
   const slug = paramSlug || defaultSlug || "about-us";
   const { content, loading } = useHomeContent();
   const { brands } = useBrands();
+  const { company } = useStore();
   const [activePost, setActivePost] = useState<CorporatePostItem | null>(null);
+  const aboutIntroRef = useRef<HTMLDivElement>(null);
+  const coreValuesRef = useRef<HTMLDivElement>(null);
+
+  const prefersReducedMotion =
+    typeof window === "undefined" ||
+    typeof IntersectionObserver === "undefined" ||
+    !window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  const [introVisible, setIntroVisible] = useState(() => prefersReducedMotion);
+  const [coreValuesVisible, setCoreValuesVisible] = useState(() => prefersReducedMotion);
 
   const navPages: CorporateNavPage[] =
     Array.isArray(content?.corporate_nav_pages) &&
@@ -40,6 +85,268 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
     DEFAULT_CORPORATE_NAV_PAGES.find(
       (p) => toSolutionSlug(p.slug) === normalizedSlug
     );
+
+  const isAboutTemplate = matchedPage?.template === "about";
+
+  useEffect(() => {
+    if (!isAboutTemplate || introVisible || !aboutIntroRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setIntroVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(aboutIntroRef.current);
+    return () => observer.disconnect();
+  }, [isAboutTemplate, introVisible]);
+
+  useLayoutEffect(() => {
+    if (!isAboutTemplate || !introVisible || prefersReducedMotion || !aboutIntroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const boxes = gsap.utils.toArray<HTMLElement>(".about-intro-box", aboutIntroRef.current);
+      const titleChars = gsap.utils.toArray<HTMLElement>(".about-intro-title-char", aboutIntroRef.current);
+      const tagChars = gsap.utils.toArray<HTMLElement>(".about-intro-tag-char", aboutIntroRef.current);
+      const subChars = gsap.utils.toArray<HTMLElement>(".about-intro-sub-char", aboutIntroRef.current);
+      const paraChars = gsap.utils.toArray<HTMLElement>(".about-intro-para-char", aboutIntroRef.current);
+
+      const tl = gsap.timeline();
+
+      if (titleChars.length) {
+        tl.fromTo(
+          titleChars,
+          {
+            opacity: 0,
+            x: (i: number) => (i % 2 === 0 ? -18 : 18),
+            y: 8,
+            scale: 0.72,
+            filter: "blur(3px)",
+            immediateRender: true,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.48,
+            stagger: 0.032,
+            ease: "back.out(1.4)",
+            clearProps: "transform,filter",
+          },
+          0
+        );
+      }
+
+      if (tagChars.length) {
+        tl.fromTo(
+          tagChars,
+          {
+            opacity: 0,
+            x: (i: number) => (i % 2 === 0 ? -10 : 10),
+            scale: 0.82,
+            immediateRender: true,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            duration: 0.34,
+            stagger: 0.015,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          0.18
+        );
+      }
+
+      if (boxes.length) {
+        tl.fromTo(
+          boxes,
+          { opacity: 0, y: 18, immediateRender: true },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.45,
+            stagger: 0.16,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          0.1
+        );
+      }
+
+      if (subChars.length) {
+        tl.fromTo(
+          subChars,
+          {
+            opacity: 0,
+            x: (i: number) => (i % 2 === 0 ? -10 : 10),
+            scale: 0.82,
+            immediateRender: true,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            duration: 0.34,
+            stagger: 0.015,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          0.42
+        );
+      }
+
+      if (paraChars.length) {
+        tl.fromTo(
+          paraChars,
+          {
+            opacity: 0,
+            y: 5,
+            scale: 0.72,
+            immediateRender: true,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.25,
+            stagger: 0.0036,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          0.32
+        );
+      }
+    }, aboutIntroRef);
+
+    return () => ctx.revert();
+  }, [isAboutTemplate, introVisible, prefersReducedMotion, matchedPage]);
+
+  useEffect(() => {
+    if (!isAboutTemplate || coreValuesVisible || !coreValuesRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setCoreValuesVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16 }
+    );
+    observer.observe(coreValuesRef.current);
+    return () => observer.disconnect();
+  }, [isAboutTemplate, coreValuesVisible]);
+
+  useLayoutEffect(() => {
+    if (!isAboutTemplate || !coreValuesVisible || prefersReducedMotion || !coreValuesRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>(".core-corner-card", coreValuesRef.current);
+      cards.forEach((card, idx) => {
+        const cornerIdx = idx % 4;
+        const fromX = cornerIdx % 2 === 0 ? -90 : 90;
+        const fromY = cornerIdx < 2 ? -70 : 70;
+
+        const corners = card.querySelectorAll(".core-card-corner");
+        const titleChars = card.querySelectorAll(".core-title-char");
+        const descWords = card.querySelectorAll(".core-desc-word");
+
+        const tl = gsap.timeline({ delay: idx * 0.13 });
+
+        // 1. Card glides in from its corner of the 2x2 grid
+        tl.fromTo(
+          card,
+          {
+            opacity: 0,
+            x: fromX,
+            y: fromY,
+            scale: 0.82,
+            immediateRender: true,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.58,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+
+        if (corners.length) {
+          tl.fromTo(
+            corners,
+            { opacity: 0, scale: 0.6, immediateRender: true },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.34,
+              ease: "power2.out",
+              clearProps: "transform",
+            },
+            0.16
+          );
+        }
+
+        // 2. Inside-card text animates after the card lands
+        tl.addLabel("cardLanded", 0.44);
+
+        if (titleChars.length) {
+          tl.fromTo(
+            titleChars,
+            {
+              opacity: 0,
+              x: (i: number) => (i % 2 === 0 ? -12 : 12),
+              scale: 0.72,
+              filter: "blur(3px)",
+              immediateRender: true,
+            },
+            {
+              opacity: 1,
+              x: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              duration: 0.36,
+              stagger: 0.025,
+              ease: "back.out(1.4)",
+              clearProps: "transform,filter",
+            },
+            "cardLanded"
+          );
+        }
+
+        if (descWords.length) {
+          tl.fromTo(
+            descWords,
+            {
+              opacity: 0,
+              y: 10,
+              filter: "blur(2px)",
+              immediateRender: true,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              duration: 0.34,
+              stagger: 0.032,
+              ease: "power2.out",
+              clearProps: "transform,filter",
+            },
+            ">-0.08"
+          );
+        }
+      });
+    }, coreValuesRef);
+
+    return () => ctx.revert();
+  }, [isAboutTemplate, coreValuesVisible, prefersReducedMotion, matchedPage]);
 
   if (loading && !matchedPage) {
     return (
@@ -93,52 +400,15 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
   const renderBreadcrumb = () => {
     const parentLabel = (matchedPage.breadcrumb_parent || "").trim();
-    return (
-      <div className="w-full bg-white border-b border-slate-200 overflow-x-auto no-scrollbar">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-          <nav
-            aria-label="Breadcrumb"
-            className="inline-flex items-center text-xs sm:text-[13px] font-semibold whitespace-nowrap"
-          >
-            <Link
-              to="/"
-              className="relative z-30 inline-flex items-center bg-[#187A18] hover:bg-[#146814] text-white pl-4 pr-7 py-2 transition-colors"
-              style={{
-                clipPath:
-                  "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%)",
-              }}
-            >
-              Home
-            </Link>
-
-            {parentLabel && (
-              <span
-                className="relative z-20 -ml-3 inline-flex items-center bg-[#219221] text-white pl-7 pr-7 py-2"
-                style={{
-                  clipPath:
-                    "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-                }}
-              >
-                {parentLabel}
-              </span>
-            )}
-
-            <span
-              className="relative z-10 -ml-3 inline-flex items-center bg-[#9ED89E] text-[#14532D] font-bold pl-7 pr-7 py-2"
-              style={{
-                clipPath:
-                  "polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%)",
-              }}
-            >
-              {matchedPage.title}
-            </span>
-          </nav>
-        </div>
-      </div>
-    );
+    const items: ChevronBreadcrumbItem[] = [{ label: "Home", to: "/" }];
+    if (parentLabel) {
+      items.push({ label: parentLabel });
+    }
+    items.push({ label: matchedPage.title });
+    return <ChevronBreadcrumb items={items} />;
   };
 
-  // TEMPLATE 1: ABOUT US (Hero + Split Banner + Vision/Mission & Core Values + History + Journey Timeline)
+  // TEMPLATE 1: ABOUT US (Clean Hero Banner + Light Editorial Sections matching exact reference image)
   if (matchedPage.template === "about") {
     const about = matchedPage.about_data || {};
     const introParagraphs = Array.isArray(about.intro_paragraphs)
@@ -153,187 +423,271 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
       : [];
 
     return (
-      <div className="min-h-screen bg-white text-slate-800 flex flex-col">
+      <div className="min-h-screen w-full bg-white text-slate-900 flex flex-col relative">
         <Helmet>
           <title>{`${matchedPage.title} | EON Technology Pvt. Ltd.`}</title>
         </Helmet>
+
+        {/* Fixed Transparent EON Logo Background — all About page sections scroll above it */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden"
+        >
+          <img
+            src={company?.logo || "/eontechnology-logo.png"}
+            alt=""
+            className="w-[300px] sm:w-[440px] lg:w-[580px] max-w-[85vw] h-auto object-contain opacity-[0.09] select-none"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== `${window.location.origin}/eontechnology-logo.png`) {
+                target.src = "/eontechnology-logo.png";
+              }
+            }}
+          />
+        </div>
+
         <Header />
 
-        <main className="flex-1">
-          {/* 1. Hero Circuit Banner */}
-          <section className="w-full h-[200px] sm:h-[260px] lg:h-[300px] relative overflow-hidden bg-[#04160e]">
+        <main className="flex-1 w-full relative z-10">
+          {/* 1. Top Dark Green Tech Circuit Hero Banner */}
+          <section className="w-full h-[200px] sm:h-[260px] lg:h-[310px] relative overflow-hidden bg-[#04160e] z-20">
             <img
               src={matchedPage.hero_image || DEFAULT_CORPORATE_HERO_IMAGE}
               alt={matchedPage.title}
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#02140a]/85 via-[#052916]/60 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#02140a]/75 via-[#052916]/45 to-black/25" />
           </section>
 
-          {renderBreadcrumb()}
+          <div className="relative z-20">{renderBreadcrumb()}</div>
 
-          {/* 2. Green / White Split Intro Section */}
-          <section className="w-full bg-gradient-to-r from-[#189A18] via-[#2FB32F] to-[#E8F5E9] border-b border-slate-200">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-4 text-white space-y-2">
-                  <h1 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl font-bold">
-                    {about.intro_title || matchedPage.title}
+          {/* 2. About Us Intro Band (Terracotta #D8B2A0 with two distinct boxed right blocks over fixed EON watermark logo) */}
+          <section className="relative z-10 w-full bg-[#D8B2A0]/80">
+            <div
+              ref={aboutIntroRef}
+              style={introVisible ? undefined : { opacity: 0 }}
+              className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20 space-y-8 sm:space-y-10"
+            >
+              {/* Row 1: About Us + Tagline | Box 1 with First 3 Intro Paragraphs */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-4 space-y-5 lg:text-center lg:px-4">
+                  <h1
+                    aria-label={about.intro_title || matchedPage.title}
+                    className="font-['Montserrat',sans-serif] text-2xl sm:text-[28px] font-normal text-slate-900"
+                  >
+                    {renderWordSafeChars(
+                      about.intro_title || matchedPage.title,
+                      "about-intro-title-char"
+                    )}
                   </h1>
-                  <p className="text-xs sm:text-sm text-emerald-50 font-medium">
-                    {about.intro_tagline || "Empowering the Pioneers of IT Revolution"}
+                  <p
+                    aria-label={about.intro_tagline || "EOn Is In The Frontier Of IT Revolution"}
+                    className="text-sm sm:text-[15px] text-slate-900 leading-relaxed max-w-[230px] lg:mx-auto"
+                  >
+                    {renderWordSafeChars(
+                      about.intro_tagline || "EOn Is In The Frontier Of IT Revolution",
+                      "about-intro-tag-char"
+                    )}
                   </p>
                 </div>
 
-                <div className="lg:col-span-8 bg-white/95 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-                  {about.intro_subtitle && (
-                    <h2 className="text-base sm:text-lg font-bold text-[#14532D]">
-                      {about.intro_subtitle}
-                    </h2>
-                  )}
-                  {introParagraphs.map((para, i) => (
+                <div className="about-intro-box lg:col-span-8 bg-[#BEA197]/85 p-6 sm:p-10 space-y-5 shadow-xs rounded-2xl ">
+                  {introParagraphs.slice(0, 3).map((para, i) => (
                     <p
                       key={i}
-                      className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-700"
+                      aria-label={para}
+                      className={`text-xs sm:text-[14.5px] leading-[1.85] ${
+                        i === 0 ? "font-semibold text-slate-950" : "text-slate-900"
+                      }`}
                     >
-                      {para}
+                      {renderWordSafeChars(para, "about-intro-para-char")}
                     </p>
                   ))}
                 </div>
               </div>
-            </div>
-          </section>
 
-          {/* 3. Our Vision & Mission (Left) + 2x2 Dark Green Core Values (Right) */}
-          <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-5 space-y-10 text-center pt-2">
-                <div className="space-y-3">
-                  <h3 className="font-['Montserrat',sans-serif] text-xl font-semibold text-slate-800">
-                    {about.vision_heading || "Our Vision"}
-                  </h3>
-                  <div className="w-12 h-0.5 bg-[#1B8A1B] mx-auto" />
-                  <p className="text-xs sm:text-[13px] leading-[1.8] text-slate-600 max-w-sm mx-auto">
-                    {about.vision_text}
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className="font-['Montserrat',sans-serif] text-xl font-semibold text-slate-800">
-                    {about.mission_heading || "Our Mission"}
-                  </h3>
-                  <div className="w-12 h-0.5 bg-[#1B8A1B] mx-auto" />
-                  <p className="text-xs sm:text-[13px] leading-[1.8] text-slate-600 max-w-sm mx-auto">
-                    {about.mission_text}
-                  </p>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 space-y-5">
-                <h3 className="font-['Montserrat',sans-serif] text-xl font-semibold text-slate-800 text-center">
-                  {about.core_values_heading || "Core Values"}
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {coreValues.map((cv, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-lg bg-[#0B3B1E] text-white p-5 sm:p-6 shadow-md space-y-2 border border-emerald-900"
-                    >
-                      <h4 className="font-bold text-sm sm:text-base text-white">
-                        {cv.title}
-                      </h4>
-                      <p className="text-xs leading-relaxed text-emerald-100/90">
-                        {cv.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 4. History Section (Text Left + Framed Image Right) */}
-          {(about.history_heading || historyParagraphs.length > 0) && (
-            <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div className="lg:col-span-6 space-y-4">
-                  <h3 className="font-['Montserrat',sans-serif] text-xl sm:text-2xl font-semibold text-slate-800">
-                    {about.history_heading || "History"}
-                  </h3>
-                  {historyParagraphs.map((p, idx) => (
+              {/* Row 2: Value Added Distributor | Box 2 with Portfolio & Ecosystem Paragraphs */}
+              {introParagraphs.length > 3 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className="lg:col-span-4 lg:text-center lg:px-4">
                     <p
-                      key={idx}
-                      className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-600"
+                      aria-label={about.intro_subtitle || "We Are A Value Added Distributor"}
+                      className="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed max-w-[230px] lg:mx-auto"
                     >
-                      {p}
+                      {renderWordSafeChars(
+                        about.intro_subtitle || "We Are A Value Added Distributor",
+                        "about-intro-sub-char"
+                      )}
                     </p>
-                  ))}
+                  </div>
+
+                  <div className="about-intro-box lg:col-span-8 bg-[#9C8580]/85 p-6 sm:p-10 space-y-6 shadow-xs rounded-2xl">
+                    {introParagraphs.slice(3).map((para, i) => (
+                      <p
+                        key={i}
+                        aria-label={para}
+                        className={`text-xs sm:text-[14.5px] leading-[1.85] ${
+                          i === introParagraphs.slice(3).length - 1
+                            ? "font-semibold text-slate-950"
+                            : "text-slate-800"
+                        }`}
+                      >
+                        {renderWordSafeChars(para, "about-intro-para-char")}
+                      </p>
+                    ))}
+                  </div>
                 </div>
-                <div className="lg:col-span-6">
-                  <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 p-4 shadow-sm">
-                    <img
-                      src={
-                        about.history_image ||
-                        "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
-                      }
-                      alt={about.history_heading || "Company History"}
-                      className="w-full max-h-[280px] object-cover rounded-lg"
-                      loading="lazy"
-                    />
+              )}
+            </div>
+          </section>
+
+          {/* 3. Vision & Mission + 2x2 Dark Green Core Values (Translucent over logo) */}
+          <section className="relative z-10 w-full bg-white/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div className="lg:col-span-5 text-center flex flex-col justify-center py-4 lg:py-8">
+                  <div className="space-y-3.5">
+                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                      {about.vision_heading || "Our Vision"}
+                    </h2>
+                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-600 max-w-md mx-auto">
+                      {about.vision_text}
+                    </p>
+                  </div>
+
+                  <div className="w-32 h-[1.5px] bg-[#188818] mx-auto my-8" />
+
+                  <div className="space-y-3.5">
+                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                      {about.mission_heading || "Our Mission"}
+                    </h2>
+                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-600 max-w-md mx-auto">
+                      {about.mission_text}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-6">
+                  <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900 text-center">
+                    {about.core_values_heading || "Core Values"}
+                  </h2>
+                  <div
+                    ref={coreValuesRef}
+                    style={coreValuesVisible ? undefined : { opacity: 0 }}
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+                  >
+                    {coreValues.map((cv, idx) => (
+                      <div
+                        key={idx}
+                        className="core-corner-card group relative rounded-md bg-[#08471C] text-white p-6 sm:p-7 min-h-[185px] flex flex-col justify-start space-y-2.5 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-lg"
+                      >
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
+
+                        <h3
+                          aria-label={cv.title}
+                          className="font-bold text-base sm:text-[17px] text-white"
+                        >
+                          {renderWordSafeChars(cv.title, "core-title-char")}
+                        </h3>
+                        <p
+                          aria-label={cv.desc}
+                          className="text-xs sm:text-[13px] leading-[1.75] text-emerald-50/95"
+                        >
+                          {renderAnimatedWords(cv.desc, "core-desc-word")}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. History Band (Translucent Light Grey with Text Left & Framed Image Right) */}
+          {(about.history_heading || historyParagraphs.length > 0) && (
+            <section className="relative z-10 w-full bg-[#F3F4F6]/75 border-t border-slate-100">
+              <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                  <div className="lg:col-span-6 space-y-5">
+                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                      {about.history_heading || "History"}
+                    </h2>
+                    {historyParagraphs.map((p, idx) => (
+                      <p
+                        key={idx}
+                        className="text-xs sm:text-[14px] leading-[1.85] text-slate-700"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <div className="rounded-xl bg-[#EAF3EA] border border-emerald-100 p-4 sm:p-5 shadow-sm">
+                      <img
+                        src={
+                          about.history_image ||
+                          "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+                        }
+                        alt={about.history_heading || "Company History"}
+                        className="w-full max-h-[300px] object-cover rounded-lg shadow-xs"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </section>
           )}
 
-          {/* 5. Our Story And Journey Vertical Timeline */}
+          {/* 5. Our Story And Journey Vertical Timeline Band (Translucent Subtle Grey) */}
           {timelineItems.length > 0 && (
-            <section className="bg-slate-50/70 border-t border-slate-200 py-16">
-              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-[26px] font-semibold text-slate-800 text-center mb-12">
+            <section className="relative z-10 w-full bg-[#F7F8FA]/75 py-16 sm:py-24 border-t border-slate-100">
+              <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
+                <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[24px] font-normal text-slate-900 text-center mb-14">
                   {about.timeline_heading || "Our Story And Journey"}
                 </h2>
 
                 <div className="relative">
-                  <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-slate-300" />
+                  <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1.5px] -translate-x-1/2 bg-slate-300" />
 
-                  <div className="space-y-8">
+                  <div className="space-y-7">
                     {timelineItems.map((item, idx) => {
-                      const isRight = idx % 2 === 0;
+                      const pillOnLeft = idx % 2 === 0;
                       return (
                         <div
                           key={idx}
-                          className="relative grid grid-cols-1 md:grid-cols-12 items-center gap-4"
+                          className="relative grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-0"
                         >
-                          <div
-                            className={`md:col-span-5 ${
-                              isRight
-                                ? "md:text-right md:pr-6 md:order-1"
-                                : "md:order-3 md:pl-6"
-                            }`}
-                          >
-                            {!isRight && (
-                              <div className="bg-white rounded-lg border border-slate-200 p-4 shadow-xs text-xs leading-relaxed text-slate-700">
+                          {/* Left Side */}
+                          <div className="md:col-span-6 md:pr-8 flex items-center md:justify-end">
+                            {pillOnLeft ? (
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#10B91E] text-white text-xs font-bold shadow-xs">
+                                {item.year}
+                              </span>
+                            ) : (
+                              <div className="w-full md:max-w-[440px] bg-white/95 rounded-sm px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#10B91E] text-xs sm:text-[13.5px] leading-relaxed text-slate-700 md:text-right">
                                 {item.text}
                               </div>
                             )}
                           </div>
 
-                          <div className="md:col-span-2 flex justify-center md:order-2 relative z-10">
-                            <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#1B8A1B] text-white text-xs font-bold shadow-xs">
-                              {item.year}
-                            </span>
-                          </div>
+                          {/* Center Dot on Spine */}
+                          <span className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#10B91E] z-10" />
 
-                          <div
-                            className={`md:col-span-5 ${
-                              isRight ? "md:order-3 md:pl-6" : "md:order-1 md:pr-6"
-                            }`}
-                          >
-                            {isRight && (
-                              <div className="bg-white rounded-lg border border-slate-200 p-4 shadow-xs text-xs leading-relaxed text-slate-700">
+                          {/* Right Side */}
+                          <div className="md:col-span-6 md:pl-8 flex items-center md:justify-start">
+                            {pillOnLeft ? (
+                              <div className="w-full md:max-w-[440px] bg-white/95 rounded-sm px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#10B91E] text-xs sm:text-[13.5px] leading-relaxed text-slate-700">
                                 {item.text}
                               </div>
+                            ) : (
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#10B91E] text-white text-xs font-bold shadow-xs">
+                                {item.year}
+                              </span>
                             )}
                           </div>
                         </div>
@@ -344,9 +698,59 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               </div>
             </section>
           )}
+
+          {/* 6. Bottom "Who We Are" Band (Dusty Mauve #DBBFC2 + Dark Green Framed Team Photo) */}
+          {(() => {
+            const whoParagraphs =
+              Array.isArray(about.who_we_are_paragraphs) &&
+              about.who_we_are_paragraphs.length > 0
+                ? about.who_we_are_paragraphs
+                : [
+                    "EON Technology Pvt. Ltd. is a technology distribution company in Nepal and a member of the Golchha Organization, bringing trusted global technology brands and innovative solutions closer to businesses and consumers. We specialize in IT products, security and surveillance systems, networking solutions, computing devices, storage, and consumer electronics.",
+                    "Backed by the legacy of the Golchha Organization, we strive to make advanced technology accessible, empower businesses, and contribute to Nepal's digital transformation.",
+                  ];
+            const whoImage = about.who_we_are_image || "/eon-team-who-we-are.jpg";
+
+            return (
+              <section className="relative z-10 w-full bg-[#DBBFC2]/80 border-t border-slate-200/60">
+                <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                    <div className="lg:col-span-6 space-y-5">
+                      <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-[30px] font-bold text-slate-950 tracking-tight">
+                        {about.who_we_are_heading || "Who We Are"}
+                      </h2>
+                      <div className="space-y-5">
+                        {whoParagraphs.map((p, idx) => (
+                          <p
+                            key={idx}
+                            className="text-sm sm:text-[15.5px] leading-[1.75] text-slate-900"
+                          >
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-6">
+                      <div className="rounded-xl bg-[#043912] py-10 sm:py-16 shadow-lg overflow-hidden">
+                        <img
+                          src={whoImage}
+                          alt={about.who_we_are_heading || "Who We Are - EON Technology Team"}
+                          className="w-full h-auto max-h-[360px] object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
         </main>
 
-        <Footer />
+        <div className="relative z-20 bg-white">
+          <Footer />
+        </div>
       </div>
     );
   }

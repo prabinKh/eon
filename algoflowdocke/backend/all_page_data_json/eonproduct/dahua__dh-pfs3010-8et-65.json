@@ -1,0 +1,67 @@
+{
+  "hierarchy": {
+    "category": "Networking",
+    "category_url": "https://www.dahuasecurity.com/products/transmission",
+    "subcategory": "PoE & Ethernet Switches",
+    "subcategory_url": "https://www.dahuasecurity.com/products/transmission/poe-switches",
+    "series": "Desktop PoE Switch",
+    "series_url": "https://www.dahuasecurity.com/products/transmission/poe-switches/desktop-poe-switch",
+    "tab_title": "PoE & Ethernet Switches",
+    "tab_id": "8367",
+    "breadcrumbs": [
+      "Networking",
+      "PoE & Ethernet Switches",
+      "Dahua",
+      "DH-PFS3010-8ET-65"
+    ]
+  },
+  "card_info": {
+    "product_id": "46407",
+    "product_name": "PFS3010-8ET-65",
+    "product_title": "10-Port Fast Ethernet Switch with 8-Port PoE",
+    "product_url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/pfs3010-8et-65",
+    "card_image": "https://material.dahuasecurity.com/uploads/image/20200708/PFS3010-8ET-65_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": "transmission/products/pfs3010-8et-65.html",
+  "detail": {
+    "title": "10-Port Fast Ethernet Switch with 8-Port PoE",
+    "model": "PFS3010-8ET-65",
+    "brand": "Dahua",
+    "overview": "10-Port Fast Ethernet Switch with 8-Port PoE",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://material.dahuasecurity.com/uploads/image/20200708/PFS3010-8ET-65_thumb.png",
+        "alt": "PFS3010-8ET-65",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Hardware & Ports": {
+        "Type": "10-Port Fast Ethernet Unmanaged Desktop PoE Switch",
+        "PoE Ports": "8x 10/100 Mbps RJ-45 PoE",
+        "Uplink Ports": "2x 10/100 Mbps RJ-45"
+      },
+      "PoE": {
+        "PoE Standard": "IEEE 802.3af / IEEE 802.3at (Up to 30W/port)",
+        "Total PoE Budget": "65W",
+        "PoE Features": "250m Long-Distance PoE Mode, PoE Watchdog"
+      },
+      "Performance & General": {
+        "Switching Capacity": "2.0 Gbps",
+        "Forwarding Rate": "1.49 Mpps",
+        "MAC Table": "2K",
+        "Dimensions": "242.5 x 122.9 x 35.0 mm",
+        "Operating Temp": "-10°C to +55°C"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/pfs3010-8et-65"
+  }
+}

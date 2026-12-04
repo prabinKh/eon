@@ -11,8 +11,10 @@ import {
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { useBrands } from "@/hooks/useBrands";
+import { useCategoryTree } from "@/hooks/useCategories";
 import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
+import { type Category } from "@/lib/types";
 import { DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
 import { DEFAULT_CORPORATE_NAV_PAGES } from "@/lib/corporatePageDefaults";
 
@@ -21,86 +23,63 @@ interface MegaColumn {
   items: { label: string; href: string }[];
 }
 
-const PRODUCTS_MEGA_COLUMNS: MegaColumn[] = [
-  {
-    heading: "Computer, Accessories and Peripherals",
-    items: [
-      { label: "Laptop Coolers & Stands", href: "/category/laptop-coolers-stands" },
-      { label: "Keyboards & Mice", href: "/category/keyboards-mice" },
-      { label: "Motherboards", href: "/category/motherboards" },
-      { label: "USB Hubs & Cables", href: "/category/usb-hubs-cables" },
-      { label: "Speakers & Audio", href: "/category/speakers-audio" },
-      { label: "Writing Tablets & Stands", href: "/category/writing-tablets-stands" },
-    ],
-  },
-  {
-    heading: "Enterprise, IT Solutions",
-    items: [
-      { label: "All Storage Products", href: "/category/storage" },
-      { label: "NVMe & M.2 SSDs", href: "/category/nvme-m2-ssds" },
-      { label: "SATA & Portable SSDs", href: "/category/sata-portable-ssds" },
-      { label: "Desktop & Laptop RAM", href: "/category/desktop-laptop-ram" },
-      { label: "Memory Cards & Enclosures", href: "/category/memory-cards-enclosures" },
-    ],
-  },
-  {
-    heading: "Telecom and Broadband",
-    items: [
-      { label: "All Network Products", href: "/category/network" },
-      { label: "PoE & Ethernet Switches", href: "/category/poe-ethernet-switches" },
-      { label: "Wi-Fi Routers & Adapters", href: "/category/wifi-routers-adapters" },
-      { label: "LAN & Fiber Cables", href: "/category/lan-fiber-cables" },
-      { label: "Service & Support", href: "/service-center" },
-    ],
-  },
-  {
-    heading: "Monitors, Gaming & Power",
-    items: [
-      { label: "All Monitors", href: "/category/monitor" },
-      { label: "Frameless & Curved Monitors", href: "/category/frameless-curved-monitors" },
-      { label: "Gaming Keyboards & Mice", href: "/category/gaming-keyboards" },
-      { label: "Gaming Cabinets & Coolers", href: "/category/gaming-cabinets" },
-      { label: "Power Supply Units (PSU)", href: "/category/power-supply-units" },
-    ],
-  },
-  {
-    heading: "Surveillance & Security Systems",
-    items: [
-      { label: "All Surveillance Products", href: "/category/surveillance" },
-      { label: "Network IP Cameras", href: "/category/network-ip-cameras" },
-      { label: "HDCVI & Analog Cameras", href: "/category/hdcvi-analog-cameras" },
-      { label: "PTZ & Wi-Fi Cameras", href: "/category/ptz-wifi-cameras" },
-      { label: "NVRs, XVRs & DVRs", href: "/category/nvrs-xvrs-dvrs" },
-      { label: "SMPS, Racks & Cables", href: "/category/cctv-smps-racks-cables" },
-    ],
-  },
-  {
-    heading: "POS Systems & Mobile",
-    items: [
-      { label: "All POS & Commercial Systems", href: "/category/pos-systems" },
-      { label: "Touch POS Terminals", href: "/category/touch-pos-terminals" },
-      { label: "Barcode Scanners & Printers", href: "/category/barcode-scanners-printers" },
-      { label: "POS Keyboards & Cash Drawers", href: "/category/pos-keyboards-drawers" },
-      { label: "Feature Phones", href: "/category/feature-phones" },
-    ],
-  },
-];
-
 type DropdownKey = "products" | "services" | "corporate" | "login" | null;
 
 export const Header = () => {
   const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
-  const [openBrandDropdown, setOpenBrandDropdown] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
 
   const { user, logout } = useAuth();
   const { brands } = useBrands();
+  const { treeCategories, loading: treeLoading } = useCategoryTree();
   const { content: homeContent } = useHomeContent();
   const { company } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const productMegaColumns = useMemo<MegaColumn[]>(() => {
+    if (!Array.isArray(treeCategories) || treeCategories.length === 0) return [];
+
+    const hasProducts = (cat: Category): boolean => {
+      if (typeof cat.product_count === "number") return cat.product_count > 0;
+      return Array.isArray(cat.children) && cat.children.some(hasProducts);
+    };
+
+    return treeCategories
+      .filter((root) => root.is_active !== false && hasProducts(root))
+      .map((root) => {
+        const activeChildren = (root.children || []).filter(
+          (ch) => ch.is_active !== false && hasProducts(ch)
+        );
+        return {
+          heading: root.name,
+          items: [
+            { label: `All ${root.name}`, href: `/category/${root.slug}` },
+            ...activeChildren.map((ch) => ({
+              label: ch.name,
+              href: `/category/${ch.slug}`,
+            })),
+          ],
+        };
+      });
+  }, [treeCategories]);
+
+  const allBrands = useMemo(() => {
+    if (!Array.isArray(brands) || brands.length === 0) return [];
+    return brands
+      .filter(
+        (b) =>
+          b.is_active !== false &&
+          (typeof b.product_count !== "number" || b.product_count > 0)
+      )
+      .map((b) => ({
+        name: b.name,
+        slug: b.slug || toSolutionSlug(b.name),
+        logo: b.logo,
+      }));
+  }, [brands]);
 
   const servicesMenu = useMemo(() => {
     const pages =
@@ -120,31 +99,16 @@ export const Header = () => {
       homeContent.corporate_nav_pages.length > 0
         ? homeContent.corporate_nav_pages
         : DEFAULT_CORPORATE_NAV_PAGES;
-    return pages.map((cp) => ({
-      label: cp.title,
-      href: `/corporate/${cp.slug || toSolutionSlug(cp.title)}`,
-    }));
-  }, [homeContent]);
-
-  // Brand Sub-Nav Row
-  const brandNavItems = useMemo(() => {
-    if (brands && brands.length > 0) {
-      return brands.map((b) => ({
-        label: b.name,
-        href: `/brand/${b.slug || b.name.toLowerCase().replace(/\s+/g, "-")}`,
+    return pages
+      .filter((cp) => {
+        const slugNorm = toSolutionSlug(cp.slug || cp.title);
+        return slugNorm !== "about-us" && slugNorm !== "about";
+      })
+      .map((cp) => ({
+        label: cp.title,
+        href: `/corporate/${cp.slug || toSolutionSlug(cp.title)}`,
       }));
-    }
-    return [
-      { label: "Acer", href: "/brand/acer" },
-      { label: "Ant Esports", href: "/brand/ant-esports" },
-      { label: "Bestor", href: "/brand/bestor" },
-      { label: "CP Plus", href: "/brand/cp-plus" },
-      { label: "Dahua", href: "/brand/dahua" },
-      { label: "Hexa", href: "/brand/hexa" },
-      { label: "Intex", href: "/brand/intex" },
-      { label: "Lenovo", href: "/brand/lenovo" },
-    ];
-  }, [brands]);
+  }, [homeContent]);
 
   useEffect(() => {
     if (user) {
@@ -183,15 +147,20 @@ export const Header = () => {
   };
 
   const isHomeActive = location.pathname === "/";
+  const isAboutActive =
+    location.pathname === "/about" ||
+    location.pathname === "/corporate/about-us" ||
+    location.pathname === "/corporate/about";
   const isProductsActive =
     location.pathname.startsWith("/solutions") ||
-    location.pathname.startsWith("/category");
+    location.pathname.startsWith("/category") ||
+    location.pathname.startsWith("/brand");
   const isServicesActive =
     location.pathname.startsWith("/services") ||
     location.pathname.startsWith("/service-center");
   const isCorporateActive =
-    location.pathname.startsWith("/corporate") ||
-    location.pathname.startsWith("/about") ||
+    (location.pathname.startsWith("/corporate") &&
+      !location.pathname.startsWith("/corporate/about")) ||
     location.pathname.startsWith("/store-locations");
   const isContactActive = location.pathname.startsWith("/contact");
 
@@ -230,17 +199,25 @@ export const Header = () => {
             </div>
 
             {/* Desktop Neoteric-Style Navigation Links */}
-            <nav className="hidden lg:flex items-center justify-end gap-7 xl:gap-9 h-full">
+            <nav className="hidden lg:flex items-center justify-end gap-2 xl:gap-4 h-full">
               {/* Home */}
               <Link
                 to="/"
-                className={`h-full inline-flex items-center text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                  isHomeActive
-                    ? "text-[#1B8A1B]"
-                    : "text-slate-800 hover:text-[#1B8A1B]"
+                className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                  isHomeActive ? "text-[#1B8A1B]" : "text-slate-800"
                 }`}
               >
                 Home
+              </Link>
+
+              {/* About (Main Nav) */}
+              <Link
+                to="/about"
+                className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                  isAboutActive ? "text-[#1B8A1B]" : "text-slate-800"
+                }`}
+              >
+                About
               </Link>
 
               {/* Products (6-Column Mega Menu) */}
@@ -254,10 +231,10 @@ export const Header = () => {
                   onClick={() =>
                     setOpenMenu(openMenu === "products" ? null : "products")
                   }
-                  className={`h-full inline-flex items-center gap-1 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                    openMenu === "products" || isProductsActive
-                      ? "text-[#1B8A1B]"
-                      : "text-slate-800 hover:text-[#1B8A1B]"
+                  className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                    openMenu === "products" ? "is-hovered text-[#1B8A1B]" : ""
+                  } ${
+                    isProductsActive ? "text-[#1B8A1B]" : "text-slate-800"
                   }`}
                 >
                   <span>Products</span>
@@ -271,27 +248,82 @@ export const Header = () => {
 
                 {openMenu === "products" && (
                   <div className="absolute left-0 right-0 top-full bg-white border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.12)] z-50 px-6 py-7">
-                    <div className="grid grid-cols-6 divide-x divide-slate-200">
-                      {PRODUCTS_MEGA_COLUMNS.map((col, idx) => (
-                        <div key={idx} className="px-4 first:pl-1 last:pr-1 space-y-3">
-                          <h4 className="text-[13.5px] font-bold text-[#1B8A1B] leading-snug">
-                            {col.heading}
-                          </h4>
-                          <ul className="space-y-2.5">
-                            {col.items.map((item, itemIdx) => (
-                              <li key={itemIdx}>
-                                <Link
-                                  to={item.href}
-                                  onClick={() => setOpenMenu(null)}
-                                  className="block text-[13px] text-slate-600 hover:text-[#1B8A1B] leading-snug transition-colors"
-                                >
-                                  {item.label}
-                                </Link>
-                              </li>
+                    {productMegaColumns.length > 0 ? (
+                      <div
+                        className="grid gap-y-6 divide-x divide-slate-200"
+                        style={{
+                          gridTemplateColumns: `repeat(${Math.min(Math.max(productMegaColumns.length, 1), 7)}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {productMegaColumns.map((col, idx) => (
+                          <div key={col.heading + idx} className="px-4 first:pl-1 last:pr-1 space-y-3">
+                            <h4 className="text-[13.5px] font-bold text-[#1B8A1B] leading-snug">
+                              {col.heading}
+                            </h4>
+                            <ul className="space-y-1">
+                              {col.items.map((item, itemIdx) => (
+                                <li key={item.href + itemIdx}>
+                                  <Link
+                                    to={item.href}
+                                    onClick={() => setOpenMenu(null)}
+                                    className="nav-liquid-glass nav-liquid-glass-sm -ml-2 text-[13px] text-slate-600 leading-snug"
+                                  >
+                                    {item.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    ) : treeLoading ? (
+                      <p className="text-sm text-slate-500">
+                        Loading product categories...
+                      </p>
+                    ) : (
+                      <p className="text-sm text-slate-500">
+                        No populated product categories available yet.
+                      </p>
+                    )}
+
+                    {/* Brands Bar inside Products Dropdown */}
+                    <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3">
+                      {allBrands.length > 0 && (
+                        <>
+                          <span className="text-[13px] font-bold text-[#1B8A1B] mr-2 shrink-0">
+                            Brands:
+                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {allBrands.map((brand) => (
+                              <Link
+                                key={brand.slug}
+                                to={`/brand/${brand.slug}`}
+                                onClick={() => setOpenMenu(null)}
+                                className="nav-liquid-glass nav-liquid-glass-sm gap-1.5 border border-slate-200 bg-slate-50/70 text-[12.5px] font-semibold text-slate-700"
+                              >
+                                {brand.logo && (
+                                  <img
+                                    src={brand.logo}
+                                    alt=""
+                                    className="h-3.5 w-auto max-w-[36px] object-contain"
+                                    onError={(e) => {
+                                      (e.currentTarget as HTMLImageElement).style.display = "none";
+                                    }}
+                                  />
+                                )}
+                                <span>{brand.name}</span>
+                              </Link>
                             ))}
-                          </ul>
-                        </div>
-                      ))}
+                          </div>
+                        </>
+                      )}
+                      <Link
+                        to="/category/all"
+                        onClick={() => setOpenMenu(null)}
+                        className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#1B8A1B] hover:bg-[#157015] text-white text-[12px] font-bold transition-colors"
+                      >
+                        View All Products
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -308,10 +340,10 @@ export const Header = () => {
                   onClick={() =>
                     setOpenMenu(openMenu === "services" ? null : "services")
                   }
-                  className={`h-full inline-flex items-center gap-1 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                    openMenu === "services" || isServicesActive
-                      ? "text-[#1B8A1B]"
-                      : "text-slate-800 hover:text-[#1B8A1B]"
+                  className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                    openMenu === "services" ? "is-hovered text-[#1B8A1B]" : ""
+                  } ${
+                    isServicesActive ? "text-[#1B8A1B]" : "text-slate-800"
                   }`}
                 >
                   <span>Services</span>
@@ -324,16 +356,17 @@ export const Header = () => {
                 </button>
 
                 {openMenu === "services" && (
-                  <div className="absolute left-0 top-full w-72 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-3 px-2">
+                  <div className="absolute left-0 top-full w-80 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-3 px-3 space-y-1">
                     {servicesMenu.map((item, idx) => (
-                      <Link
-                        key={`${item.href}-${idx}`}
-                        to={item.href}
-                        onClick={() => setOpenMenu(null)}
-                        className="block px-4 py-2.5 text-[13.5px] text-slate-600 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md transition-colors"
-                      >
-                        {item.label}
-                      </Link>
+                      <div key={`${item.href}-${idx}`}>
+                        <Link
+                          to={item.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-600"
+                        >
+                          {item.label}
+                        </Link>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -350,10 +383,10 @@ export const Header = () => {
                   onClick={() =>
                     setOpenMenu(openMenu === "corporate" ? null : "corporate")
                   }
-                  className={`h-full inline-flex items-center gap-1 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                    openMenu === "corporate" || isCorporateActive
-                      ? "text-[#1B8A1B]"
-                      : "text-slate-800 hover:text-[#1B8A1B]"
+                  className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                    openMenu === "corporate" ? "is-hovered text-[#1B8A1B]" : ""
+                  } ${
+                    isCorporateActive ? "text-[#1B8A1B]" : "text-slate-800"
                   }`}
                 >
                   <span>Corporate</span>
@@ -366,16 +399,17 @@ export const Header = () => {
                 </button>
 
                 {openMenu === "corporate" && (
-                  <div className="absolute right-0 top-full w-72 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-3 px-2 max-h-[75vh] overflow-y-auto">
+                  <div className="absolute right-0 top-full w-80 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-3 px-3 space-y-1 max-h-[75vh] overflow-y-auto overflow-x-visible">
                     {corporateMenu.map((item, idx) => (
-                      <Link
-                        key={`${item.href}-${idx}`}
-                        to={item.href}
-                        onClick={() => setOpenMenu(null)}
-                        className="block px-4 py-2.5 text-[13.5px] text-slate-600 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md transition-colors"
-                      >
-                        {item.label}
-                      </Link>
+                      <div key={`${item.href}-${idx}`}>
+                        <Link
+                          to={item.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-600"
+                        >
+                          {item.label}
+                        </Link>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -384,10 +418,8 @@ export const Header = () => {
               {/* Contact Us */}
               <Link
                 to="/contact"
-                className={`h-full inline-flex items-center text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
-                  isContactActive
-                    ? "text-[#1B8A1B]"
-                    : "text-slate-800 hover:text-[#1B8A1B]"
+                className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                  isContactActive ? "text-[#1B8A1B]" : "text-slate-800"
                 }`}
               >
                 Contact Us
@@ -404,10 +436,10 @@ export const Header = () => {
                   onClick={() =>
                     setOpenMenu(openMenu === "login" ? null : "login")
                   }
-                  className={`h-full inline-flex items-center gap-1 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
                     openMenu === "login"
-                      ? "text-[#1B8A1B]"
-                      : "text-slate-800 hover:text-[#1B8A1B]"
+                      ? "is-hovered text-[#1B8A1B]"
+                      : "text-slate-800"
                   }`}
                 >
                   <span>
@@ -422,10 +454,10 @@ export const Header = () => {
                 </button>
 
                 {openMenu === "login" && (
-                  <div className="absolute right-0 top-full w-60 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-2.5 px-2">
+                  <div className="absolute right-0 top-full w-64 bg-white border border-slate-200 shadow-[0_18px_40px_rgba(15,23,42,0.12)] z-50 py-3 px-3 space-y-1">
                     {user ? (
                       <>
-                        <div className="px-3.5 py-2 border-b border-slate-100 mb-1">
+                        <div className="px-3 py-2 border-b border-slate-100 mb-1">
                           <p className="text-xs font-bold text-slate-900 truncate">
                             {user.name}
                           </p>
@@ -434,54 +466,57 @@ export const Header = () => {
                           </p>
                         </div>
                         {isAdmin && (
-                          <Link
-                            to="/admin"
-                            onClick={() => setOpenMenu(null)}
-                            className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-semibold text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md"
-                          >
-                            <LayoutDashboard size={14} />
-                            <span>Admin Dashboard</span>
-                          </Link>
+                          <div>
+                            <Link
+                              to="/admin"
+                              onClick={() => setOpenMenu(null)}
+                              className="nav-liquid-glass nav-liquid-glass-sm gap-2 text-[13px] font-semibold text-[#1B8A1B]"
+                            >
+                              <LayoutDashboard size={14} />
+                              <span>Admin Dashboard</span>
+                            </Link>
+                          </div>
                         )}
-                        <Link
-                          to="/customer/history"
-                          onClick={() => setOpenMenu(null)}
-                          className="block px-3.5 py-2 text-[13px] text-slate-600 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md"
-                        >
-                          Order History
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={handleSignOut}
-                          className="w-full flex items-center gap-2 px-3.5 py-2 text-[13px] text-rose-600 hover:bg-rose-50 rounded-md text-left"
-                        >
-                          <LogOut size={14} />
-                          <span>Sign Out</span>
-                        </button>
+                        <div>
+                          <Link
+                            to="/customer/history"
+                            onClick={() => setOpenMenu(null)}
+                            className="nav-liquid-glass nav-liquid-glass-sm text-[13px] text-slate-600"
+                          >
+                            Order History
+                          </Link>
+                        </div>
+                        <div>
+                          <button
+                            type="button"
+                            onClick={handleSignOut}
+                            className="nav-liquid-glass nav-liquid-glass-sm gap-2 text-[13px] text-rose-600 text-left"
+                          >
+                            <LogOut size={14} />
+                            <span>Sign Out</span>
+                          </button>
+                        </div>
                       </>
                     ) : (
                       <>
-                        <Link
-                          to="/signin"
-                          onClick={() => setOpenMenu(null)}
-                          className="block px-3.5 py-2 text-[13.5px] text-slate-700 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md font-medium"
-                        >
-                          Partner Sign In
-                        </Link>
-                        <Link
-                          to="/company-register"
-                          onClick={() => setOpenMenu(null)}
-                          className="block px-3.5 py-2 text-[13.5px] text-slate-700 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md font-medium"
-                        >
-                          Dealer Registration
-                        </Link>
-                        <Link
-                          to="/track-orders"
-                          onClick={() => setOpenMenu(null)}
-                          className="block px-3.5 py-2 text-[13.5px] text-slate-700 hover:text-[#1B8A1B] hover:bg-emerald-50/50 rounded-md font-medium"
-                        >
-                          Track Orders
-                        </Link>
+                        <div>
+                          <Link
+                            to="/signin"
+                            onClick={() => setOpenMenu(null)}
+                            className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-700 font-medium"
+                          >
+                            Partner Sign In
+                          </Link>
+                        </div>
+                        <div>
+                          <Link
+                            to="/about"
+                            onClick={() => setOpenMenu(null)}
+                            className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-700 font-medium"
+                          >
+                            About Us
+                          </Link>
+                        </div>
                       </>
                     )}
                   </div>
@@ -498,51 +533,6 @@ export const Header = () => {
                 {user ? (isAdmin ? "Admin" : user.name || "Account") : "Login"}
               </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Secondary Brands Bar */}
-        <div className="hidden lg:block border-t border-border bg-white relative z-40">
-          <div className="neo-container">
-            <nav className="flex items-center gap-1 h-11 relative overflow-visible">
-              <div className="nav-dropdown-wrapper">
-                <Link
-                  to="/"
-                  className={`flex items-center gap-1.5 px-4 h-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border-b-2 bg-transparent ${
-                    isHomeActive
-                      ? "text-primary border-primary font-extrabold"
-                      : "text-muted-foreground border-transparent hover:text-primary hover:border-primary"
-                  }`}
-                >
-                  <span>Home</span>
-                </Link>
-              </div>
-              {brandNavItems.map((item) => {
-                const isOpen = openBrandDropdown === item.label;
-                const isActive = location.pathname.startsWith(item.href);
-
-                return (
-                  <div
-                    key={item.label}
-                    className={`nav-dropdown-wrapper ${isOpen ? "is-open" : ""}`}
-                    onMouseEnter={() => setOpenBrandDropdown(item.label)}
-                    onMouseLeave={() => setOpenBrandDropdown(null)}
-                  >
-                    <Link
-                      to={item.href}
-                      onClick={() => setOpenBrandDropdown(null)}
-                      className={`flex items-center gap-1.5 px-4 h-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border-b-2 bg-transparent ${
-                        isActive || isOpen
-                          ? "text-primary border-primary font-extrabold"
-                          : "text-muted-foreground border-transparent hover:text-primary hover:border-primary"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                    </Link>
-                  </div>
-                );
-              })}
-            </nav>
           </div>
         </div>
       </header>
@@ -582,9 +572,20 @@ export const Header = () => {
               <Link
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-lg hover:bg-emerald-50 text-[#1B8A1B]"
+                className={`block px-3 py-2.5 rounded-lg hover:bg-emerald-50 ${
+                  isHomeActive ? "text-[#1B8A1B]" : "text-slate-800"
+                }`}
               >
                 Home
+              </Link>
+              <Link
+                to="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3 py-2.5 rounded-lg hover:bg-emerald-50 ${
+                  isAboutActive ? "text-[#1B8A1B]" : "text-slate-800"
+                }`}
+              >
+                About
               </Link>
 
               {/* Mobile Products Accordion */}
@@ -606,14 +607,14 @@ export const Header = () => {
                 </button>
                 {mobileSection === "products" && (
                   <div className="pl-4 py-2 space-y-3 border-l-2 border-emerald-200 ml-3">
-                    {PRODUCTS_MEGA_COLUMNS.map((col, idx) => (
-                      <div key={idx} className="space-y-1">
+                    {productMegaColumns.map((col, idx) => (
+                      <div key={col.heading + idx} className="space-y-1">
                         <p className="text-xs font-bold text-[#1B8A1B]">
                           {col.heading}
                         </p>
                         {col.items.map((item) => (
                           <Link
-                            key={item.label}
+                            key={item.href + item.label}
                             to={item.href}
                             onClick={() => setMobileMenuOpen(false)}
                             className="block py-1 text-xs text-slate-600 hover:text-[#1B8A1B]"
@@ -623,6 +624,23 @@ export const Header = () => {
                         ))}
                       </div>
                     ))}
+                    {allBrands.length > 0 && (
+                      <div className="space-y-1 pt-2 border-t border-slate-200">
+                        <p className="text-xs font-bold text-[#1B8A1B]">Brands</p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {allBrands.map((brand) => (
+                            <Link
+                              key={brand.slug}
+                              to={`/brand/${brand.slug}`}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 hover:text-[#1B8A1B]"
+                            >
+                              {brand.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

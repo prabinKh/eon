@@ -32,26 +32,6 @@ export const companyService = {
     }
   },
 
-  async getMyCompanies() {
-    try {
-      const response = await axiosInstance.get("/companies/my_companies/");
-      return response.data as Company[];
-    } catch (error) {
-      console.error("Error fetching my companies:", error);
-      return [];
-    }
-  },
-
-  async create(companyData: Partial<Company> & { uploaded_images?: string[] }) {
-    try {
-      const response = await axiosInstance.post("/companies/", companyData);
-      return response.data as Company;
-    } catch (error) {
-      console.error("Error creating company:", error);
-      throw error;
-    }
-  },
-
   async update(slug: string, companyData: Partial<Company> & { uploaded_images?: string[] }) {
     try {
       const response = await axiosInstance.patch(`/companies/${slug}/`, companyData);

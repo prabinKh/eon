@@ -8,6 +8,7 @@ import { offerService, SpecialOffer } from "@/api/offerService";
 import { uploadService } from "@/api/uploadService";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { MEDIA_ACCEPT, MediaAsset } from "@/components/MediaAsset";
 
 export default function OfferSettings() {
   const [offers, setOffers] = useState<SpecialOffer[]>([]);
@@ -459,7 +460,7 @@ export default function OfferSettings() {
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <input
                   type="text"
-                  placeholder="Paste image URL or upload below..."
+                  placeholder="Paste image or video URL or upload below..."
                   value={formData.image || ""}
                   onChange={e => setFormData({ ...formData, image: e.target.value })}
                   className="w-full flex-1 px-3.5 py-2 rounded-xl bg-card border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 font-mono text-xs"
@@ -467,10 +468,10 @@ export default function OfferSettings() {
 
                 <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold cursor-pointer hover:bg-primary/90 transition-all shrink-0">
                   <Upload size={14} />
-                  <span>Upload Image</span>
+                  <span>Upload Media</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={MEDIA_ACCEPT}
                     className="hidden"
                     onChange={handleMainImageFile}
                   />
@@ -479,7 +480,7 @@ export default function OfferSettings() {
 
               {formData.image && (
                 <div className="relative w-full h-36 rounded-xl overflow-hidden bg-card border border-border/70 mt-2">
-                  <img
+                  <MediaAsset
                     src={formData.image}
                     alt="Preview"
                     className="w-full h-full object-cover"
@@ -495,12 +496,12 @@ export default function OfferSettings() {
               )}
             </div>
 
-            {/* Max Image Upload Feature (Multiple Gallery Images) */}
+            {/* Max Media Upload Feature (Multiple Gallery Images or Videos) */}
             <div className="p-4 rounded-2xl bg-accent/20 border border-border/80 space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <Sparkles size={15} className="text-primary" />
-                  <span>Additional Gallery Images (Max Image Upload Feature)</span>
+                  <span>Additional Gallery Media (Images or Videos)</span>
                 </label>
                 {uploadingGallery && (
                   <span className="text-xs text-primary font-semibold animate-pulse">
@@ -510,13 +511,13 @@ export default function OfferSettings() {
               </div>
 
               <p className="text-[11px] text-muted-foreground">
-                Upload multiple images or paste URLs. Visitors can click through all images in the offer showcase.
+                Upload multiple images/videos or paste URLs. Visitors can click through all media in the offer showcase.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <input
                   type="text"
-                  placeholder="Paste additional image URL..."
+                  placeholder="Paste additional image or video URL..."
                   value={newGalleryUrl}
                   onChange={e => setNewGalleryUrl(e.target.value)}
                   className="w-full flex-1 px-3.5 py-2 rounded-xl bg-card border border-border text-sm focus:outline-none font-mono text-xs"
@@ -536,24 +537,24 @@ export default function OfferSettings() {
                   <input
                     type="file"
                     multiple
-                    accept="image/*"
+                    accept={MEDIA_ACCEPT}
                     className="hidden"
                     onChange={handleGalleryImagesFiles}
                   />
                 </label>
               </div>
 
-              {/* Gallery Images List */}
+              {/* Gallery Media List */}
               {formData.images && formData.images.length > 0 && (
                 <div className="flex flex-wrap gap-2.5 pt-2">
                   {formData.images.map((imgUrl, i) => (
                     <div key={i} className="relative w-20 h-16 rounded-lg overflow-hidden border border-border bg-card group">
-                      <img src={imgUrl} alt={`gallery ${i}`} className="w-full h-full object-cover" />
+                      <MediaAsset src={imgUrl} alt={`gallery ${i}`} className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => handleRemoveGalleryImage(i)}
                         className="absolute top-1 right-1 p-0.5 rounded-full bg-rose-600 text-white opacity-80 hover:opacity-100"
-                        title="Remove image"
+                        title="Remove media"
                       >
                         <X size={12} />
                       </button>

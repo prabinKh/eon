@@ -5,6 +5,7 @@ import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { HeroSection } from "@/frontend/components/HeroSection";
 import { HeroQuickCards } from "@/frontend/components/HeroQuickCards";
 import { AboutSection } from "@/frontend/components/AboutSection";
+import { LegacySection } from "@/frontend/components/LegacySection";
 import { WhyChooseUsSection } from "@/frontend/components/WhyChooseUsSection";
 import { SolutionsShowcaseSection } from "@/frontend/components/SolutionsShowcaseSection";
 import { ServicesSection } from "@/frontend/components/ServicesSection";
@@ -54,33 +55,41 @@ const Index = () => {
       {/* Main Header / Navigation */}
       <Header />
 
-      <main className="flex-1">
-        {/* 1. Hero Banner */}
-        <HeroSection />
+      <main className="flex-1 relative">
+        {/* 1. Hero Banner (Pinned background that stays behind as page scrolls up) */}
+        <div className="sticky top-14 sm:top-16 z-0">
+          <HeroSection />
+        </div>
 
-        {/* 2. Floating Quick Cards */}
-        <HeroQuickCards />
+        {/* Lower Home Sections Scroll Up Over Hero Background */}
+        <div className="relative z-10 bg-background rounded-t-[24px] sm:rounded-t-[32px] border-t border-border/40 shadow-[0_-20px_50px_-12px_rgba(15,23,42,0.16)]">
+          {/* 2. Floating Quick Cards */}
+          <HeroQuickCards />
 
-        {/* 3. Special Offer Banner (if configured) */}
-        <OfferBanner />
+          {/* 3. Special Offer Banner (if configured) */}
+          <OfferBanner />
 
-        {/* 4. Products & Solutions Showcase (Neoteric Split Layout) */}
-        <SolutionsShowcaseSection />
+          {/* 4. Products & Solutions Showcase (Neoteric Split Layout) */}
+          <SolutionsShowcaseSection />
 
-        {/* 5. Corporate About Us / Brand Foundation */}
-        <AboutSection />
+          {/* 5. Corporate About Us / Brand Foundation */}
+          <AboutSection />
 
-        {/* 6. Why Choose Us? (Engineering & Distribution Excellence) */}
-        <WhyChooseUsSection />
+          {/* 5b. Golchha Organization / Century Legacy Banner */}
+          <LegacySection />
 
-        {/* 7. Authorized Technical Services */}
-        <ServicesSection />
+          {/* 6. Why Choose Us? (Engineering & Distribution Excellence) */}
+          <WhyChooseUsSection />
 
-        {/* 8. Live Numbers & Impact Counters */}
-        <ImpactCountersSection />
+          {/* 7. Authorized Technical Services */}
+          <ServicesSection />
 
-        {/* 9. Authorized Global Brand Ecosystem */}
-        <BrandStrip />
+          {/* 8. Live Numbers & Impact Counters */}
+          <ImpactCountersSection />
+
+          {/* 9. Authorized Global Brand Ecosystem */}
+          <BrandStrip />
+        </div>
       </main>
 
       {/* Footer & Mobile Bottom Bar */}

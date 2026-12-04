@@ -1,0 +1,198 @@
+{
+  "exported_at": "2026-12-04T07:20:23.228846+00:00",
+  "company_slug": "eon-technology",
+  "company_name": "Eon Technology Pvt. Ltd.",
+  "restore_command": "python restore_all_page_data.py",
+  "manage_restore_command": "python manage.py restore_all_data",
+  "eonproduct_dir": "eonproduct",
+  "eonproduct_files_count": 267,
+  "url_pages": [
+    {
+      "url": "/",
+      "page": "Home",
+      "file": "pages/home.json"
+    },
+    {
+      "urls": [
+        "/corporate/about-us",
+        "/about",
+        "/who-we-are"
+      ],
+      "page": "About Us",
+      "file": "pages/corporate/about-us.json"
+    },
+    {
+      "urls": [
+        "/corporate/vacancies"
+      ],
+      "page": "Vacancies",
+      "file": "pages/corporate/vacancies.json"
+    },
+    {
+      "urls": [
+        "/corporate/news-and-events"
+      ],
+      "page": "News and Events",
+      "file": "pages/corporate/news-and-events.json"
+    },
+    {
+      "urls": [
+        "/corporate/blogs",
+        "/blog",
+        "/blogs"
+      ],
+      "page": "Blogs",
+      "file": "pages/corporate/blogs.json"
+    },
+    {
+      "urls": [
+        "/corporate/relations"
+      ],
+      "page": "Relations",
+      "file": "pages/corporate/relations.json"
+    },
+    {
+      "urls": [
+        "/corporate/philanthropy"
+      ],
+      "page": "Philanthropy",
+      "file": "pages/corporate/philanthropy.json"
+    },
+    {
+      "urls": [
+        "/corporate/edu-tech"
+      ],
+      "page": "Edu-Tech",
+      "file": "pages/corporate/edu-tech.json"
+    },
+    {
+      "urls": [
+        "/corporate/social-get-back"
+      ],
+      "page": "Social Get back",
+      "file": "pages/corporate/social-get-back.json"
+    },
+    {
+      "urls": [
+        "/corporate/eon-foundation"
+      ],
+      "page": "EON Foundation",
+      "file": "pages/corporate/eon-foundation.json"
+    },
+    {
+      "urls": [
+        "/corporate/sitemap"
+      ],
+      "page": "Sitemap",
+      "file": "pages/corporate/sitemap.json"
+    },
+    {
+      "url": "/services/value-added-distribution",
+      "page": "Value Added Distribution",
+      "file": "pages/services/value-added-distribution.json"
+    },
+    {
+      "url": "/services/managed-service-and-support",
+      "page": "Managed Service And Support",
+      "file": "pages/services/managed-service-and-support.json"
+    },
+    {
+      "url": "/services/channel-campaigns-and-offers",
+      "page": "Channel Campaigns & Offers",
+      "file": "pages/services/channel-campaigns-and-offers.json"
+    },
+    {
+      "url": "/services/enterprise-b2b-marketing-services",
+      "page": "Enterprise B2B Marketing Services",
+      "file": "pages/services/enterprise-b2b-marketing-services.json"
+    },
+    {
+      "url": "/services/warranty-and-rma-financing",
+      "page": "Warranty & RMA Financing",
+      "file": "pages/services/warranty-and-rma-financing.json"
+    },
+    {
+      "urls": [
+        "/service-center",
+        "/service-center/:slug"
+      ],
+      "page": "Service Center",
+      "file": "pages/service_center.json"
+    },
+    {
+      "urls": [
+        "/solutions",
+        "/channel-partner",
+        "/solutions/:slug"
+      ],
+      "page": "Solutions",
+      "file": "pages/solutions.json"
+    },
+    {
+      "urls": [
+        "/stores",
+        "/store-locations"
+      ],
+      "page": "Store Locations",
+      "file": "pages/store_locations.json"
+    },
+    {
+      "urls": [
+        "/privacy",
+        "/return-policy",
+        "/terms",
+        "/contact"
+      ],
+      "page": "Policies & Footer",
+      "file": "pages/policies_and_footer.json"
+    },
+    {
+      "url": "/offers",
+      "page": "Special Offers",
+      "file": "pages/offers.json"
+    },
+    {
+      "urls": [
+        "/category/:slug",
+        "/brand/:slug",
+        "/products/*"
+      ],
+      "page": "Categories & Brands",
+      "file": "pages/categories_and_brands.json"
+    },
+    {
+      "urls": [
+        "/product/:slug",
+        "/products/*"
+      ],
+      "page": "Products",
+      "file": "pages/products.json"
+    },
+    {
+      "url": "/*",
+      "page": "Frontend Navigation Bar",
+      "file": "pages/navbar.json"
+    }
+  ],
+  "db_backup_counts": {
+    "01_users.json": 2,
+    "02_companies.json": 1,
+    "03_footer_settings.json": 1,
+    "04_categories.json": 239,
+    "05_brands.json": 9,
+    "06_products.json": 267,
+    "07_collections.json": 0,
+    "08_hero_settings.json": 6,
+    "09_store_locations.json": 1,
+    "10_company_solutions.json": 1,
+    "11_special_offers.json": 0,
+    "12_homepage_content.json": 1,
+    "13_category_features.json": 0,
+    "14_service_categories.json": 0,
+    "15_service_brands.json": 0,
+    "16_repair_products.json": 0,
+    "17_repair_product_brands.json": 0,
+    "18_repair_common_issues.json": 0,
+    "19_company_gallery.json": 0
+  }
+}

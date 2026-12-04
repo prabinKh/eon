@@ -10,6 +10,9 @@ export const useCategories = () => {
   const { data: dbCategories = [], isLoading: loading } = useQuery({
     queryKey: ['categories', companySlug],
     queryFn: () => categoryService.getAll({ company: companySlug }),
+    staleTime: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const allCategories = useMemo(() => {
@@ -26,6 +29,9 @@ export const useCategoryTree = () => {
   const { data: treeData = [], isLoading: loading } = useQuery({
     queryKey: ['category-tree', companySlug],
     queryFn: () => categoryService.getTree({ company: companySlug }),
+    staleTime: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const treeCategories = useMemo(() => {

@@ -1,0 +1,119 @@
+{
+  "hierarchy": {
+    "category": "Enterprise Solutions",
+    "category_url": "",
+    "subcategory": "RAM",
+    "subcategory_url": "",
+    "series": "C300 Series",
+    "series_url": "",
+    "tab_title": "RAM",
+    "tab_id": "dhi-ddr-c300u8g32",
+    "breadcrumbs": [
+      "Enterprise Solutions",
+      "RAM",
+      "Dahua",
+      "DHI-DDR-C300U8G32"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dhi-ddr-c300u8g32",
+    "product_name": "DHI-DDR-C300U8G32",
+    "product_title": "Dahua DHI-DDR-C300U8G32 8GB DDR4 3200MHz UDIMM Desktop Memory",
+    "product_url": "https://www.dahuasecurity.com/products/All-Products/Dahua-Memory/Memory-Module/C300/DDR-C300U8G32",
+    "card_image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908409_crop_thumb.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "Dahua DHI-DDR-C300U8G32 8GB DDR4 3200MHz UDIMM Desktop Memory",
+    "model": "DHI-DDR-C300U8G32",
+    "brand": "Dahua",
+    "overview": "Boost performance with the DDR-C300U8G32 memory module. Features high-quality DRAM, broad compatibility, and a lifetime warranty for laptops and OPS.",
+    "features": [],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908409_crop_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 1,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908401_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 2,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908406_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 3,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908408_crop_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 4,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908407_crop_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 5,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908403_crop_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 6,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077908404_crop_thumb.png",
+        "alt": "Memory Module"
+      },
+      {
+        "index": 7,
+        "url": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_99_80_10414/ProductImage/1_0_99_80_10414_2077915082_crop_thumb.png",
+        "alt": "Memory Module"
+      }
+    ],
+    "all_images_count": 8,
+    "specifications": {
+      "Technical": {
+        "Product Model": "DHI-DDR-C300U4G32 | DHI-DDR-C300U8G32 | DHI-DDR-C300U16G32 | DHI-DDR-C300U32G32",
+        "Capacity": "4 GB | 8 GB | 16 GB | 32 GB",
+        "Type": "UDIMM",
+        "Applicable Model": "DDR4 desktop",
+        "Voltage": "1.2 V",
+        "CAS Latency": "CL22",
+        "Operating Frequency": "3200 MHz",
+        "Number of Pins": "288",
+        "Operating Temperature": "0 °C to +70 °C (+32 °F to 158 °F)",
+        "Storage Temperature": "­20 °C to +85 °C (-4 °F to +185 °F)",
+        "Operating Humidity": "25%–85% (non-condensing)",
+        "Warranty": "Lifetime",
+        "Product Dimensions": "69.6 mm × 30 mm × 3.58 mm (2.74\" × 1.18\" × 0.14\")①",
+        "Packaging Dimensions": "165 mm × 51 mm × 16.5 mm (6.50\" × 2.01\" × 0.65\")",
+        "Net Weight": "16 g (0.04 lb)",
+        "Gross Weight": "44 g (0.10 lb)",
+        "Reference Information": "Note: ①The thickness is calculated at the thickest point. 1. For different batches of products, memory chips of different brands and models will be used. All chips have been strictly tested to ensure quality. Chip brand and testing results of third-party softwares cannot be the basis for whether the product is genuine. 2. For products with the same capacity, there are 8 chips and 16 chips, which will be shipped randomly according to the inventory. 3. For memory modules of the same generation, th",
+        "Memory Type": "DDR4",
+        "Form Factor": "288-pin UDIMM (Desktop)",
+        "Frequency": "3200 MHz",
+        "Operating Temp": "0 °C to +70 °C"
+      }
+    },
+    "downloads": [
+      {
+        "title": "Datasheet",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/DDR-C300S16G32_datasheet_20230720.pdf",
+        "type": "datasheet"
+      },
+      {
+        "title": "2025-06-17 #User Manual DDR-Quick Start Guide Download",
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/DOR/PUM0010073/202506/DDR-Quick_Start_Guide.pdf",
+        "type": "datasheet"
+      }
+    ],
+    "source_url": "https://www.dahuasecurity.com/products/All-Products/Dahua-Memory/Memory-Module/C300/DDR-C300U8G32"
+  }
+}

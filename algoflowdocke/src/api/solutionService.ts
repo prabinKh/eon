@@ -4,6 +4,9 @@ export interface SolutionDetailBlock {
   heading: string;
   description: string;
   image: string;
+  category_slug?: string;
+  cta_text?: string;
+  cta_link?: string;
 }
 
 export interface CompanySolution {

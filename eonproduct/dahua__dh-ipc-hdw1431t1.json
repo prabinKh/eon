@@ -1,0 +1,73 @@
+{
+  "hierarchy": {
+    "category": "Surveillance & Security",
+    "category_url": "",
+    "subcategory": "Network IP Cameras",
+    "subcategory_url": "",
+    "series": "Entry Series",
+    "series_url": "",
+    "tab_title": "Network IP Cameras",
+    "tab_id": "dh-ipc-hdw1431t1",
+    "breadcrumbs": [
+      "Surveillance & Security",
+      "Network IP Cameras",
+      "Dahua",
+      "DH-IPC-HDW1431T1"
+    ]
+  },
+  "card_info": {
+    "product_id": "dahua-dh-ipc-hdw1431t1",
+    "product_name": "DH-IPC-HDW1431T1",
+    "product_title": "DH-IPC-HDW1431T1 4MP Entry IR Fixed-focal Eyeball Network Camera",
+    "product_url": "https://www.dahuasecurity.com/products/All-Products/Network-Cameras/-Entry/4-/IPC-HDW1431T1P-S4=S4",
+    "card_image": "http://eontechnology.com.np/media/d3kp43ku/e997417de573e650d1d9fc6982b3f524.png",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": null,
+  "detail": {
+    "title": "DH-IPC-HDW1431T1 4MP Entry IR Fixed-focal Eyeball Network Camera",
+    "model": "DH-IPC-HDW1431T1",
+    "brand": "Dahua",
+    "overview": "Browse our range of high-performance network cameras. Find reliable IP security cameras with advanced surveillance features for home and business safety.",
+    "features": [
+      "4MP IPC DOME with BUILT-IT-MIC",
+      "4MP, 1/3” CMOS image sensor, low illuminance, high image definition",
+      "Outputs max. 4MP (2560 x 1440) @25/30 fps",
+      "H.265 codec, high compression rate, ultra-low bit rate",
+      "Built-in IR LED, max. IR distance: 30 m",
+      "ROI, SMART H.264/H.265, IP67 protection , Metal+ Plastic body, Built-In-Mic"
+    ],
+    "gallery_images": [
+      {
+        "index": 0,
+        "url": "http://eontechnology.com.np/media/d3kp43ku/e997417de573e650d1d9fc6982b3f524.png",
+        "alt": "DH-IPC-HDW1431T1-A-S5"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "EON Specifications": {
+        "Built-in IR LED, max. IR distance": "30 m"
+      },
+      "Camera": {
+        "Image Sensor": "1/2.7\" or 1/2.9\" 4MP CMOS",
+        "Max. Resolution": "2560 x 1440 @ 25/30 fps",
+        "IR Distance": "Up to 30 m"
+      },
+      "Lens": {
+        "Focal Length": "2.8 mm / 3.6 mm"
+      },
+      "General": {
+        "Compression": "H.265, H.264, Smart H.265+, Smart H.264+",
+        "Protection": "IP67",
+        "Power": "12V DC / PoE (802.3af)"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://www.dahuasecurity.com/products/All-Products/Network-Cameras/-Entry/4-/IPC-HDW1431T1P-S4=S4"
+  }
+}

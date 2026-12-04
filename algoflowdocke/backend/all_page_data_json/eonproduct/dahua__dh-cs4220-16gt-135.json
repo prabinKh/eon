@@ -1,0 +1,66 @@
+{
+  "hierarchy": {
+    "category": "Networking",
+    "category_url": "https://www.dahuasecurity.com/products/transmission",
+    "subcategory": "PoE & Ethernet Switches",
+    "subcategory_url": "https://www.dahuasecurity.com/products/transmission/cloud-managed-switches",
+    "series": "Cloud Managed Switches",
+    "series_url": "https://www.dahuasecurity.com/products/transmission/cloud-managed-switches",
+    "tab_title": "PoE & Ethernet Switches",
+    "tab_id": "15717",
+    "breadcrumbs": [
+      "Networking",
+      "PoE & Ethernet Switches",
+      "Dahua",
+      "DH-CS4220-16GT-135"
+    ]
+  },
+  "card_info": {
+    "product_id": "152840",
+    "product_name": "CS4220-16GT-135",
+    "product_title": "20-Port Cloud Managed Desktop Gigabit Switch with 16-Port PoE",
+    "product_url": "https://transmission.dahuasecurity.com/en/product-list/business/cloudmanagementsolution/networkswitch/cs4220-16gt-135=v2",
+    "card_image": "https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_20_11965/ProductImage/1_0_01_20_11965_768384011_crop_thumb.PNG",
+    "card_class": "product-item animation1",
+    "info_box_class": "product-item-info-box",
+    "is_new": false,
+    "is_eol": false,
+    "is_ai": false
+  },
+  "html_file": "transmission/products/cs4220-16gt-135-v2.html",
+  "detail": {
+    "title": "20-Port Cloud Managed Desktop Gigabit Switch with 16-Port PoE",
+    "model": "CS4220-16GT-135",
+    "brand": "Dahua",
+    "overview": "20-Port Cloud Managed Desktop Gigabit Switch with 16-Port PoE",
+    "features": [],
+    "gallery_images": [
+      {
+        "url": "https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_20_11965/ProductImage/1_0_01_20_11965_768384011_crop_thumb.PNG",
+        "alt": "CS4220-16GT-135",
+        "type": "swiper_gallery"
+      }
+    ],
+    "all_images_count": 1,
+    "specifications": {
+      "Hardware & Ports": {
+        "Type": "20-Port Cloud Managed Desktop Gigabit PoE Switch",
+        "PoE Ports": "16x 10/100/1000 Mbps Gigabit PoE",
+        "Uplink Ports": "Gigabit RJ-45 & SFP Optical Uplink Ports"
+      },
+      "PoE": {
+        "PoE Standard": "IEEE 802.3af / at / bt (Up to 90W on designated ports)",
+        "Total PoE Budget": "135W",
+        "PoE Features": "PoE Watchdog, 250m Long-Distance PoE"
+      },
+      "Performance & Management": {
+        "Switching Capacity": "40 Gbps",
+        "Forwarding Rate": "29.76 Mpps",
+        "Management": "Web UI & DoLynk Care Cloud Management",
+        "Operating Temp": "-10°C to +55°C"
+      }
+    },
+    "downloads": [],
+    "source_url": "https://transmission.dahuasecurity.com/en/product-list/business/cloudmanagementsolution/networkswitch/cs4220-16gt-135=v2"
+  }
+}

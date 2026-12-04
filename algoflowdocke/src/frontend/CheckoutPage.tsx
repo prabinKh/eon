@@ -4,6 +4,7 @@ import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
+import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { SafeImage } from "@/frontend/components/SafeImage";
 import { cartStore } from "@/stores/cart";
 import { formatPrice } from "@/lib/utils";
@@ -74,11 +75,7 @@ const CheckoutPage = () => {
     }
 
     if (!userMatchesActiveTenant(user)) {
-      toast.error(
-        user?.company
-          ? `Your account is for ${user.company.name}. Sign in at ${user.company.slug}.localhost:3000`
-          : "Your account cannot checkout on this store."
-      );
+      toast.error("Your account cannot checkout on this store.");
       navigate("/signin");
       return;
     }
@@ -146,6 +143,12 @@ const CheckoutPage = () => {
     return (
       <div className="min-h-screen bg-background" ref={containerRef}>
         <Header />
+        <ChevronBreadcrumb
+          items={[
+            { label: "Home", to: "/" },
+            { label: "Checkout" },
+          ]}
+        />
         <div className="neo-container py-16 sm:py-24 text-center gsap-reveal">
           <div className="w-20 h-20 rounded-full bg-accent mx-auto mb-6 flex items-center justify-center">
             <ShoppingBag size={40} className="text-muted-foreground/40" strokeWidth={1} />
@@ -164,6 +167,12 @@ const CheckoutPage = () => {
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
       <Header />
+      <ChevronBreadcrumb
+        items={[
+          { label: "Home", to: "/" },
+          { label: "Checkout" },
+        ]}
+      />
       <main className="neo-container py-6 sm:py-8">
         <div className="flex items-center gap-3 mb-6 sm:mb-8 gsap-reveal">
           <ShoppingBag className="text-primary" size={24} />

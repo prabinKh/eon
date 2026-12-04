@@ -1,0 +1,73 @@
+{
+  "urls": [
+    "/corporate/news-and-events"
+  ],
+  "page": "News and Events",
+  "slug": "news-and-events",
+  "data": {
+    "id": "news-and-events",
+    "title": "News and Events",
+    "slug": "news-and-events",
+    "template": "cards_grid",
+    "hero_image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "grid_kicker": "NEWS AND EVENTS",
+    "grid_heading": "News And Events",
+    "posts": [
+      {
+        "id": "news-partner-summit-2025",
+        "title": "EON Technology Partner Summit 2025",
+        "excerpt": "",
+        "content": "Over 250 channel partners, system integrators, and regional dealers gathered in Kathmandu to explore EON Technology's 2025 enterprise surveillance, AI NVR, and high-speed networking lineup along with quarterly partner rebate programs.",
+        "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Editorial",
+        "date": "1/11/2025"
+      },
+      {
+        "id": "news-surveillance-workshop",
+        "title": "Authorized Surveillance Knowledge Sharing Session",
+        "excerpt": "",
+        "content": "Technical workshop covering IP camera PoE power budgeting, AI perimeter analytics, and structured rack installation for commercial integrators across Nepal.",
+        "image": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Technical Team",
+        "date": "12/26/2024"
+      },
+      {
+        "id": "news-channel-excellence-awards",
+        "title": "Annual Dealer Excellence Awards Night",
+        "excerpt": "",
+        "content": "Recognizing top-performing regional distributors and enterprise partners across IT peripherals, monitors, and security hardware.",
+        "image": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Channel Team",
+        "date": "11/12/2024"
+      },
+      {
+        "id": "news-gaming-expo",
+        "title": "Ant Esports Gaming Gear Roadshow Kathmandu",
+        "excerpt": "",
+        "content": "Live hands-on showcase featuring mechanical keyboards, RGB cabinets, liquid coolers, and high-refresh curved gaming monitors.",
+        "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Marketing",
+        "date": "10/04/2024"
+      },
+      {
+        "id": "news-rma-expansion",
+        "title": "Expanded Component RMA Facility at Ganabahal",
+        "excerpt": "",
+        "content": "Commissioned additional BGA rework benches and automated burn-in testing stations to cut warranty repair turnarounds below 48 hours.",
+        "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Service Center",
+        "date": "08/18/2024"
+      },
+      {
+        "id": "news-pokhara-dealer-meet",
+        "title": "Pokhara & Western Province Dealer Meetup",
+        "excerpt": "",
+        "content": "Regional channel alignment session covering direct dispatch logistics, hospitality POS solutions, and resort CCTV deployments.",
+        "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80",
+        "author": "EON Channel Team",
+        "date": "07/09/2024"
+      }
+    ]
+  }
+}

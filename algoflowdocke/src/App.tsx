@@ -68,8 +68,8 @@ import FooterSettings from "./admin/FooterSettings";
 import AdminCompanySettings from "./admin/CompanySettings";
 import AdminLayout from "./admin/components/AdminLayout";
 import OrderSuccessPage from "./frontend/OrderSuccessPage";
-import TrackOrdersPage from "./frontend/TrackOrdersPage";
 import ServiceCenterPage from "./frontend/ServiceCenterPage";
+import ServiceCenterDetailPage from "./frontend/ServiceCenterDetailPage";
 import HistoryPage from "./frontend/customer/History";
 import SolutionsPage from "./frontend/SolutionsPage";
 import SolutionDetailPage from "./frontend/SolutionDetailPage";
@@ -81,6 +81,7 @@ import OfferPage from "./frontend/OfferPage";
 import OfferSettings from "./admin/OfferSettings";
 import AboutPage from "./frontend/AboutPage";
 import ContactPage from "./frontend/ContactPage";
+import PolicyPage from "./frontend/PolicyPage";
 import HomePageSettings from "./admin/HomePageSettings";
 import NotFound from "./frontend/NotFound";
 import { ChatWidget } from "@/components/ChatWidget";
@@ -172,19 +173,27 @@ function AppContent() {
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/signup" element={<SignUpPage />} />
       <Route path="/stores" element={<StoreLocationsPage />} />
+      <Route path="/store-locations" element={<StoreLocationsPage />} />
+      <Route path="/privacy" element={<PolicyPage policyType="privacy" />} />
+      <Route path="/return-policy" element={<PolicyPage policyType="return-policy" />} />
+      <Route path="/terms" element={<PolicyPage policyType="terms" />} />
       <Route path="/wishlist" element={<WishlistPage />} />
       <Route path="/requirement-finder" element={<RequirementFinder />} />
       <Route path="/emi" element={<EMIPage />} />
       <Route path="/feedback" element={<FeedbackPage />} />
-      <Route path="/track-orders" element={<TrackOrdersPage />} />
       <Route path="/solutions" element={<SolutionsPage />} />
+      <Route path="/channel-partner" element={<SolutionsPage />} />
       <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
       <Route path="/services/:slug" element={<ServiceDetailPage />} />
       <Route path="/corporate/:slug" element={<CorporatePage />} />
       <Route path="/offers" element={<OfferPage />} />
       <Route path="/about" element={<CorporatePage defaultSlug="about-us" />} />
+      <Route path="/who-we-are" element={<CorporatePage defaultSlug="about-us" />} />
+      <Route path="/blog" element={<CorporatePage defaultSlug="blogs" />} />
+      <Route path="/blogs" element={<CorporatePage defaultSlug="blogs" />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/service-center" element={<ServiceCenterPage />} />
+      <Route path="/service-center/:slug" element={<ServiceCenterDetailPage />} />
       <Route path="/customer/history" element={<HistoryPage />} />
       
       {/* Admin Routes */}
@@ -268,7 +277,27 @@ export default function App() {
           <AuthProvider>
             <PersistQueryClientProvider
               client={queryClient}
-              persistOptions={{ persister }}
+              persistOptions={{
+                persister,
+                buster: "eon-catalog-v2",
+                dehydrateOptions: {
+                  shouldDehydrateQuery: (query) => {
+                    if (query.state.status !== "success") return false;
+                    const key = query.queryKey[0];
+                    if (
+                      (key === "categories" ||
+                        key === "category-tree" ||
+                        key === "brands" ||
+                        key === "products") &&
+                      Array.isArray(query.state.data) &&
+                      query.state.data.length === 0
+                    ) {
+                      return false;
+                    }
+                    return true;
+                  },
+                },
+              }}
             >
               <TooltipProvider>
                 <Toaster />

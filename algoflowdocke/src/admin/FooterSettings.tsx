@@ -41,6 +41,9 @@ interface FooterSettingsData {
   instagram_url: string;
   linkedin_url: string;
   youtube_url: string;
+  privacy_policy_content?: string;
+  return_policy_content?: string;
+  terms_content?: string;
 }
 
 interface StoreLocation {
@@ -78,7 +81,10 @@ const FooterSettings = () => {
     twitter_url: "",
     instagram_url: "",
     linkedin_url: "",
-    youtube_url: ""
+    youtube_url: "",
+    privacy_policy_content: "",
+    return_policy_content: "",
+    terms_content: ""
   });
 
   const [locations, setLocations] = useState<StoreLocation[]>([]);
@@ -368,6 +374,62 @@ const FooterSettings = () => {
                 placeholder="YouTube URL"
               />
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Policy Pages Custom Content Overrides */}
+      <div className="bg-card border rounded-3xl p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="font-bold text-base">Policy Pages Content (/privacy, /return-policy, /terms)</h2>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Optional custom text overrides. Leave blank to display the structured default EON Technology policy pages.
+            </p>
+          </div>
+          <Button size="sm" onClick={handleSaveSettings} disabled={saving} className="gap-2 shrink-0">
+            <Save size={14} /> Save Policies
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="space-y-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Privacy Policy (/privacy)
+            </Label>
+            <textarea
+              rows={5}
+              value={settings.privacy_policy_content || ""}
+              onChange={e => setSettings({ ...settings, privacy_policy_content: e.target.value })}
+              placeholder="Leave empty for structured default Privacy Policy..."
+              className="w-full bg-background border rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Return Policy (/return-policy)
+            </Label>
+            <textarea
+              rows={5}
+              value={settings.return_policy_content || ""}
+              onChange={e => setSettings({ ...settings, return_policy_content: e.target.value })}
+              placeholder="Leave empty for structured default Return Policy..."
+              className="w-full bg-background border rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Terms &amp; Conditions (/terms)
+            </Label>
+            <textarea
+              rows={5}
+              value={settings.terms_content || ""}
+              onChange={e => setSettings({ ...settings, terms_content: e.target.value })}
+              placeholder="Leave empty for structured default Terms & Conditions..."
+              className="w-full bg-background border rounded-xl p-3 text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-primary"
+            />
           </div>
         </div>
       </div>
