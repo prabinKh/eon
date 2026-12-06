@@ -461,8 +461,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
           <div className="relative z-20">{renderBreadcrumb()}</div>
 
-          {/* 2. About Us Intro Band (Terracotta #D8B2A0 with two distinct boxed right blocks over fixed EON watermark logo) */}
-          <section className="relative z-10 w-full bg-[#D8B2A0]/80">
+          {/* 2. About Us Intro Band */}
+          <section className="relative z-10 w-full bg-[#E59A78]">
             <div
               ref={aboutIntroRef}
               style={introVisible ? undefined : { opacity: 0 }}
@@ -491,7 +491,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                   </p>
                 </div>
 
-                <div className="about-intro-box lg:col-span-8 bg-[#BEA197]/85 p-6 sm:p-10 space-y-5 shadow-xs rounded-2xl ">
+                <div className="about-intro-box lg:col-span-8 bg-[#B6968A]/90 border-2 border-[#9E3B33] p-6 sm:p-10 space-y-5 shadow-xs">
                   {introParagraphs.slice(0, 3).map((para, i) => (
                     <p
                       key={i}
@@ -521,7 +521,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     </p>
                   </div>
 
-                  <div className="about-intro-box lg:col-span-8 bg-[#9C8580]/85 p-6 sm:p-10 space-y-6 shadow-xs rounded-2xl">
+                  <div className="about-intro-box lg:col-span-8 bg-[#A68C83]/90 p-6 sm:p-10 space-y-6 shadow-xs rounded-2xl">
                     {introParagraphs.slice(3).map((para, i) => (
                       <p
                         key={i}
@@ -541,8 +541,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             </div>
           </section>
 
-          {/* 3. Vision & Mission + 2x2 Dark Green Core Values (Translucent over logo) */}
-          <section className="relative z-10 w-full bg-white/70">
+          {/* 3. Vision & Mission + 2x2 Burnt Orange Core Values */}
+          <section className="relative z-10 w-full bg-[#E59A78]">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <div className="lg:col-span-5 text-center flex flex-col justify-center py-4 lg:py-8">
@@ -550,18 +550,18 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
                       {about.vision_heading || "Our Vision"}
                     </h2>
-                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-600 max-w-md mx-auto">
+                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-900 max-w-md mx-auto">
                       {about.vision_text}
                     </p>
                   </div>
 
-                  <div className="w-32 h-[1.5px] bg-[#188818] mx-auto my-8" />
+                  <div className="w-32 h-[1.5px] bg-[#529428] mx-auto my-8" />
 
                   <div className="space-y-3.5">
                     <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
                       {about.mission_heading || "Our Mission"}
                     </h2>
-                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-600 max-w-md mx-auto">
+                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-900 max-w-md mx-auto">
                       {about.mission_text}
                     </p>
                   </div>
@@ -579,12 +579,12 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     {coreValues.map((cv, idx) => (
                       <div
                         key={idx}
-                        className="core-corner-card group relative rounded-md bg-[#08471C] text-white p-6 sm:p-7 min-h-[185px] flex flex-col justify-start space-y-2.5 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-lg"
+                        className="core-corner-card group relative rounded-md bg-[#D35412] text-white p-6 sm:p-7 min-h-[185px] flex flex-col justify-start space-y-2.5 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-lg"
                       >
-                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
-                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
-                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
-                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-emerald-300/60 group-hover:border-emerald-200 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
+                        <span aria-hidden="true" className="core-card-corner pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
 
                         <h3
                           aria-label={cv.title}
@@ -594,7 +594,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                         </h3>
                         <p
                           aria-label={cv.desc}
-                          className="text-xs sm:text-[13px] leading-[1.75] text-emerald-50/95"
+                          className="text-xs sm:text-[13px] leading-[1.75] text-orange-50/95"
                         >
                           {renderAnimatedWords(cv.desc, "core-desc-word")}
                         </p>
@@ -606,19 +606,19 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             </div>
           </section>
 
-          {/* 4. History Band (Translucent Light Grey with Text Left & Framed Image Right) */}
+          {/* 4. History Band (Warm Brown with White Heading, Dark Text Left & Framed Image Right) */}
           {(about.history_heading || historyParagraphs.length > 0) && (
-            <section className="relative z-10 w-full bg-[#F3F4F6]/75 border-t border-slate-100">
+            <section className="relative z-10 w-full bg-[#9E6E51]">
               <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                   <div className="lg:col-span-6 space-y-5">
-                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-white">
                       {about.history_heading || "History"}
                     </h2>
                     {historyParagraphs.map((p, idx) => (
                       <p
                         key={idx}
-                        className="text-xs sm:text-[14px] leading-[1.85] text-slate-700"
+                        className="text-xs sm:text-[14px] leading-[1.85] text-slate-900"
                       >
                         {p}
                       </p>
@@ -643,16 +643,16 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             </section>
           )}
 
-          {/* 5. Our Story And Journey Vertical Timeline Band (Translucent Subtle Grey) */}
+          {/* 5. Our Story And Journey Vertical Timeline Band */}
           {timelineItems.length > 0 && (
-            <section className="relative z-10 w-full bg-[#F7F8FA]/75 py-16 sm:py-24 border-t border-slate-100">
+            <section className="relative z-10 w-full bg-[#E59A78] py-16 sm:py-24">
               <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
                 <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[24px] font-normal text-slate-900 text-center mb-14">
                   {about.timeline_heading || "Our Story And Journey"}
                 </h2>
 
                 <div className="relative">
-                  <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1.5px] -translate-x-1/2 bg-slate-300" />
+                  <div className="hidden md:block absolute left-1/2 top-2 bottom-2 w-[1.5px] -translate-x-1/2 bg-white/60" />
 
                   <div className="space-y-7">
                     {timelineItems.map((item, idx) => {
@@ -665,27 +665,27 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           {/* Left Side */}
                           <div className="md:col-span-6 md:pr-8 flex items-center md:justify-end">
                             {pillOnLeft ? (
-                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#10B91E] text-white text-xs font-bold shadow-xs">
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-xs font-bold shadow-xs">
                                 {item.year}
                               </span>
                             ) : (
-                              <div className="w-full md:max-w-[440px] bg-white/95 rounded-sm px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#10B91E] text-xs sm:text-[13.5px] leading-relaxed text-slate-700 md:text-right">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#2B8C2B] text-xs sm:text-[13.5px] leading-relaxed text-slate-800 md:text-right">
                                 {item.text}
                               </div>
                             )}
                           </div>
 
                           {/* Center Dot on Spine */}
-                          <span className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#10B91E] z-10" />
+                          <span className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#D35412] z-10" />
 
                           {/* Right Side */}
                           <div className="md:col-span-6 md:pl-8 flex items-center md:justify-start">
                             {pillOnLeft ? (
-                              <div className="w-full md:max-w-[440px] bg-white/95 rounded-sm px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#10B91E] text-xs sm:text-[13.5px] leading-relaxed text-slate-700">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#2B8C2B] text-xs sm:text-[13.5px] leading-relaxed text-slate-800">
                                 {item.text}
                               </div>
                             ) : (
-                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#10B91E] text-white text-xs font-bold shadow-xs">
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-xs font-bold shadow-xs">
                                 {item.year}
                               </span>
                             )}

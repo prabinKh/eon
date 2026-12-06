@@ -46,7 +46,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
       toast.error("You can compare up to 4 products");
     } else {
       toast(result ? "Added to compare" : "Removed from compare", {
-        icon: <GitCompareArrows className="w-4 h-4 text-primary" />,
+        icon: <GitCompareArrows className="w-4 h-4 text-[#E99034]" />,
       });
     }
   };
@@ -79,7 +79,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
       <Link
         to={product.slug || product.id ? `/product/${product.slug || product.id}` : "#"}
         onClick={handleCardClick}
-        className={`group product-card h-full flex flex-col p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 hover:border-primary/50 shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative overflow-hidden ${
+        className={`group product-card h-full flex flex-col p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 hover:border-[#E99034]/50 shadow-sm hover:shadow-xl hover:shadow-[#E99034]/10 transition-all duration-300 relative overflow-hidden ${
           !(product.slug || product.id) ? "pointer-events-none" : ""
         }`}
       >
@@ -121,8 +121,8 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
             onClick={handleCompare}
             className={`w-8 h-8 rounded-xl backdrop-blur-md border flex items-center justify-center shadow-md transition-all ${
               isComparing
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-background/90 border-border/80 text-muted-foreground hover:text-primary hover:border-primary/40"
+                ? "bg-[#E99034] text-white border-[#E99034]"
+                : "bg-background/90 border-border/80 text-muted-foreground hover:text-[#E99034] hover:border-[#E99034]/40"
             }`}
             title="Compare"
           >
@@ -141,10 +141,10 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
           />
 
           {/* Quick View Button Overlay */}
-          <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+          <div className="absolute inset-0 bg-[#E99034]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="bg-card text-primary px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-primary/20"
+              className="bg-card text-[#E99034] px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-[#E99034]/20"
             >
               <Eye size={14} />
               Quick View
@@ -165,7 +165,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
           <div className="space-y-1.5 min-w-0">
             {/* Brand & Dynamic Star Rating */}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-black uppercase tracking-widest text-primary">
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#E99034]">
                 {product.brand_name || (typeof product.brand === 'object' && product.brand !== null ? (product.brand as any).name : String(product.brand || 'Dahua'))}
               </span>
 
@@ -195,7 +195,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
             </div>
 
             {/* Product Name - Prominent font */}
-            <h3 className="text-base sm:text-lg font-black text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2 min-h-[2.4rem]">
+            <h3 className="text-base sm:text-lg font-black text-foreground group-hover:text-[#E99034] transition-colors leading-snug line-clamp-2 min-h-[2.4rem]">
               {product.name}
             </h3>
 
@@ -246,7 +246,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
           {/* Action Row: View Product Button & Enquiry */}
           <div className="pt-2.5 border-t border-border/60 flex items-center gap-1.5 w-full min-w-0">
             <div
-              className="flex-1 min-w-0 h-9 sm:h-10 px-2.5 rounded-xl font-bold text-[10.5px] sm:text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-primary text-primary-foreground group-hover:bg-primary/90 shadow-sm whitespace-nowrap overflow-hidden"
+              className="flex-1 min-w-0 h-9 sm:h-10 px-2.5 rounded-xl font-bold text-[10.5px] sm:text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 bg-[#E99034] text-white group-hover:bg-[#d88128] shadow-sm whitespace-nowrap overflow-hidden"
             >
               <Eye size={14} className="shrink-0" />
               <span className="truncate">View</span>
@@ -256,7 +256,7 @@ export const ProductCard = ({ product, index = 0 }: Props) => {
             <button
               type="button"
               onClick={handleQuery}
-              className="h-9 sm:h-10 px-2.5 sm:px-3 flex items-center justify-center gap-1 text-[10.5px] sm:text-xs font-bold text-primary bg-primary/10 hover:bg-primary hover:text-primary-foreground rounded-xl transition-all border border-primary/20 shrink-0 whitespace-nowrap"
+              className="h-9 sm:h-10 px-2.5 sm:px-3 flex items-center justify-center gap-1 text-[10.5px] sm:text-xs font-bold text-[#E99034] bg-[#E99034]/10 hover:bg-[#E99034] hover:text-white rounded-xl transition-all border border-[#E99034]/20 shrink-0 whitespace-nowrap"
               title="Request Details"
             >
               <MessageCircle size={14} className="shrink-0" />

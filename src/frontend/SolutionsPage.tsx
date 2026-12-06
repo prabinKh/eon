@@ -316,7 +316,7 @@ export default function SolutionsPage() {
               {cfg.benefits.map((b, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2"
+                  className="p-5 rounded-2xl bg-slate-100 border border-slate-300 shadow-xs space-y-2"
                 >
                   <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#1B8A1B] flex items-center justify-center font-bold">
                     <CheckCircle2 size={18} />

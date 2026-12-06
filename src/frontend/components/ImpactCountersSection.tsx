@@ -77,14 +77,14 @@ export const ImpactCountersSection = () => {
 
   return (
     <section ref={sectionRef} className="py-16 sm:py-24 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
           {rawCounters.map((counter, idx) => {
             const Icon = COUNTER_ICONS[idx % COUNTER_ICONS.length];
             return (
               <div
                 key={idx}
-                className="group flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 rounded-2xl bg-[#E4B3B3] hover:bg-[#DDA7A7] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 min-h-[250px]"
+                className="group flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 rounded-2xl bg-[#C87A24] hover:bg-[#b56d1f] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 min-h-[250px]"
               >
                 {/* Icon Container */}
                 <div className="w-14 h-14 rounded-2xl bg-[#FDF6EC] text-[#C87A24] flex items-center justify-center mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
@@ -93,22 +93,22 @@ export const ImpactCountersSection = () => {
 
                 {/* Number & Suffix */}
                 <div className="flex items-baseline justify-center gap-0.5 mb-2">
-                  <span className="text-4xl sm:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-none">
+                  <span className="text-4xl sm:text-[42px] font-extrabold text-white tracking-tight leading-none">
                     {hasAnimated && counts[idx] !== undefined ? counts[idx] : counter.value}
                   </span>
-                  <span className="text-2xl sm:text-[26px] font-black text-[#C87A24] leading-none">
+                  <span className="text-2xl sm:text-[26px] font-black text-amber-100 leading-none">
                     {counter.suffix}
                   </span>
                 </div>
 
                 {/* Label */}
-                <h4 className="text-sm sm:text-[15.5px] font-bold text-[#0F172A] leading-snug mt-1">
+                <h4 className="text-sm sm:text-[15.5px] font-bold text-white leading-snug mt-1">
                   {counter.label}
                 </h4>
 
                 {/* Description */}
                 {counter.desc && (
-                  <p className="text-[11.5px] sm:text-xs text-[#5C6672] mt-1.5 font-normal leading-relaxed max-w-[205px]">
+                  <p className="text-[11.5px] sm:text-xs text-amber-50/90 mt-1.5 font-normal leading-relaxed max-w-[205px]">
                     {counter.desc}
                   </p>
                 )}
