@@ -328,11 +328,7 @@ export const SolutionsShowcaseSection = () => {
                 {isDesktop && maxScroll > 0 && (
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2 text-[10px] xl:text-[11px] font-bold uppercase tracking-wider text-black/80">
-                      <span className="truncate">
-                        {progressPct < 100
-                          ? `Scroll to reveal all ${displayList.length} cards`
-                          : `All ${displayList.length} cards shown`}
-                      </span>
+                      
                       <span className="text-black font-black shrink-0">{progressPct}%</span>
                     </div>
                     <div className="h-1.5 w-full rounded-full bg-black/15 overflow-hidden">

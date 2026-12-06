@@ -25,9 +25,10 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
   );
   const [revealed, setRevealed] = useState(false);
 
-  const badge = "BRAND FOUNDATION";
-  const title = "EON technology pvt. ltd.";
+  const badge = content?.about_badge || "BRAND FOUNDATION";
+  const title = content?.about_title || "EON technology pvt. ltd.";
   const description =
+    content?.about_description ||
     "EON Technology is a dedicated B2B technology distribution partner connecting world-class global technology brands with Nepal’s dealers, system integrators, and business customers. We make hardware access, technical specifications, and channel support easier through one trusted partner across IT • Security • Networking • Audio.";
   const image =
     content?.about_image ||
@@ -35,20 +36,23 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
   const secondaryImage =
     content?.about_secondary_image ||
     "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80";
-  const features = [
-    {
-      title: "100% Genuine Guaranteed",
-      desc: "Official manufacturer warranties and direct distribution",
-    },
-    {
-      title: "Authorized Service Center",
-      desc: "Certified technicians, original spare parts, and fast turnaround",
-    },
-  ];
-  const ctaText = "Become an EON Channel Partner";
+  const features =
+    Array.isArray(content?.about_features) && content.about_features.length > 0
+      ? content.about_features
+      : [
+          {
+            title: "100% Genuine Guaranteed",
+            desc: "Official manufacturer warranties and direct distribution",
+          },
+          {
+            title: "Authorized Service Center",
+            desc: "Certified technicians, original spare parts, and fast turnaround",
+          },
+        ];
+  const ctaText = content?.about_cta_text || "Become an EON Channel Partner";
   const ctaLink = content?.about_cta_link || "/solutions";
-  const secondaryCtaText = "Contact EON Technology";
-  const secondaryCtaLink = "/contact";
+  const secondaryCtaText = content?.about_secondary_cta_text || "Contact EON Technology";
+  const secondaryCtaLink = content?.about_secondary_cta_link || "/contact";
 
   // Track responsive breakpoint
   useEffect(() => {

@@ -175,7 +175,7 @@ export const Header = () => {
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle navigation menu"
-                className="lg:hidden p-2 text-slate-700 hover:text-[#1B8A1B] rounded-lg hover:bg-slate-100 transition-colors"
+                className="lg:hidden p-2 text-slate-700 hover:text-[#C87A24] rounded-lg hover:bg-slate-100 transition-colors"
               >
                 {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
@@ -204,7 +204,7 @@ export const Header = () => {
               <Link
                 to="/"
                 className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                  isHomeActive ? "text-[#1B8A1B]" : "text-slate-800"
+                  isHomeActive ? "text-[#C87A24]" : "text-slate-800"
                 }`}
               >
                 Home
@@ -214,7 +214,7 @@ export const Header = () => {
               <Link
                 to="/about"
                 className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                  isAboutActive ? "text-[#1B8A1B]" : "text-slate-800"
+                  isAboutActive ? "text-[#C87A24]" : "text-slate-800"
                 }`}
               >
                 About
@@ -232,9 +232,9 @@ export const Header = () => {
                     setOpenMenu(openMenu === "products" ? null : "products")
                   }
                   className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                    openMenu === "products" ? "is-hovered text-[#1B8A1B]" : ""
+                    openMenu === "products" ? "is-hovered text-[#C87A24]" : ""
                   } ${
-                    isProductsActive ? "text-[#1B8A1B]" : "text-slate-800"
+                    isProductsActive ? "text-[#C87A24]" : "text-slate-800"
                   }`}
                 >
                   <span>Products</span>
@@ -257,7 +257,7 @@ export const Header = () => {
                       >
                         {productMegaColumns.map((col, idx) => (
                           <div key={col.heading + idx} className="px-4 first:pl-1 last:pr-1 space-y-3">
-                            <h4 className="text-[13.5px] font-bold text-[#1B8A1B] leading-snug">
+                            <h4 className="text-[13.5px] font-bold text-[#C87A24] leading-snug">
                               {col.heading}
                             </h4>
                             <ul className="space-y-1">
@@ -290,7 +290,7 @@ export const Header = () => {
                     <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3">
                       {allBrands.length > 0 && (
                         <>
-                          <span className="text-[13px] font-bold text-[#1B8A1B] mr-2 shrink-0">
+                          <span className="text-[13px] font-bold text-[#C87A24] mr-2 shrink-0">
                             Brands:
                           </span>
                           <div className="flex flex-wrap items-center gap-2">
@@ -320,7 +320,7 @@ export const Header = () => {
                       <Link
                         to="/category/all"
                         onClick={() => setOpenMenu(null)}
-                        className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#1B8A1B] hover:bg-[#157015] text-white text-[12px] font-bold transition-colors"
+                        className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#C87A24] hover:bg-[#b56d1f] text-white text-[12px] font-bold transition-colors"
                       >
                         View All Products
                       </Link>
@@ -341,9 +341,9 @@ export const Header = () => {
                     setOpenMenu(openMenu === "services" ? null : "services")
                   }
                   className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                    openMenu === "services" ? "is-hovered text-[#1B8A1B]" : ""
+                    openMenu === "services" ? "is-hovered text-[#C87A24]" : ""
                   } ${
-                    isServicesActive ? "text-[#1B8A1B]" : "text-slate-800"
+                    isServicesActive ? "text-[#C87A24]" : "text-slate-800"
                   }`}
                 >
                   <span>Services</span>
@@ -384,9 +384,9 @@ export const Header = () => {
                     setOpenMenu(openMenu === "corporate" ? null : "corporate")
                   }
                   className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                    openMenu === "corporate" ? "is-hovered text-[#1B8A1B]" : ""
+                    openMenu === "corporate" ? "is-hovered text-[#C87A24]" : ""
                   } ${
-                    isCorporateActive ? "text-[#1B8A1B]" : "text-slate-800"
+                    isCorporateActive ? "text-[#C87A24]" : "text-slate-800"
                   }`}
                 >
                   <span>Corporate</span>
@@ -419,7 +419,7 @@ export const Header = () => {
               <Link
                 to="/contact"
                 className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
-                  isContactActive ? "text-[#1B8A1B]" : "text-slate-800"
+                  isContactActive ? "text-[#C87A24]" : "text-slate-800"
                 }`}
               >
                 Contact Us
@@ -438,7 +438,7 @@ export const Header = () => {
                   }
                   className={`nav-liquid-glass gap-1 text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
                     openMenu === "login"
-                      ? "is-hovered text-[#1B8A1B]"
+                      ? "is-hovered text-[#C87A24]"
                       : "text-slate-800"
                   }`}
                 >
@@ -470,7 +470,7 @@ export const Header = () => {
                             <Link
                               to="/admin"
                               onClick={() => setOpenMenu(null)}
-                              className="nav-liquid-glass nav-liquid-glass-sm gap-2 text-[13px] font-semibold text-[#1B8A1B]"
+                              className="nav-liquid-glass nav-liquid-glass-sm gap-2 text-[13px] font-semibold text-[#C87A24]"
                             >
                               <LayoutDashboard size={14} />
                               <span>Admin Dashboard</span>
@@ -528,7 +528,7 @@ export const Header = () => {
             <div className="flex lg:hidden items-center">
               <Link
                 to={user ? (isAdmin ? "/admin" : "/customer/history") : "/signin"}
-                className="text-xs font-bold text-[#1B8A1B] hover:underline whitespace-nowrap"
+                className="text-xs font-bold text-[#C87A24] hover:underline whitespace-nowrap"
               >
                 {user ? (isAdmin ? "Admin" : user.name || "Account") : "Login"}
               </Link>
@@ -573,7 +573,7 @@ export const Header = () => {
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2.5 rounded-lg hover:bg-emerald-50 ${
-                  isHomeActive ? "text-[#1B8A1B]" : "text-slate-800"
+                  isHomeActive ? "text-[#C87A24]" : "text-slate-800"
                 }`}
               >
                 Home
@@ -582,7 +582,7 @@ export const Header = () => {
                 to="/about"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2.5 rounded-lg hover:bg-emerald-50 ${
-                  isAboutActive ? "text-[#1B8A1B]" : "text-slate-800"
+                  isAboutActive ? "text-[#C87A24]" : "text-slate-800"
                 }`}
               >
                 About
@@ -601,7 +601,7 @@ export const Header = () => {
                   <ChevronRight
                     size={16}
                     className={`transition-transform ${
-                      mobileSection === "products" ? "rotate-90 text-[#1B8A1B]" : ""
+                      mobileSection === "products" ? "rotate-90 text-[#C87A24]" : ""
                     }`}
                   />
                 </button>
@@ -609,7 +609,7 @@ export const Header = () => {
                   <div className="pl-4 py-2 space-y-3 border-l-2 border-emerald-200 ml-3">
                     {productMegaColumns.map((col, idx) => (
                       <div key={col.heading + idx} className="space-y-1">
-                        <p className="text-xs font-bold text-[#1B8A1B]">
+                        <p className="text-xs font-bold text-[#C87A24]">
                           {col.heading}
                         </p>
                         {col.items.map((item) => (
@@ -617,7 +617,7 @@ export const Header = () => {
                             key={item.href + item.label}
                             to={item.href}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="block py-1 text-xs text-slate-600 hover:text-[#1B8A1B]"
+                            className="block py-1 text-xs text-slate-600 hover:text-[#C87A24]"
                           >
                             {item.label}
                           </Link>
@@ -626,14 +626,14 @@ export const Header = () => {
                     ))}
                     {allBrands.length > 0 && (
                       <div className="space-y-1 pt-2 border-t border-slate-200">
-                        <p className="text-xs font-bold text-[#1B8A1B]">Brands</p>
+                        <p className="text-xs font-bold text-[#C87A24]">Brands</p>
                         <div className="flex flex-wrap gap-1.5 pt-1">
                           {allBrands.map((brand) => (
                             <Link
                               key={brand.slug}
                               to={`/brand/${brand.slug}`}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 hover:text-[#1B8A1B]"
+                              className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-emerald-50 text-[11px] font-semibold text-slate-700 hover:text-[#C87A24]"
                             >
                               {brand.name}
                             </Link>
@@ -658,7 +658,7 @@ export const Header = () => {
                   <ChevronRight
                     size={16}
                     className={`transition-transform ${
-                      mobileSection === "services" ? "rotate-90 text-[#1B8A1B]" : ""
+                      mobileSection === "services" ? "rotate-90 text-[#C87A24]" : ""
                     }`}
                   />
                 </button>
@@ -669,7 +669,7 @@ export const Header = () => {
                         key={`${item.href}-${idx}`}
                         to={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block py-1 text-xs text-slate-600 hover:text-[#1B8A1B]"
+                        className="block py-1 text-xs text-slate-600 hover:text-[#C87A24]"
                       >
                         {item.label}
                       </Link>
@@ -691,7 +691,7 @@ export const Header = () => {
                   <ChevronRight
                     size={16}
                     className={`transition-transform ${
-                      mobileSection === "corporate" ? "rotate-90 text-[#1B8A1B]" : ""
+                      mobileSection === "corporate" ? "rotate-90 text-[#C87A24]" : ""
                     }`}
                   />
                 </button>
@@ -702,7 +702,7 @@ export const Header = () => {
                         key={`${item.href}-${idx}`}
                         to={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block py-1 text-xs text-slate-600 hover:text-[#1B8A1B]"
+                        className="block py-1 text-xs text-slate-600 hover:text-[#C87A24]"
                       >
                         {item.label}
                       </Link>
@@ -727,7 +727,7 @@ export const Header = () => {
                     <Link
                       to="/admin"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block w-full py-2.5 text-center rounded-xl bg-[#1B8A1B] text-white text-xs font-bold"
+                      className="block w-full py-2.5 text-center rounded-xl bg-[#C87A24] text-white text-xs font-bold"
                     >
                       Admin Dashboard
                     </Link>
@@ -747,7 +747,7 @@ export const Header = () => {
                 <Link
                   to="/signin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full py-2.5 text-center rounded-xl bg-[#1B8A1B] text-white text-xs font-bold"
+                  className="block w-full py-2.5 text-center rounded-xl bg-[#C87A24] text-white text-xs font-bold"
                 >
                   Distributor Login
                 </Link>

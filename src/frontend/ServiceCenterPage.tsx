@@ -883,11 +883,11 @@ const ServiceCenterPage: React.FC = () => {
                           <Link
                             key={svc.id || idx}
                             to={cardHref}
-                            className="group p-6 rounded-2xl bg-[#E3EFEA] hover:bg-[#D7EAE1] border border-emerald-200/70 hover:border-[#1B8A1B] transition-all flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-1"
+                            className="group p-6 rounded-2xl bg-[#E3EFEA] hover:bg-[#D7EAE1] border border-emerald-200/70 hover:border-[#C87A24] transition-all flex flex-col justify-between space-y-4 shadow-xs hover:shadow-md hover:-translate-y-1"
                           >
                             <div className="space-y-2.5">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="w-10 h-10 rounded-xl bg-white text-[#1B8A1B] flex items-center justify-center shadow-2xs">
+                                <span className="w-10 h-10 rounded-xl bg-white text-[#C87A24] flex items-center justify-center shadow-2xs">
                                   <Wrench size={18} />
                                 </span>
                                 {svc.turnaround && (
@@ -896,14 +896,14 @@ const ServiceCenterPage: React.FC = () => {
                                   </span>
                                 )}
                               </div>
-                              <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#1B8A1B] transition-colors">
+                              <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#C87A24] transition-colors">
                                 {svc.title}
                               </h3>
                               <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                                 {svc.desc}
                               </p>
                             </div>
-                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B8A1B]">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C87A24]">
                               <span>{svc.cta_text || "View Page"}</span>
                               <ChevronRight size={14} />
                             </span>

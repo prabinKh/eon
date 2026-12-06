@@ -131,7 +131,7 @@ export const HomeProductsSection = () => {
             onClick={() => setSelectedCategory("all")}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               selectedCategory === "all"
-                ? "bg-[#1B8A1B] text-white shadow-sm"
+                ? "bg-[#C87A24] text-white shadow-sm"
                 : "bg-accent/40 text-muted-foreground hover:bg-accent hover:text-foreground border border-border/50"
             }`}
           >
@@ -146,7 +146,7 @@ export const HomeProductsSection = () => {
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-[#1B8A1B] text-white shadow-sm"
+                    ? "bg-[#C87A24] text-white shadow-sm"
                     : "bg-accent/40 text-muted-foreground hover:bg-accent hover:text-foreground border border-border/50"
                 }`}
               >

@@ -322,13 +322,13 @@ export const WhyChooseUsSection = () => {
                 <div
                   key={idx}
                   style={cardsVisible ? undefined : { opacity: 0 }}
-                  className="why-vertical-card group relative bg-[#E99034] hover:bg-[#d88128] rounded-2xl px-6 py-9 sm:py-10 lg:py-12 min-h-[320px] lg:min-h-[370px] transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-md overflow-hidden"
+                  className="why-vertical-card group relative bg-[#EDC29E] hover:bg-[#d88128] rounded-2xl px-6 py-9 sm:py-10 lg:py-12 min-h-[320px] lg:min-h-[370px] transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-md overflow-hidden"
                 >
                   {/* 4-Corner Precision Reticle Brackets */}
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#C87A24]/55 group-hover:border-[#C87A24] rounded-tl-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#C87A24]/55 group-hover:border-[#C87A24] rounded-tr-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#C87A24]/55 group-hover:border-[#C87A24] rounded-bl-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#C87A24]/55 group-hover:border-[#C87A24] rounded-br-sm transition-colors duration-300" />
+                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-tl-sm transition-colors duration-300" />
+                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-tr-sm transition-colors duration-300" />
+                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-bl-sm transition-colors duration-300" />
+                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-br-sm transition-colors duration-300" />
 
                   <div className="flex flex-col items-center w-full">
 
@@ -340,7 +340,7 @@ export const WhyChooseUsSection = () => {
                     {/* Tag & Title */}
                     <div className="why-card-head mt-5">
                       {item.tag && (
-                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#C87A24] block mb-2.5">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#ffff] block mb-2.5">
                           {renderAnimatedWords(item.tag, "why-card-head-word")}
                         </span>
                       )}

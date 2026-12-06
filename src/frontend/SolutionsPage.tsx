@@ -286,7 +286,7 @@ export default function SolutionsPage() {
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all"
                 >
                   <span>{cfg.hero_cta_text}</span>
                   <ArrowRight size={15} />
@@ -318,7 +318,7 @@ export default function SolutionsPage() {
                   key={idx}
                   className="p-5 rounded-2xl bg-slate-100 border border-slate-300 shadow-xs space-y-2"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#1B8A1B] flex items-center justify-center font-bold">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#C87A24] flex items-center justify-center font-bold">
                     <CheckCircle2 size={18} />
                   </div>
                   <h2 className="text-sm font-bold text-slate-900">{b.title}</h2>
@@ -352,7 +352,7 @@ export default function SolutionsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search solutions (e.g. Storage, NVMe)..."
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#1B8A1B] focus:bg-white text-xs sm:text-sm outline-none transition-all"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#C87A24] focus:bg-white text-xs sm:text-sm outline-none transition-all"
                 />
               </div>
             </div>
@@ -368,7 +368,7 @@ export default function SolutionsPage() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider shrink-0 transition-all ${
                       isSelected
-                        ? "bg-[#1B8A1B] text-white shadow-sm"
+                        ? "bg-[#C87A24] text-white shadow-sm"
                         : "bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200"
                     }`}
                   >
@@ -402,7 +402,7 @@ export default function SolutionsPage() {
                     setSelectedCategory("all");
                     setSearchQuery("");
                   }}
-                  className="mt-4 px-4 py-2 bg-[#1B8A1B] text-white rounded-xl text-xs font-bold"
+                  className="mt-4 px-4 py-2 bg-[#C87A24] text-white rounded-xl text-xs font-bold"
                 >
                   Reset Filters
                 </button>
@@ -415,7 +415,7 @@ export default function SolutionsPage() {
                   return (
                     <article
                       key={solution.key}
-                      className="group flex flex-col bg-white border border-slate-200 hover:border-[#1B8A1B]/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300"
+                      className="group flex flex-col bg-white border border-slate-200 hover:border-[#C87A24]/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300"
                     >
                       <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                         <img
@@ -426,12 +426,12 @@ export default function SolutionsPage() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                         <div className="absolute top-3.5 left-3.5">
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#1B8A1B] text-white">
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#C87A24] text-white">
                             {solution.category}
                           </span>
                         </div>
                         <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-white/95 text-[#1B8A1B] flex items-center justify-center shrink-0 shadow-sm">
+                          <div className="w-9 h-9 rounded-xl bg-white/95 text-[#C87A24] flex items-center justify-center shrink-0 shadow-sm">
                             <IconComponent size={18} />
                           </div>
                           <h3 className="text-base font-bold text-white leading-snug drop-shadow-xs">
@@ -443,7 +443,7 @@ export default function SolutionsPage() {
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div className="space-y-2.5">
                           {solution.tagline && (
-                            <p className="text-xs font-semibold text-[#1B8A1B] line-clamp-1">
+                            <p className="text-xs font-semibold text-[#C87A24] line-clamp-1">
                               {solution.tagline}
                             </p>
                           )}
@@ -459,7 +459,7 @@ export default function SolutionsPage() {
                                 >
                                   <CheckCircle2
                                     size={13}
-                                    className="text-[#1B8A1B] mt-0.5 shrink-0"
+                                    className="text-[#C87A24] mt-0.5 shrink-0"
                                   />
                                   <span className="line-clamp-1">{feat}</span>
                                 </div>
@@ -471,7 +471,7 @@ export default function SolutionsPage() {
                         <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                           <Link
                             to={solution.href}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B8A1B] hover:gap-2 transition-all"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C87A24] hover:gap-2 transition-all"
                           >
                             <span>View Solution &amp; Products</span>
                             <ArrowRight size={14} />
@@ -479,7 +479,7 @@ export default function SolutionsPage() {
                           <button
                             type="button"
                             onClick={scrollToForm}
-                            className="text-[11px] font-semibold text-slate-500 hover:text-[#1B8A1B]"
+                            className="text-[11px] font-semibold text-slate-500 hover:text-[#C87A24]"
                           >
                             Partner Inquiry
                           </button>
@@ -501,7 +501,7 @@ export default function SolutionsPage() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-10 space-y-8">
               <div className="text-center max-w-2xl mx-auto space-y-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B8A1B]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87A24]">
                   {cfg.form_badge}
                 </span>
                 <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl font-bold text-slate-900">
@@ -514,7 +514,7 @@ export default function SolutionsPage() {
 
               {submitted ? (
                 <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                  <CheckCircle2 size={42} className="mx-auto text-[#1B8A1B]" />
+                  <CheckCircle2 size={42} className="mx-auto text-[#C87A24]" />
                   <h3 className="text-lg font-bold text-slate-900">
                     Channel Partner Request Received!
                   </h3>
@@ -524,7 +524,7 @@ export default function SolutionsPage() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-5 py-2 rounded-xl bg-[#1B8A1B] text-white text-xs font-bold"
+                    className="px-5 py-2 rounded-xl bg-[#C87A24] text-white text-xs font-bold"
                   >
                     Submit Another Application
                   </button>
@@ -544,7 +544,7 @@ export default function SolutionsPage() {
                           setPartnerForm({ ...partnerForm, companyName: e.target.value })
                         }
                         placeholder="e.g. Everest IT Solutions Pvt. Ltd."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                       />
                     </div>
                     <div className="space-y-1">
@@ -559,7 +559,7 @@ export default function SolutionsPage() {
                           setPartnerForm({ ...partnerForm, contactName: e.target.value })
                         }
                         placeholder="Full name"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                       />
                     </div>
                   </div>
@@ -577,7 +577,7 @@ export default function SolutionsPage() {
                           setPartnerForm({ ...partnerForm, phone: e.target.value })
                         }
                         placeholder="+977 98..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                       />
                     </div>
                     <div className="space-y-1">
@@ -592,7 +592,7 @@ export default function SolutionsPage() {
                           setPartnerForm({ ...partnerForm, email: e.target.value })
                         }
                         placeholder="sales@company.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                       />
                     </div>
                     <div className="space-y-1">
@@ -606,7 +606,7 @@ export default function SolutionsPage() {
                           setPartnerForm({ ...partnerForm, city: e.target.value })
                         }
                         placeholder="e.g. Kathmandu, Pokhara, Biratnagar"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                       />
                     </div>
                   </div>
@@ -620,7 +620,7 @@ export default function SolutionsPage() {
                       onChange={(e) =>
                         setPartnerForm({ ...partnerForm, focusArea: e.target.value })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:border-[#1B8A1B] outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:border-[#C87A24] outline-none"
                     >
                       <option value="IT, Storage & Peripherals">IT, Storage &amp; Peripherals</option>
                       <option value="Surveillance & CCTV Security">Surveillance &amp; CCTV Security</option>
@@ -642,7 +642,7 @@ export default function SolutionsPage() {
                         setPartnerForm({ ...partnerForm, message: e.target.value })
                       }
                       placeholder="Tell us about your retail outlet, enterprise integration projects, or monthly volume requirements..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#1B8A1B] outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:border-[#C87A24] outline-none"
                     />
                   </div>
 
@@ -653,7 +653,7 @@ export default function SolutionsPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs sm:text-sm font-bold shadow-md disabled:opacity-50 transition-all"
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs sm:text-sm font-bold shadow-md disabled:opacity-50 transition-all"
                     >
                       <Send size={15} />
                       <span>

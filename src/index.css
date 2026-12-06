@@ -506,20 +506,20 @@
 .nav-liquid-glass:hover,
 .nav-liquid-glass.is-hovered {
   transform: scale(1.08);
-  color: #d8a703e7;
+  color: #C87A24;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.96) 0%,
-    rgba(236, 253, 245, 0.78) 50%,
-    rgba(209, 250, 229, 0.88) 100%
+    rgba(253, 246, 236, 0.85) 50%,
+    rgba(246, 224, 194, 0.88) 100%
   );
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
   border-color: rgba(255, 255, 255, 0.95);
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 1),
-    inset 0 -3px 6px rgba(27, 138, 27, 0.24),
-    inset 0 3px 6px rgba(27, 138, 27, 0.1),
+    inset 0 -3px 6px rgba(200, 122, 36, 0.24),
+    inset 0 3px 6px rgba(200, 122, 36, 0.1),
     0 8px 22px -4px rgba(15, 23, 42, 0.16),
     0 0 0 1px rgba(27, 138, 27, 0.24);
   z-index: 20;

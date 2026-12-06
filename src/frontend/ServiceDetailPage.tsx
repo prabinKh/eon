@@ -64,7 +64,7 @@ export default function ServiceDetailPage() {
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#1B8A1B] text-white font-bold rounded-xl text-xs"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#C87A24] text-white font-bold rounded-xl text-xs"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
@@ -129,7 +129,7 @@ export default function ServiceDetailPage() {
         {hasOverview && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-4">
             {overviewHeading && (
-              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#1B8A1B] text-center tracking-tight">
+              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
                 {overviewHeading}
               </h2>
             )}
@@ -182,7 +182,7 @@ export default function ServiceDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#1B8A1B]">
+                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
@@ -196,14 +196,14 @@ export default function ServiceDetailPage() {
                           href={sec.cta_link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center rounded-full bg-[#1B8A1B] hover:bg-[#157015] text-white px-7 py-2 text-xs font-bold shadow-sm transition-colors"
+                          className="inline-flex items-center justify-center rounded-full bg-[#C87A24] hover:bg-[#b56d1f] text-white px-7 py-2 text-xs font-bold shadow-sm transition-colors"
                         >
                           {sec.cta_text}
                         </a>
                       ) : (
                         <Link
                           to={sec.cta_link!}
-                          className="inline-flex items-center justify-center rounded-full bg-[#1B8A1B] hover:bg-[#157015] text-white px-7 py-2 text-xs font-bold shadow-sm transition-colors"
+                          className="inline-flex items-center justify-center rounded-full bg-[#C87A24] hover:bg-[#b56d1f] text-white px-7 py-2 text-xs font-bold shadow-sm transition-colors"
                         >
                           {sec.cta_text}
                         </Link>

@@ -187,7 +187,7 @@ export default function SolutionDetailPage() {
           </p>
           <Link
             to="/solutions"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#1B8A1B] text-white font-bold rounded-xl text-xs"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#C87A24] text-white font-bold rounded-xl text-xs"
           >
             <ArrowLeft size={14} />
             <span>Back to All Solutions</span>
@@ -229,7 +229,7 @@ export default function SolutionDetailPage() {
 
         {/* 3. Centered Overview Section */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-12">
-          <h1 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#1B8A1B] text-center tracking-tight">
+          <h1 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
             {pageData.overviewHeading}
           </h1>
 
@@ -248,7 +248,7 @@ export default function SolutionDetailPage() {
           <div className="mt-8 flex justify-center">
             <Link
               to={`/category/${toSolutionSlug(slug || pageData.title)}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors"
             >
               <span>Browse {pageData.title} Products</span>
             </Link>
@@ -279,7 +279,7 @@ export default function SolutionDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#1B8A1B]">
+                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
@@ -288,7 +288,7 @@ export default function SolutionDetailPage() {
                   <div className="pt-2">
                     <Link
                       to={targetLink}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all hover:gap-2.5"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all hover:gap-2.5"
                     >
                       <span>{buttonLabel}</span>
                       <ArrowRight size={14} />

@@ -106,7 +106,7 @@ export default function ServiceCenterDetailPage() {
           </p>
           <Link
             to="/service-center"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#1B8A1B] text-white font-bold rounded-xl text-xs"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#C87A24] text-white font-bold rounded-xl text-xs"
           >
             <ArrowLeft size={14} />
             <span>Back to Service Center</span>
@@ -164,7 +164,7 @@ export default function ServiceCenterDetailPage() {
             <div className="pt-1">
               <Link
                 to="/service-center#repair-directory"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all"
               >
                 <Wrench size={14} />
                 <span>Book Repair / Service Ticket</span>
@@ -183,7 +183,7 @@ export default function ServiceCenterDetailPage() {
 
         {/* 3. Centered Overview */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6">
-          <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#1B8A1B] text-center tracking-tight">
+          <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
             {overviewHeading}
           </h2>
           {overviewIntro && (
@@ -215,7 +215,7 @@ export default function ServiceCenterDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#1B8A1B]">
+                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
@@ -224,7 +224,7 @@ export default function ServiceCenterDetailPage() {
                   <div className="pt-2">
                     <Link
                       to={targetLink}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B8A1B] hover:bg-[#157015] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C87A24] hover:bg-[#b56d1f] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-all"
                     >
                       <span>{buttonLabel}</span>
                       <ArrowRight size={14} />

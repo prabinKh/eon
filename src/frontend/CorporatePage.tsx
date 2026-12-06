@@ -378,7 +378,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#1B8A1B] text-white font-bold rounded-xl text-xs"
+            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#C87A24] text-white font-bold rounded-xl text-xs"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
@@ -428,21 +428,15 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           <title>{`${matchedPage.title} | EON Technology Pvt. Ltd.`}</title>
         </Helmet>
 
-        {/* Fixed Transparent EON Logo Background — all About page sections scroll above it */}
+        {/* Fixed Transparent Teamwork Background — stays fixed while lower sections scroll up over it */}
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
         >
           <img
-            src={company?.logo || "/eontechnology-logo.png"}
+            src="https://media.istockphoto.com/id/1459826001/photo/teamwork-hands-together-and-team-building-of-business-people-with-support-collaboration-or.jpg?s=612x612&w=0&k=20&c=Yy-o-XLd7wr5dSuEi9cOrAh3u7B_4Dwtgp75YBJrKhY="
             alt=""
-            className="w-[300px] sm:w-[440px] lg:w-[580px] max-w-[85vw] h-auto object-contain opacity-[0.09] select-none"
-            onError={(e) => {
-              const target = e.currentTarget;
-              if (target.src !== `${window.location.origin}/eontechnology-logo.png`) {
-                target.src = "/eontechnology-logo.png";
-              }
-            }}
+            className="w-full h-full object-cover object-center opacity-35 select-none"
           />
         </div>
 
@@ -461,81 +455,44 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
           <div className="relative z-20">{renderBreadcrumb()}</div>
 
-          {/* 2. About Us Intro Band */}
-          <section className="relative z-10 w-full bg-[#E59A78]">
+          {/* 2. About Us Intro Band (translucent so fixed teamwork background shows through) */}
+          <section className="relative z-10 w-full bg-[#E59A78]/75">
             <div
               ref={aboutIntroRef}
               style={introVisible ? undefined : { opacity: 0 }}
               className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20 space-y-8 sm:space-y-10"
             >
-              {/* Row 1: About Us + Tagline | Box 1 with First 3 Intro Paragraphs */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div className="lg:col-span-4 space-y-5 lg:text-center lg:px-4">
-                  <h1
-                    aria-label={about.intro_title || matchedPage.title}
-                    className="font-['Montserrat',sans-serif] text-2xl sm:text-[28px] font-normal text-slate-900"
-                  >
-                    {renderWordSafeChars(
-                      about.intro_title || matchedPage.title,
-                      "about-intro-title-char"
-                    )}
-                  </h1>
+              {/* Box 1: First 3 Intro Paragraphs */}
+              <div className="about-intro-box w-full bg-[#B6968A] border-2 border-[#9E3B33] px-7 py-10 sm:px-12 sm:py-12 space-y-5 shadow-xs">
+                {introParagraphs.slice(0, 3).map((para, i) => (
                   <p
-                    aria-label={about.intro_tagline || "EOn Is In The Frontier Of IT Revolution"}
-                    className="text-sm sm:text-[15px] text-slate-900 leading-relaxed max-w-[230px] lg:mx-auto"
+                    key={i}
+                    aria-label={para}
+                    className={`text-xs sm:text-[14.5px] leading-[1.85] ${
+                      i === 0 ? "font-semibold text-slate-950" : "text-slate-900"
+                    }`}
                   >
-                    {renderWordSafeChars(
-                      about.intro_tagline || "EOn Is In The Frontier Of IT Revolution",
-                      "about-intro-tag-char"
-                    )}
+                    {renderWordSafeChars(para, "about-intro-para-char")}
                   </p>
-                </div>
+                ))}
+              </div>
 
-                <div className="about-intro-box lg:col-span-8 bg-[#B6968A]/90 border-2 border-[#9E3B33] p-6 sm:p-10 space-y-5 shadow-xs">
-                  {introParagraphs.slice(0, 3).map((para, i) => (
+              {/* Box 2: Portfolio & Ecosystem Paragraphs */}
+              {introParagraphs.length > 3 && (
+                <div className="about-intro-box w-full bg-[#A68C83] px-7 py-10 sm:px-12 sm:py-12 space-y-6 shadow-xs rounded-2xl">
+                  {introParagraphs.slice(3).map((para, i) => (
                     <p
                       key={i}
                       aria-label={para}
                       className={`text-xs sm:text-[14.5px] leading-[1.85] ${
-                        i === 0 ? "font-semibold text-slate-950" : "text-slate-900"
+                        i === 0
+                          ? "font-semibold text-slate-950"
+                          : "text-slate-900"
                       }`}
                     >
                       {renderWordSafeChars(para, "about-intro-para-char")}
                     </p>
                   ))}
-                </div>
-              </div>
-
-              {/* Row 2: Value Added Distributor | Box 2 with Portfolio & Ecosystem Paragraphs */}
-              {introParagraphs.length > 3 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                  <div className="lg:col-span-4 lg:text-center lg:px-4">
-                    <p
-                      aria-label={about.intro_subtitle || "We Are A Value Added Distributor"}
-                      className="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed max-w-[230px] lg:mx-auto"
-                    >
-                      {renderWordSafeChars(
-                        about.intro_subtitle || "We Are A Value Added Distributor",
-                        "about-intro-sub-char"
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="about-intro-box lg:col-span-8 bg-[#A68C83]/90 p-6 sm:p-10 space-y-6 shadow-xs rounded-2xl">
-                    {introParagraphs.slice(3).map((para, i) => (
-                      <p
-                        key={i}
-                        aria-label={para}
-                        className={`text-xs sm:text-[14.5px] leading-[1.85] ${
-                          i === introParagraphs.slice(3).length - 1
-                            ? "font-semibold text-slate-950"
-                            : "text-slate-800"
-                        }`}
-                      >
-                        {renderWordSafeChars(para, "about-intro-para-char")}
-                      </p>
-                    ))}
-                  </div>
                 </div>
               )}
             </div>
@@ -669,7 +626,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                                 {item.year}
                               </span>
                             ) : (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#2B8C2B] text-xs sm:text-[13.5px] leading-relaxed text-slate-800 md:text-right">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#C87A24] text-xs sm:text-[13.5px] leading-relaxed text-slate-800 md:text-right">
                                 {item.text}
                               </div>
                             )}
@@ -681,7 +638,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           {/* Right Side */}
                           <div className="md:col-span-6 md:pl-8 flex items-center md:justify-start">
                             {pillOnLeft ? (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#2B8C2B] text-xs sm:text-[13.5px] leading-relaxed text-slate-800">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#C87A24] text-xs sm:text-[13.5px] leading-relaxed text-slate-800">
                                 {item.text}
                               </div>
                             ) : (
@@ -782,7 +739,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             {/* Centered Header matching Neoteric News / Blogs */}
             <div className="text-center mb-10 space-y-1.5">
-              <div className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B8A1B]">
+              <div className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87A24]">
                 <span className="w-8 h-px bg-slate-300" />
                 <span>{matchedPage.grid_kicker || matchedPage.title.toUpperCase()}</span>
                 <span className="w-8 h-px bg-slate-300" />
@@ -828,13 +785,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                       <button
                         type="button"
                         onClick={() => setActivePost(post)}
-                        className="text-xs font-bold text-[#1B8A1B] hover:underline"
+                        className="text-xs font-bold text-[#C87A24] hover:underline"
                       >
                         Read More
                       </button>
                       <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                         <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#1B8A1B] inline-flex items-center justify-center">
+                          <span className="w-5 h-5 rounded-full bg-emerald-100 text-[#C87A24] inline-flex items-center justify-center">
                             <User size={11} />
                           </span>
                           <span>{post.author || "EON Admin"}</span>
@@ -878,7 +835,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               </div>
               <div className="p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-4 text-xs text-slate-500">
-                  <span className="font-semibold text-[#1B8A1B]">
+                  <span className="font-semibold text-[#C87A24]">
                     {activePost.author || "EON Admin"}
                   </span>
                   <span>{activePost.date}</span>
@@ -947,7 +904,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
         {(overviewHeading || overviewIntro || overviewContinuation) && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
             {overviewHeading && (
-              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#1B8A1B] text-center">
+              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center">
                 {overviewHeading}
               </h2>
             )}
@@ -980,7 +937,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                       isImageLeft ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#1B8A1B]">
+                    <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                       {sec.heading}
                     </h2>
                     <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
@@ -990,7 +947,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                       <div className="pt-2">
                         <Link
                           to={sec.cta_link!}
-                          className="inline-flex items-center justify-center rounded-full bg-[#1B8A1B] hover:bg-[#157015] text-white px-6 py-2 text-xs font-bold shadow-sm transition-colors"
+                          className="inline-flex items-center justify-center rounded-full bg-[#C87A24] hover:bg-[#b56d1f] text-white px-6 py-2 text-xs font-bold shadow-sm transition-colors"
                         >
                           {sec.cta_text}
                         </Link>
@@ -1072,7 +1029,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               <div className="space-y-8">
                 {partnerGroups.map((grp, gIdx) => (
                   <div key={gIdx} className="space-y-4 text-center">
-                    <h3 className="text-sm font-bold text-[#1B8A1B]">
+                    <h3 className="text-sm font-bold text-[#C87A24]">
                       {grp.group_title}
                     </h3>
                     <div className="flex flex-wrap items-center justify-center gap-4">
@@ -1083,7 +1040,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           <Link
                             key={bIdx}
                             to={`/brand/${toSolutionSlug(b.name)}`}
-                            className="w-36 h-20 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-[#1B8A1B] hover:shadow-md transition-all flex items-center justify-center p-3"
+                            className="w-36 h-20 rounded-xl bg-white border border-slate-200 shadow-xs hover:border-[#C87A24] hover:shadow-md transition-all flex items-center justify-center p-3"
                           >
                             {matchedLogo ? (
                               <img
