@@ -28,6 +28,7 @@ export const ImpactCountersSection = () => {
   );
 
   const [counts, setCounts] = useState<number[]>(() => parsedNumbers.map(() => 0));
+  const [borderProgress, setBorderProgress] = useState(0);
 
   useEffect(() => {
     if (hasAnimated) {
@@ -75,43 +76,87 @@ export const ImpactCountersSection = () => {
     return () => observer.disconnect();
   }, [hasAnimated, parsedNumbers]);
 
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowH = window.innerHeight || 800;
+      const total = windowH + rect.height;
+      const current = windowH - rect.top;
+      const pct = Math.max(0, Math.min(100, (current / Math.max(total * 0.65, 1)) * 100));
+      setBorderProgress(pct);
+    };
+
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, []);
+
+  const cardGradients = [
+    "bg-gradient-to-b from-[#F5DFC9] via-[#E8B2A6] to-[#D98F8E]",
+    "bg-gradient-to-b from-[#F7E0CA] via-[#F7C5BA] to-[#F3B0AB]",
+    "bg-gradient-to-b from-[#DF9E88] via-[#E09E8E] to-[#DF8B8B]",
+    "bg-gradient-to-b from-[#D8977D] via-[#DF9B8B] to-[#E29390]",
+  ];
+
   return (
     <section ref={sectionRef} className="py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="w-full px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
           {rawCounters.map((counter, idx) => {
             const Icon = COUNTER_ICONS[idx % COUNTER_ICONS.length];
+            const isEven = idx % 2 === 0;
+            const leafRadius = isEven
+              ? "rounded-tl-[72px] rounded-tr-2xl rounded-br-[72px] rounded-bl-2xl"
+              : "rounded-tr-[72px] rounded-tl-2xl rounded-bl-[72px] rounded-br-2xl";
+            const gradientClass = cardGradients[idx % cardGradients.length];
+
             return (
               <div
                 key={idx}
-                className="group flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 rounded-2xl bg-[#C87A24] hover:bg-[#b56d1f] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 min-h-[250px]"
+                className={`p-[2.5px] ${leafRadius} transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md`}
+                style={{
+                  background: `conic-gradient(from 0deg, #C87A24 ${borderProgress}%, rgba(200, 122, 36, 0.18) ${borderProgress}%)`,
+                }}
               >
-                {/* Icon Container */}
-                <div className="w-14 h-14 rounded-2xl bg-[#FDF6EC] text-[#C87A24] flex items-center justify-center mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                  <Icon size={25} strokeWidth={1.9} />
+                <div
+                  className={`group h-full flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 ${leafRadius} ${gradientClass} min-h-[250px]`}
+                >
+                  {/* Icon Container */}
+                  <div className="w-14 h-14 rounded-2xl bg-[#FDF6EC] text-[#C87A24] flex items-center justify-center mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
+                    <Icon size={25} strokeWidth={1.9} />
+                  </div>
+
+                  {/* Number & Suffix */}
+                  <div className="flex items-baseline justify-center gap-0.5 mb-2">
+                    <span className="text-4xl sm:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-none">
+                      {hasAnimated && counts[idx] !== undefined ? counts[idx] : counter.value}
+                    </span>
+                    <span className="text-2xl sm:text-[26px] font-black text-[#C87A24] leading-none">
+                      {counter.suffix}
+                    </span>
+                  </div>
+
+                  {/* Label */}
+                  <h4 className="text-sm sm:text-[15.5px] font-bold text-[#0F172A] leading-snug mt-1">
+                    {counter.label}
+                  </h4>
+
+                  {/* Description */}
+                  {counter.desc && (
+                    <p
+                      className={`text-[11.5px] sm:text-xs mt-1.5 font-normal leading-relaxed max-w-[205px] ${
+                        idx >= 2 ? "text-slate-700" : "text-white/95"
+                      }`}
+                    >
+                      {counter.desc}
+                    </p>
+                  )}
                 </div>
-
-                {/* Number & Suffix */}
-                <div className="flex items-baseline justify-center gap-0.5 mb-2">
-                  <span className="text-4xl sm:text-[42px] font-extrabold text-white tracking-tight leading-none">
-                    {hasAnimated && counts[idx] !== undefined ? counts[idx] : counter.value}
-                  </span>
-                  <span className="text-2xl sm:text-[26px] font-black text-amber-100 leading-none">
-                    {counter.suffix}
-                  </span>
-                </div>
-
-                {/* Label */}
-                <h4 className="text-sm sm:text-[15.5px] font-bold text-white leading-snug mt-1">
-                  {counter.label}
-                </h4>
-
-                {/* Description */}
-                {counter.desc && (
-                  <p className="text-[11.5px] sm:text-xs text-amber-50/90 mt-1.5 font-normal leading-relaxed max-w-[205px]">
-                    {counter.desc}
-                  </p>
-                )}
               </div>
             );
           })}

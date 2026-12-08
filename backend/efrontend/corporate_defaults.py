@@ -60,8 +60,8 @@ DEFAULT_CORPORATE_NAV_PAGES_SEED = [
     },
     {
         "id": "vacancies",
-        "title": "Vacancies",
-        "slug": "vacancies",
+        "title": "Career",
+        "slug": "career",
         "template": "detail",
         "hero_image": DEFAULT_CORPORATE_HERO,
         "breadcrumb_parent": "Corporate",

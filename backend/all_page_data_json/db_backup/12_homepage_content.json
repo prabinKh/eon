@@ -299,8 +299,8 @@
         },
         {
           "id": "vacancies",
-          "title": "Vacancies",
-          "slug": "vacancies",
+          "title": "Career",
+          "slug": "career",
           "template": "detail",
           "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
           "breadcrumb_parent": "Corporate",

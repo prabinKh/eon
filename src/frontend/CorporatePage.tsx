@@ -443,58 +443,103 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
         <Header />
 
         <main className="flex-1 w-full relative z-10">
-          {/* 1. Top Dark Green Tech Circuit Hero Banner */}
-          <section className="w-full h-[200px] sm:h-[260px] lg:h-[310px] relative overflow-hidden bg-[#04160e] z-20">
+          {/* 1. Top Hero Banner */}
+          <section className="w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] relative overflow-hidden bg-[#121212] z-20 flex items-center">
             <img
               src={matchedPage.hero_image || DEFAULT_CORPORATE_HERO_IMAGE}
               alt={matchedPage.title}
-              className="w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#02140a]/75 via-[#052916]/45 to-black/25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
+            <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-14 py-12 space-y-4">
+              <h1 className="font-['Montserrat',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white max-w-2xl leading-[1.15]">
+                {about.intro_title || "Powering a Smarter, More Connected Nepal"}
+              </h1>
+              <p className="text-xs sm:text-sm text-white/90 max-w-lg leading-relaxed">
+                {about.intro_tagline ||
+                  "EON Technology Pvt. Ltd. is a dedicated B2B technology distribution partner connecting global hardware brands with Nepal’s dealers, system integrators, and enterprise customers."}
+              </p>
+            </div>
           </section>
 
           <div className="relative z-20">{renderBreadcrumb()}</div>
 
-          {/* 2. About Us Intro Band (translucent so fixed teamwork background shows through) */}
-          <section className="relative z-10 w-full bg-[#E59A78]/75">
+          {/* 2. About Us Overlapping Collage + 2-Feature Grid */}
+          <section className="relative z-10 w-full bg-white/95 py-16 sm:py-24">
             <div
               ref={aboutIntroRef}
               style={introVisible ? undefined : { opacity: 0 }}
-              className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20 space-y-8 sm:space-y-10"
+              className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14"
             >
-              {/* Box 1: First 3 Intro Paragraphs */}
-              <div className="about-intro-box w-full bg-[#B6968A] border-2 border-[#9E3B33] px-7 py-10 sm:px-12 sm:py-12 space-y-5 shadow-xs">
-                {introParagraphs.slice(0, 3).map((para, i) => (
-                  <p
-                    key={i}
-                    aria-label={para}
-                    className={`text-xs sm:text-[14.5px] leading-[1.85] ${
-                      i === 0 ? "font-semibold text-slate-950" : "text-slate-900"
-                    }`}
-                  >
-                    {renderWordSafeChars(para, "about-intro-para-char")}
-                  </p>
-                ))}
-              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                {/* Left Column: Overlapping Twin Photos with Orange Accent Shapes */}
+                <div className="lg:col-span-6 relative flex items-center justify-center min-h-[440px] sm:min-h-[500px]">
+                  <div className="relative w-full max-w-[540px] h-[440px] sm:h-[500px]">
+                    {/* Orange Accent Shapes */}
+                    <div className="absolute top-10 left-12 w-24 h-24 rounded-tl-3xl bg-[#FF6B00] z-0" />
+                    <div className="absolute bottom-8 right-12 w-24 h-24 rounded-br-3xl bg-[#FF6B00] z-0" />
 
-              {/* Box 2: Portfolio & Ecosystem Paragraphs */}
-              {introParagraphs.length > 3 && (
-                <div className="about-intro-box w-full bg-[#A68C83] px-7 py-10 sm:px-12 sm:py-12 space-y-6 shadow-xs rounded-2xl">
-                  {introParagraphs.slice(3).map((para, i) => (
-                    <p
-                      key={i}
-                      aria-label={para}
-                      className={`text-xs sm:text-[14.5px] leading-[1.85] ${
-                        i === 0
-                          ? "font-semibold text-slate-950"
-                          : "text-slate-900"
-                      }`}
-                    >
-                      {renderWordSafeChars(para, "about-intro-para-char")}
-                    </p>
-                  ))}
+                    {/* Back / Bottom-Left Photo */}
+                    <div className="absolute bottom-0 left-0 w-[62%] h-[68%] rounded-3xl border-4 border-white shadow-xl overflow-hidden z-10 bg-slate-100">
+                      <img
+                        src={
+                          content?.about_secondary_image ||
+                          "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
+                        }
+                        alt="EON Technology Team"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
+                    {/* Front / Top-Right Photo */}
+                    <div className="absolute top-0 right-0 w-[64%] h-[70%] rounded-3xl border-4 border-white shadow-2xl overflow-hidden z-20 bg-slate-100">
+                      <img
+                        src={
+                          content?.about_image ||
+                          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                        }
+                        alt="EON Technology Leadership"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
                 </div>
-              )}
+
+                {/* Right Column: Eyebrow, Heading, Description & 2 Orange-Circle Features */}
+                <div className="lg:col-span-6 space-y-5">
+                  <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B00]">
+                    About Us
+                  </span>
+                  <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-[1.2]">
+                    {about.intro_subtitle || "Pioneering the Future of Smart Living"}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 leading-[1.85]">
+                    {introParagraphs[0]}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    {(Array.isArray(content?.about_features) && content.about_features.length > 0
+                      ? content.about_features.slice(0, 2)
+                      : [
+                          {
+                            title: "100% Genuine Guaranteed",
+                            desc: "Official manufacturer warranties and direct distribution across Nepal.",
+                          },
+                          {
+                            title: "Authorized Service Center",
+                            desc: "Certified technicians, original spare parts, and fast turnaround.",
+                          },
+                        ]
+                    ).map((feat, fIdx) => (
+                      <div key={fIdx} className="space-y-2.5">
+                        <div className="w-10 h-10 rounded-full bg-[#FF6B00] shadow-xs" />
+                        <h3 className="text-sm font-bold text-slate-900">{feat.title}</h3>
+                        <p className="text-xs text-slate-500 leading-relaxed">{feat.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
 

@@ -284,7 +284,7 @@ export const WhyChooseUsSection = () => {
 
           <h2
             ref={headingRef}
-            className="split-reveal-item text-[clamp(13.5px,3.8vw,52px)] font-extrabold tracking-tight text-[#C87A24] max-w-full mx-auto leading-[1.15]"
+            className="split-reveal-item w-full text-[clamp(18px,4.5vw,64px)] font-extrabold tracking-tight text-[#C87A24] leading-[1.15]"
           >
             <span className="block whitespace-nowrap">
               {headingLines[0]}
@@ -317,48 +317,50 @@ export const WhyChooseUsSection = () => {
                 item.icon && ICON_MAP[item.icon]
                   ? ICON_MAP[item.icon]
                   : ShieldCheck;
+              const fallbackImages = [
+                "https://i.pinimg.com/1200x/ed/7f/a1/ed7fa1d053f84901c9965dcaf6c093f3.jpg",
+                "https://i.pinimg.com/736x/d2/f5/33/d2f533d07aac2d995ab0e3ea0de8a8b6.jpg",
+                "https://i.pinimg.com/736x/76/3d/f0/763df09caab13945b53da6030c3cf60e.jpg",
+                "https://i.pinimg.com/736x/63/49/d8/6349d8e4d4231d84433c50fac4df046a.jpg",
+              ];
+              const bgImage = (item as { image?: string }).image || fallbackImages[idx % fallbackImages.length];
 
               return (
                 <div
                   key={idx}
                   style={cardsVisible ? undefined : { opacity: 0 }}
-                  className="why-vertical-card group relative bg-[#EDC29E] hover:bg-[#d88128] rounded-2xl px-6 py-9 sm:py-10 lg:py-12 min-h-[320px] lg:min-h-[370px] transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center shadow-sm hover:shadow-md overflow-hidden"
+                  className="why-vertical-card group relative rounded-2xl h-[430px] hover:h-[440px] transition-all duration-300 flex flex-col justify-end text-left shadow-[0_20px_45px_rgba(15,23,42,0.22)] hover:shadow-[0_28px_60px_rgba(15,23,42,0.32)] overflow-hidden"
                 >
-                  {/* 4-Corner Precision Reticle Brackets */}
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-tl-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-tr-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-bl-sm transition-colors duration-300" />
-                  <span aria-hidden="true" className="why-card-corner pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#EDC29E]/55 group-hover:border-[#C87A24] rounded-br-sm transition-colors duration-300" />
+                  {/* Background Image */}
+                  <img
+                    src={bgImage}
+                    alt={item.title}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
 
-                  <div className="flex flex-col items-center w-full">
+                  {/* Orange Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#F2791B]/85 via-[#F2791B]/30 via-20% to-transparent group-hover:from-[#E96A12] group-hover:via-[#E96A12]/50 group-hover:via-30% transition-all duration-300" />
 
-                    {/* Icon */}
-                    <div className="why-card-icon w-14 h-14 rounded-xl bg-[#FDF6EC] border border-[#EED9B8] text-[#C87A24] flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shadow-xs">
-                      <IconComponent size={26} strokeWidth={1.9} />
+                  {/* Content (Centered Icon above Single-Line Title; description revealed on hover) */}
+                  <div className="relative z-7 p-7 flex flex-col items-center text-center w-full">
+                    <div className="why-card-icon w-16 h-16 rounded-2xl bg-white text-[#EC7626] group-hover:bg-[#EC7626] group-hover:text-white flex items-center justify-center shrink-0 mb-4 shadow-md transition-colors duration-300">
+                      <IconComponent size={28} strokeWidth={1.9} />
                     </div>
+                    <h3 className="text-lg sm:text-[20px] font-extrabold text-white leading-snug whitespace-nowrap">
+                      {renderAnimatedWords(item.title, "why-card-head-word")}
+                    </h3>
 
-                    {/* Tag & Title */}
-                    <div className="why-card-head mt-5">
+                    <div className="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-3 overflow-hidden transition-all duration-300 ease-out w-full">
                       {item.tag && (
-                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#ffff] block mb-2.5">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-amber-100 block mb-1">
                           {renderAnimatedWords(item.tag, "why-card-head-word")}
                         </span>
                       )}
-
-                      <h3 className="text-lg sm:text-[19px] font-extrabold text-slate-900 leading-snug">
-                        {renderAnimatedWords(item.title, "why-card-head-word")}
-                      </h3>
+                      <p className="why-card-body text-sm sm:text-base text-white/95 leading-relaxed font-normal text-center">
+                        {renderAnimatedWords(item.desc, "why-card-body-word")}
+                      </p>
                     </div>
-
-                    {/* Description */}
-                    <p className="why-card-body mt-4 text-[13px] sm:text-sm text-slate-600 leading-relaxed font-normal max-w-[260px]">
-                      {renderAnimatedWords(item.desc, "why-card-body-word")}
-                    </p>
-                  </div>
-
-                  {/* Bottom Accent Indicator */}
-                  <div className="pt-8 w-full flex justify-center">
-                    <div className="why-card-bar h-1 w-9 bg-white/80 group-hover:w-14 group-hover:bg-[#C87A24]/60 transition-all duration-300 rounded-full" />
                   </div>
                 </div>
               );

@@ -77,8 +77,8 @@ export const DEFAULT_CORPORATE_NAV_PAGES: CorporateNavPage[] = [
   },
   {
     id: "vacancies",
-    title: "Vacancies",
-    slug: "vacancies",
+    title: "Career",
+    slug: "career",
     template: "detail",
     hero_image: DEFAULT_CORPORATE_HERO_IMAGE,
     breadcrumb_parent: "Corporate",

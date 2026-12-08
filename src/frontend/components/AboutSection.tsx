@@ -134,7 +134,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
             {/* Left Column: Staggered Letter, Word, Card & Button Animations */}
             <div
               ref={leftViewportRef}
-              className="lg:col-span-6 lg:h-full lg:overflow-y-auto no-scrollbar relative flex items-center"
+              className="lg:col-span-6 relative flex items-center"
             >
               <div
                 ref={leftTrackRef}
@@ -228,7 +228,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                     <Link
                       key={bIdx}
                       to={btn.to}
-                      className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#C87A24] hover:bg-[#b56b1b] ${btn.textColor} font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center shadow-sm hover:shadow-md will-change-transform`}
+                      className="group relative overflow-hidden inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#C87A24] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center shadow-md hover:shadow-lg transition-shadow duration-300 will-change-transform"
                       style={{
                         opacity: revealed ? 1 : 0,
                         transform: revealed
@@ -237,8 +237,12 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                         transition: `all 500ms cubic-bezier(0.22, 1, 0.36, 1) ${1420 + bIdx * 130}ms`,
                       }}
                     >
-                      <span>{btn.label}</span>
-                      {btn.withArrow && <ArrowRight size={14} className="shrink-0" />}
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-[#6B7280] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out rounded-full"
+                      />
+                      <span className="relative z-10">{btn.label}</span>
+                      {btn.withArrow && <ArrowRight size={14} className="relative z-10 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />}
                     </Link>
                   ))}
                 </div>

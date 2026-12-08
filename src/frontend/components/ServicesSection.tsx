@@ -325,7 +325,7 @@ export const ServicesSection = () => {
                     <div className="group relative bg-[#E3EFEA] hover:bg-[#D9EAE3] rounded-2xl px-6 py-7 sm:px-8 sm:py-8 min-h-[250px] sm:min-h-[270px] lg:min-h-0 h-full shadow-[0_4px_14px_rgba(15,23,42,0.04)] hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center">
                       <div className="flex flex-col items-center w-full">
                         {/* Centered Top Icon */}
-                        <div className="w-12 h-12 rounded-xl bg-[#FDF6EC] border border-[#EAD4B2] text-[#C87A24] flex items-center justify-center transition-transform group-hover:scale-105 duration-300 shadow-2xs shrink-0">
+                        <div className="w-14 h-14 rounded-2xl bg-white border border-[#EAD4B2] text-[#EC7626] group-hover:bg-[#EC7626] group-hover:text-white group-hover:border-[#EC7626] flex items-center justify-center transition-all group-hover:scale-105 duration-300 shadow-xs shrink-0">
                           <IconComponent size={22} strokeWidth={1.9} />
                         </div>
 

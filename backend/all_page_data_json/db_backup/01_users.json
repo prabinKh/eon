@@ -46,7 +46,33 @@
       "is_superuser": false,
       "created_at": "2026-11-29T05:01:29.829Z",
       "updated_at": "2026-11-29T05:01:38.096Z",
-      "last_login": "2026-12-04T05:30:39.534Z",
+      "last_login": "2026-12-06T04:47:49.177Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "account.myuser",
+    "pk": "56d88dae-b262-450e-9b8e-7f6629be740c",
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$pCBXvBncL5RmgICX1Zj2Mh$P6UwYeyJJnp0EdNYOPM9QLJk/FXUnwOQRaMHDInIiO4=",
+      "email": "admin@eontechnology.com",
+      "username": null,
+      "firebase_uid": null,
+      "name": "Django Admin",
+      "phone_number": "",
+      "cart_items": [],
+      "wishlist_items": [],
+      "role": "superadmin",
+      "company": 1,
+      "is_admin": true,
+      "is_active": true,
+      "is_staff": true,
+      "email_verified": true,
+      "is_superuser": true,
+      "created_at": "2026-12-04T07:30:02.475Z",
+      "updated_at": "2026-12-04T07:30:02.475Z",
+      "last_login": "2026-12-06T10:09:54.824Z",
       "groups": [],
       "user_permissions": []
     }

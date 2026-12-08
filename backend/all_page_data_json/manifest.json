@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T07:20:23.228846+00:00",
+  "exported_at": "2026-12-06T10:41:03.308339+00:00",
   "company_slug": "eon-technology",
   "company_name": "Eon Technology Pvt. Ltd.",
   "restore_command": "python restore_all_page_data.py",
@@ -23,10 +23,10 @@
     },
     {
       "urls": [
-        "/corporate/vacancies"
+        "/corporate/career"
       ],
-      "page": "Vacancies",
-      "file": "pages/corporate/vacancies.json"
+      "page": "Career",
+      "file": "pages/corporate/career.json"
     },
     {
       "urls": [
@@ -175,7 +175,7 @@
     }
   ],
   "db_backup_counts": {
-    "01_users.json": 2,
+    "01_users.json": 3,
     "02_companies.json": 1,
     "03_footer_settings.json": 1,
     "04_categories.json": 239,

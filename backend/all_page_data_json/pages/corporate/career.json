@@ -1,0 +1,34 @@
+{
+  "urls": [
+    "/corporate/career"
+  ],
+  "page": "Career",
+  "slug": "career",
+  "data": {
+    "id": "vacancies",
+    "title": "Career",
+    "slug": "career",
+    "template": "detail",
+    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "breadcrumb_parent": "Corporate",
+    "overview_heading": "Careers at EON Technology",
+    "overview_intro": "Join Nepal's fast-growing technology distribution and engineering team. We look for passionate pre-sales engineers, channel account managers, logistics specialists, and certified service technicians.",
+    "overview_continuation": "",
+    "detail_sections": [
+      {
+        "heading": "Channel Sales & Business Development Executive",
+        "description": "Kathmandu / Nationwide · Full-Time\nDrive B2B dealer relationships, quarterly target growth, and enterprise project coordination across IT, Networking, and Surveillance brands.",
+        "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "Apply via Contact",
+        "cta_link": "/contact"
+      },
+      {
+        "heading": "RMA & Component Hardware Service Engineer",
+        "description": "Ganabahal, Kathmandu · Full-Time\nHandle motherboard component diagnostics, NVR/XVR repairs, firmware compliance, and fast RMA turnarounds at our Authorized Service Center.",
+        "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "Apply via Contact",
+        "cta_link": "/contact"
+      }
+    ]
+  }
+}
