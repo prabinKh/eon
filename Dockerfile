@@ -4,30 +4,17 @@
 FROM node:22-slim AS frontend-builder
 WORKDIR /app
 
+# 1) Dependencies: this layer is cached and only re-runs when package.json / package-lock.json change
+COPY package.json package-lock.json ./
 RUN npm config set fetch-retry-maxtimeout 300000 && \
-    npm install -g pnpm
+    npm ci --ignore-scripts --no-audit --no-fund
 
-# Copy only package files first
-COPY package.json pnpm-lock.yaml* ./
-
-# Install dependencies (no cache mount to avoid issues)
-RUN pnpm config set fetch-timeout 300000 && \
-    pnpm install --no-frozen-lockfile --ignore-scripts
-
-# 🔥 CRITICAL FIX: Remove node_modules before COPY to avoid conflicts
-RUN rm -rf node_modules
-
-# Now copy the rest of the application
+# 2) Source code: a code change only re-runs the build below, not the install above
 COPY . .
+RUN npm run build:prod
 
-# Reinstall dependencies (this will use the local package.json)
-RUN pnpm install --no-frozen-lockfile --ignore-scripts
-
-# Build the application
-RUN pnpm run build:prod
-
-# Prune dev dependencies
-RUN pnpm prune --prod
+# Keep only runtime packages for the final image
+RUN npm prune --omit=dev --ignore-scripts
 
 
 # ==========================================
@@ -47,15 +34,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=frontend-builder /usr/local/bin/node /usr/local/bin/
 RUN mkdir -p /app/dist /app/node_modules /app/backend
 
-COPY --from=frontend-builder /app/dist ./dist
-COPY --from=frontend-builder /app/package.json ./
-COPY --from=frontend-builder /app/node_modules ./node_modules
-COPY backend ./backend
-
+# Python packages: cached, only re-installed when requirements.txt changes
+COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir --break-system-packages \
     --retries 10 \
     --timeout 120 \
     -r backend/requirements.txt
+
+COPY backend ./backend
+
+# Built frontend + runtime node packages (changes here don't re-run pip)
+COPY --from=frontend-builder /app/node_modules ./node_modules
+COPY --from=frontend-builder /app/package.json ./
+COPY --from=frontend-builder /app/dist ./dist
 
 # Bake admin static assets into the image (nginx + Node serve from this path)
 ENV DJANGO_SECRET_KEY=build-time-collectstatic-key

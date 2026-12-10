@@ -35,7 +35,7 @@ jobs:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
           password: ${{ secrets.SSH_PASSWORD }}
-          # The server rebuilds the image with --no-cache and waits for health checks; 10 min (the default) is too short
+          # Room for a full rebuild (first deploy after dependency changes) plus health checks; the 10 min default is too short
           command_timeout: 45m
           envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN,RUN_PAGE_DATA_RESTORE
           script: |
@@ -175,9 +175,10 @@ jobs:
             mv "$ENV_FILE_TMP" .env
             chmod 600 .env
 
-            echo "Building and starting the isolated Eon Compose project..."
-            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml down --remove-orphans || true
-            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml build --no-cache
+            # Build while the current site keeps running. Docker reuses cached layers, so only what changed is rebuilt:
+            # code changes skip the npm/pip installs; they only re-run when package-lock.json / requirements.txt change.
+            echo "Building the Eon image (cached layers reused)..."
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml build
             echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml up -d --wait --wait-timeout 300 db redis
 
             DB_RESTORE_MARKER="$BACKUP_DIR/eon-deploy-database-restored"
@@ -192,7 +193,10 @@ jobs:
             fi
 
             echo "Starting Eon on ports 3301 and 8801; leaving the existing algoflow project untouched..."
-            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml up -d --wait --wait-timeout 300 app
+            # Swap to the new image: only the app container is recreated, so downtime is a few seconds
+            echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml up -d --remove-orphans --wait --wait-timeout 300 app
+            # Remove superseded images so the disk doesn't fill up (the build cache is kept for fast rebuilds)
+            echo "$SSH_PASS" | sudo -S docker image prune -f || true
 
             MEDIA_RESTORE_MARKER="$BACKUP_DIR/eon-deploy-media-restored"
             if [ ! -f "$MEDIA_RESTORE_MARKER" ] && [ -n "$(find "$MEDIA_BACKUP_DIR" -mindepth 1 -maxdepth 1 -print -quit)" ]; then

@@ -11,3 +11,16 @@ build
 coverage
 .idea
 .vscode
+backend/venv
+**/__pycache__
+**/*.pyc
+backend/media
+backend/private_media
+backend/*.sqlite3
+backend/.env
+backend/.cache
+backend.log
+playwright-report
+test-results
+tests
+**/.pytest_cache

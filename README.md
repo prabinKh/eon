@@ -224,6 +224,13 @@ The dealer tests (`backend/dealers/tests.py`) cover:
 
 **A push to `main` deploys automatically.** The GitHub Actions workflow (`.github/workflows/main.yml`) connects to the server over SSH, backs up the database, rebuilds the Docker stack and runs the migrations. Work on a separate branch and merge to `main` only when you want it live.
 
+**Fast deploys.** The image is built in layers that Docker reuses:
+- A normal code change rebuilds only the app code, usually a few minutes.
+- npm packages are reinstalled only when `package-lock.json` changes; Python packages only when `backend/requirements.txt` changes.
+- The live site keeps running during the build and swaps to the new version at the end.
+
+Install new packages with `npm install <pkg>` (not pnpm), so `package-lock.json` stays in sync; the build uses `npm ci`.
+
 GitHub secrets the workflow needs: `SSH_PASSWORD`, `DJANGO_SECRET_KEY`, and optionally `SSH_HOST`, `SSH_USER`, `GEMINI_API_KEY`.
 
 Docker volumes keep data between deploys:
