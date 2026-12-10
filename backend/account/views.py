@@ -9,7 +9,7 @@ from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 from django.utils import timezone
 from django.db import transaction
 from django.conf import settings
-from django_ratelimit.decorators import ratelimit
+from rest_framework.throttling import ScopedRateThrottle
 import logging
 
 from .models import MyUser, Note, LoginAttempt
@@ -39,6 +39,8 @@ def get_tokens_for_user(user):
 
 
 class UserRegistrationView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
     """
     Register a new user
     POST /api/account/register/
@@ -81,6 +83,8 @@ class UserRegistrationView(APIView):
 
 
 class EmailVerificationView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
     """
     Verify email address
     POST /api/auth/verify-email/
@@ -128,7 +132,7 @@ class EmailVerificationView(APIView):
                     "access_token",
                     tokens["access"],
                     httponly=True,
-                    secure=False,  # Set True in production with HTTPS
+                    secure=request.is_secure(),  # Secure flag whenever the site is served over HTTPS
                     samesite="Lax",
                     max_age=1800,  # 30 minutes
                 )
@@ -137,7 +141,7 @@ class EmailVerificationView(APIView):
                     "refresh_token",
                     tokens["refresh"],
                     httponly=True,
-                    secure=False,  # Set True in production with HTTPS
+                    secure=request.is_secure(),  # Secure flag whenever the site is served over HTTPS
                     samesite="Lax",
                     max_age=86400,  # 24 hours
                 )
@@ -164,6 +168,8 @@ class EmailVerificationView(APIView):
 
 
 class ResendVerificationView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset'
     """
     Resend verification email
     POST /api/auth/resend-verification/
@@ -196,6 +202,8 @@ class ResendVerificationView(APIView):
 
 
 class CustomTokenObtainPairView(TokenObtainPairView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
     """Custom login view that sets cookies"""
     
     def post(self, request, *args, **kwargs):
@@ -255,7 +263,7 @@ class CustomTokenObtainPairView(TokenObtainPairView):
             'access_token',
             access_token,
             httponly=True,
-            secure=False,  # Set to True in production with HTTPS
+            secure=request.is_secure(),  # Secure flag whenever the site is served over HTTPS
             samesite='Lax',
             max_age=1800  # 30 minutes
         )
@@ -264,7 +272,7 @@ class CustomTokenObtainPairView(TokenObtainPairView):
             'refresh_token',
             refresh_token,
             httponly=True,
-            secure=False,  # Set to True in production with HTTPS
+            secure=request.is_secure(),  # Secure flag whenever the site is served over HTTPS
             samesite='Lax',
             max_age=86400  # 24 hours
         )
@@ -314,7 +322,7 @@ class CustomRefreshTokenView(TokenRefreshView):
                 'access_token',
                 access_token,
                 httponly=True,
-                secure=False,  # Set to True in production with HTTPS
+                secure=request.is_secure(),  # Secure flag whenever the site is served over HTTPS
                 samesite='Lax',
                 max_age=1800  # 30 minutes
             )
@@ -350,6 +358,8 @@ class LogoutView(APIView):
 
 
 class PasswordResetRequestView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'password_reset'
     """
     Request password reset
     POST /api/auth/password-reset/
@@ -382,6 +392,8 @@ class PasswordResetRequestView(APIView):
 
 
 class PasswordResetConfirmView(APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
     """
     Confirm password reset
     POST /api/auth/password-reset/confirm/

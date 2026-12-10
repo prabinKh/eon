@@ -18,7 +18,7 @@ export const serviceCenterSettingsService = {
       return [];
     }
   },
-  async create(companySlug: string, item: Omit<ServiceableItem, 'id'>) {
+  async create(companySlug: string, item: Omit<ServiceableItem, 'id' | 'company'>) {
     try {
       const response = await axiosInstance.post('/admin/service-center-settings/', { ...item, company: companySlug });
       return response.data as ServiceableItem;

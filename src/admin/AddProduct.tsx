@@ -18,6 +18,7 @@ import {
   Layers, Building2, ArrowRight, CornerDownRight,
 } from "lucide-react";
 import { useCategories } from "@/hooks/useCategories";
+import { CategoryPicker } from "./components/CategoryPicker";
 import { type Category } from "@/lib/types";
 
 // ─── Step Definitions ────────────────────────────────────────────────────────
@@ -33,181 +34,6 @@ const STEPS = [
 // ─── Utility ─────────────────────────────────────────────────────────────────
 function slugify(str: string) {
   return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
-
-// ─── Hierarchical Category Tree Selector ─────────────────────────────────────
-interface CategoryTreeNodeProps {
-  cat: Category;
-  depth: number;
-  selectedSlug: string;
-  onSelect: (cat: Category) => void;
-  onAddSubcategory?: (parentCat: Category, name: string) => Promise<void>;
-}
-function CategoryTreeNode({ cat, depth, selectedSlug, onSelect, onAddSubcategory }: CategoryTreeNodeProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [isAddingSubcat, setIsAddingSubcat] = useState(false);
-  const [subcatName, setSubcatName] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const hasChildren = cat.children && cat.children.length > 0;
-  const isSelected = selectedSlug === cat.slug;
-
-  const handleSubmitSubcat = async () => {
-    if (!subcatName.trim() || !onAddSubcategory) return;
-    setIsSubmitting(true);
-    try {
-      await onAddSubcategory(cat, subcatName.trim());
-      setSubcatName("");
-      setIsAddingSubcat(false);
-      setExpanded(true);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  return (
-    <div>
-      <div
-        className={`flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-all group
-          ${isSelected
-            ? "bg-primary/10 border border-primary/40 text-primary"
-            : "hover:bg-accent/50 text-foreground border border-transparent"}`}
-        style={{ paddingLeft: `${12 + depth * 16}px` }}
-        onClick={() => onSelect(cat)}
-      >
-        {hasChildren ? (
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); setExpanded(p => !p); }}
-            className="p-0.5 hover:text-primary transition-colors flex-shrink-0"
-          >
-            <ChevronDown
-              size={14}
-              className={`transition-transform duration-200 ${expanded ? "rotate-0" : "-rotate-90"}`}
-            />
-          </button>
-        ) : (
-          <div className="w-5 flex-shrink-0" />
-        )}
-        <FolderOpen size={13} className="flex-shrink-0 opacity-60" />
-        <span className="text-sm font-medium flex-1 truncate">{cat.name}</span>
-        {cat.product_count !== undefined && cat.product_count > 0 && (
-          <span className="text-[10px] text-muted-foreground bg-accent px-1.5 py-0.5 rounded-full">
-            {cat.product_count}
-          </span>
-        )}
-        {isSelected && <Check size={13} className="flex-shrink-0 text-primary" />}
-
-        {/* Plus sign button on every category / dropdown node to toggle Add Subcategory */}
-        {onAddSubcategory && (
-          <button
-            type="button"
-            title={`Add subcategory under ${cat.name}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsAddingSubcat(prev => !prev);
-              if (!expanded) setExpanded(true);
-            }}
-            className={`p-1 rounded-lg transition-colors flex-shrink-0 opacity-70 group-hover:opacity-100 ${
-              isAddingSubcat
-                ? "bg-primary text-primary-foreground opacity-100"
-                : "text-muted-foreground hover:text-primary hover:bg-primary/10"
-            }`}
-          >
-            <Plus size={13} className={isAddingSubcat ? "rotate-45 transition-transform" : "transition-transform"} />
-          </button>
-        )}
-      </div>
-
-      {/* Inline subcategory creation input and Add Subcategory button */}
-      <AnimatePresence>
-        {isAddingSubcat && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="overflow-hidden"
-          >
-            <div
-              className="flex items-center gap-2 py-1.5 pr-2 my-1 bg-accent/40 border border-primary/30 rounded-xl"
-              style={{ paddingLeft: `${18 + (depth + 1) * 16}px` }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <CornerDownRight size={13} className="text-primary flex-shrink-0" />
-              <input
-                autoFocus
-                type="text"
-                value={subcatName}
-                onChange={(e) => setSubcatName(e.target.value)}
-                placeholder={`Subcategory name under "${cat.name}"...`}
-                className="flex-1 min-w-0 bg-background/90 border border-border rounded-lg px-2.5 py-1 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 text-foreground"
-                onKeyDown={async (e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    if (subcatName.trim()) {
-                      await handleSubmitSubcat();
-                    }
-                  } else if (e.key === "Escape") {
-                    setIsAddingSubcat(false);
-                    setSubcatName("");
-                  }
-                }}
-              />
-              <button
-                type="button"
-                disabled={isSubmitting || !subcatName.trim()}
-                onClick={handleSubmitSubcat}
-                className="px-2.5 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-lg hover:bg-primary/90 transition-all flex items-center gap-1 disabled:opacity-50 flex-shrink-0 shadow-sm"
-              >
-                {isSubmitting ? (
-                  <Loader2 size={12} className="animate-spin" />
-                ) : (
-                  <>
-                    <Plus size={12} />
-                    <span>Add Subcategory</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAddingSubcat(false);
-                  setSubcatName("");
-                }}
-                className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent flex-shrink-0"
-                title="Cancel"
-              >
-                <X size={13} />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {expanded && hasChildren && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden"
-          >
-            {cat.children!.map(child => (
-              <CategoryTreeNode
-                key={child.slug}
-                cat={child}
-                depth={depth + 1}
-                selectedSlug={selectedSlug}
-                onSelect={onSelect}
-                onAddSubcategory={onAddSubcategory}
-              />
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
 }
 
 // ─── Main Component ───────────────────────────────────────────────────────────
@@ -272,7 +98,6 @@ const AddProduct = () => {
   const [videoFramePreviewIndex, setVideoFramePreviewIndex] = useState(0);
 
   // ── Category State ────────────────────────────────────────────────────────
-  const [catSearch, setCatSearch] = useState("");
   const [newCategoryName, setNewCategoryName] = useState("");
   const [newCategoryParentSlug, setNewCategoryParentSlug] = useState("");
 
@@ -286,12 +111,6 @@ const AddProduct = () => {
 
   // ── API Queries ───────────────────────────────────────────────────────────
   const { categories: flatCategories, loading: categoriesLoading } = useCategories();
-
-  const { data: categoryTree = [], isLoading: treeLoading } = useQuery({
-    queryKey: ["category-tree"],
-    queryFn: () => categoryService.getTree(),
-    staleTime: 1000 * 60 * 5,
-  });
 
   const { data: dbBrands = [], isLoading: brandsLoading } = useQuery({
     queryKey: ["brands"],
@@ -324,20 +143,6 @@ const AddProduct = () => {
   }, [showPreview]);
 
   // ── Category helpers ──────────────────────────────────────────────────────
-  const filteredTree = useMemo(() => {
-    if (!catSearch.trim()) return categoryTree;
-    const q = catSearch.toLowerCase();
-    const filterNodes = (nodes: Category[]): Category[] =>
-      nodes.reduce<Category[]>((acc, node) => {
-        const filteredChildren = filterNodes(node.children || []);
-        if (node.name.toLowerCase().includes(q) || filteredChildren.length > 0) {
-          acc.push({ ...node, children: filteredChildren });
-        }
-        return acc;
-      }, []);
-    return filterNodes(categoryTree);
-  }, [categoryTree, catSearch]);
-
   const handleCategorySelect = async (cat: Category) => {
     setFormData(prev => ({
       ...prev,
@@ -575,7 +380,7 @@ const AddProduct = () => {
         ...formData,
         category: categoryId,
         categorySlug: (formData.categorySlug || formData.category).toLowerCase(),
-        brand: brandId,
+        brand: String(brandId),
         image: mainImageUrl,
         images: bulkUrls,
         model3D: model3DUrl,
@@ -584,6 +389,7 @@ const AddProduct = () => {
         discount: Number(formData.discount || 0),
         stockCount: Number(formData.stockCount || 0),
         rating: Number(formData.rating || 0),
+        reviews: Number(formData.reviews || 0),
         specs: formData.specs
           .filter(s => s.key && s.key.trim() && s.value && s.value.trim())
           .map(s => `${s.key.trim()}: ${s.value.trim()}`),
@@ -950,45 +756,12 @@ const AddProduct = () => {
                     </div>
                   )}
 
-                  {/* Search */}
-                  <div className="relative mb-3">
-                    <input
-                      value={catSearch}
-                      onChange={e => setCatSearch(e.target.value)}
-                      placeholder="Search categories..."
-                      className="w-full bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary/50 pr-10"
+                  <div className="mb-4">
+                    <CategoryPicker
+                      selectedSlug={formData.categorySlug}
+                      onSelect={handleCategorySelect}
+                      onAddSubcategory={handleAddSubcategory}
                     />
-                    {catSearch && (
-                      <button type="button" onClick={() => setCatSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
-                        <X size={14} />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Tree */}
-                  <div className="border border-border rounded-xl overflow-hidden max-h-[480px] overflow-y-auto">
-                    {(treeLoading || categoriesLoading) ? (
-                      <div className="p-4 space-y-2">
-                        {[1,2,3,4,5].map(i => <div key={i} className="h-9 bg-muted/30 rounded-xl animate-pulse" />)}
-                      </div>
-                    ) : filteredTree.length === 0 ? (
-                      <div className="p-6 text-center text-sm text-muted-foreground">
-                        {catSearch ? "No categories match your search" : "No categories found"}
-                      </div>
-                    ) : (
-                      <div className="p-2 space-y-0.5">
-                        {filteredTree.map(cat => (
-                          <CategoryTreeNode
-                            key={cat.slug}
-                            cat={cat}
-                            depth={0}
-                            selectedSlug={formData.categorySlug}
-                            onSelect={handleCategorySelect}
-                            onAddSubcategory={handleAddSubcategory}
-                          />
-                        ))}
-                      </div>
-                    )}
                   </div>
 
                   {/* Add new root category */}

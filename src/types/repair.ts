@@ -74,7 +74,7 @@ export interface ServiceCategory {
   created_at: string;
 }
 
-export type TicketStatus = 'submitted' | 'in_progress' | 'completed' | 'cancelled';
+export type TicketStatus = 'pending' | 'submitted' | 'in_progress' | 'completed' | 'cancelled';
 
 export interface RepairRequest {
   id?: string;

@@ -26,6 +26,7 @@ services:
     volumes:
       - static_data:/app/backend/staticfiles
       - media_data:/app/backend/media
+      - private_media_data:/app/backend/private_media
     depends_on:
       db:
         condition: service_healthy
@@ -70,6 +71,7 @@ services:
       - redis_data:/data
 
 volumes:
+  private_media_data:
   postgres_data:
   redis_data:
   static_data:

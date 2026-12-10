@@ -229,7 +229,7 @@ export default function SolutionDetailPage() {
 
         {/* 3. Centered Overview Section */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-12">
-          <h1 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
+          <h1 className="font-display font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
             {pageData.overviewHeading}
           </h1>
 
@@ -279,7 +279,7 @@ export default function SolutionDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
+                  <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">

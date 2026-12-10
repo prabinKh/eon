@@ -5,8 +5,9 @@ import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { useStore } from "@/frontend/context/StoreContext";
-import axiosInstance from "@/api/axiosConfig";
 import { toast } from "sonner";
+import { dealerService } from "@/api/dealerService";
+import { ENQUIRY_TYPES } from "@/dealers/enquiry";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from "lucide-react";
 
 const ContactPage = () => {
@@ -18,6 +19,7 @@ const ContactPage = () => {
     name: "",
     email: "",
     phone: "",
+    enquiry_type: "",
     subject: "",
     message: "",
   });
@@ -26,17 +28,18 @@ const ContactPage = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.subject.trim() || !form.message.trim()) {
+    if (!form.name.trim() || !form.email.trim() || !form.enquiry_type || !form.subject.trim() || !form.message.trim()) {
       toast.error("Please fill in all required fields.");
       return;
     }
 
     setSubmitting(true);
     try {
-      await axiosInstance.post("/admin/messages/", form);
+      // Goes to the Customer Enquiries desk (admin → Customer Enquiries, and /support)
+      await dealerService.sendQuery({ ...form, page_url: "/contact" });
       toast.success("Your message has been sent to Eon Technology!");
       setSubmitted(true);
-      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+      setForm({ name: "", email: "", phone: "", enquiry_type: "", subject: "", message: "" });
     } catch (error) {
       console.error("Contact submit error:", error);
       toast.error("Failed to send message. Please try again.");
@@ -194,6 +197,24 @@ const ContactPage = () => {
                     </div>
                   </div>
 
+                  <div>
+                    <label htmlFor="enquiry-type" className="block text-xs font-bold text-slate-700 mb-1.5">
+                      Enquiry Type *
+                    </label>
+                    <select
+                      id="enquiry-type"
+                      required
+                      value={form.enquiry_type}
+                      onChange={(e) => setForm({ ...form, enquiry_type: e.target.value })}
+                      className={`w-full h-11 px-4 rounded-xl bg-slate-50 border border-border text-sm focus:outline-none focus:border-[#C87A24] ${form.enquiry_type ? "text-slate-900" : "text-slate-400"}`}
+                    >
+                      <option value="" disabled>Select the type of enquiry</option>
+                      {ENQUIRY_TYPES.map((t) => (
+                        <option key={t.value} value={t.value} className="text-slate-900">{t.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -216,7 +237,7 @@ const ContactPage = () => {
                         required
                         value={form.subject}
                         onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                        placeholder="Dealer Inquiry / Product Quote"
+                        placeholder="e.g. Quote for 16-camera CCTV setup"
                         className="w-full h-11 px-4 rounded-xl bg-slate-50 border border-border text-sm focus:outline-none focus:border-[#C87A24]"
                       />
                     </div>

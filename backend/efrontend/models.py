@@ -94,6 +94,8 @@ class Brand(models.Model):
     slug = models.SlugField(max_length=255)
     description = models.TextField(blank=True)
     logo = models.CharField(max_length=500, blank=True, null=True)
+    # Wide photo shown on the right of the brand page banner
+    banner_image = models.CharField(max_length=500, blank=True, default='')
     is_active = models.BooleanField(default=True)
     categories = models.ManyToManyField(Category, related_name='brands', blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

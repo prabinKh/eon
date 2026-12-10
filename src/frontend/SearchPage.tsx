@@ -103,7 +103,7 @@ const SearchPage = () => {
         <title>{query ? `Search results for "${query}" | ${company?.name || "Eon Technology"}` : `Search Products | ${company?.name || "Eon Technology"}`}</title>
         <meta name="description" content={query ? `Find the best deals on ${query} at ${company?.name || "Eon Technology"}. Professional electronics, IT hardware and surveillance systems.` : "Search our extensive catalog of electronics and hardware."} />
         <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href={`${window.location.origin}${window.location.pathname}`} />
       </Helmet>
       <Header />
       <ChevronBreadcrumb

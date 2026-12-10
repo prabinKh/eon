@@ -53,7 +53,7 @@ const AdminDashboard = () => {
   const conformOrders = useMemo(() => (Array.isArray(orders) ? orders : []).filter(o => o.status === "process_conform"), [orders]);
   const totalRevenue = useMemo(() => sumAmounts(conformOrders, 'totalAmount'), [conformOrders]);
   const pendingOrders = useMemo(() => (Array.isArray(orders) ? orders : []).filter(o => o.status === "pending" || o.status === "new").length, [orders]);
-  const activeRepairs = useMemo(() => (Array.isArray(repairTickets) ? repairTickets : []).filter(t => t.status !== "Completed" && t.status !== "Cancelled").length, [repairTickets]);
+  const activeRepairs = useMemo(() => (Array.isArray(repairTickets) ? repairTickets : []).filter(t => !["completed", "cancelled"].includes(String(t.status).toLowerCase())).length, [repairTickets]);
   
   // Low Stock Products
   const lowStockProducts = useMemo(() => (Array.isArray(productsList) ? productsList : []).filter(p => (p.stock || 0) < 10).slice(0, 5), [productsList]);
@@ -116,14 +116,19 @@ const AdminDashboard = () => {
   // Top Products (Based on conform orders for actual sales)
   const topProducts = useMemo(() => {
     return (Array.isArray(productsList) ? productsList : [])
-      .slice(0, 5)
       .map(p => ({
         id: p.id,
         name: p.name,
-        sales: conformOrders.reduce((acc, o) => acc + (o.items || []).filter(item => item && (item.productId === p.id || item.id === p.id)).length, 0),
+        sales: conformOrders.reduce(
+          (acc, o) => acc + (o.items || [])
+            .filter(item => item && String(item.productId) === String(p.id))
+            .reduce((n, item) => n + (Number(item.quantity) || 1), 0),
+          0
+        ),
         image: p.image
       }))
-      .sort((a, b) => b.sales - a.sales);
+      .sort((a, b) => b.sales - a.sales)
+      .slice(0, 5);
   }, [productsList, conformOrders]);
 
   const getStatusColor = (status: Order["status"]) => {

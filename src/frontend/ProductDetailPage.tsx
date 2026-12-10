@@ -1,22 +1,23 @@
 import { useParams, Link } from "react-router-dom";
-import { useState, useSyncExternalStore, useRef, useMemo, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { useState, useRef, useMemo, useEffect } from "react";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
-import { wishlistStore } from "@/stores/wishlist";
-import { compareStore } from "@/stores/compare";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { useQuery } from "@tanstack/react-query";
 import { productService } from "@/api/productService";
-import { ChevronRight, ChevronLeft, Truck, Shield, RotateCcw, Star, CheckCircle, Heart, GitCompareArrows, Search, Check, MessageCircle, Settings, Maximize2, X, FileText, Download, ExternalLink, Eye, Send, Headphones, Award, FileDown } from "lucide-react";
+import { ChevronRight, ChevronLeft, Truck, Shield, RotateCcw, CheckCircle, Search, Check, MessageCircle, Settings, Maximize2, X, FileText, Download, ExternalLink, Eye, Send, Headphones, Award, FileDown } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "motion/react";
 import { CachedImage } from "@/components/ui/cached-image";
-import ImageRingGallery from "@/frontend/components/ImageRingGallery";
-import { useStore } from "@/frontend/context/StoreContext";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Seo, toMetaDescription } from "@/components/Seo";
+import { openEnquiry } from "@/dealers/enquiry";
+import { keyFacts, parseProductSpecs } from "@/lib/productContent";
+import { ProductOverview } from "./components/ProductOverview";
+import { getSpecModel } from "@/lib/productModel";
 
 const parseImageList = (raw: unknown): string[] => {
   if (!raw) return [];
@@ -57,10 +58,9 @@ const parseImageList = (raw: unknown): string[] => {
 
 const ProductDetailPage = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { company } = useStore();
   const { slug } = useParams<{ slug: string }>();
 
-  const { data: fetchedProduct } = useQuery({
+  const { data: fetchedProduct, isLoading: isProductLoading } = useQuery({
     queryKey: ['product_detail', slug],
     queryFn: () => slug ? productService.getBySlug(slug) : Promise.resolve(null),
     enabled: !!slug,
@@ -125,6 +125,24 @@ const ProductDetailPage = () => {
       .slice(0, 4),
     [relatedProducts, activeProduct]
   );
+
+  // Bullet points for the info column: key specifications, falling back to specs
+  const productModel = useMemo(() => (product ? getSpecModel(product) : null), [product]);
+
+  // Imported spec lines are messy ("General - Processor: X", "1) Jacket : Y"); parse them once
+  const parsedSpecs = useMemo(
+    () => parseProductSpecs(activeProduct?.specs, activeProduct?.detailedSpecs, activeProduct?.name),
+    [activeProduct]
+  );
+  const facts = useMemo(() => keyFacts(parsedSpecs.rows), [parsedSpecs]);
+
+  const keyPoints = useMemo(() => {
+    const curated = Array.isArray(activeProduct?.keySpecifications)
+      ? activeProduct.keySpecifications.map((k) => String(k).replace(/^\s*\d+[).]\s*/, "").trim()).filter(Boolean)
+      : [];
+    if (curated.length) return curated;
+    return [...parsedSpecs.highlights, ...parsedSpecs.rows.map((r) => `${r.label}: ${r.value}`)];
+  }, [activeProduct, parsedSpecs]);
 
   const [activeTab, setActiveTab] = useState<"overview" | "specs" | "downloads">("overview");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
@@ -208,15 +226,6 @@ const ProductDetailPage = () => {
     return list;
   }, [activeProduct]);
 
-  const ringImages = useMemo(() => {
-    const rawFrames = (activeProduct as any)?.model3DFrames || (activeProduct as any)?.frames;
-    if (Array.isArray(rawFrames) && rawFrames.length > 0) {
-      const parsed = parseImageList(rawFrames);
-      if (parsed.length > 0) return parsed;
-    }
-    return allGalleryImages;
-  }, [activeProduct, allGalleryImages]);
-
   const currentMainImage = useMemo(() => {
     if (allGalleryImages.length > 0 && currentImageIndex < allGalleryImages.length) {
       return allGalleryImages[currentImageIndex];
@@ -257,13 +266,57 @@ const ProductDetailPage = () => {
   useGSAPReveal(containerRef, ".gsap-reveal", { opacity: 0, y: 30, duration: 0.8, stagger: 0.1 });
   useGSAPReveal(containerRef, ".gsap-reveal-img", { opacity: 0, scale: 0.9, duration: 1 });
 
-  // Subscribe to stores to trigger re-renders
-  useSyncExternalStore(wishlistStore.subscribe, wishlistStore.getSnapshot);
-  useSyncExternalStore(compareStore.subscribe, compareStore.getSnapshot);
+
+  if (!product && isProductLoading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-grow pb-16 lg:pb-0" aria-busy="true" aria-label="Loading product">
+          <div className="neo-container py-4 sm:py-6">
+            <Skeleton className="h-4 w-56 mb-6" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10">
+              <div className="flex flex-col gap-4">
+                <Skeleton className="w-full aspect-square rounded-2xl" />
+                <div className="flex gap-3">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl" />
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-5">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-8 w-2/3" />
+                <div className="space-y-3 pt-2">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div key={i} className="flex items-center gap-2.5">
+                      <Skeleton className="w-1.5 h-1.5 rounded-full shrink-0" />
+                      <Skeleton className="h-3.5" style={{ width: `${90 - i * 8}%` }} />
+                    </div>
+                  ))}
+                </div>
+                <div className="flex gap-3 pt-2">
+                  <Skeleton className="h-12 flex-1 rounded-xl" />
+                  <Skeleton className="h-12 w-36 rounded-xl" />
+                </div>
+                <div className="grid grid-cols-3 gap-3 pt-3">
+                  {Array.from({ length: 3 }).map((_, i) => (
+                    <Skeleton key={i} className="h-20 rounded-xl" />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <MobileBottomNav />
+      </div>
+    );
+  }
 
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col bg-background">
+        <Seo title="Product Not Found" noindex />
         <Header />
         <main className="flex-grow flex items-center justify-center py-24">
           <div className="neo-container text-center max-w-md mx-auto">
@@ -298,65 +351,50 @@ const ProductDetailPage = () => {
 
   const handleQuery = () => {
     if (!activeProduct) return;
-    const payload = {
-      type: 'product' as const,
-      productName: activeProduct.name,
-      productPrice: "",
-      productUrl: window.location.href,
-      productImage: activeProduct.image
-    };
-
-    if (window.openChat) {
-      window.openChat(payload);
-    } else {
-      window.dispatchEvent(new CustomEvent("open-chat", { detail: payload }));
-    }
+    openEnquiry({ productName: activeProduct.name, productUrl: window.location.pathname, productImage: currentMainImage || activeProduct.image });
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-background" ref={containerRef}>
-      <Helmet>
-        <title>{`${activeProduct?.name} | ${company?.name || "Eon Technology"}`}</title>
-        <meta name="description" content={activeProduct?.description?.substring(0, 160) || ''} />
-        <meta name="keywords" content={`${activeProduct?.name}, ${activeProduct?.brand}, ${activeProduct?.category}, ${company?.name || "Eon Technology"}`} />
-        <link rel="canonical" href={window.location.href} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:title" content={`${activeProduct?.name} | ${company?.name || "Eon Technology"}`} />
-        <meta property="og:description" content={activeProduct?.description?.substring(0, 160) || ''} />
-        <meta property="og:image" content={activeProduct?.image || ''} />
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="product" />
-        <meta property="product:brand" content={activeProduct?.brand || ''} />
-        <meta property="product:category" content={activeProduct?.category || ''} />
-        <meta property="product:availability" content={activeProduct?.inStock ? "instock" : "oos"} />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${activeProduct?.name} | ${company?.name || "Eon Technology"}`} />
-        <meta name="twitter:description" content={activeProduct?.description?.substring(0, 160) || ''} />
-        <meta name="twitter:image" content={activeProduct?.image || ''} />
-
-        {/* Structured Data (JSON-LD) */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org/",
+      <Seo
+        title={`${activeProduct?.name}${productModel ? ` (${productModel})` : ""}`}
+        description={activeProduct?.description || keyPoints.slice(0, 3).join(". ")}
+        image={activeProduct?.image}
+        type="product"
+        jsonLd={[
+          {
             "@type": "Product",
-            "name": activeProduct?.name,
-            "image": activeProduct?.image,
-            "description": activeProduct?.description,
-            "brand": {
-              "@type": "Brand",
-              "name": activeProduct?.brand
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": activeProduct?.rating,
-              "reviewCount": activeProduct?.reviews
-            }
-          })}
-        </script>
-      </Helmet>
+            name: activeProduct?.name,
+            image: allGalleryImages.length > 0 ? allGalleryImages : [activeProduct?.image].filter(Boolean),
+            description: toMetaDescription(activeProduct?.description || keyPoints.join(". "), 500),
+            ...(productModel ? { mpn: productModel, sku: productModel } : {}),
+            brand: { "@type": "Brand", name: activeProduct?.brand },
+            category: activeProduct?.category,
+            // Only advertise an offer when the product has a real price
+            ...(Number(activeProduct?.price) > 0
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    price: Number(activeProduct?.price),
+                    priceCurrency: "NPR",
+                    availability: activeProduct?.inStock ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+                    url: `${window.location.origin}/product/${activeProduct?.slug}`,
+                  },
+                }
+              : {}),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${window.location.origin}/` },
+              ...(activeProduct?.categorySlug
+                ? [{ "@type": "ListItem", position: 2, name: activeProduct.category, item: `${window.location.origin}/category/${activeProduct.categorySlug}` }]
+                : []),
+              { "@type": "ListItem", position: activeProduct?.categorySlug ? 3 : 2, name: activeProduct?.name },
+            ],
+          },
+        ]}
+      />
       <Header />
       <ChevronBreadcrumb
         items={[
@@ -405,6 +443,8 @@ const ProductDetailPage = () => {
                         alt={activeProduct?.name || ''}
                         className="w-full h-full object-contain"
                         fallback={activeProduct?.image || ''}
+                        loading="eager"
+                        fetchPriority="high"
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -519,7 +559,7 @@ const ProductDetailPage = () => {
             <div className="space-y-4 sm:space-y-6 gsap-reveal">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <p className="spec-label">{activeProduct?.brand}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-primary">{activeProduct?.brand}</p>
                   {(activeProduct as any)?.collections && (activeProduct as any).collections.length > 0 && (
                     <div className="flex gap-1">
                       {(activeProduct as any).collections.map((c: string) => (
@@ -530,76 +570,52 @@ const ProductDetailPage = () => {
                     </div>
                   )}
                 </div>
-                <h1 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold tracking-tight">{activeProduct?.name}</h1>
+                <h1 className="text-xl sm:text-2xl lg:text-[28px] font-display font-semibold tracking-tight leading-snug">{activeProduct?.name}</h1>
               </div>
 
-              {/* Rating */}
-              <div className="flex items-center gap-3">
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className={i < Math.floor(activeProduct?.rating || 5) ? "fill-warning text-warning" : "text-border"}
-                    />
-                  ))}
-                </div>
-                <span className="text-sm text-muted-foreground">({activeProduct?.reviews} reviews)</span>
-              </div>
-
-              {/* Specs */}
-              <div className="flex gap-2 flex-wrap">
-                {(Array.isArray(activeProduct?.specs) ? activeProduct.specs : []).map((spec: any, i) => {
-                  const label = typeof spec === 'object' && spec !== null
-                    ? (spec.value ? `${spec.key ? `${spec.key}: ` : ''}${spec.value}` : JSON.stringify(spec))
-                    : String(spec || '');
-                  if (!label.trim()) return null;
-                  return (
-                    <span key={i} className="px-3 py-1.5 bg-accent border border-border/50 rounded-lg text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                      {label}
-                    </span>
-                  );
-                })}
-              </div>
-
-              {/* Key Highlights */}
-              {activeProduct?.keySpecifications && activeProduct.keySpecifications.length > 0 && (
-                <div className="space-y-3 bg-primary/5 border border-primary/15 rounded-2xl p-5">
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                    <CheckCircle size={14} />
-                    Product Key Points
+              {/* Key points as bullets */}
+              {keyPoints.length > 0 && (
+                <div className="space-y-3 bg-primary/5 border border-primary/15 rounded-2xl p-4 sm:p-5">
+                  <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                    <CheckCircle size={15} className="text-primary" />
+                    Key Features
                   </h3>
-                  <ul className="grid grid-cols-1 gap-2.5">
-                    {activeProduct.keySpecifications.map((spec, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium leading-snug">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                        <span>{spec}</span>
+                  <ul className="space-y-2">
+                    {keyPoints.slice(0, 8).map((point, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/85 leading-relaxed">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                        <span>{point}</span>
                       </li>
                     ))}
                   </ul>
+                  {keyPoints.length > 8 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab("specs");
+                        document.getElementById("product-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      View all specifications
+                    </button>
+                  )}
                 </div>
               )}
 
-              {/* Status / Availability */}
-              <div className="text-sm flex items-center gap-2">
-                {activeProduct?.inStock ? (
-                  <div className="flex items-center gap-2 bg-success/10 border border-success/20 px-3.5 py-1.5 rounded-full">
-                    <CheckCircle size={15} className="text-success" />
-                    <span className="text-success font-semibold text-xs uppercase tracking-wider">
-                      Available • Official Genuine Model
-                    </span>
-                  </div>
-                ) : (
+              {/* Status: only shown when the product is unavailable */}
+              {!activeProduct?.inStock && (
+                <div className="text-sm flex items-center gap-2">
                   <div className="flex items-center gap-2 bg-destructive/10 border border-destructive/20 px-3.5 py-1.5 rounded-full">
                     <Shield size={15} className="text-destructive" />
                     <span className="text-destructive font-semibold text-xs uppercase tracking-wider">
                       Request Pre-Order
                     </span>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
 
-              {/* Enterprise / Dahua Action Buttons */}
+              {/* Action Buttons */}
               <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2">
                 <button
                   onClick={() => setIsEnquiryModalOpen(true)}
@@ -628,31 +644,14 @@ const ProductDetailPage = () => {
                     </button>
                   </>
                 )}
-
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => { if (activeProduct) { const r = compareStore.toggle(activeProduct as any); if (r === null) toast.error("Max 4 products"); else toast(r ? "Added to compare" : "Removed"); } }}
-                    className={`btn-outline py-3 px-3.5 rounded-xl transition-all ${activeProduct && compareStore.has(activeProduct.id) ? "text-primary border-primary/40 bg-primary/10" : "border-border"}`}
-                    title="Compare model"
-                  >
-                    <GitCompareArrows size={17} />
-                  </button>
-                  <button
-                    onClick={() => { if (activeProduct) { const added = wishlistStore.toggle(activeProduct as any); toast(added ? "Added to favorites" : "Removed from favorites"); } }}
-                    className={`btn-outline py-3 px-3.5 rounded-xl transition-all ${activeProduct && wishlistStore.has(activeProduct.id) ? "text-destructive border-destructive/30 bg-destructive/5" : "border-border"}`}
-                    title="Bookmark model"
-                  >
-                    <Heart size={17} className={activeProduct && wishlistStore.has(activeProduct.id) ? "fill-current" : ""} />
-                  </button>
-                </div>
               </div>
 
               {/* Guarantees / Assurances */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-3 border-t border-border">
                 {[
-                  { icon: Shield, label: "Genuine Product", sub: "Official Security" },
+                  { icon: Shield, label: "Genuine Product", sub: "Authorized distributor" },
                   { icon: FileText, label: "Technical Docs", sub: "PDF Datasheet" },
-                  { icon: Headphones, label: "Enterprise Support", sub: "Direct Assistance" },
+                  { icon: Headphones, label: "Expert Support", sub: "Installation & service" },
                 ].map(({ icon: Icon, label, sub }) => (
                   <div key={label} className="flex flex-col items-center gap-1 text-center p-2.5 bg-accent/40 rounded-xl border border-border/40">
                     <Icon size={16} className="text-primary mb-0.5" />
@@ -667,7 +666,7 @@ const ProductDetailPage = () => {
 
 
           {/* Tabs */}
-          <div className="mt-12 sm:mt-16 gsap-reveal">
+          <div id="product-tabs" className="mt-12 sm:mt-16 gsap-reveal scroll-mt-28">
             <div className="flex border-b border-border gap-2 sm:gap-4 overflow-x-auto scrollbar-none">
               {[
                 { id: "overview", label: "Overview", icon: CheckCircle },
@@ -693,39 +692,18 @@ const ProductDetailPage = () => {
             </div>
             <div className="py-6 sm:py-8">
               {activeTab === "overview" && (
-                <div className="space-y-6 max-w-4xl">
-                  {/* Cleaned Overview Description */}
-                  <div className="prose dark:prose-invert max-w-none text-muted-foreground leading-relaxed text-sm sm:text-base">
-                    <p className="whitespace-pre-line text-foreground/90 font-normal">{activeProduct?.description}</p>
-                  </div>
-
-                  {/* Highlights Card */}
-                  {activeProduct?.keySpecifications && activeProduct.keySpecifications.length > 0 && (
-                    <div className="p-6 bg-accent/20 border border-border/80 rounded-2xl space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-2">
-                        <CheckCircle size={14} /> Key Features & Capabilities
-                      </h4>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        {activeProduct.keySpecifications.map((spec, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs text-foreground/80 leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
-                            <span>{spec}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Raw Full Details */}
-                  {(activeProduct as any)?.details && (
-                    <div className="p-6 bg-accent/15 border border-border/60 rounded-2xl space-y-2.5">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Detailed Overview</h4>
-                      <p className="text-xs sm:text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                        {(activeProduct as any).details}
-                      </p>
-                    </div>
-                  )}
-                </div>
+                <ProductOverview
+                  name={activeProduct?.name || ""}
+                  brand={activeProduct?.brand_name || activeProduct?.brand || ""}
+                  category={activeProduct?.category_name || activeProduct?.category || ""}
+                  description={activeProduct?.description || ""}
+                  details={activeProduct?.details || ""}
+                  highlights={activeProduct?.keySpecifications?.length ? keyPoints : parsedSpecs.highlights}
+                  facts={facts}
+                  specCount={parsedSpecs.rows.length}
+                  onShowSpecs={() => setActiveTab("specs")}
+                  onEnquire={handleQuery}
+                />
               )}
 
               {activeTab === "specs" && (
@@ -746,34 +724,33 @@ const ProductDetailPage = () => {
                     </div>
                   )}
 
-                  <div className="space-y-3">
+                  <div className="space-y-6">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                       <Settings size={14} className="text-primary" /> Technical Data
                     </h3>
-                    <div className="border border-border rounded-xl overflow-hidden shadow-sm">
-                      <table className="w-full text-sm">
-                        <tbody className="divide-y divide-border">
-                          {(activeProduct as any)?.detailedSpecs && Object.entries((activeProduct as any).detailedSpecs).length > 0 ? (
-                            Object.entries((activeProduct as any).detailedSpecs).map(([key, val]) => (
-                              <tr key={key} className="bg-card hover:bg-accent/30 transition-colors">
-                                <td className="py-3.5 px-6 font-medium text-foreground w-1/3 border-r border-border/50 bg-accent/10 text-xs sm:text-sm">{key}</td>
-                                <td className="py-3.5 px-6 text-muted-foreground font-mono text-xs">
-                                  {typeof val === 'object' && val !== null 
-                                    ? (Array.isArray(val) ? val.join(', ') : JSON.stringify(val)) 
-                                    : String(val ?? '')}
-                                </td>
-                              </tr>
-                            ))
-                          ) : (
-                            <tr>
-                              <td colSpan={2} className="py-8 px-6 text-center text-muted-foreground italic bg-accent/5">
-                                No technical specifications listed for this product.
-                              </td>
-                            </tr>
+                    {parsedSpecs.groups.length > 0 ? (
+                      parsedSpecs.groups.map((group) => (
+                        <div key={group.name} className="border border-border rounded-xl overflow-hidden shadow-sm">
+                          {parsedSpecs.groups.length > 1 && (
+                            <div className="px-5 py-2.5 bg-muted/60 border-b border-border text-xs font-bold uppercase tracking-wider text-foreground">{group.name}</div>
                           )}
-                        </tbody>
-                      </table>
-                    </div>
+                          <table className="w-full text-sm">
+                            <tbody className="divide-y divide-border">
+                              {group.rows.map((row) => (
+                                <tr key={`${row.label}-${row.value}`} className="bg-card hover:bg-accent/30 transition-colors align-top">
+                                  <th scope="row" className="py-3 px-5 text-left font-medium text-foreground w-2/5 sm:w-1/3 bg-accent/10 border-r border-border/50 text-xs sm:text-sm">{row.label}</th>
+                                  <td className="py-3 px-5 text-muted-foreground text-xs sm:text-sm break-words">{row.value}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="py-8 px-6 text-center text-sm text-muted-foreground bg-accent/5 border border-border rounded-xl">
+                        Detailed specifications are being prepared. Ask us and we'll send the full datasheet.
+                      </p>
+                    )}
                   </div>
                 </div>
               )}
@@ -787,7 +764,7 @@ const ProductDetailPage = () => {
                         Official Technical Documentation
                       </h3>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        Download or preview official Dahua datasheets, user manuals, and dimension diagrams.
+                        Download or preview the official {activeProduct?.brand ? `${activeProduct.brand} ` : ""}datasheets, user manuals and dimension diagrams.
                       </p>
                     </div>
                     {datasheetUrl && (
@@ -877,26 +854,6 @@ const ProductDetailPage = () => {
               )}
             </div>
           </div>
-
-          {/* 3D Ring Gallery */}
-          {ringImages.length > 0 && (
-            <section className="border-t border-border gsap-reveal">
-              <div className="flex items-center gap-3 mb-2 pt-8">
-                <div className="w-1 h-6 bg-primary rounded-full" />
-                <h2 className="section-title">
-                  {(activeProduct as any)?.model3DFrames?.length > 0 || (activeProduct as any)?.frames?.length > 0
-                    ? "3D Frame 360° View"
-                    : "Image Gallery"}
-                </h2>
-              </div>
-              <ImageRingGallery
-                images={ringImages}
-                activeIndex={currentImageIndex}
-                onSelect={setCurrentImageIndex}
-                productTitle={activeProduct?.name || ''}
-              />
-            </section>
-          )}
 
           {/* Related */}
           {related.length > 0 && (
@@ -994,7 +951,7 @@ const ProductDetailPage = () => {
                         : 'border-white/20 opacity-50 hover:opacity-100'
                     }`}
                   >
-                    <img src={imgUrl} alt={`Lightbox thumb ${index}`} className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={imgUrl} alt={`Lightbox thumb ${index}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -1076,7 +1033,7 @@ const ProductDetailPage = () => {
                     Product Sales Enquiry
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Submit your request and our Dahua solutions expert will contact you.
+                    Send your request and our {activeProduct?.brand ? `${activeProduct.brand} ` : ""}product specialist will get back to you shortly.
                   </p>
                 </div>
                 <button
@@ -1091,11 +1048,11 @@ const ProductDetailPage = () => {
               <form onSubmit={handleSubmitEnquiry} className="p-6 space-y-4">
                 <div className="p-3 bg-accent/40 border border-border/60 rounded-xl flex items-center gap-3">
                   {activeProduct?.image && (
-                    <img src={activeProduct.image} alt={activeProduct.name} className="w-12 h-12 object-contain rounded bg-white p-1" />
+                    <img loading="lazy" decoding="async" src={activeProduct.image} alt={activeProduct.name} className="w-12 h-12 object-contain rounded bg-white p-1" />
                   )}
                   <div className="min-w-0">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                      {activeProduct?.brand || 'Dahua'} Model
+                      {activeProduct?.brand || 'Product'} Model
                     </span>
                     <h4 className="text-xs font-semibold text-foreground truncate">{activeProduct?.name}</h4>
                   </div>

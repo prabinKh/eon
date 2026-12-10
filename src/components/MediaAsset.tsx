@@ -36,7 +36,7 @@ interface MediaAssetProps {
 }
 
 /**
- * Renders either an auto-playing muted looping `<video>` or an `<img>`
+ * Renders either an auto-playing muted looping `<video>` or an `<img loading="lazy" decoding="async">`
  * while preserving layout classes such as `w-full h-full object-cover`.
  */
 export const MediaAsset = ({

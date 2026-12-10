@@ -9,6 +9,10 @@ class Command(BaseCommand):
     help = 'Seeds a specific company "Darz Electronics" with 5 categories and 5 products each'
 
     def handle(self, *args, **kwargs):
+        from django.conf import settings as _settings
+        from django.core.management.base import CommandError as _CommandError
+        if not _settings.DEBUG:
+            raise _CommandError('Demo seed data (with demo passwords) can only be created in development.')
         # 1. Create User for Darz
         admin_email = "admin@darz.com"
         if not MyUser.objects.filter(email=admin_email).exists():

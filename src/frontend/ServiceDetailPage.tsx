@@ -104,14 +104,14 @@ export default function ServiceDetailPage() {
       <main className="flex-1 bg-white">
         {/* 1. Full-Width Hero Banner with bold left-aligned title */}
         <section className="w-full h-[220px] sm:h-[300px] lg:h-[360px] relative overflow-hidden bg-[#04160e] flex items-center">
-          <img
+          <img loading="lazy" decoding="async"
             src={heroImage}
             alt={matchedPage.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#02120a]/90 via-[#042412]/70 to-black/35" />
           <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-            <h1 className="font-['Montserrat',sans-serif] text-2xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-wide text-white max-w-2xl leading-tight drop-shadow-sm">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-wide text-white max-w-2xl leading-tight drop-shadow-sm">
               {matchedPage.title}
             </h1>
           </div>
@@ -129,7 +129,7 @@ export default function ServiceDetailPage() {
         {hasOverview && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-4">
             {overviewHeading && (
-              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
+              <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
                 {overviewHeading}
               </h2>
             )}
@@ -182,7 +182,7 @@ export default function ServiceDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
+                  <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">

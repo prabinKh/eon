@@ -4,6 +4,10 @@ import { useHomeContent } from "@/hooks/useHomeContent";
 
 const COUNTER_ICONS = [Award, Globe, Package, TrendingUp, Calendar, Users];
 
+// Ring geometry (SVG viewBox is 100×100)
+const RING_RADIUS = 47;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+
 export const ImpactCountersSection = () => {
   const { content } = useHomeContent();
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -28,7 +32,6 @@ export const ImpactCountersSection = () => {
   );
 
   const [counts, setCounts] = useState<number[]>(() => parsedNumbers.map(() => 0));
-  const [borderProgress, setBorderProgress] = useState(0);
 
   useEffect(() => {
     if (hasAnimated) {
@@ -36,6 +39,7 @@ export const ImpactCountersSection = () => {
     }
   }, [hasAnimated, parsedNumbers]);
 
+  // Count up once, the first time the section scrolls into view
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -76,87 +80,56 @@ export const ImpactCountersSection = () => {
     return () => observer.disconnect();
   }, [hasAnimated, parsedNumbers]);
 
-  useEffect(() => {
-    const updateScrollProgress = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowH = window.innerHeight || 800;
-      const total = windowH + rect.height;
-      const current = windowH - rect.top;
-      const pct = Math.max(0, Math.min(100, (current / Math.max(total * 0.65, 1)) * 100));
-      setBorderProgress(pct);
-    };
-
-    updateScrollProgress();
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
-    return () => {
-      window.removeEventListener("scroll", updateScrollProgress);
-      window.removeEventListener("resize", updateScrollProgress);
-    };
-  }, []);
-
-  const cardGradients = [
-    "bg-gradient-to-b from-[#F5DFC9] via-[#E8B2A6] to-[#D98F8E]",
-    "bg-gradient-to-b from-[#F7E0CA] via-[#F7C5BA] to-[#F3B0AB]",
-    "bg-gradient-to-b from-[#DF9E88] via-[#E09E8E] to-[#DF8B8B]",
-    "bg-gradient-to-b from-[#D8977D] via-[#DF9B8B] to-[#E29390]",
-  ];
-
   return (
     <section ref={sectionRef} className="py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="w-full px-4 sm:px-6 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8">
           {rawCounters.map((counter, idx) => {
             const Icon = COUNTER_ICONS[idx % COUNTER_ICONS.length];
-            const isEven = idx % 2 === 0;
-            const leafRadius = isEven
-              ? "rounded-tl-[72px] rounded-tr-2xl rounded-br-[72px] rounded-bl-2xl"
-              : "rounded-tr-[72px] rounded-tl-2xl rounded-bl-[72px] rounded-br-2xl";
-            const gradientClass = cardGradients[idx % cardGradients.length];
+            const shown = hasAnimated && counts[idx] !== undefined ? counts[idx] : 0;
 
             return (
-              <div
-                key={idx}
-                className={`p-[2.5px] ${leafRadius} transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-md`}
-                style={{
-                  background: `conic-gradient(from 0deg, #C87A24 ${borderProgress}%, rgba(200, 122, 36, 0.18) ${borderProgress}%)`,
-                }}
-              >
-                <div
-                  className={`group h-full flex flex-col items-center justify-center text-center px-6 py-9 sm:px-7 sm:py-10 ${leafRadius} ${gradientClass} min-h-[250px]`}
-                >
-                  {/* Icon Container */}
-                  <div className="w-14 h-14 rounded-2xl bg-[#FDF6EC] text-[#C87A24] flex items-center justify-center mb-5 shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                    <Icon size={25} strokeWidth={1.9} />
+              <div key={idx} className="group flex flex-col items-center text-center">
+                {/* Circle: the ring draws itself around when the section comes into view */}
+                <div className="relative w-52 h-52 sm:w-56 sm:h-56 transition-transform duration-300 group-hover:-translate-y-1">
+                  <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden="true">
+                    <circle cx="50" cy="50" r={RING_RADIUS} fill="none" stroke="rgba(200,122,36,0.15)" strokeWidth="2.2" />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r={RING_RADIUS}
+                      fill="none"
+                      stroke="#C87A24"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeDasharray={RING_LENGTH}
+                      strokeDashoffset={hasAnimated ? 0 : RING_LENGTH}
+                      className="motion-reduce:transition-none"
+                      style={{ transition: `stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 0.25}s` }}
+                    />
+                  </svg>
+                  <div className="absolute inset-[9%] rounded-full bg-gradient-to-b from-[#FFF8F0] to-[#FCE9D6] shadow-[inset_0_2px_12px_rgba(200,122,36,0.12)] flex flex-col items-center justify-center transition-shadow duration-300 group-hover:shadow-[0_12px_30px_-10px_rgba(200,122,36,0.45)]">
+                    <Icon size={22} strokeWidth={1.9} className="text-[#C87A24] mb-2" />
+                    <div className="flex items-baseline justify-center gap-0.5">
+                      <span className="text-4xl sm:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-none tabular-nums">
+                        {hasAnimated ? shown.toLocaleString() : counter.value}
+                      </span>
+                      <span className="text-2xl sm:text-[26px] font-black text-[#C87A24] leading-none">
+                        {counter.suffix}
+                      </span>
+                    </div>
                   </div>
-
-                  {/* Number & Suffix */}
-                  <div className="flex items-baseline justify-center gap-0.5 mb-2">
-                    <span className="text-4xl sm:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-none">
-                      {hasAnimated && counts[idx] !== undefined ? counts[idx] : counter.value}
-                    </span>
-                    <span className="text-2xl sm:text-[26px] font-black text-[#C87A24] leading-none">
-                      {counter.suffix}
-                    </span>
-                  </div>
-
-                  {/* Label */}
-                  <h4 className="text-sm sm:text-[15.5px] font-bold text-[#0F172A] leading-snug mt-1">
-                    {counter.label}
-                  </h4>
-
-                  {/* Description */}
-                  {counter.desc && (
-                    <p
-                      className={`text-[11.5px] sm:text-xs mt-1.5 font-normal leading-relaxed max-w-[205px] ${
-                        idx >= 2 ? "text-slate-700" : "text-white/95"
-                      }`}
-                    >
-                      {counter.desc}
-                    </p>
-                  )}
                 </div>
+
+                {/* Label & description under the circle */}
+                <h4 className="text-sm sm:text-[15.5px] font-bold text-[#0F172A] leading-snug mt-5">
+                  {counter.label}
+                </h4>
+                {counter.desc && (
+                  <p className="text-xs sm:text-[13px] mt-1.5 text-slate-600 leading-relaxed max-w-[230px]">
+                    {counter.desc}
+                  </p>
+                )}
               </div>
             );
           })}

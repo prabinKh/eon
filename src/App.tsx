@@ -5,86 +5,8 @@
 
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import BrandPage from "./frontend/BrandPage";
 import Index from "./frontend/Index";
-import CategoryPage from "./frontend/CategoryPage";
-import ProductDetailPage from "./frontend/ProductDetailPage";
-import CatalogPage from "./frontend/CatalogPage";
-import CheckoutPage from "./frontend/CheckoutPage";
-import ComparePage from "./frontend/ComparePage";
-import SearchPage from "./frontend/SearchPage";
-import SignInPage from "./login/SignInPage";
-import SignUpPage from "./login/SignUpPage";
-import StoreLocationsPage from "./frontend/StoreLocationsPage";
-import WishlistPage from "./frontend/WishlistPage";
-import RequirementFinder from "./frontend/RequirementFinder";
-import EMIPage from "./frontend/EMIPage";
-import FeedbackPage from "./frontend/FeedbackPage";
-import AdminDashboard from "./admin/Dashboard";
-import AddProduct from "./admin/AddProduct";
-import EditProduct from "./admin/EditProduct";
-import CategoryFeatures from "./admin/CategoryFeatures";
-import AdminOrders from "./admin/Orders";
-import NewOrders from "./admin/orders/NewOrders";
-import PendingOrders from "./admin/orders/PendingOrders";
-import ProcessingOrders from "./admin/orders/ProcessingOrders";
-import ShippedOrders from "./admin/orders/ShippedOrders";
-import DeliveredOrders from "./admin/orders/DeliveredOrders";
-import CancelledOrders from "./admin/orders/CancelledOrders";
-import ProcessConformOrders from "./admin/orders/ProcessConformOrders";
-import ProcessDontConformOrders from "./admin/orders/ProcessDontConformOrders";
-import AdminCustomers from "./admin/Customers";
-import AdminProducts from "./admin/Products";
-import AdminCategories from "./admin/Categories";
-import AdminBrands from "./admin/Brands";
-import AdminActivity from "./admin/UserActivity";
-import UserActivityDetail from "./admin/UserActivityDetail";
-import AdminPOS from "./admin/POS";
-import AdminPOSHistory from "./admin/POSHistory";
-import CustomerReports from "./admin/reports/CustomerReports";
-import SalesReport from "./admin/reports/SalesReport";
-import SalesProductReport from "./admin/reports/SalesProductReport";
-import SalesCategoryReport from "./admin/reports/SalesCategoryReport";
-import SalesBrandReport from "./admin/reports/SalesBrandReport";
-import OutOfStockReport from "./admin/reports/OutOfStockReport";
-import CountryOrderReport from "./admin/reports/CountryOrderReport";
-import OrderStatusReport from "./admin/reports/OrderStatusReport";
-import TopSalesReports from "./admin/reports/TopSalesReports";
-import StockReport from "./admin/reports/StockReport";
-import AdminUsers from "./admin/staff/Users";
-import AdminRoles from "./admin/staff/Roles";
-import AdminServiceTickets from "./admin/ServiceTickets";
-import ServiceTicketDetail from "./admin/ServiceTicketDetail";
-import ServiceCategories from "./admin/ServiceCategories";
-import ServiceCategoryForm from "./admin/ServiceCategoryForm";
-import ServiceSubmissions from "./admin/ServiceSubmissions";
-import Repairs from "./admin/Repairs";
-import AdminMessages from "./admin/Messages";
-import HeroSettings from "./admin/HeroSettings";
-import ServiceCenterSettings from "./admin/ServiceCenterSettings";
-import RepairProducts from "./admin/pages/RepairProducts";
-import RepairProductForm from "./admin/pages/RepairProductForm";
-import FooterSettings from "./admin/FooterSettings";
-import AdminCompanySettings from "./admin/CompanySettings";
-import AdminLayout from "./admin/components/AdminLayout";
-import OrderSuccessPage from "./frontend/OrderSuccessPage";
-import ServiceCenterPage from "./frontend/ServiceCenterPage";
-import ServiceCenterDetailPage from "./frontend/ServiceCenterDetailPage";
-import HistoryPage from "./frontend/customer/History";
-import SolutionsPage from "./frontend/SolutionsPage";
-import SolutionDetailPage from "./frontend/SolutionDetailPage";
-import ServiceDetailPage from "./frontend/ServiceDetailPage";
-import CorporatePage from "./frontend/CorporatePage";
-import SolutionsManagement from "./admin/SolutionsManagement";
-import CorporatePagesManagement from "./admin/CorporatePagesManagement";
-import OfferPage from "./frontend/OfferPage";
-import OfferSettings from "./admin/OfferSettings";
-import AboutPage from "./frontend/AboutPage";
-import ContactPage from "./frontend/ContactPage";
-import PolicyPage from "./frontend/PolicyPage";
-import HomePageSettings from "./admin/HomePageSettings";
 import NotFound from "./frontend/NotFound";
-import { ChatWidget } from "@/components/ChatWidget";
 import { Toaster } from "@/components/ui/sonner";
 import { Toaster as ToastToaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -95,12 +17,95 @@ import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { StoreProvider } from "./frontend/context/StoreContext";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { PageLoader } from "@/components/PageLoader";
 import { useAuth, AuthProvider } from "@/context/AuthContext";
 import { useTracking } from "@/hooks/useTracking";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { customerService } from "@/api/customerService";
+
+const BrandPage = lazy(() => import("./frontend/BrandPage"));
+const CategoryPage = lazy(() => import("./frontend/CategoryPage"));
+const ProductDetailPage = lazy(() => import("./frontend/ProductDetailPage"));
+const CatalogPage = lazy(() => import("./frontend/CatalogPage"));
+const CheckoutPage = lazy(() => import("./frontend/CheckoutPage"));
+const ComparePage = lazy(() => import("./frontend/ComparePage"));
+const SearchPage = lazy(() => import("./frontend/SearchPage"));
+const SignInPage = lazy(() => import("./login/SignInPage"));
+const SignUpPage = lazy(() => import("./login/SignUpPage"));
+const StoreLocationsPage = lazy(() => import("./frontend/StoreLocationsPage"));
+const WishlistPage = lazy(() => import("./frontend/WishlistPage"));
+const RequirementFinder = lazy(() => import("./frontend/RequirementFinder"));
+const EMIPage = lazy(() => import("./frontend/EMIPage"));
+const FeedbackPage = lazy(() => import("./frontend/FeedbackPage"));
+const AdminDashboard = lazy(() => import("./admin/Dashboard"));
+const AddProduct = lazy(() => import("./admin/AddProduct"));
+const EditProduct = lazy(() => import("./admin/EditProduct"));
+const CategoryFeatures = lazy(() => import("./admin/CategoryFeatures"));
+const NewOrders = lazy(() => import("./admin/orders/NewOrders"));
+const PendingOrders = lazy(() => import("./admin/orders/PendingOrders"));
+const ProcessingOrders = lazy(() => import("./admin/orders/ProcessingOrders"));
+const ShippedOrders = lazy(() => import("./admin/orders/ShippedOrders"));
+const DeliveredOrders = lazy(() => import("./admin/orders/DeliveredOrders"));
+const CancelledOrders = lazy(() => import("./admin/orders/CancelledOrders"));
+const ProcessConformOrders = lazy(() => import("./admin/orders/ProcessConformOrders"));
+const ProcessDontConformOrders = lazy(() => import("./admin/orders/ProcessDontConformOrders"));
+const AdminCustomers = lazy(() => import("./admin/Customers"));
+const AdminProducts = lazy(() => import("./admin/Products"));
+const AdminCategories = lazy(() => import("./admin/Categories"));
+const AdminBrands = lazy(() => import("./admin/Brands"));
+const AdminActivity = lazy(() => import("./admin/UserActivity"));
+const UserActivityDetail = lazy(() => import("./admin/UserActivityDetail"));
+const AdminPOS = lazy(() => import("./admin/POS"));
+const AdminPOSHistory = lazy(() => import("./admin/POSHistory"));
+const CustomerReports = lazy(() => import("./admin/reports/CustomerReports"));
+const SalesReport = lazy(() => import("./admin/reports/SalesReport"));
+const SalesProductReport = lazy(() => import("./admin/reports/SalesProductReport"));
+const SalesCategoryReport = lazy(() => import("./admin/reports/SalesCategoryReport"));
+const SalesBrandReport = lazy(() => import("./admin/reports/SalesBrandReport"));
+const OutOfStockReport = lazy(() => import("./admin/reports/OutOfStockReport"));
+const CountryOrderReport = lazy(() => import("./admin/reports/CountryOrderReport"));
+const OrderStatusReport = lazy(() => import("./admin/reports/OrderStatusReport"));
+const TopSalesReports = lazy(() => import("./admin/reports/TopSalesReports"));
+const StockReport = lazy(() => import("./admin/reports/StockReport"));
+const AdminUsers = lazy(() => import("./admin/staff/Users"));
+const AdminRoles = lazy(() => import("./admin/staff/Roles"));
+const AdminServiceTickets = lazy(() => import("./admin/ServiceTickets"));
+const ServiceTicketDetail = lazy(() => import("./admin/ServiceTicketDetail"));
+const ServiceCategories = lazy(() => import("./admin/ServiceCategories"));
+const ServiceCategoryForm = lazy(() => import("./admin/ServiceCategoryForm"));
+const ServiceSubmissions = lazy(() => import("./admin/ServiceSubmissions"));
+const Repairs = lazy(() => import("./admin/Repairs"));
+const AdminMessages = lazy(() => import("./admin/Messages"));
+const HeroSettings = lazy(() => import("./admin/HeroSettings"));
+const ServiceCenterSettings = lazy(() => import("./admin/ServiceCenterSettings"));
+const RepairProducts = lazy(() => import("./admin/pages/RepairProducts"));
+const RepairProductForm = lazy(() => import("./admin/pages/RepairProductForm"));
+const FooterSettings = lazy(() => import("./admin/FooterSettings"));
+const AdminCompanySettings = lazy(() => import("./admin/CompanySettings"));
+const AdminLayout = lazy(() => import("./admin/components/AdminLayout"));
+const OrderSuccessPage = lazy(() => import("./frontend/OrderSuccessPage"));
+const ServiceCenterPage = lazy(() => import("./frontend/ServiceCenterPage"));
+const ServiceCenterDetailPage = lazy(() => import("./frontend/ServiceCenterDetailPage"));
+const HistoryPage = lazy(() => import("./frontend/customer/History"));
+const SolutionsPage = lazy(() => import("./frontend/SolutionsPage"));
+const SolutionDetailPage = lazy(() => import("./frontend/SolutionDetailPage"));
+const ServiceDetailPage = lazy(() => import("./frontend/ServiceDetailPage"));
+const CorporatePage = lazy(() => import("./frontend/CorporatePage"));
+const SolutionsManagement = lazy(() => import("./admin/SolutionsManagement"));
+const CorporatePagesManagement = lazy(() => import("./admin/CorporatePagesManagement"));
+const OfferPage = lazy(() => import("./frontend/OfferPage"));
+const OfferSettings = lazy(() => import("./admin/OfferSettings"));
+const ContactPage = lazy(() => import("./frontend/ContactPage"));
+const PolicyPage = lazy(() => import("./frontend/PolicyPage"));
+const HomePageSettings = lazy(() => import("./admin/HomePageSettings"));
+// Chat (with its markdown renderer) loads after the first paint
+const FloatingContact = lazy(() => import("@/dealers/FloatingContact").then((m) => ({ default: m.FloatingContact })));
+const SalesPortal = lazy(() => import("./dealers/SalesPortal"));
+const SupportDesk = lazy(() => import("./dealers/SupportDesk"));
+const DealerNetwork = lazy(() => import("./admin/DealerNetwork"));
+const CustomerQueries = lazy(() => import("./admin/CustomerQueries"));
 
 function getSafeLocalStorage() {
   try {
@@ -138,8 +143,48 @@ const persister = createSyncStoragePersister({
   storage: safeStorage,
 });
 
+// Public pages people usually open next: download their code in the background once the site is idle,
+// so moving between pages is instant instead of showing a loader.
+const PUBLIC_PAGE_CHUNKS = [
+  () => import("./frontend/CategoryPage"),
+  () => import("./frontend/ProductDetailPage"),
+  () => import("./frontend/BrandPage"),
+  () => import("./frontend/CatalogPage"),
+  () => import("./frontend/CorporatePage"),
+  () => import("./frontend/ContactPage"),
+  () => import("./frontend/ServiceDetailPage"),
+  () => import("./frontend/SolutionsPage"),
+  () => import("./frontend/SolutionDetailPage"),
+  () => import("./frontend/ServiceCenterPage"),
+  () => import("./frontend/SearchPage"),
+  () => import("./frontend/StoreLocationsPage"),
+  () => import("./frontend/OfferPage"),
+  () => import("./login/SignInPage"),
+];
+
+function usePrefetchPublicPages() {
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+    let cancelled = false;
+    const run = async () => {
+      for (const load of PUBLIC_PAGE_CHUNKS) {
+        if (cancelled) return;
+        await load().catch(() => undefined);
+      }
+    };
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    const handle = idle(() => void run());
+    return () => {
+      cancelled = true;
+      window.cancelIdleCallback?.(handle as number);
+    };
+  }, []);
+}
+
 function AppContent() {
   useTracking();
+  usePrefetchPublicPages();
   const { user } = useAuth();
   
   useEffect(() => {
@@ -159,6 +204,7 @@ function AppContent() {
   return (
     <>
       <ScrollToTopOnMount />
+      <Suspense fallback={<PageLoader />}>
       <Routes>
         <Route path="/" element={<Index />} />
       <Route path="/category/:slug" element={<CategoryPage />} />
@@ -195,6 +241,9 @@ function AppContent() {
       <Route path="/service-center" element={<ServiceCenterPage />} />
       <Route path="/service-center/:slug" element={<ServiceCenterDetailPage />} />
       <Route path="/customer/history" element={<HistoryPage />} />
+      {/* Workspaces for sales people and customer service (role checked inside) */}
+      <Route path="/sales" element={<SalesPortal />} />
+      <Route path="/support" element={<SupportDesk />} />
       
       {/* Admin Routes */}
       <Route element={<AdminLayout />}>
@@ -232,6 +281,8 @@ function AppContent() {
         <Route path="/admin/repair-products/add" element={<RepairProductForm />} />
         <Route path="/admin/repair-products/:id/edit" element={<RepairProductForm />} />
         <Route path="/admin/messages" element={<AdminMessages />} />
+        <Route path="/admin/dealers" element={<DealerNetwork />} />
+        <Route path="/admin/queries" element={<CustomerQueries />} />
         <Route path="/admin/hero-settings" element={<HeroSettings />} />
         <Route path="/admin/offers" element={<OfferSettings />} />
         <Route path="/admin/service-center-settings" element={<ServiceCenterSettings />} />
@@ -264,6 +315,7 @@ function AppContent() {
       
       <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </>
   );
 }
@@ -304,7 +356,8 @@ export default function App() {
                 <ToastToaster />
                 <ScrollProgressBar />
                 <ScrollToTop />
-                <Router>
+                {/* Page changes run as transitions: the current page stays on screen until the next one is ready */}
+                <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                   <Helmet>
                     <title>Eon Technology | Security & IT Hardware Distributor</title>
                     <meta name="description" content="Eon Technology - Authorized distributor of CCTV, Security Surveillance, Networking & IT Hardware Products." />
@@ -313,7 +366,9 @@ export default function App() {
                     <meta property="og:type" content="website" />
                     <meta name="twitter:card" content="summary_large_image" />
                   </Helmet>
-                  <ChatWidget />
+                  <Suspense fallback={null}>
+                    <FloatingContact />
+                  </Suspense>
                   <StoreProvider>
                     <AppContent />
                   </StoreProvider>

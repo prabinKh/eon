@@ -1,4 +1,5 @@
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
@@ -41,6 +42,7 @@ const OrderSuccessPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
+      <Seo title="Order Confirmed" noindex />
       <Header />
       <ChevronBreadcrumb
         items={[
@@ -95,7 +97,7 @@ const OrderSuccessPage = () => {
                 {order.items.map((item, i) => (
                   <div key={i} className="flex gap-4 p-3 bg-accent/20 rounded-2xl border border-border">
                     <div className="w-16 h-16 bg-card rounded-xl overflow-hidden flex-shrink-0 border border-border">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-bold truncate">{item.name}</p>

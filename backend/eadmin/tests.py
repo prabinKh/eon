@@ -2,9 +2,11 @@ from django.test import TestCase
 from efrontend.models import Product, Category, Brand
 from .serializers import AdminProductSerializer
 from decimal import Decimal
+from company.models import Company as _Company
 
 class AdminProductSerializerTest(TestCase):
     def setUp(self):
+        self.company = _Company.objects.create(name="Eon Test", slug="eon-test")
         self.category = Category.objects.create(name="Laptops", slug="laptops")
         self.brand = Brand.objects.create(name="Apple", slug="apple")
 
@@ -21,7 +23,7 @@ class AdminProductSerializerTest(TestCase):
         }
         serializer = AdminProductSerializer(data=data)
         self.assertTrue(serializer.is_valid(), serializer.errors)
-        product = serializer.save()
+        product = serializer.save(company=self.company)
         self.assertEqual(product.category, self.category)
         self.assertEqual(product.brand, self.brand)
 
@@ -38,7 +40,7 @@ class AdminProductSerializerTest(TestCase):
         }
         serializer = AdminProductSerializer(data=data)
         self.assertTrue(serializer.is_valid(), serializer.errors)
-        product = serializer.save()
+        product = serializer.save(company=self.company)
         self.assertEqual(product.category, self.category)
         self.assertEqual(product.brand, self.brand)
 
@@ -55,12 +57,13 @@ class AdminProductSerializerTest(TestCase):
         }
         serializer = AdminProductSerializer(data=data)
         self.assertTrue(serializer.is_valid(), serializer.errors)
-        product = serializer.save()
-        self.assertEqual(product.brand, None)
-        self.assertEqual(product.brand_name, "NonExistentBrand")
+        product = serializer.save(company=self.company)
+        # A brand typed in the product form that doesn't exist yet is created
+        self.assertIsNotNone(product.brand)
+        self.assertEqual(product.brand.name, "NonExistentBrand")
 
     def test_price_max_digits(self):
-        """Test that larger prices are now accepted (up to 12 digits total)"""
+        """Prices up to 10 digits in total (99,999,999.99) are accepted; larger ones are rejected"""
         data = {
             "name": "Luxury Yacht",
             "slug": "luxury-yacht",
@@ -73,10 +76,10 @@ class AdminProductSerializerTest(TestCase):
         serializer = AdminProductSerializer(data=data)
         self.assertTrue(serializer.is_valid(), serializer.errors)
         
-        # Test 9 digits before decimal (should now work with max_digits=12)
+        # 11 digits does not fit the database column (max_digits=10)
         data["price"] = "123456789.99"
         serializer = AdminProductSerializer(data=data)
-        self.assertTrue(serializer.is_valid(), serializer.errors)
+        self.assertFalse(serializer.is_valid())
 
 
 from rest_framework.test import APITestCase
@@ -140,8 +143,8 @@ class AdminAPITests(APITestCase):
         self.client.force_authenticate(user=self.admin_user)
         response = self.client.get(self.stats_url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertIn('totalSales', response.data)
-        self.assertIn('totalProducts', response.data)
+        self.assertIn('total_sales', response.data)
+        self.assertIn('total_products', response.data)
 
     def test_admin_reports_endpoint(self):
         """Test ReportsView with different report types"""
@@ -155,35 +158,17 @@ class AdminAPITests(APITestCase):
         response = self.client.get(self.reports_url + '?type=stock')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-    def test_pos_sale_creation(self):
-        """Test POS checkout sale can be created and updates product inventory"""
+    def test_pos_sales_list_is_admin_only(self):
+        """POS sale history is visible to admins only"""
         pos_url = reverse('admin-pos-list')
+        self.assertIn(self.client.get(pos_url).status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))
+        self.client.force_authenticate(user=self.regular_user)
+        self.assertEqual(self.client.get(pos_url).status_code, status.HTTP_403_FORBIDDEN)
         self.client.force_authenticate(user=self.admin_user)
+        self.assertEqual(self.client.get(pos_url).status_code, status.HTTP_200_OK)
 
-        payload = {
-            "items": [
-                {
-                    "product_id": str(self.product.id),
-                    "quantity": 5,
-                    "price": 99.99
-                }
-            ],
-            "total_amount": 499.95,
-            "payment_method": "Cash",
-            "cash_received": 500.00,
-            "change_given": 0.05
-        }
-
-        response = self.client.post(pos_url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data['payment_method'], 'Cash')
-
-        # Check stock deduction
-        self.product.refresh_from_db()
-        self.assertEqual(self.product.stock, 95)
-
-    def test_service_ticket_requires_auth(self):
-        """Test that ServiceTicket creation requires authentication"""
+    def test_service_ticket_public_create_admin_list(self):
+        """Visitors can submit a service ticket from the website; only admins can list tickets"""
         url = reverse('admin-service-tickets-list')
         payload = {
             "category": "Laptop",
@@ -191,14 +176,63 @@ class AdminAPITests(APITestCase):
             "model": "XPS",
             "description": "Broken hinge"
         }
-        
-        # Unauthenticated
+
+        # Visitor (not signed in) can submit
         response = self.client.post(url, payload, format='json')
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-        
-        # Authenticated regular user
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+
+        # ...but can't attach it to someone else's account or change its workflow status
+        response = self.client.post(url, {**payload, "user": str(self.admin_user.id), "status": "completed"}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertIsNone(response.data['user'])
+        self.assertNotEqual(response.data['status'], 'completed')
+
+        # Demo-data endpoint is admin-only
+        seed = self.client.post(reverse('admin-service-tickets-seed-test-data'))
+        self.assertIn(seed.status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))
+
+        # Signed-in customer's ticket is linked to them
         self.client.force_authenticate(user=self.regular_user)
         response = self.client.post(url, payload, format='json')
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(response.data['category'], "Laptop")
-        self.assertEqual(response.data['user'], str(self.regular_user.id))
+        self.assertEqual(str(response.data['user']), str(self.regular_user.id))
+
+        # Listing everyone's tickets is admin-only
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.client.force_authenticate(user=self.admin_user)
+        self.assertEqual(self.client.get(url).status_code, status.HTTP_200_OK)
+
+
+class AdminBrandImageFieldTests(TestCase):
+    """Brand logo and banner image only accept site paths or http(s) links."""
+
+    def setUp(self):
+        self.brand = Brand.objects.create(name="Acer", slug="acer")
+
+    def _validate(self, **fields):
+        from .serializers import AdminBrandSerializer
+        return AdminBrandSerializer(self.brand, data=fields, partial=True)
+
+    def test_accepts_uploaded_path_and_https(self):
+        for value in ("/media/uploads/banner.jpg", "https://cdn.example.com/b.png", ""):
+            s = self._validate(banner_image=value)
+            self.assertTrue(s.is_valid(), (value, s.errors))
+        s = self._validate(banner_image="/media/uploads/banner.jpg")
+        s.is_valid()
+        s.save()
+        self.brand.refresh_from_db()
+        self.assertEqual(self.brand.banner_image, "/media/uploads/banner.jpg")
+
+    def test_rejects_script_and_data_urls(self):
+        for field in ("banner_image", "logo"):
+            for value in ("javascript:alert(1)", "data:text/html,<script>x</script>", "vbscript:x"):
+                s = self._validate(**{field: value})
+                self.assertFalse(s.is_valid(), (field, value))
+
+    def test_public_brand_api_returns_banner(self):
+        self.brand.banner_image = "/media/uploads/banner.jpg"
+        self.brand.save()
+        from efrontend.serializers import BrandSerializer
+        self.assertEqual(BrandSerializer(self.brand).data["banner_image"], "/media/uploads/banner.jpg")

@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
@@ -38,9 +38,7 @@ const StoreLocationsPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col pb-16 lg:pb-0" ref={containerRef}>
-      <Helmet>
-        <title>{`${footer?.location_title || "Our Store Locations"} | ${companyName}`}</title>
-      </Helmet>
+      <Seo title={footer?.location_title || "Our Store Locations"} description={`Find ${companyName} showrooms and service points – addresses, opening hours and directions.`} />
 
       <Header />
 

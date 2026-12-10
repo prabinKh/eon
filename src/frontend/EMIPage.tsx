@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { Calculator, CreditCard, CheckCircle2, Building2, HelpCircle, ShieldCheck, ArrowRight, Sparkles, Percent } from "lucide-react";
@@ -32,6 +33,7 @@ export const EMIPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Seo title="EMI Calculator" description="Estimate monthly EMI instalments for CCTV, networking, POS and IT hardware purchases from Eon Technology." />
       <Header />
 
       <ChevronBreadcrumb

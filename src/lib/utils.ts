@@ -44,9 +44,9 @@ export function formatPrice(price?: number | null | string): string {
  * Safely sums an array of amount values (which might be strings from the backend)
  * to avoid JS string concatenation pitfalls.
  */
-export const sumAmounts = <T extends Record<string, unknown>>(items: T[], key: keyof T): number => {
+export const sumAmounts = <T extends object>(items: T[], key: keyof T): number => {
   return items.reduce((acc, item) => {
-    const val = item && item[key];
+    const val: unknown = item && item[key];
     const num = typeof val === 'string' ? parseFloat(val) : (Number(val) || 0);
     return acc + (isNaN(num) ? 0 : num);
   }, 0);

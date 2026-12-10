@@ -6,7 +6,6 @@ import {
   Edit2, 
   Trash2, 
   ExternalLink,
-  Tool,
   Wrench,
   Smartphone,
   Laptop,

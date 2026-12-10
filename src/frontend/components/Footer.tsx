@@ -27,7 +27,7 @@ export const Footer = () => {
           {/* Brand */}
           <div className="col-span-2 sm:col-span-1 gsap-reveal space-y-4">
             <Link to="/" className="inline-block py-1">
-              <img
+              <img loading="lazy" decoding="async"
                 src={company?.logo || "/eontechnology-logo.png"}
                 alt="Eon Technology Pvt. Ltd."
                 className="w-44 h-auto object-contain"

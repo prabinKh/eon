@@ -1,4 +1,5 @@
 export interface OrderItem {
+  id?: number;
   productId: string;
   name: string;
   price: number;
@@ -23,9 +24,11 @@ export interface Order {
   };
   createdAt: string;
   paymentMethod?: string;
-  paymentStatus?: "paid" | "unpaid";
+  paymentStatus?: "paid" | "unpaid" | "pending";
   discount?: number;
   subtotal?: number;
+  tax?: number;
+  customerType?: string;
 }
 
 export interface Customer {
@@ -33,6 +36,10 @@ export interface Customer {
   uid: string;
   email: string;
   displayName: string;
+  name?: string;
+  username?: string;
+  isAdmin?: boolean;
+  isStaff?: boolean;
   phone?: string;
   lastVisit: string;
   visitCount: number;

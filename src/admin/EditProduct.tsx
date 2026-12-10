@@ -23,7 +23,8 @@ import { brandService } from "@/api/brandService";
 import { collectionService, type Collection } from "@/api/collectionService";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "motion/react";
-import { renderCategoryIcon, getCategoryColor } from "@/lib/icons";
+import { isAdminUser } from "@/lib/roles";
+import { CategoryPicker } from "./components/CategoryPicker";
 
 const COLORS = [
   { name: "Red", hex: "#EF4444" },
@@ -34,85 +35,12 @@ const COLORS = [
 ];
 
 
-const CATEGORY_ICONS_MAP: Record<string, string[]> = {
-  "Electronics & Technology": [
-    "Laptop", "Smartphone", "Headphones", "Camera", "Monitor", 
-    "Cpu", "Mouse", "Keyboard", "Speaker", "Watch", 
-    "Tv", "Tablet", "Gamepad", "Printer", "Wifi", 
-    "Battery", "Zap", "Usb", "Bluetooth", "Router",
-    "Server", "HardDrive", "Projector", "Mic", "Radio",
-    "Video", "Disc", "CircuitBoard", "Power", "Headset"
-  ],
-  "Clothing & Fashion": [
-    "Shirt", "ShoppingBag", "Briefcase", "Crown", "Gem", "Sparkles", "Smile", "Heart", 
-    "Watch", "Percent", "Tag", "Gift", "User", "Wallet"
-  ],
-  "Cosmetics & Beauty": [
-    "Sparkles", "Flower", "Flower2", "Droplet", "Heart", "Smile", "Sun", "Sprout", "Eye", 
-    "GlassWater", "Wind", "Scissors", "Gift", "Percent", "Moon"
-  ],
-  "Home, Furniture & Garden": [
-    "Home", "Armchair", "Bed", "Lamp", "Table", "Trees", "Flower", "Flower2", 
-    "Sprout", "Fence", "Hammer", "Wrench", "Paintbrush", "Shovel", "Droplet"
-  ],
-  "Grocery & Food": [
-    "Apple", "Citrus", "Banana", "Grape", "Carrot", "Egg", "Milk", "Croissant", "IceCream", 
-    "Pizza", "Cookie", "GlassWater", "Cherry", "Beef", "Fish", "Soup", "Cake", "Salad", "Store", "ShoppingBasket"
-  ],
-  "Cafes & Coffee Shops": [
-    "Coffee", "CupSoda", "GlassWater", "Cake", "Croissant", "Cookie", "IceCream", "Flame", 
-    "Soup", "Utensils", "UtensilsCrossed", "Table", "Store"
-  ],
-  "Hotels & Lodging": [
-    "Hotel", "Bed", "Home", "Key", "Calendar", "MapPin", "Map", "Compass", "ShieldCheck", 
-    "Coffee", "Luggage", "ConciergeBell", "Wifi", "Tv", "Waves"
-  ],
-  "Pet Supplies": [
-    "Dog", "Cat", "Fish", "Bird", "Bone", "Heart", "ShieldCheck", "Package", "Stethoscope"
-  ],
-  "Toys & Hobbies": [
-    "Gamepad2", "Puzzle", "ToyBrick", "Castle", "PartyPopper", "Dribbble", "Trophy", "Ghost", "Rocket"
-  ],
-  "Sports & Outdoors": [
-    "Dumbbell", "Trophy", "Activity", "Footprints", "Bike", "Mountain", "Tent", "Compass", "Waves"
-  ],
-  "Automotive & Motorcycle": [
-    "Car", "Fuel", "Gauge", "Settings", "Settings2", "Wrench", "ShieldCheck", "Zap"
-  ],
-  "Health & Wellness": [
-    "Activity", "Heart", "Stethoscope", "Pill", "Medal", "Sprout", "Leaf", "Sun"
-  ],
-  "Baby & Maternity": [
-    "Baby", "Heart", "Sparkles", "Smile", "Gift", "Moon", "Stroller"
-  ],
-  "Office & School Supplies": [
-    "Pencil", "Pen", "Notebook", "Bookmark", "Briefcase", "Printer", "Calculator", "Lightbulb"
-  ],
-  "Jewelry & Watches": [
-    "Gem", "Watch", "Crown", "Sparkles", "Heart", "Gift", "Scale"
-  ],
-  "Books, Music & Media": [
-    "Book", "Music", "Play", "Headphones", "Speaker", "Mic", "Library", "Newspaper"
-  ],
-  "Tools & Home Improvement": [
-    "Hammer", "Wrench", "Drill", "Construction", "HardHat", "Lightbulb", "Flashlight", "Ruler"
-  ],
-  "Luggage & Travel Accessories": [
-    "Luggage", "Briefcase", "Map", "Plane", "Train", "Bus", "Backpack", "Passport"
-  ],
-  "Pharmacy & Medical Supplies": [
-    "Pill", "Stethoscope", "Thermometer", "FirstAid", "Activity", "ShieldCheck", "Cross"
-  ]
-};
-
 
 const EditProduct = () => {
   const { setIsSidebarOpen } = useOutletContext<{ setIsSidebarOpen: (open: boolean) => void }>();
   const { user } = useAuth();
-  const companyCategory = user?.company?.category || "Electronics & Technology";
-  const presetIcons = CATEGORY_ICONS_MAP[companyCategory] || CATEGORY_ICONS_MAP["Electronics & Technology"];
 
-  const isAdmin = user?.is_staff || user?.is_superuser;
+  const isAdmin = isAdminUser(user);
   const containerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -136,8 +64,6 @@ const EditProduct = () => {
   });
 
   const [newCategory, setNewCategory] = useState("");
-  const [newCategoryIcon, setNewCategoryIcon] = useState("📦");
-  const [newCategoryIconFile, setNewCategoryIconFile] = useState<File | null>(null);
   const [showDeleteCategoryConfirm, setShowDeleteCategoryConfirm] = useState(false);
   const [showDeleteBrandConfirm, setShowDeleteBrandConfirm] = useState(false);
   const [showDeleteTypeConfirm, setShowDeleteTypeConfirm] = useState(false);
@@ -282,9 +208,11 @@ const EditProduct = () => {
           setFormData({
             name: data.name || "",
             slug: data.slug || "",
-            category: data.category || "",
+            // The admin API returns these as category_name / brand_name (category and brand are write-only)
+            category: data.category_name || data.category || "",
             categorySlug: data.categorySlug || "",
-            brand: data.brand || "",
+            brand: data.brand_name || data.brand || "",
+            details: data.details || "",
             price: data.price?.toString() || "",
             originalPrice: data.originalPrice?.toString() || "",
             discount: data.discount?.toString() || "",
@@ -358,13 +286,12 @@ const EditProduct = () => {
     }));
   };
 
-  const handleCategoryChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedCategory = categories.find(c => c.name === e.target.value);
-    const categorySlug = selectedCategory?.slug || "";
-    
+  // Picked by slug: several categories share a name (e.g. "Accessories" under different parents)
+  const selectCategory = async (cat: Pick<Category, "name" | "slug">) => {
+    const categorySlug = cat.slug;
     setFormData(prev => ({
       ...prev,
-      category: e.target.value,
+      category: cat.name,
       categorySlug: categorySlug
     }));
 
@@ -395,7 +322,7 @@ const EditProduct = () => {
               
               return { ...prev, specs: newSpecs };
             });
-            toast.info(`Suggested features for ${e.target.value} added to specifications`);
+            toast.info(`Suggested features for ${cat.name} added to specifications`);
           }
         } else {
           setCategorySuggestions({ types: [], brands: [] });
@@ -403,6 +330,21 @@ const EditProduct = () => {
       } catch (error) {
         console.error("Error fetching category suggestions:", error);
       }
+    }
+  };
+
+  const handleAddSubcategory = async (parent: Category, name: string) => {
+    const slug = `${parent.slug}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    try {
+      await categoryService.create({ name, slug, ...(parent.id ? { parent: parent.id } : {}) });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+      ]);
+      selectCategory({ name, slug });
+      toast.success(`"${name}" added under ${parent.name}`);
+    } catch {
+      toast.error("Could not add the subcategory");
     }
   };
 
@@ -439,18 +381,14 @@ const EditProduct = () => {
 
     setLoading(true);
     try {
-      let iconUrl = newCategoryIcon || "📦";
-      if (newCategoryIconFile) {
-        iconUrl = await uploadService.uploadImage(newCategoryIconFile, "categories/icons");
-      }
-
-      await categoryService.create({ name: newCategory, slug, icon: iconUrl });
-      await queryClient.invalidateQueries({ queryKey: ['categories'] });
-      
+      await categoryService.create({ name: newCategory.trim(), slug });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+      ]);
+      selectCategory({ name: newCategory.trim(), slug });
       setNewCategory("");
-      setNewCategoryIcon("📦");
-      setNewCategoryIconFile(null);
-      toast.success("Category added and saved");
+      toast.success("Category added and selected");
     } catch (error) {
       toast.error("Failed to add category");
     } finally {
@@ -677,13 +615,6 @@ const EditProduct = () => {
     }
   };
 
-  const handleCategoryIconUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setNewCategoryIconFile(e.target.files[0]);
-      setNewCategoryIcon(URL.createObjectURL(e.target.files[0]));
-    }
-  };
-
   const handleMainImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setMainImageFile(e.target.files[0]);
@@ -723,14 +654,8 @@ const EditProduct = () => {
     }
 
     if (!formData.brand.trim()) {
-      if (isAddingNewBrand && newBrandInput.trim()) {
-        // Auto-handle brand if user typed it but forgot to click '+'
-        formData.brand = newBrandInput.trim();
-        toast.info("Using typed brand: " + formData.brand);
-      } else {
-        toast.error("Product brand is required.");
-        return;
-      }
+      toast.error("Product brand is required.");
+      return;
     }
 
     if (!id) return;
@@ -769,7 +694,7 @@ const EditProduct = () => {
       const productData = {
         ...formData,
         category: formData.categorySlug || formData.category,
-        brand: brandValue, // Send ID if found, otherwise send name string (handled by backend fix)
+        brand: String(brandValue), // brand id if known, otherwise the typed name (the API creates it)
         image: mainImageUrl,
         images: bulkImageUrls,
         model3D: model3DUrl,
@@ -784,6 +709,7 @@ const EditProduct = () => {
         details: formData.details,
         rating: formData.rating ? Number(formData.rating) : 0,
         reviews: formData.reviews ? Number(formData.reviews) : 0,
+        stockCount: Number(formData.stockCount || 0),
         type: formData.type,
         features: formData.features,
       };
@@ -998,109 +924,35 @@ const EditProduct = () => {
                     </div>
                   </div>
 
-                  {/* Dynamic Category Quick Select */}
-                  <div className="bg-accent/10 border border-border/50 rounded-2xl p-6">
-                    <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest ml-1 mb-4 block">Quick Select Category</label>
-                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-                      {(categories || []).map(cat => {
-                        const isSelected = formData.category === cat.name;
-                        const catColor = getCategoryColor(cat.name);
-                        return (
-                          <button
-                            key={cat.slug}
-                            type="button"
-                            onClick={() => handleCategoryChange({ target: { value: cat.name } } as React.ChangeEvent<HTMLSelectElement>)}
-                            className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all gap-3 group relative overflow-hidden
-                              ${isSelected 
-                                ? "border-transparent text-white shadow-xl" 
-                                : "bg-card border-border/50 text-muted-foreground hover:border-primary/30 hover:bg-accent/50"}`}
-                            style={{ 
-                              backgroundColor: isSelected ? catColor : undefined,
-                              boxShadow: isSelected ? `0 12px 24px -8px ${catColor}60` : undefined
-                            }}
-                          >
-                            <div 
-                              className={`text-3xl transition-transform duration-300 ${isSelected ? "scale-110" : "group-hover:scale-110"}`}
-                              style={{ color: isSelected ? "white" : catColor }}
-                            >
-                              {renderCategoryIcon(cat.icon)}
-                            </div>
-                            <span className={`text-[10px] font-bold text-center leading-tight truncate w-full ${isSelected ? "text-white" : "text-foreground/80"}`}>
-                              {cat.name}
-                            </span>
-                            
-                            {isSelected && (
-                              <div className="absolute inset-0 bg-white/10 pointer-events-none" />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                  {formData.category && (
+                    <p className="text-sm">
+                      Selected: <span className="font-semibold text-primary">{formData.category}</span>
+                    </p>
+                  )}
+                  <CategoryPicker
+                    selectedSlug={formData.categorySlug}
+                    onSelect={selectCategory}
+                    onAddSubcategory={handleAddSubcategory}
+                  />
 
-                  <div className="flex gap-3 items-end">
-                    <div className="flex-1 space-y-3">
-                      <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-muted-foreground ml-1">New Category Name</label>
-                        <input 
-                          value={newCategory}
-                          onChange={(e) => setNewCategory(e.target.value)}
-                          placeholder="Enter category name"
-                          className="w-full bg-accent/20 border border-border rounded-xl px-3 py-2 text-xs outline-none focus:border-primary/50"
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-muted-foreground ml-1 flex items-center gap-2">
-                          Select Icon <span className="text-[9px] font-normal opacity-60">(Selected: {newCategoryIcon || "None"})</span>
-                        </label>
-                        <div className="grid grid-cols-10 gap-1 bg-accent/10 p-2 rounded-xl border border-border/50">
-                          {presetIcons.map(icon => (
-                            <button
-                              key={icon}
-                              type="button"
-                              onClick={() => setNewCategoryIcon(icon)}
-                              className={`flex items-center justify-center p-1.5 rounded-lg transition-all hover:bg-primary/10 hover:text-primary
-                                ${newCategoryIcon === icon ? "bg-primary text-white scale-110 shadow-sm" : "text-muted-foreground"}`}
-                              title={icon}
-                            >
-                              {renderCategoryIcon(icon, 14)}
-                            </button>
-                          ))}
-                          <label className="flex items-center justify-center p-1.5 rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary cursor-pointer border border-dashed border-border/50">
-                            <Upload size={14} />
-                            <input type="file" accept="image/*" className="hidden" onChange={handleCategoryIconUpload} />
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-                    <button 
-                      type="button" 
-                      onClick={handleAddCategory} 
-                      className="h-10 px-6 bg-primary text-white rounded-xl font-bold text-xs hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20"
-                      disabled={loading || !newCategory || !newCategoryIcon}
+                  <div className="flex gap-2">
+                    <input
+                      value={newCategory}
+                      onChange={(e) => setNewCategory(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddCategory(); } }}
+                      placeholder="New top-level category name"
+                      className="flex-1 bg-accent/20 border border-border rounded-xl px-3 py-2 text-sm outline-none focus:border-primary/50"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCategory}
+                      className="h-10 px-4 bg-primary text-white rounded-xl font-semibold text-xs hover:bg-primary/90 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                      disabled={loading || !newCategory.trim()}
                     >
-                      <Plus size={14} /> Add Category
+                      <Plus size={14} /> Add
                     </button>
                   </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-muted-foreground ml-1">Select Existing Category</label>
-                  <select 
-                    required
-                    name="category"
-                    value={formData.category}
-                    onChange={handleCategoryChange}
-                    className="w-full bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none"
-                  >
-                    <option value="">Select Category</option>
-                    {(categories || []).map(c => (
-                      <option key={c.slug} value={c.name}>
-                        {c.parent_name ? `${c.parent_name} ➔ ${c.name}` : c.name}
-                      </option>
-                    ))}
-                  </select>
+                  <p className="text-xs text-muted-foreground">Tip: hover a category and press + to add a subcategory inside it.</p>
                 </div>
 
                 <AnimatePresence>

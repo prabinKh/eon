@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from django.contrib.auth import get_user_model
 from .models import Company, CompanyGalleryImage, FooterSettings
 from efrontend.models import StoreLocation
+from account.permissions import IsStoreAdmin, is_store_admin
 from .serializers import CompanySerializer, CompanyPublicSerializer, FooterSettingsSerializer, StoreLocationSerializer
 
 User = get_user_model()
@@ -11,7 +12,7 @@ User = get_user_model()
 
 class FooterSettingsViewSet(viewsets.ModelViewSet):
     serializer_class = FooterSettingsSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsStoreAdmin]
 
     def get_queryset(self):
         company = getattr(self.request.user, 'company', None) or Company.objects.first()
@@ -37,7 +38,7 @@ class FooterSettingsViewSet(viewsets.ModelViewSet):
 
 class StoreLocationViewSet(viewsets.ModelViewSet):
     serializer_class = StoreLocationSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsStoreAdmin]
 
     def get_queryset(self):
         company = getattr(self.request.user, 'company', None) or Company.objects.first()
@@ -57,7 +58,7 @@ class CompanyViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ['list', 'retrieve', 'public_info']:
             return [permissions.AllowAny()]
-        return [permissions.IsAuthenticated()]
+        return [IsStoreAdmin()]
 
     def get_queryset(self):
         company = Company.objects.filter(is_active=True).first() or Company.objects.first()

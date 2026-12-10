@@ -2,6 +2,7 @@ import { useSyncExternalStore, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
@@ -17,6 +18,7 @@ const WishlistPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
+      <Seo title="My Wishlist" noindex />
       <Header />
       <ChevronBreadcrumb
         items={[

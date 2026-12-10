@@ -10,6 +10,7 @@ import { ProductCard } from "@/frontend/components/ProductCard";
 import { useCategories } from "@/hooks/useCategories";
 import { type Product } from "@/lib/types";
 import { useProducts } from "@/hooks/useProducts";
+import { getModelCode } from "@/lib/productModel";
 import { useStore } from "@/frontend/context/StoreContext";
 import { ChevronRight, SlidersHorizontal, X, ChevronDown } from "lucide-react";
 
@@ -135,7 +136,7 @@ const CategoryPage = () => {
     const map = new Map<string, { brand: string; models: { code: string; name: string; slug: string }[] }>();
     baseProducts.forEach((p) => {
       const brandName = (p.brand || p.brand_name || "EON").trim();
-      const modelCode = (p.type && p.type.trim()) || p.name;
+      const modelCode = getModelCode(p);
       if (!brandName || !modelCode) return;
       if (!map.has(brandName)) {
         map.set(brandName, { brand: brandName, models: [] });
@@ -418,9 +419,16 @@ const CategoryPage = () => {
                           key={`${m.slug}-${m.code}`}
                           to={`/product/${m.slug}`}
                           title={m.name}
-                          className="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-mono text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors"
+                          className="group/model flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors"
                         >
-                          <span className="truncate">{m.code}</span>
+                          <span className="min-w-0 flex flex-col">
+                            <span className="truncate text-xs font-semibold text-foreground group-hover/model:text-primary">
+                              {m.code}
+                            </span>
+                            {m.code !== m.name && (
+                              <span className="truncate text-[10px] text-muted-foreground">{m.name}</span>
+                            )}
+                          </span>
                           <ChevronRight size={12} className="shrink-0 opacity-60" />
                         </Link>
                       ))}
@@ -469,7 +477,7 @@ const CategoryPage = () => {
         <title>{`${category?.name || "Products"} | ${company?.name || "Eon Technology"}`}</title>
         <meta name="description" content={`Browse our collection of ${category?.name || "products"}. High-quality electronics, surveillance, and IT hardware at ${company?.name || "Eon Technology"}.`} />
         <meta name="keywords" content={`${category?.name}, electronics, surveillance, ${selectedBrands.join(", ")}, ${company?.name || "Eon Technology"}`} />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href={`${window.location.origin}${window.location.pathname}`} />
         
         {/* Open Graph / Facebook */}
         <meta property="og:title" content={`${category?.name || "Products"} | ${company?.name || "Eon Technology"}`} />

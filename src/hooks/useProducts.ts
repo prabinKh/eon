@@ -10,18 +10,14 @@ export const useProducts = () => {
   
   const { data: dbProducts = [], isLoading: loading } = useQuery({
     queryKey: ['products', companySlug],
-    queryFn: () => productService.getAll({ company: companySlug }),
-    staleTime: 0,
-    gcTime: 1000 * 60 * 30,
-    refetchOnMount: 'always',
-    refetchOnWindowFocus: true,
+    queryFn: () => productService.getAll({ company: companySlug }),
   });
 
   const allProducts = useMemo(() => {
     if (!Array.isArray(dbProducts)) return [];
     return dbProducts.map(p => {
       const categoryName = p.category_name || (typeof p.category === 'string' ? p.category : String(p.category || ''));
-      const categorySlug = p.categorySlug || p.category_slug || '';
+      const categorySlug = p.categorySlug || '';
       const brandName = p.brand_name || (typeof p.brand === 'string' ? p.brand : String(p.brand || ''));
       
       return {

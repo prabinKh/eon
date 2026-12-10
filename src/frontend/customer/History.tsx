@@ -4,6 +4,7 @@ import { orderService } from "@/api/orderService";
 import { repairService } from "@/api/repairService";
 import { userActivityService } from "@/api/userActivityService";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { motion, AnimatePresence } from "motion/react";
@@ -92,10 +93,11 @@ export default function HistoryPage() {
     setLoading(true);
     const fetchHistory = async () => {
       try {
-        const fetchedOrders = await orderService.getByUser(user.id);
+        // Both endpoints return the logged-in user's own records
+        const fetchedOrders = await orderService.getByUser();
         setOrders(fetchedOrders as Order[]);
 
-        const fetchedTickets = await repairService.getByUser(user.id);
+        const fetchedTickets = await repairService.getMyTickets();
         setTickets(fetchedTickets as RepairTicket[]);
 
         const fetchedActivities = await userActivityService.getByUser(user.id);
@@ -125,6 +127,7 @@ export default function HistoryPage() {
   if (!user && !loading) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
+        <Seo title="My Orders & Activity" noindex />
         <Header />
         <ChevronBreadcrumb
           items={[
@@ -153,6 +156,7 @@ export default function HistoryPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Seo title="My Orders & Activity" noindex />
       <Header />
       <ChevronBreadcrumb
         items={[
@@ -332,7 +336,7 @@ export default function HistoryPage() {
                               {order.items.map((item, idx) => (
                                 <div key={idx} className="flex items-center gap-4 p-3 bg-accent/30 rounded-2xl border border-border/50 group-hover:bg-accent/50 transition-colors">
                                   <div className="w-12 h-12 rounded-xl overflow-hidden bg-card border border-border shrink-0">
-                                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                    <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover" />
                                   </div>
                                   <div className="flex-1 min-w-0">
                                     <h4 className="text-sm font-bold text-foreground truncate">{item.name}</h4>
@@ -358,7 +362,7 @@ export default function HistoryPage() {
                               <div className="flex -space-x-2">
                                 {order.items.slice(0, 3).map((item, idx) => (
                                   <div key={idx} className="w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-accent">
-                                    <img src={item.image} alt="" className="w-full h-full object-cover" />
+                                    <img loading="lazy" decoding="async" src={item.image} alt="" className="w-full h-full object-cover" />
                                   </div>
                                 ))}
                                 {order.items.length > 3 && (

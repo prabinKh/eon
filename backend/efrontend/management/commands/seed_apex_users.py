@@ -7,6 +7,10 @@ class Command(BaseCommand):
     help = 'Seeds one customer and one staff user for Apex Tech Products'
 
     def handle(self, *args, **kwargs):
+        from django.conf import settings as _settings
+        from django.core.management.base import CommandError as _CommandError
+        if not _settings.DEBUG:
+            raise _CommandError('Demo seed data (with demo passwords) can only be created in development.')
         try:
             comp = Company.objects.get(slug='apex-tech')
         except Company.DoesNotExist:

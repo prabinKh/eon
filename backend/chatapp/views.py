@@ -10,12 +10,22 @@ from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
 from eadmin.views import get_company_filter
+from account.permissions import is_store_admin
+
+
+class _AdminOnlyDeleteMixin:
+    """Visitors may open, read and post to their own chat; only staff may delete."""
+
+    def get_permissions(self):
+        if getattr(self, 'action', None) == 'destroy':
+            from account.permissions import IsStoreAdmin
+            return [IsStoreAdmin()]
+        return [permissions.AllowAny()]
 
 @method_decorator(csrf_exempt, name='dispatch')
-class ChatSessionViewSet(viewsets.ModelViewSet):
+class ChatSessionViewSet(_AdminOnlyDeleteMixin, viewsets.ModelViewSet):
     queryset = ChatSession.objects.all().select_related('company', 'user').order_by("-last_message_time")
     serializer_class = ChatSessionSerializer
-    permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
         user = self.request.user
@@ -99,10 +109,18 @@ class ChatSessionViewSet(viewsets.ModelViewSet):
 
 
 @method_decorator(csrf_exempt, name='dispatch')
-class ChatMessageViewSet(viewsets.ModelViewSet):
+class ChatMessageViewSet(_AdminOnlyDeleteMixin, viewsets.ModelViewSet):
+    throttle_scope = 'chat'
+
+    def get_throttles(self):
+        # Staff are never throttled; visitors are limited on writes only
+        from rest_framework.throttling import ScopedRateThrottle
+        if self.request.method in ('GET', 'HEAD', 'OPTIONS') or is_store_admin(self.request.user):
+            return []
+        return [ScopedRateThrottle()]
+
     queryset = ChatMessage.objects.all().select_related('session')
     serializer_class = ChatMessageSerializer
-    permission_classes = [permissions.AllowAny]
 
     def get_queryset(self):
         session_id = self.request.query_params.get("session_id")
@@ -149,7 +167,11 @@ class ChatMessageViewSet(viewsets.ModelViewSet):
             raise Http404("Invalid UUID")
 
     def perform_create(self, serializer):
-        message = serializer.save()
+        # Only staff may post as admin/assistant/system; visitors always post as "user"
+        if is_store_admin(self.request.user):
+            message = serializer.save()
+        else:
+            message = serializer.save(sender="user")
         session = message.session
 
         session.last_message = message.text

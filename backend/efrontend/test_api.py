@@ -1,13 +1,16 @@
 from rest_framework.test import APITestCase
 from rest_framework import status
 from efrontend.models import Category, Brand, Product
+from company.models import Company
 from django.urls import reverse
 
 class StoreAPITests(APITestCase):
     def setUp(self):
-        self.category = Category.objects.create(name='Electronics', slug='electronics')
-        self.brand = Brand.objects.create(name='TestBrand', slug='testbrand')
+        self.company = Company.objects.create(name='Eon Test', slug='eon-test')
+        self.category = Category.objects.create(name='Electronics', slug='electronics', company=self.company)
+        self.brand = Brand.objects.create(name='TestBrand', slug='testbrand', company=self.company)
         self.product = Product.objects.create(
+            company=self.company,
             name='Test Phone',
             slug='test-phone',
             brand=self.brand,

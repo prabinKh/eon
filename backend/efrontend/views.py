@@ -1,3 +1,4 @@
+from rest_framework.throttling import ScopedRateThrottle
 from django.db.models import Q
 from rest_framework import generics, permissions, filters, views, status
 from rest_framework.response import Response
@@ -7,6 +8,8 @@ from .models import (
     Wishlist, Review, StoreLocation, AIRecommendation, Collection, CompanySolution,
     SpecialOffer, HomePageContent
 )
+from account.permissions import IsStoreAdminOrReadOnly, is_store_admin
+from .catalog import build_category_maps, rolled_up_product_counts, cached_response
 from eadmin.models import ServiceTicket, RepairProduct, ServiceCategory, ServiceBrand
 from .serializers import (
     CategorySerializer, BrandSerializer, ProductSerializer, ProductListSerializer, OrderSerializer,
@@ -22,45 +25,19 @@ class CategoryListView(generics.ListAPIView):
     serializer_class = CategorySerializer
     permission_classes = (permissions.AllowAny,)
 
+    def list(self, request, *args, **kwargs):
+        def build():
+            return super(CategoryListView, self).list(request, *args, **kwargs).data
+        return Response(cached_response(request, "categories", build))
+
     def get_serializer_context(self):
-        context = super().get_serializer_context()
         from company.models import Company
-        from django.db.models import Count
+        context = super().get_serializer_context()
         company_obj = Company.resolve_from_request(self.request)
         if company_obj:
-            all_cats = list(Category.objects.filter(is_active=True, company=company_obj).order_by('order', 'name'))
-            children_map = {}
-            for c in all_cats:
-                children_map.setdefault(c.parent_id, []).append(c)
-
-            direct_counts = dict(
-                Product.objects.filter(company=company_obj, is_active=True, category__isnull=False)
-                .values('category_id')
-                .annotate(c=Count('id'))
-                .values_list('category_id', 'c')
-            )
-
-            rolled_up_counts = {}
-            def get_rollup(cid, seen=None):
-                if seen is None:
-                    seen = set()
-                if cid in seen:
-                    return 0
-                if cid in rolled_up_counts:
-                    return rolled_up_counts[cid]
-                seen.add(cid)
-                total = direct_counts.get(cid, 0)
-                for child in children_map.get(cid, []):
-                    total += get_rollup(child.id, seen)
-                rolled_up_counts[cid] = total
-                return total
-
-            for c in all_cats:
-                get_rollup(c.id)
-
-            context['children_map'] = children_map
-            context['product_counts'] = rolled_up_counts
-
+            maps = build_category_maps(company_obj)
+            context['category_maps'] = maps
+            context['product_counts'] = rolled_up_product_counts(company_obj, maps['children'])
         return context
 
     def get_queryset(self):
@@ -68,18 +45,16 @@ class CategoryListView(generics.ListAPIView):
         company_obj = Company.resolve_from_request(self.request)
         if not company_obj:
             return Category.objects.none()
-        
-        # Only show active categories
-        qs = Category.objects.filter(is_active=True, company=company_obj).prefetch_related('brands', 'children')
-        
+
+        qs = Category.objects.filter(is_active=True, company=company_obj).prefetch_related('brands')
+
         tree_mode = self.request.query_params.get('tree')
         root_only = self.request.query_params.get('root')
         if root_only in ('true', '1') or tree_mode in ('true', '1'):
             qs = qs.filter(parent__isnull=True)
-            
+
         brand = self.request.query_params.get('brand')
         if brand:
-            from django.db.models import Q
             qs = qs.filter(
                 Q(brands__slug__iexact=brand) | Q(brands__name__iexact=brand) | Q(brand_list__icontains=brand)
             ).distinct()
@@ -101,29 +76,22 @@ class CategoryDetailView(generics.RetrieveAPIView):
         qs = Category.objects.filter(is_active=True)
         company_obj = Company.resolve_from_request(self.request, fallback=False)
 
-        user = getattr(self.request, 'user', None)
-        is_admin_user = bool(
-            user and getattr(user, 'is_authenticated', False) and (
-                getattr(user, 'is_admin', False) or getattr(user, 'is_staff', False) or getattr(user, 'is_superuser', False) or getattr(user, 'role', None) in ('superadmin', 'company_admin', 'staff')
-            )
-        )
-
-        if company_obj and not is_admin_user:
+        if company_obj and not is_store_admin(self.request.user):
             qs = qs.filter(products__company=company_obj, products__is_active=True).distinct()
         return qs
 
 
 class BrandListView(generics.ListCreateAPIView):
     serializer_class = BrandSerializer
-    permission_classes = (permissions.AllowAny,)
+    permission_classes = (IsStoreAdminOrReadOnly,)
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['name', 'created_at']
 
-    def get_permissions(self):
-        if self.request.method == 'POST':
-            return [permissions.IsAuthenticated()]
-        return [permissions.AllowAny()]
+    def list(self, request, *args, **kwargs):
+        def build():
+            return super(BrandListView, self).list(request, *args, **kwargs).data
+        return Response(cached_response(request, "brands", build))
 
     def get_serializer_context(self):
         context = super().get_serializer_context()
@@ -146,7 +114,7 @@ class BrandListView(generics.ListCreateAPIView):
         if not company_obj:
             return Brand.objects.none()
             
-        queryset = Brand.objects.filter(is_active=True, company=company_obj)
+        queryset = Brand.objects.filter(is_active=True, company=company_obj).prefetch_related('categories')
         
         category = self.request.query_params.get('category')
         if category:
@@ -168,11 +136,7 @@ class BrandDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Brand.objects.all()
     serializer_class = BrandSerializer
     lookup_field = 'slug'
-
-    def get_permissions(self):
-        if self.request.method == 'GET':
-            return [permissions.AllowAny()]
-        return [permissions.IsAuthenticated()]
+    permission_classes = (IsStoreAdminOrReadOnly,)
 
 
 class ProductListView(generics.ListAPIView):
@@ -187,49 +151,19 @@ class ProductListView(generics.ListAPIView):
     ordering_fields = ['price', 'created_at', 'rating']
 
     def list(self, request, *args, **kwargs):
-        from django.core.cache import cache
-        cache_key = f"prod_list_v2_{request.get_full_path()}"
-        cached = cache.get(cache_key)
-        if cached is not None:
-            return Response(cached)
-        response = super().list(request, *args, **kwargs)
-        if response.status_code == 200:
-            cache.set(cache_key, response.data, 300)
-        return response
+        # Admins also see end-of-stock products, so they get their own cache entry
+        prefix = "products-admin" if is_store_admin(request.user) else "products"
+
+        def build():
+            return super(ProductListView, self).list(request, *args, **kwargs).data
+        return Response(cached_response(request, prefix, build, timeout=300))
 
     def get_serializer_context(self):
+        from company.models import Company
         context = super().get_serializer_context()
-        try:
-            from company.models import Company
-            from django.core.cache import cache
-            company_obj = Company.resolve_from_request(self.request)
-            cache_key = f"cat_maps_{company_obj.id if company_obj else 'all'}"
-            cached_maps = cache.get(cache_key)
-            if cached_maps is not None:
-                context['category_path_map'], context['category_hierarchy_map'] = cached_maps
-            else:
-                cat_qs = Category.objects.filter(company=company_obj).only('id', 'name', 'slug', 'parent_id') if company_obj else Category.objects.all().only('id', 'name', 'slug', 'parent_id')
-                cats = {c.id: c for c in cat_qs}
-                path_map = {}
-                hierarchy_map = {}
-                for cid, cat in cats.items():
-                    curr = cat
-                    chain = []
-                    seen = set()
-                    while curr and curr.id not in seen:
-                        seen.add(curr.id)
-                        chain.insert(0, curr)
-                        curr = cats.get(curr.parent_id)
-                    path_map[cid] = "/".join([c.slug for c in chain])
-                    hierarchy_map[cid] = [
-                        {"name": c.name, "slug": c.slug, "full_path": "/".join([x.slug for x in chain[:i+1]])}
-                        for i, c in enumerate(chain)
-                    ]
-                cache.set(cache_key, (path_map, hierarchy_map), 600)
-                context['category_path_map'] = path_map
-                context['category_hierarchy_map'] = hierarchy_map
-        except Exception:
-            pass
+        maps = build_category_maps(Company.resolve_from_request(self.request), active_only=False)
+        context['category_path_map'] = maps['path']
+        context['category_hierarchy_map'] = maps['hierarchy']
         return context
 
     def get_queryset(self):
@@ -243,23 +177,10 @@ class ProductListView(generics.ListAPIView):
         # Hide products that are in 'end_stock' state (out of stock for > 1 day)
         # Unless user is an admin
         user = getattr(self.request, 'user', None)
-        is_admin_user = bool(
-            user and getattr(user, 'is_authenticated', False) and (
-                getattr(user, 'is_admin', False) or getattr(user, 'is_staff', False) or getattr(user, 'is_superuser', False) or getattr(user, 'role', None) in ('superadmin', 'company_admin', 'staff')
-            )
-        )
+        is_admin_user = is_store_admin(user)
         if not is_admin_user:
-            from django.utils import timezone
-            from datetime import timedelta
-            one_day_ago = timezone.now() - timedelta(days=1)
-            
-            # Hide if is_end_stock is True OR if it has been out of stock for more than 1 day
-            queryset = queryset.filter(
-                is_active=True
-            ).exclude(
-                Q(is_end_stock=True) | 
-                Q(out_of_stock_since__lt=one_day_ago, stock__lte=0)
-            )
+            # Visitors see active products only; the admin activates/deactivates them in the product list
+            queryset = queryset.filter(is_active=True).exclude(is_end_stock=True)
 
         category = self.request.query_params.get('category')
         category_path = self.request.query_params.get('category_path')
@@ -341,23 +262,13 @@ class ProductDetailView(generics.RetrieveAPIView):
 
     def get_queryset(self):
         from company.models import Company
-        from django.utils import timezone
-        from datetime import timedelta
         
         user = getattr(self.request, 'user', None)
-        is_admin_user = bool(
-            user and getattr(user, 'is_authenticated', False) and (
-                getattr(user, 'is_admin', False) or getattr(user, 'is_staff', False) or getattr(user, 'is_superuser', False) or getattr(user, 'role', None) in ('superadmin', 'company_admin', 'staff')
-            )
-        )
+        is_admin_user = is_store_admin(user)
         
         qs = Product.objects.all()
         if not is_admin_user:
-            one_day_ago = timezone.now() - timedelta(days=1)
-            qs = qs.filter(is_active=True).exclude(
-                Q(is_end_stock=True) | 
-                Q(out_of_stock_since__lt=one_day_ago, stock__lte=0)
-            )
+            qs = qs.filter(is_active=True).exclude(is_end_stock=True)
         return qs
 
     def get_object(self):
@@ -412,6 +323,8 @@ class SpecialOfferListView(generics.ListAPIView):
 
 
 class OrderCreateView(views.APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'public_forms'
     """
     Accept frontend order format:
     {
@@ -631,11 +544,24 @@ class OrderTrackView(generics.RetrieveAPIView):
     permission_classes = (permissions.AllowAny,)
 
     def get_object(self):
+        """
+        Order IDs are sequential, so an order is only shown to its owner, an admin,
+        or someone who also supplies the email used on the order (?email=).
+        """
+        from django.http import Http404
         pk = self.kwargs.get('id')
-        try:
-            return Order.objects.get(id=pk)
-        except Order.DoesNotExist:
-            return Order.objects.get(order_id=pk)
+        order = Order.objects.filter(Q(id=pk) | Q(order_id=str(pk))).first()
+        if not order:
+            raise Http404
+        user = self.request.user
+        if is_store_admin(user):
+            return order
+        if user.is_authenticated and order.user_id == user.id:
+            return order
+        email = (self.request.query_params.get('email') or '').strip().lower()
+        if email and email == (order.email or '').strip().lower():
+            return order
+        raise Http404
 
 
 class MyOrdersView(generics.ListAPIView):
@@ -721,6 +647,8 @@ class StoreLocationView(generics.ListAPIView):
 
 
 class AIRecommendationView(views.APIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'ai'
     permission_classes = (permissions.AllowAny,)
 
     def post(self, request):
@@ -819,6 +747,8 @@ class RepairProductDetailView(generics.RetrieveAPIView):
 
 
 class ServiceTicketCreateView(generics.CreateAPIView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'public_forms'
     serializer_class = StoreServiceTicketSerializer
     permission_classes = (permissions.AllowAny,)
 
@@ -835,9 +765,21 @@ class TicketTrackView(generics.RetrieveAPIView):
     serializer_class = StoreServiceTicketSerializer
     permission_classes = (permissions.AllowAny,)
     lookup_field = 'ticket_id'
+    # Contact details are only returned to the ticket owner or an admin
+    PRIVATE_FIELDS = ('customer_name', 'phone', 'email', 'pickup_address', 'user', 'serial_number', 'attachments', 'media')
 
     def get_queryset(self):
         return ServiceTicket.objects.all()
+
+    def retrieve(self, request, *args, **kwargs):
+        ticket = self.get_object()
+        data = self.get_serializer(ticket).data
+        user = request.user
+        is_owner = user.is_authenticated and ticket.user_id == user.id
+        if not (is_owner or is_store_admin(user)):
+            for field in self.PRIVATE_FIELDS:
+                data.pop(field, None)
+        return Response(data)
 
 
 class CompanySolutionListView(generics.ListAPIView):
@@ -1045,3 +987,58 @@ class HomePageContentView(views.APIView):
         return Response(serializer.data)
 
 
+
+
+class SitemapView(views.APIView):
+    """
+    XML sitemap of the public storefront (served at /sitemap.xml through the Node server).
+    Lists static pages plus every active category, brand, product and solution page.
+    """
+    permission_classes = (permissions.AllowAny,)
+    STATIC_PATHS = (
+        '/', '/about', '/contact', '/solutions', '/service-center', '/stores', '/offers',
+        '/requirement-finder', '/emi', '/blogs', '/feedback', '/privacy', '/terms', '/return-policy',
+    )
+
+    def get(self, request):
+        from django.http import HttpResponse
+        from django.utils.html import escape
+        from company.models import Company
+
+        def build():
+            company = Company.resolve_from_request(request)
+            base = request.build_absolute_uri('/').rstrip('/')
+            entries = [(path, None) for path in self.STATIC_PATHS]
+            if company:
+                entries += [
+                    (f"/category/{slug}", None)
+                    for slug in Category.objects.filter(company=company, is_active=True).values_list('slug', flat=True)
+                ]
+                entries += [
+                    (f"/brand/{slug}", updated)
+                    for slug, updated in Brand.objects.filter(company=company, is_active=True).values_list('slug', 'updated_at')
+                ]
+                entries += [
+                    (f"/product/{slug}", updated)
+                    for slug, updated in Product.objects.filter(company=company, is_active=True)
+                    .exclude(slug='').values_list('slug', 'updated_at')
+                ]
+                entries += [
+                    (f"/solutions/{slug}", updated)
+                    for slug, updated in CompanySolution.objects.filter(company=company, is_active=True)
+                    .exclude(slug='').values_list('slug', 'updated_at')
+                ]
+            lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+            seen = set()
+            for path, updated in entries:
+                if path in seen:
+                    continue
+                seen.add(path)
+                lastmod = f"<lastmod>{updated.date().isoformat()}</lastmod>" if updated else ""
+                lines.append(f"  <url><loc>{escape(base + path)}</loc>{lastmod}</url>")
+            lines.append('</urlset>')
+            return "\n".join(lines)
+
+        xml = cached_response(request, f"sitemap:{request.get_host()}", build, timeout=3600)
+        return HttpResponse(xml, content_type='application/xml; charset=utf-8')

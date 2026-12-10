@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Search, Wrench, Clock, Truck, 
@@ -20,6 +19,7 @@ import { uploadService } from "@/api/uploadService";
 import { repairService } from "@/api/repairService";
 import { ServiceCategory, ServiceBrand, RepairRequest } from "@/types/repair";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { toast } from "sonner";
@@ -322,7 +322,7 @@ const ServiceCenterPage: React.FC = () => {
              
              <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 relative z-10 group-hover:bg-primary group-hover:text-white transition-colors">
                {category.logo_url ? (
-                  <img src={category.logo_url} alt={category.name} className="w-12 h-12 object-contain group-hover:brightness-0 group-hover:invert transition-all" />
+                  <img loading="lazy" decoding="async" src={category.logo_url} alt={category.name} className="w-12 h-12 object-contain group-hover:brightness-0 group-hover:invert transition-all" />
                ) : (
                   <Wrench size={32} />
                )}
@@ -369,7 +369,7 @@ const ServiceCenterPage: React.FC = () => {
           >
             <div className="w-full aspect-square bg-muted/50 rounded-2xl flex items-center justify-center p-4 overflow-hidden">
                {brand.logo_url ? (
-                 <img src={brand.logo_url} alt={brand.name} className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all" />
+                 <img loading="lazy" decoding="async" src={brand.logo_url} alt={brand.name} className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all" />
                ) : (
                  <div className="text-3xl font-black text-muted-foreground/30">{brand.name[0]}</div>
                )}
@@ -491,7 +491,7 @@ const ServiceCenterPage: React.FC = () => {
                         <div className="grid grid-cols-3 gap-3">
                            {media.imageUrls.map((url, i) => (
                              <div key={i} className="aspect-square rounded-2xl bg-gray-100 relative group overflow-hidden border border-gray-200">
-                                <img src={url} alt="upload" className="w-full h-full object-cover" />
+                                <img loading="lazy" decoding="async" src={url} alt="upload" className="w-full h-full object-cover" />
                                 <button 
                                   onClick={() => removeImage(i)}
                                   className="absolute top-1 right-1 bg-rose-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -783,9 +783,7 @@ const ServiceCenterPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-primary-foreground">
-      <Helmet>
-        <title>Advanced Service Center | Eon Technology</title>
-      </Helmet>
+      <Seo title="Service Center" description="Book repairs and servicing for CCTV, networking, POS and IT hardware. Track tickets, request pickup and get expert technicians from Eon Technology." />
       
       <Header />
 

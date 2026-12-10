@@ -559,7 +559,7 @@ Greentic
                 ].map(method => (
                   <button
                     key={method.id}
-                    onClick={() => setPaymentMethod(method.id as Order["paymentMethod"])}
+                    onClick={() => setPaymentMethod(method.id as typeof paymentMethod)}
                     className={`flex-1 flex flex-col items-center gap-1 py-2 rounded-xl border transition-all ${
                       paymentMethod === method.id 
                         ? "bg-emerald-50 border-emerald-500 text-emerald-600 shadow-sm" 

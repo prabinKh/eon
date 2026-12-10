@@ -8,10 +8,7 @@ export const useBrands = () => {
 
   const { data: dbBrands = [], isLoading: loading } = useQuery({
     queryKey: ['brands', companySlug],
-    queryFn: () => brandService.getAll(undefined, { company: companySlug }),
-    staleTime: 0,
-    refetchOnMount: 'always',
-    refetchOnWindowFocus: true,
+    queryFn: () => brandService.getAll(undefined, { company: companySlug }),
   });
 
   const brands = useMemo(() => {

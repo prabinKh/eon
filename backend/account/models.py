@@ -31,6 +31,9 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         ('superadmin', 'Super Admin'),
         ('company_admin', 'Company Admin'),
         ('staff', 'Staff'),
+        ('sales', 'Sales Person'),
+        ('support', 'Customer Service'),
+        ('dealer', 'Dealer'),
         ('customer', 'Customer'),
     ]
 

@@ -236,7 +236,7 @@ export const CatalogPage = () => {
           name="description"
           content={
             isProductMode && currentProduct
-              ? currentProduct.description || "Dahua CCTV & Surveillance Solutions"
+              ? currentProduct.description || `${currentProduct.name} – ${currentProduct.brand_name || "genuine product"} from Eon Technology, with warranty and expert support.`
               : "Explore the comprehensive security and IT catalog from Eon Technology."
           }
         />
@@ -284,7 +284,7 @@ export const CatalogPage = () => {
                     {/* Left: Gallery */}
                     <div className="space-y-4">
                       <div className="aspect-[4/3] bg-accent/40 rounded-2xl border border-border/80 flex items-center justify-center p-6 overflow-hidden relative group">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={selectedImage || currentProduct.image}
                           alt={currentProduct.name}
                           className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
@@ -309,7 +309,7 @@ export const CatalogPage = () => {
                                   : "border-border hover:border-primary/50 opacity-70 hover:opacity-100"
                               }`}
                             >
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={imgUrl}
                                 alt={`thumb-${imgIdx}`}
                                 className="w-full h-full object-contain"
@@ -474,10 +474,10 @@ export const CatalogPage = () => {
                       </div>
                     </div>
 
-                    {currentProduct.detailed_specs || currentProduct.detailedSpecs ? (
+                    {currentProduct.detailedSpecs ? (
                       <div className="space-y-6">
                         {Object.entries(
-                          (currentProduct.detailed_specs || currentProduct.detailedSpecs) as Record<string, any>
+                          currentProduct.detailedSpecs as Record<string, any>
                         ).map(([sectionTitle, sectionContent]) => {
                           const isDict = typeof sectionContent === "object" && sectionContent !== null;
                           return (
