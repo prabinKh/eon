@@ -35,6 +35,8 @@ jobs:
           host: ${{ secrets.SSH_HOST || '144.91.72.44' }}
           username: ${{ secrets.SSH_USER || 'prabin' }}
           password: ${{ secrets.SSH_PASSWORD }}
+          # The server rebuilds the image with --no-cache and waits for health checks; 10 min (the default) is too short
+          command_timeout: 45m
           envs: DJANGO_SECRET_KEY,GEMINI_API_KEY,SSH_PASS,REPO,GITHUB_TOKEN,RUN_PAGE_DATA_RESTORE
           script: |
             set -e
