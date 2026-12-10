@@ -7,6 +7,7 @@ import { uploadService } from "@/api/uploadService";
 import { type Category } from "@/lib/types";
 import { toast } from "sonner";
 import { Plus, Edit2, Trash2, Search, Loader, Tag, CheckSquare, Square, Upload } from "lucide-react";
+import { isAdminUser } from "@/lib/roles";
 import { motion, AnimatePresence } from "motion/react";
 
 interface ApiError {
@@ -28,7 +29,7 @@ interface BrandCategoryRef {
 export default function Brands() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const isAdmin = user?.is_staff || user?.is_superuser || user?.is_admin;
+  const isAdmin = isAdminUser(user);
   const containerRef = useRef<HTMLDivElement>(null);
   const [brands, setBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(false);
@@ -41,6 +42,7 @@ export default function Brands() {
     name: "",
     description: "",
     logo: "",
+    banner_image: "",
     is_active: true,
     category_ids: [] as string[],
   });
@@ -94,6 +96,29 @@ export default function Brands() {
     }
   };
 
+  const [uploadingBanner, setUploadingBanner] = useState(false);
+  const handleBannerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose an image file");
+      e.target.value = "";
+      return;
+    }
+    setUploadingBanner(true);
+    try {
+      const url = await uploadService.uploadImage(file, "brands/banners");
+      setFormData((prev) => ({ ...prev, banner_image: url }));
+      toast.success("Banner image uploaded");
+    } catch (error) {
+      console.error("Banner upload error:", error);
+      toast.error("Failed to upload banner image");
+    } finally {
+      setUploadingBanner(false);
+      e.target.value = "";
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim()) {
@@ -109,7 +134,7 @@ export default function Brands() {
         await brandService.createBrand(formData);
         toast.success("Brand created successfully");
       }
-      setFormData({ name: "", description: "", logo: "", is_active: true, category_ids: [] });
+      setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
       setEditingBrand(null);
       setShowForm(false);
       await fetchBrands(searchTerm || undefined);
@@ -137,6 +162,7 @@ export default function Brands() {
       name: brand.name,
       description: brand.description || "",
       logo: brand.logo || "",
+      banner_image: brand.banner_image || "",
       is_active: brand.is_active !== false,
       category_ids: catIds,
     });
@@ -160,7 +186,7 @@ export default function Brands() {
   const handleCancel = () => {
     setShowForm(false);
     setEditingBrand(null);
-    setFormData({ name: "", description: "", logo: "", is_active: true, category_ids: [] });
+    setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
   };
 
   const toggleCategory = (slug: string) => {
@@ -205,7 +231,7 @@ export default function Brands() {
                   handleCancel();
                 } else {
                   setEditingBrand(null);
-                  setFormData({ name: "", description: "", logo: "", is_active: true, category_ids: [] });
+                  setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
                   setShowForm(true);
                 }
               }}
@@ -298,6 +324,37 @@ export default function Brands() {
                     <span className="text-xs text-slate-600 font-mono">{formData.logo}</span>
                   </div>
                 )}
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                    Brand Page Banner Image
+                  </label>
+                  <p className="text-xs text-slate-500 mb-2">
+                    Shown on the right half of the brown banner at the top of this brand's page. A wide photo works best (about 1200 × 600 px).
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={formData.banner_image}
+                      onChange={(e) => setFormData({ ...formData, banner_image: e.target.value })}
+                      className="flex-1 px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                      placeholder="Upload an image or paste https://..."
+                    />
+                    <label className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer shrink-0">
+                      <Upload size={14} />
+                      <span>{uploadingBanner ? "Uploading..." : "Upload"}</span>
+                      <input type="file" accept="image/*" className="hidden" disabled={uploadingBanner} onChange={handleBannerUpload} />
+                    </label>
+                  </div>
+                  {formData.banner_image && (
+                    <div className="mt-3 flex items-start gap-3">
+                      <img src={formData.banner_image} alt="Banner preview" className="h-24 w-48 object-cover rounded-lg border border-slate-200" />
+                      <button type="button" onClick={() => setFormData({ ...formData, banner_image: "" })} className="text-xs font-semibold text-red-600 hover:underline">
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
 
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">

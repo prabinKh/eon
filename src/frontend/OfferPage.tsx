@@ -249,7 +249,7 @@ export default function OfferPage() {
                       {/* Right: Larger Banner Showcase & Gallery (6 cols) */}
                       <div className="lg:col-span-6 flex flex-col items-center">
                         <div className="relative w-full aspect-[16/10] min-h-[290px] sm:min-h-[380px] rounded-3xl overflow-hidden border-2 border-[#F28BF2]/40 bg-accent/30 shadow-2xl">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={activeImage}
                             alt={offer.title}
                             className="w-full h-full object-cover transition-all duration-700 hover:scale-105"
@@ -280,7 +280,7 @@ export default function OfferPage() {
                                     : "border-border/70 hover:border-[#F28BF2]/60 opacity-70 hover:opacity-100"
                                 }`}
                               >
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={img}
                                   alt={`View ${idx + 1}`}
                                   className="w-full h-full object-cover"

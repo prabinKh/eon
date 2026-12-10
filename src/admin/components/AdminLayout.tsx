@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import { MobileAdminBottomNav } from "./MobileAdminBottomNav";
 import { chatService } from "@/api/chatService";
 import { toast } from "sonner";
 import { ModeToggle } from "@/components/ModeToggle";
+import { PageLoader } from "@/components/PageLoader";
 import { Menu, User, Store, ChevronRight, Plus, MessageSquare, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
@@ -148,7 +149,10 @@ const AdminLayout = () => {
         </header>
         
         <main className="flex-1 overflow-y-auto custom-scrollbar pb-24 lg:pb-0">
-          <Outlet context={{ setIsSidebarOpen }} />
+          {/* Keeps the sidebar visible while an admin page's code loads */}
+          <Suspense fallback={<PageLoader />}>
+            <Outlet context={{ setIsSidebarOpen }} />
+          </Suspense>
         </main>
         <MobileAdminBottomNav />
       </div>

@@ -233,7 +233,7 @@ export const VoiceMessagePlayer = ({
       if (playingAudioId && playingAudioId !== messageId) {
         const prev = audioRefs.current.get(playingAudioId);
         prev?.pause();
-        prev && (prev.currentTime = 0);
+        if (prev) prev.currentTime = 0;
       }
 
       if (playingAudioId === messageId) {
@@ -342,9 +342,9 @@ export const UniversalFilePreview = ({
   onProgressChange,
 }: UniversalFilePreviewProps) => {
   const resolvedUrl = resolveMediaUrl(url);
-  const kind = detectAttachmentType(url, metadata, index);
-  const label = getAttachmentLabel(url, metadata, index);
   const attachmentsMeta = metadata?.attachmentsMeta as AttachmentMeta[] | undefined;
+  const kind = detectAttachmentType(url, metadata, attachmentsMeta?.[index]);
+  const label = getAttachmentLabel(url, metadata, index);
   const mimeType = attachmentsMeta?.[index]?.mimeType || (metadata?.mimeType as string | undefined);
   const duration = attachmentsMeta?.[index]?.duration ?? (metadata?.duration as number | undefined);
   const audioId = messageId || `audio_${index}_${url}`;
@@ -357,7 +357,7 @@ export const UniversalFilePreview = ({
         rel="noopener noreferrer"
         className="block relative group"
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={resolvedUrl}
           alt={label}
           className={`${

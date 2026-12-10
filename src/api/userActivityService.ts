@@ -9,7 +9,7 @@ export interface UserActivity {
   path: string;
   duration: number;
   timestamp: string;
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, string | undefined>;
   userAgent: string;
   screenResolution: string;
   ipAddress?: string;

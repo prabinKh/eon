@@ -8,6 +8,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from account.permissions import IsStoreAdmin
+
 from .models import VideoUpload, VideoFrame
 from .serializers import VideoUploadSerializer
 from .utils import (
@@ -44,6 +46,7 @@ class VideoUploadView(APIView):
     media/frames/<video-name-slug>/frame_001.jpg ... frame_030.jpg
     """
     parser_classes = [MultiPartParser, FormParser]
+    permission_classes = [IsStoreAdmin]
 
     def post(self, request, *args, **kwargs):
         video_file = request.FILES.get('video_file')

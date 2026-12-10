@@ -6,6 +6,7 @@ export interface Brand {
   slug: string;
   description?: string;
   logo?: string;
+  banner_image?: string;
   categories?: unknown[];
   is_active: boolean;
   product_count?: number;

@@ -11,8 +11,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 # Ensure SECRET_KEY is never empty to avoid ImproperlyConfigured error
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or "django-insecure-fallback-key-for-dev-only"
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+_INSECURE_DEV_KEY = "django-insecure-fallback-key-for-dev-only"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or _INSECURE_DEV_KEY
+# DJANGO_DEBUG wins when set; otherwise debug is on for local development and off in production (NODE_ENV=production)
+_debug_env = os.getenv("DJANGO_DEBUG")
+DEBUG = _debug_env.lower() == "true" if _debug_env is not None else os.getenv("NODE_ENV") != "production"
+if not DEBUG and SECRET_KEY == _INSECURE_DEV_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured("Set DJANGO_SECRET_KEY: the development fallback key must not be used in production.")
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "*").split(",")
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3300")
 
@@ -77,6 +83,7 @@ INSTALLED_APPS = [
     "eadmin",
     "efrontend",
     "chatapp",
+    "dealers",
     "company",
     "videos",
 ]
@@ -142,9 +149,29 @@ STORAGES = {
 }
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Files shared between dealers and sales people; never served directly, only through a permission check
+PRIVATE_MEDIA_ROOT = Path(os.getenv("PRIVATE_MEDIA_ROOT", BASE_DIR / "private_media"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOW_ALL_ORIGINS = True
+# Cache shared by every worker process, so admin edits (which clear the cache)
+# are visible to all workers at once. Set REDIS_URL to use Redis instead.
+_redis_url = os.getenv("REDIS_URL", "").strip()
+if _redis_url:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": _redis_url}}
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+            "LOCATION": str(BASE_DIR / ".cache"),
+            "OPTIONS": {"MAX_ENTRIES": 2000},
+        }
+    }
+
+# The storefront calls the API on the same origin (through the Node/nginx proxy),
+# so cross-origin access is only opened up for local development or listed origins.
+_cors_origins = [o.strip().rstrip("/") for o in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
+CORS_ALLOW_ALL_ORIGINS = DEBUG and not _cors_origins
+CORS_ALLOWED_ORIGINS = _cors_origins
 CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS = ["Content-Type", "X-CSRFToken"]
 
@@ -155,7 +182,6 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:8081",
     "https://*.run.app",
     "https://*.asia-east1.run.app",
-    "https://*.google.com",
 ]
 
 frontend_origin = FRONTEND_URL.rstrip("/")
@@ -176,10 +202,12 @@ for host in ALLOWED_HOSTS:
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = "Lax"
-CSRF_COOKIE_SECURE = False
+# Turn on once the site is served over HTTPS (COOKIE_SECURE=True in the server .env)
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "False").lower() == "true"
+CSRF_COOKIE_SECURE = COOKIE_SECURE
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = COOKIE_SECURE
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
@@ -190,13 +218,22 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
-        "rest_framework.renderers.BrowsableAPIRenderer",
-    ],
+    ] + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
     "DEFAULT_PARSER_CLASSES": [
         "rest_framework.parsers.JSONParser",
         "rest_framework.parsers.MultiPartParser",
         "rest_framework.parsers.FormParser",
     ],
+    # Per-IP limits for endpoints that can be abused (used via throttle_scope on views)
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": os.getenv("THROTTLE_AUTH", "10/minute"),
+        "password_reset": os.getenv("THROTTLE_PASSWORD_RESET", "5/hour"),
+        "uploads": os.getenv("THROTTLE_UPLOADS", "30/hour"),
+        "public_forms": os.getenv("THROTTLE_PUBLIC_FORMS", "20/hour"),
+        "ai": os.getenv("THROTTLE_AI", "20/hour"),
+        "chat": os.getenv("THROTTLE_CHAT", "120/hour"),
+        "activity": os.getenv("THROTTLE_ACTIVITY", "600/hour"),
+    },
 }
 
 SIMPLE_JWT = {

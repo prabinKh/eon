@@ -9,6 +9,7 @@ from .models import UserActivity, POSSale, ServiceTicket, ContactMessage, Catego
     RepairProduct, RepairProductBrand, RepairCommonIssue, ServiceableItem, ServiceCategory, ServiceBrand
 from efrontend.models import Product, Order, Category, Brand, Collection, CompanySolution, SpecialOffer, HomePageContent
 from account.models import User
+from account.permissions import IsStoreAdmin, is_store_admin
 from .serializers import (
     UserActivitySerializer, AdminProductSerializer, AdminOrderSerializer,
     CustomerSerializer, POSSaleSerializer, ServiceTicketSerializer,
@@ -27,12 +28,19 @@ from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
 
-class IsAdminUser(permissions.BasePermission):
-    def has_permission(self, request, view):
-        return request.user and request.user.is_authenticated and (
-            request.user.is_admin or request.user.is_staff or request.user.is_superuser or
-            request.user.role in ('superadmin', 'company_admin', 'staff')
-        )
+# One shared admin-panel permission (see account.permissions)
+IsAdminUser = IsStoreAdmin
+
+
+class VisitorWriteThrottleMixin:
+    """Rate-limit visitor writes (by throttle_scope); reads and store staff are never throttled."""
+    throttle_scope = 'public_forms'
+
+    def get_throttles(self):
+        from rest_framework.throttling import ScopedRateThrottle
+        if self.request.method in ('GET', 'HEAD', 'OPTIONS') or is_store_admin(self.request.user):
+            return []
+        return [ScopedRateThrottle()]
 
 
 def get_company_filter(request):
@@ -274,51 +282,43 @@ class CustomerListView(viewsets.ModelViewSet):
         )
 
     def get_permissions(self):
+        # Customers may read and sync only their own record (enforced in get_object)
         if self.action in ['retrieve', 'sync_cart', 'sync_wishlist']:
-            return [permissions.AllowAny()]
+            return [permissions.IsAuthenticated()]
         return [IsAdminUser()]
 
     def get_object(self):
-        pk = self.kwargs.get('pk')
-        email = self.request.query_params.get('email') or ''
+        from rest_framework.exceptions import NotFound
+        pk = str(self.kwargs.get('pk'))
+        user = self.request.user
+
+        if not is_store_admin(user):
+            if pk in (str(user.id), str(getattr(user, 'firebase_uid', '') or '')):
+                return user
+            raise NotFound(detail='Customer not found')
+
+        import uuid as _uuid
         try:
-            import uuid as _uuid
-            uid_val = _uuid.UUID(str(pk))
-            user = User.objects.get(id=uid_val)
-            return user
+            return User.objects.get(id=_uuid.UUID(pk))
         except (ValueError, User.DoesNotExist):
             pass
-        try:
-            user = User.objects.get(firebase_uid=pk)
-            return user
-        except User.DoesNotExist:
-            pass
-        if email:
-            try:
-                user = User.objects.get(email=email)
-                return user
-            except User.DoesNotExist:
-                pass
-        safe_email = email if email and '@' in email else f'guest_{str(pk)[:8]}@guest.local'
-        safe_name = email.split('@')[0] if email and '@' in email else 'Guest'
-        try:
-            user, _ = User.objects.get_or_create(
-                firebase_uid=str(pk),
-                defaults={'email': safe_email, 'name': safe_name}
-            )
-        except Exception:
-            from rest_framework.exceptions import NotFound
-            raise NotFound(detail='Customer not found')
-        return user
+        found = User.objects.filter(firebase_uid=pk).first()
+        if found:
+            return found
+        email = self.request.query_params.get('email') or ''
+        found = User.objects.filter(email=email).first() if email else None
+        if found:
+            return found
+        raise NotFound(detail='Customer not found')
 
-    @action(detail=True, methods=['post'], url_path='sync_cart', permission_classes=[permissions.AllowAny])
+    @action(detail=True, methods=['post'], url_path='sync_cart', permission_classes=[permissions.IsAuthenticated])
     def sync_cart(self, request, pk=None):
         user = self.get_object()
         user.cart_items = request.data.get('cartItems', [])
         user.save(update_fields=['cart_items', 'updated_at'])
         return Response({'success': True, 'cartItems': user.cart_items})
 
-    @action(detail=True, methods=['post'], url_path='sync_wishlist', permission_classes=[permissions.AllowAny])
+    @action(detail=True, methods=['post'], url_path='sync_wishlist', permission_classes=[permissions.IsAuthenticated])
     def sync_wishlist(self, request, pk=None):
         user = self.get_object()
         user.wishlist_items = request.data.get('wishlistItems', [])
@@ -327,7 +327,8 @@ class CustomerListView(viewsets.ModelViewSet):
 
 
 @method_decorator(csrf_exempt, name='dispatch')
-class ActivityLogViewSet(viewsets.ModelViewSet):
+class ActivityLogViewSet(VisitorWriteThrottleMixin, viewsets.ModelViewSet):
+    throttle_scope = 'activity'
     queryset = UserActivity.objects.all().select_related('user').order_by('-timestamp')
     serializer_class = UserActivitySerializer
 
@@ -371,11 +372,12 @@ class POSSaleViewSet(viewsets.ModelViewSet):
         cf = get_company_filter(self.request)
         order_cf = {f'order__{k}': v for k, v in cf.items()}
         # Optimized with select_related and prefetch_related for faster serialization
-        return POSSale.objects.filter(**order_cf).select_related('order', 'processed_by').prefetch_related('order__items').order_by('-sale_date')
+        return POSSale.objects.filter(**order_cf).select_related('order', 'staff').prefetch_related('order__items').order_by('-created_at')
 
 
 @method_decorator(csrf_exempt, name='dispatch')
-class AdminContactMessageViewSet(viewsets.ModelViewSet):
+class AdminContactMessageViewSet(VisitorWriteThrottleMixin, viewsets.ModelViewSet):
+
     serializer_class = ContactMessageSerializer
 
     def get_permissions(self):
@@ -457,49 +459,22 @@ class AdminCategoryViewSet(viewsets.ModelViewSet):
         return [IsAdminUser()]
 
     def get_serializer_context(self):
+        from efrontend.catalog import build_category_maps, rolled_up_product_counts
         context = super().get_serializer_context()
-        from efrontend.models import Product
-        from django.db.models import Count
         company = resolve_company_for_user(self.request)
         if company:
-            all_cats = list(Category.objects.filter(is_active=True, company=company).order_by('order', 'name'))
-            children_map = {}
-            for c in all_cats:
-                children_map.setdefault(c.parent_id, []).append(c)
-
-            direct_counts = dict(
-                Product.objects.filter(company=company, is_active=True, category__isnull=False)
-                .values('category_id')
-                .annotate(c=Count('id'))
-                .values_list('category_id', 'c')
-            )
-
-            rolled_up_counts = {}
-            def get_rollup(cid, seen=None):
-                if seen is None:
-                    seen = set()
-                if cid in seen:
-                    return 0
-                if cid in rolled_up_counts:
-                    return rolled_up_counts[cid]
-                seen.add(cid)
-                total = direct_counts.get(cid, 0)
-                for child in children_map.get(cid, []):
-                    total += get_rollup(child.id, seen)
-                rolled_up_counts[cid] = total
-                return total
-
-            for c in all_cats:
-                get_rollup(c.id)
-
-            context['children_map'] = children_map
-            context['product_counts'] = rolled_up_counts
-
+            # Admins see inactive categories too, but child lists only show active ones
+            maps = build_category_maps(company, active_only=False)
+            maps['children'] = {
+                parent: [c for c in kids if c.is_active] for parent, kids in maps['children'].items()
+            }
+            context['category_maps'] = maps
+            context['product_counts'] = rolled_up_product_counts(company, maps['children'])
         return context
 
     def get_queryset(self):
         cf = get_company_filter(self.request)
-        queryset = Category.objects.filter(**cf).order_by('order', 'name')
+        queryset = Category.objects.filter(**cf).prefetch_related('brands').order_by('order', 'name')
         brand = self.request.query_params.get('brand')
         if brand:
             queryset = queryset.filter(
@@ -604,39 +579,86 @@ class AdminBrandViewSet(viewsets.ModelViewSet):
         cache.clear()
 
 
+# File types visitors may upload (service-center photos/videos, chat attachments).
+# Anything that a browser could execute from our origin (html, svg, js, xml...) is excluded.
+PUBLIC_UPLOAD_EXTENSIONS = {
+    'jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'heic',
+    'mp4', 'webm', 'mov', 'm4v', 'ogg', 'ogv',
+    'mp3', 'wav', 'm4a', 'aac', 'oga',
+    'pdf', 'doc', 'docx', 'txt', 'zip',
+}
+ADMIN_UPLOAD_EXTENSIONS = PUBLIC_UPLOAD_EXTENSIONS | {'svg', 'ico', 'csv', 'xlsx', 'glb', 'gltf'}
+MODEL_UPLOAD_EXTENSIONS = {'glb', 'gltf'}
+PUBLIC_UPLOAD_MAX_BYTES = 50 * 1024 * 1024
+ADMIN_UPLOAD_MAX_BYTES = 300 * 1024 * 1024
+
+
+def _file_extension(name):
+    return name.rsplit('.', 1)[-1].lower() if name and '.' in name else ''
+
+
+def _safe_folder(raw, default='uploads'):
+    """Keep only simple path segments: letters, digits, '-' and '_' (no '..', no absolute paths)."""
+    import re
+    segments = [s for s in str(raw or '').replace('\\', '/').split('/') if s]
+    segments = [s for s in segments if re.fullmatch(r'[A-Za-z0-9_-]+', s)]
+    return '/'.join(segments) or default
+
+
+def _save_upload(request, allowed_exts, default_folder):
+    """Validate and store an uploaded file. Returns a DRF Response."""
+    import uuid
+    from django.core.files.storage import default_storage
+    from django.utils.text import get_valid_filename
+
+    f = request.FILES.get('file')
+    if not f:
+        return Response({'error': 'No file uploaded'}, status=status.HTTP_400_BAD_REQUEST)
+
+    admin = is_store_admin(request.user)
+    raw_path = str(request.data.get('path', '') or '')
+    # The admin UI may pass "folder/name.ext" to choose the stored filename
+    segments = raw_path.replace('\\', '/').split('/')
+    requested_name = segments.pop() if segments and '.' in segments[-1] else None
+    folder = _safe_folder('/'.join(segments), default_folder)
+
+    ext = _file_extension(requested_name or f.name)
+    if ext not in allowed_exts:
+        return Response({'error': f'File type ".{ext}" is not allowed.'}, status=status.HTTP_400_BAD_REQUEST)
+    max_bytes = ADMIN_UPLOAD_MAX_BYTES if admin else PUBLIC_UPLOAD_MAX_BYTES
+    if f.size > max_bytes:
+        return Response({'error': 'File is too large.'}, status=status.HTTP_400_BAD_REQUEST)
+
+    if admin:
+        file_name = get_valid_filename(requested_name or f.name) or f'{uuid.uuid4().hex}.{ext}'
+    else:
+        # Visitors never choose names or locations
+        file_name = f'{uuid.uuid4().hex}.{ext}'
+        folder = f'public/{folder}'
+
+    save_path = default_storage.save(f'{folder}/{file_name}', f)
+    return Response({'url': f'/media/{save_path}'})
+
+
 class UploadView(views.APIView):
+    """Admins upload site media; visitors may attach files to service tickets and chat."""
     permission_classes = [permissions.AllowAny]
+    throttle_scope = 'uploads'
+
+    def get_throttles(self):
+        from rest_framework.throttling import ScopedRateThrottle
+        return [] if is_store_admin(self.request.user) else [ScopedRateThrottle()]
 
     def post(self, request):
-        f = request.FILES.get('file')
-        if not f:
-            return Response({'error': 'No file uploaded'}, status=status.HTTP_400_BAD_REQUEST)
-        from django.core.files.storage import default_storage
-        folder = request.data.get('path', 'uploads')
-        # Ensure we use exactly the specified filename from path if it ends with one
-        path_segments = folder.split('/')
-        if '.' in path_segments[-1]: # If last segment is a filename
-            file_name = path_segments.pop()
-            folder = '/'.join(path_segments)
-        else:
-            file_name = f.name
-            
-        save_path = default_storage.save(f'{folder}/{file_name}', f)
-        url = f'/media/{save_path}'
-        return Response({'url': url})
+        allowed = ADMIN_UPLOAD_EXTENSIONS if is_store_admin(request.user) else PUBLIC_UPLOAD_EXTENSIONS
+        return _save_upload(request, allowed, 'uploads')
 
 
 class UploadModelView(views.APIView):
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [IsStoreAdmin]
 
     def post(self, request):
-        f = request.FILES.get('file')
-        if not f:
-            return Response({'error': 'No file uploaded'}, status=status.HTTP_400_BAD_REQUEST)
-        from django.core.files.storage import default_storage
-        save_path = default_storage.save(f'models/{f.name}', f)
-        url = f'/media/{save_path}'
-        return Response({'url': url})
+        return _save_upload(request, MODEL_UPLOAD_EXTENSIONS, 'models')
 
 
 @method_decorator(csrf_exempt, name='dispatch')
@@ -1160,7 +1182,7 @@ class RepairCommonIssueViewSet(viewsets.ModelViewSet):
 
 
 @method_decorator(csrf_exempt, name='dispatch')
-class AdminServiceTicketViewSet(viewsets.ModelViewSet):
+class AdminServiceTicketViewSet(VisitorWriteThrottleMixin, viewsets.ModelViewSet):
     serializer_class = ServiceTicketSerializer
 
     def get_permissions(self):
@@ -1226,10 +1248,16 @@ class AdminServiceTicketViewSet(viewsets.ModelViewSet):
         if not company:
             # Fallback for multi-tenant systems if not specified
             company = resolve_company_for_user(self.request)
-            
-        serializer.save(company=company)
 
-    @action(detail=False, methods=['post'], permission_classes=[permissions.AllowAny])
+        # The ticket belongs to whoever is signed in (never to a user id sent by the browser);
+        # visitors and customers can't set workflow fields such as status or assignment.
+        user = self.request.user if self.request.user.is_authenticated else None
+        if not is_store_admin(self.request.user):
+            for field in ('status', 'assigned_to', 'priority', 'status_history'):
+                serializer.validated_data.pop(field, None)
+        serializer.save(company=company, user=user)
+
+    @action(detail=False, methods=['post'], permission_classes=[IsAdminUser])
     def seed_test_data(self, request):
         import uuid
         import random

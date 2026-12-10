@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
-import { userActivityService } from "@/api/userActivityService";
+import { userActivityService, type UserActivity as UserActivityLog } from "@/api/userActivityService";
 import { 
   Activity, 
   User, 
@@ -48,21 +48,6 @@ import {
 import { useProducts } from "@/hooks/useProducts";
 import { type Product } from "@/lib/types";
 
-interface UserActivityLog {
-  id: string;
-  uid: string;
-  email: string;
-  displayName: string;
-  pageType: string;
-  path: string;
-  metadata: Record<string, string | undefined>;
-  timestamp: string;
-  duration: number;
-  userAgent: string;
-  screenResolution: string;
-  ipAddress?: string;
-}
-
 interface UserSummary {
   uid: string;
   email: string;
@@ -94,12 +79,12 @@ const UserActivity = () => {
 
   const [selectedUserUid, setSelectedUserUid] = useState<string | null>(null);
   const [isFullPage, setIsFullPage] = useState(false);
-  const [expandedActivityId, setExpandedActivityId] = useState<string | null>(null);
+  const [expandedActivityId, setExpandedActivityId] = useState<string | number | null>(null);
   const [showTechnicalDetails, setShowTechnicalDetails] = useState<Record<string, boolean>>({});
   const [isAllDetailsExpanded, setIsAllDetailsExpanded] = useState(false);
   const { products: allProducts } = useProducts();
 
-  const toggleTechnicalDetails = (id: string) => {
+  const toggleTechnicalDetails = (id: string | number = "") => {
     setShowTechnicalDetails(prev => ({
       ...prev,
       [id]: !prev[id]
@@ -225,7 +210,7 @@ const UserActivity = () => {
     return activity.pageType.charAt(0).toUpperCase() + activity.pageType.slice(1).replace(/_/g, " ");
   };
 
-  const handleToggleProductDetails = (activityId: string) => {
+  const handleToggleProductDetails = (activityId: string | number = "") => {
     setExpandedActivityId(prev => prev === activityId ? null : activityId);
   };
 

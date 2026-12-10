@@ -17,8 +17,6 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
   const { company } = useStore();
 
   const sectionRef = useRef<HTMLElement>(null);
-  const leftViewportRef = useRef<HTMLDivElement>(null);
-  const leftTrackRef = useRef<HTMLDivElement>(null);
 
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth >= 1024 : true
@@ -100,7 +98,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={company?.logo || "/eontechnology-logo.png"}
             alt=""
             className="w-[260px] sm:w-[400px] lg:w-[500px] max-w-[80vw] h-auto object-contain opacity-[0.07] select-none"
@@ -130,16 +128,11 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
           </div>
 
           {/* Main 2-Column Row: Auto-Animated Content | Synchronized Media */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 flex-1 min-h-0 items-center">
+          {/* On desktop both columns share one height: text starts at the image's top edge and the buttons end at its bottom edge */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 flex-1 min-h-0 items-center lg:items-stretch">
             {/* Left Column: Staggered Letter, Word, Card & Button Animations */}
-            <div
-              ref={leftViewportRef}
-              className="lg:col-span-6 relative flex items-center"
-            >
-              <div
-                ref={leftTrackRef}
-                className="space-y-5 sm:space-y-6 py-2 w-full"
-              >
+            <div className="lg:col-span-6 relative flex">
+              <div className="w-full flex flex-col gap-5 sm:gap-6 lg:h-full lg:justify-between">
                 {/* Stage 1: Automatic Letter-by-letter Kinetic Heading */}
                 <h2
                   aria-label={title}
@@ -210,7 +203,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                 </div>
 
                 {/* Stage 4: Action Buttons Appearing One by One */}
-                <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4 pt-2">
+                <div className="grid grid-cols-2 items-stretch gap-2.5 sm:gap-4">
                   {[
                     {
                       to: ctaLink,
@@ -250,11 +243,11 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
             </div>
 
             {/* Right Column: Auto-Animated Overlapping Media & 18+ Badge */}
-            <div className="lg:col-span-6 relative lg:self-center">
-              <div className="relative mx-auto max-w-xl lg:max-w-none pl-4 sm:pl-6">
+            <div className="lg:col-span-6 relative">
+              <div className="relative mx-auto max-w-xl lg:max-w-none pl-4 sm:pl-6 lg:h-full lg:flex lg:flex-col">
                 {/* Media 1: Primary Background Image or Video */}
                 <div
-                  className="relative rounded-2xl overflow-hidden shadow-xl border border-border/60 aspect-[16/10] z-10 will-change-transform"
+                  className="relative rounded-2xl overflow-hidden shadow-xl border border-border/60 aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[300px] z-10 will-change-transform"
                   style={{
                     opacity: revealed ? 1 : 0,
                     transform: revealed

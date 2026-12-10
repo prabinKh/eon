@@ -32,7 +32,7 @@ import { type Product } from "@/lib/types";
 const UserActivityDetail = () => {
   const { uid } = useParams<{ uid: string }>();
   const navigate = useNavigate();
-  const [expandedActivityId, setExpandedActivityId] = useState<string | null>(null);
+  const [expandedActivityId, setExpandedActivityId] = useState<string | number | null>(null);
   const [showTechnicalDetails, setShowTechnicalDetails] = useState<Record<string, boolean>>({});
   const { products: allProducts } = useProducts();
 
@@ -63,7 +63,7 @@ const UserActivityDetail = () => {
     };
   }, [activities, uid]);
 
-  const toggleTechnicalDetails = (id: string) => {
+  const toggleTechnicalDetails = (id: string | number = "") => {
     setShowTechnicalDetails(prev => ({
       ...prev,
       [id]: !prev[id]

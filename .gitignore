@@ -53,3 +53,5 @@ test-results/
 **/*.swo
 
 backend/media/
+backend/.cache/
+backend/private_media/

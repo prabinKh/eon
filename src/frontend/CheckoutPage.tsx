@@ -2,6 +2,7 @@ import { useSyncExternalStore, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
@@ -142,6 +143,7 @@ const CheckoutPage = () => {
   if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background" ref={containerRef}>
+        <Seo title="Checkout" noindex />
         <Header />
         <ChevronBreadcrumb
           items={[
@@ -166,6 +168,7 @@ const CheckoutPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
+      <Seo title="Checkout" noindex />
       <Header />
       <ChevronBreadcrumb
         items={[

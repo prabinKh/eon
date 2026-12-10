@@ -14,7 +14,6 @@ import {
   ShoppingCart,
   Package,
   Percent,
-  Truck,
   FileText,
   ArrowUpRight
 } from "lucide-react";
@@ -81,11 +80,14 @@ const SalesReport = () => {
   };
 
   const totalAmount = sumAmounts(filteredOrders, 'totalAmount');
-  const totalItems = filteredOrders.reduce((acc, o) => acc + (o.items?.length || 0), 0);
-  const totalDiscount = 0; // Mock
-  const totalTax = totalAmount * 0.18; // Mock 18% GST
-  const totalShipping = filteredOrders.length * 50; // Mock 50 per order
-  const netAmount = totalAmount + totalTax + totalShipping - totalDiscount;
+  // All figures come from the orders themselves; the order total already includes tax and discount
+  const totalItems = filteredOrders.reduce(
+    (acc, o) => acc + (o.items || []).reduce((n, item) => n + (Number(item.quantity) || 1), 0),
+    0
+  );
+  const totalDiscount = sumAmounts(filteredOrders, 'discount');
+  const totalTax = sumAmounts(filteredOrders, 'tax');
+  const netAmount = totalAmount;
 
   if (loading) {
     return (
@@ -176,7 +178,6 @@ const SalesReport = () => {
               { label: "Total Amount", value: formatPrice(totalAmount), icon: DollarSign, color: "text-emerald-500" },
               { label: "Total Discount", value: formatPrice(totalDiscount), icon: Percent, color: "text-rose-500" },
               { label: "Total Tax", value: formatPrice(totalTax), icon: FileText, color: "text-amber-500" },
-              { label: "Total Shipping", value: formatPrice(totalShipping), icon: Truck, color: "text-cyan-500" },
               { label: "Net Amount", value: formatPrice(netAmount), icon: DollarSign, color: "text-emerald-600" },
             ].map((stat, i) => (
               <div key={i} className="bg-card border border-border rounded-2xl p-4 shadow-sm hover:shadow-md transition-all group">

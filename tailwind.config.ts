@@ -17,7 +17,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'], // headings
         body: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
         neoteric: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],
@@ -84,6 +84,7 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        "page-loader": { "0%": { transform: "translateX(-100%)" }, "100%": { transform: "translateX(300%)" } },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -106,6 +107,7 @@ export default {
         },
       },
       animation: {
+        "page-loader": "page-loader 1s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in-up": "fade-in-up 0.4s cubic-bezier(0.2, 0, 0, 1)",

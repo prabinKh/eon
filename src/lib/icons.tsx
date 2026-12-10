@@ -57,11 +57,11 @@ export const renderCategoryIcon = (iconName: string, size: number = 20, color?: 
   }
 
   // If it's a Lucide icon name
-  const IconComponent = (LucideIcons as Record<string, React.ComponentType<{ size?: number, color?: string }>>)[iconName];
+  const IconComponent = (LucideIcons as unknown as Record<string, React.ComponentType<{ size?: number, color?: string }>>)[iconName];
   if (IconComponent) {
     return <IconComponent size={size} color={color} />;
   }
 
-  // Fallback
-  return iconName || "📦";
+  // No icon set (or an unknown name): a plain folder instead of an emoji box
+  return <LucideIcons.Folder size={size} color={color} />;
 };

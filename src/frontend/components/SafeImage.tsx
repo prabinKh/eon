@@ -23,7 +23,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   };
 
   return (
-    <img
+    <img loading="lazy" decoding="async"
       src={imgSrc}
       alt={alt}
       className={cn("transition-opacity duration-300", className)}

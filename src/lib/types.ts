@@ -60,6 +60,8 @@ export type Company = {
   footer_settings?: FooterSettings;
   store_locations?: StoreLocationData[];
   products?: Product[];
+  theme_color?: string;
+  theme_color_secondary?: string;
 };
 
 export type Product = {
@@ -85,6 +87,8 @@ export type Product = {
   stockCount: number;
   isEndStock?: boolean;
   outOfStockSince?: string | null;
+  /** false = hidden from the website (admins still see it) */
+  is_active?: boolean;
   isNew?: boolean;
   isOffer?: boolean;
   isBestSeller?: boolean;
@@ -94,6 +98,7 @@ export type Product = {
   rating: number;
   reviews: number;
   detailedSpecs?: Record<string, string>;
+  collections?: string[];
   keySpecifications?: string[];
   images?: string[];
   gallery?: string[];
@@ -153,6 +158,8 @@ export type Category = {
   order?: number;
   subcategories?: { name: string; slug: string }[];
   brands?: string[];
+  brand_list?: string[];
+  related_brands?: string[];
   sections?: CategorySection[];
 };
 

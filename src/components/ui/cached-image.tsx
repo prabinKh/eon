@@ -1,120 +1,67 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, type HTMLMotionProps } from 'motion/react';
 
 interface CachedImageProps extends HTMLMotionProps<'img'> {
   src: string;
   alt: string;
+  /** Shown if the main image fails to load */
   fallback?: string;
 }
 
-const CACHE_NAME = 'image-cache-v1';
-
-export const CachedImage: React.FC<CachedImageProps> = ({ src, alt, fallback, ...props }) => {
+/**
+ * Product/media image: lazy-loaded and decoded off the main thread by default,
+ * with a short fade-in once loaded and an optional fallback on error.
+ * Caching is left to the browser's HTTP cache (no second download through fetch).
+ * Pass loading="eager" for above-the-fold images such as the main product photo.
+ */
+export const CachedImage: React.FC<CachedImageProps> = ({
+  src,
+  alt,
+  fallback,
+  loading = 'lazy',
+  decoding = 'async',
+  // Many product photos are hot-linked from supplier sites that block foreign referrers
+  referrerPolicy = 'no-referrer',
+  onLoad,
+  onError,
+  style,
+  ...props
+}) => {
   const [imgSrc, setImgSrc] = useState<string>(src || fallback || '');
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
-
-    const loadImage = async () => {
-      if (!src || typeof src !== 'string') {
-        if (isMounted) {
-          setImgSrc(src || fallback || '');
-          setLoading(false);
-        }
-        return;
-      }
-
-      // Only try to cache external images
-      if (!src.startsWith('http')) {
-        if (isMounted) {
-          setImgSrc(src);
-          setLoading(false);
-        }
-        return;
-      }
-
-      try {
-        const cache = await window.caches.open(CACHE_NAME);
-        const cachedResponse = await cache.match(src);
-
-        if (cachedResponse) {
-          const blob = await cachedResponse.blob();
-          const objectUrl = URL.createObjectURL(blob);
-          if (isMounted) {
-            setImgSrc(objectUrl);
-            setLoading(false);
-          }
-          return;
-        }
-
-        // Not in cache, try to fetch and cache
-        // Use a timeout to avoid hanging
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-        const response = await fetch(src, { 
-          signal: controller.signal 
-        });
-        clearTimeout(timeoutId);
-
-        if (!response.ok) throw new Error('Failed to fetch image');
-
-        // Only cache valid CORS responses (not opaque ones)
-        if (response.type === 'basic' || response.type === 'cors') {
-          try {
-            const responseClone = response.clone();
-            await cache.put(src, responseClone);
-          } catch (putError) {
-            // Silently ignore cache put errors (e.g. disk full, network error during write)
-          }
-        }
-
-        const blob = await response.blob();
-        const objectUrl = URL.createObjectURL(blob);
-        if (isMounted) {
-          setImgSrc(objectUrl);
-          setLoading(false);
-        }
-      } catch (error) {
-        // Silently fail and use original src if caching fails (likely CORS or network)
-        if (isMounted) {
-          setImgSrc(src);
-          setLoading(false);
-        }
-      }
-    };
-
-    loadImage();
-
-    return () => {
-      isMounted = false;
-    };
+    setImgSrc(src || fallback || '');
+    setLoaded(false);
   }, [src, fallback]);
-
-  useEffect(() => {
-    return () => {
-      if (imgSrc && typeof imgSrc === 'string' && imgSrc.startsWith('blob:')) {
-        URL.revokeObjectURL(imgSrc);
-      }
-    };
-  }, [imgSrc]);
 
   return (
     <motion.img
       {...props}
-      src={imgSrc}
+      src={imgSrc || undefined}
       alt={alt}
-      onError={() => {
+      loading={loading}
+      decoding={decoding}
+      referrerPolicy={referrerPolicy}
+      onLoad={(e) => {
+        setLoaded(true);
+        onLoad?.(e);
+      }}
+      onError={(e) => {
         if (fallback && imgSrc !== fallback) {
           setImgSrc(fallback);
+        } else {
+          setLoaded(true);
         }
+        onError?.(e);
       }}
       style={{
-        ...props.style,
-        opacity: loading ? 0.5 : 1,
+        ...style,
+        opacity: loaded ? 1 : 0,
         transition: 'opacity 0.3s ease-in-out',
       }}
     />
   );
 };
+
+export default CachedImage;

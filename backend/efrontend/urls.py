@@ -7,11 +7,12 @@ from .views import (
     RepairProductListView, RepairProductDetailView, ServiceTicketCreateView, MyServiceTicketsView,
     TicketTrackView, ServiceCategoryListView, ServiceCategoryDetailView,
     CompanySolutionListView, CompanySolutionDetailView, SpecialOfferListView,
-    HomePageContentView
+    HomePageContentView, SitemapView
 )
 
 urlpatterns = [
     path('current-company/', CurrentCompanyView.as_view(), name='current-company'),
+    path('sitemap.xml', SitemapView.as_view(), name='sitemap'),
     path('categories/', CategoryListView.as_view(), name='category-list'),
     path('categories/<slug:slug>/', CategoryDetailView.as_view(), name='category-detail'),
     path('brands/', BrandListView.as_view(), name='brand-list'),

@@ -12,6 +12,14 @@ import { useProducts } from "@/hooks/useProducts";
 import { SafeImage } from "@/frontend/components/SafeImage";
 
 import { productService } from "@/api/productService";
+import { Switch } from "@/components/ui/switch";
+import { StockBadge } from "@/dealers/StockTable";
+
+const LOW_STOCK = 5;
+const stockStatusOf = (p: Product) => {
+  const qty = Number(p.stockCount ?? p.stock ?? 0);
+  return { qty, status: qty <= 0 ? "out" as const : qty <= LOW_STOCK ? "low" as const : "in" as const };
+};
 
 interface ParsedProduct {
   name: string;
@@ -32,6 +40,7 @@ const AdminProducts = () => {
   const { products, loading } = useProducts();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [stockFilter, setStockFilter] = useState<"all" | "out" | "low" | "hidden">("all");
 
   // Bulk Upload states
   const [isBulkOpen, setIsBulkOpen] = useState(false);
@@ -43,6 +52,21 @@ const AdminProducts = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
+
+  // Deactivated products disappear from the website but stay here for the admin
+  const toggleActive = async (product: Product, active: boolean) => {
+    try {
+      await productService.update(product.id, { is_active: active });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['products'] }),
+        queryClient.invalidateQueries({ queryKey: ['categories'] }),
+        queryClient.invalidateQueries({ queryKey: ['category-tree'] }),
+      ]);
+      toast.success(active ? `"${product.name}" is visible on the website` : `"${product.name}" is hidden from the website`);
+    } catch {
+      toast.error("Could not change the product's visibility");
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this product?")) {
@@ -67,8 +91,17 @@ const AdminProducts = () => {
     const matchesSearch = (product.name?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
                          (product.description?.toLowerCase() || "").includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  }), [products, searchTerm, selectedCategory]);
+    const matchesStock =
+      stockFilter === "all" ||
+      (stockFilter === "hidden" ? product.is_active === false : stockStatusOf(product).status === stockFilter);
+    return matchesSearch && matchesCategory && matchesStock;
+  }), [products, searchTerm, selectedCategory, stockFilter]);
+
+  const stockCounts = useMemo(() => ({
+    out: products.filter(p => stockStatusOf(p).status === "out").length,
+    low: products.filter(p => stockStatusOf(p).status === "low").length,
+    hidden: products.filter(p => p.is_active === false).length,
+  }), [products]);
 
   // Handle Drag Events
   const handleDrag = (e: React.DragEvent) => {
@@ -97,8 +130,8 @@ const AdminProducts = () => {
           const name = parts[0]?.trim() || "New Product";
           const price = parseFloat(parts[1]?.trim() || "0") || 0;
           const category = parts[2]?.trim() || "Computers";
-          const brand_name = parts[3]?.trim() || "NeoStore";
-          const desc = parts[4]?.trim() || "Bulk uploaded product description";
+          const brand_name = parts[3]?.trim() || "";
+          const desc = parts[4]?.trim() || "";
           const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
           list.push({
@@ -175,9 +208,9 @@ const AdminProducts = () => {
           slug: `${item.slug}-${Math.floor(Math.random() * 10000)}`,
           price: item.price,
           description: item.description,
-          brand_name: item.brand_name,
-          category_id: 1, // Assume default or try/catch fallback mapping
-          type: "hardware",
+          // The admin API resolves these by slug/name (and creates the brand if it is new)
+          category: item.category,
+          brand: item.brand_name || undefined,
         });
         successCount++;
       } catch (err) {
@@ -186,7 +219,7 @@ const AdminProducts = () => {
       setBulkProgress(prev => ({ ...prev, current: i + 1 }));
     }
 
-    toast.success(`Successfully uploaded ${successCount} products to multi-tenant store!`);
+    toast.success(`Uploaded ${successCount} of ${parsedProducts.length} products.`);
     setIsBulkOpen(false);
     setParsedProducts([]);
     setBulkInput("");
@@ -272,6 +305,28 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
             </div>
           </div>
 
+          {/* Stock & visibility quick filters */}
+          <div className="flex flex-wrap items-center gap-2 -mt-2">
+            {([
+              { id: "all", label: "All products", tone: "border-border text-muted-foreground" },
+              { id: "out", label: `Out of stock (${stockCounts.out})`, tone: "border-red-200 text-red-700 bg-red-50" },
+              { id: "low", label: `Low stock (${stockCounts.low})`, tone: "border-amber-200 text-amber-800 bg-amber-50" },
+              { id: "hidden", label: `Deactivated (${stockCounts.hidden})`, tone: "border-border text-muted-foreground bg-muted" },
+            ] as const).map(f => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setStockFilter(f.id)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${f.tone} ${stockFilter === f.id ? "ring-2 ring-offset-1 ring-foreground/30" : "opacity-80 hover:opacity-100"}`}
+              >
+                {f.label}
+              </button>
+            ))}
+            {stockCounts.out > 0 && stockFilter === "out" && (
+              <span className="text-xs text-muted-foreground">Out-of-stock products stay on the website until you switch them off.</span>
+            )}
+          </div>
+
           <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
             {/* Desktop Table View */}
             <div className="hidden md:block overflow-x-auto">
@@ -281,7 +336,8 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
                     <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Product</th>
                     <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Category</th>
                     <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Price</th>
-                    <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Status</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Stock</th>
+                    <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Shown on website</th>
                     <th className="px-6 py-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
@@ -293,18 +349,19 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
                         <td className="px-6 py-4"><div className="h-6 w-20 bg-accent rounded" /></td>
                         <td className="px-6 py-4"><div className="h-6 w-16 bg-accent rounded" /></td>
                         <td className="px-6 py-4"><div className="h-6 w-16 bg-accent rounded" /></td>
+                        <td className="px-6 py-4"><div className="h-6 w-16 bg-accent rounded" /></td>
                         <td className="px-6 py-4"><div className="h-6 w-24 bg-accent ml-auto rounded" /></td>
                       </tr>
                     ))
                   ) : filteredProducts.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground">
+                      <td colSpan={6} className="px-6 py-12 text-center text-muted-foreground">
                         No products found matching your criteria.
                       </td>
                     </tr>
                   ) : (
                     filteredProducts.map((product) => (
-                      <tr key={product.id} className="hover:bg-muted transition-colors">
+                      <tr key={product.id} className={`hover:bg-muted transition-colors ${product.is_active === false ? "opacity-60" : ""}`}>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
                             <div className="w-12 h-12 rounded-lg overflow-hidden bg-accent flex-shrink-0">
@@ -325,10 +382,10 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
                           {formatPrice(product.price)}
                         </td>
                         <td className="px-6 py-4">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            Active
-                          </span>
+                          <StockBadge status={stockStatusOf(product).status} stock={stockStatusOf(product).qty} />
+                        </td>
+                        <td className="px-6 py-4">
+                          <ActiveToggle product={product} onChange={toggleActive} />
                         </td>
                         <td className="px-6 py-4 text-right">
                           <div className="flex items-center justify-end gap-2">
@@ -405,10 +462,10 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
                     </div>
                     
                     <div className="flex items-center justify-between pt-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-100">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        Active
-                      </span>
+                      <div className="flex flex-col items-start gap-2">
+                        <StockBadge status={stockStatusOf(product).status} stock={stockStatusOf(product).qty} />
+                        <ActiveToggle product={product} onChange={toggleActive} />
+                      </div>
                       
                       <div className="flex items-center gap-1">
                         <Link
@@ -596,5 +653,21 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
     </div>
   );
 };
+
+function ActiveToggle({ product, onChange }: { product: Product; onChange: (p: Product, active: boolean) => Promise<void> }) {
+  const [saving, setSaving] = useState(false);
+  const active = product.is_active !== false;
+  return (
+    <label className="inline-flex items-center gap-2 text-xs font-semibold">
+      <Switch
+        checked={active}
+        disabled={saving}
+        aria-label={active ? "Deactivate (hide from website)" : "Activate (show on website)"}
+        onCheckedChange={async (value) => { setSaving(true); await onChange(product, value); setSaving(false); }}
+      />
+      <span className={active ? "text-emerald-700" : "text-red-600"}>{saving ? "Saving…" : active ? "Active" : "Deactivated"}</span>
+    </label>
+  );
+}
 
 export default AdminProducts;

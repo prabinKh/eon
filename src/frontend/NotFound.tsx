@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 
@@ -17,6 +18,7 @@ const NotFound = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-muted pb-16 lg:pb-0" ref={containerRef}>
+      <Seo title="Page Not Found" noindex />
       <Header />
       <main className="flex-1 flex items-center justify-center py-20 px-4">
         <div className="text-center gsap-reveal">

@@ -260,7 +260,7 @@ export default function SolutionsPage() {
       <main className="flex-1">
         {/* 1. Channel Partner Hero Banner */}
         <section className="relative overflow-hidden bg-[#041D0D] text-white py-14 sm:py-20">
-          <img
+          <img loading="lazy" decoding="async"
             src={DEFAULT_SOLUTION_HERO_IMAGE}
             alt={cfg.hero_title}
             className="absolute inset-0 w-full h-full object-cover opacity-35"
@@ -274,7 +274,7 @@ export default function SolutionsPage() {
                 <span>{cfg.hero_badge}</span>
               </span>
 
-              <h1 className="font-['Montserrat',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
                 {cfg.hero_title}
               </h1>
 
@@ -334,7 +334,7 @@ export default function SolutionsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl font-bold text-slate-900">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
                   {cfg.solutions_heading}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -504,7 +504,7 @@ export default function SolutionsPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C87A24]">
                   {cfg.form_badge}
                 </span>
-                <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl font-bold text-slate-900">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
                   {cfg.form_heading}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">

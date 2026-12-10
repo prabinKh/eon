@@ -145,7 +145,7 @@ export default function ServiceCenterDetailPage() {
       <main className="flex-1 bg-white">
         {/* 1. Full-Width Hero Banner */}
         <section className="w-full h-[220px] sm:h-[300px] lg:h-[360px] relative overflow-hidden bg-[#04160e] flex items-center">
-          <img
+          <img loading="lazy" decoding="async"
             src={heroImage}
             alt={matchedCard.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
@@ -158,7 +158,7 @@ export default function ServiceCenterDetailPage() {
                 <span>{matchedCard.turnaround}</span>
               </span>
             )}
-            <h1 className="font-['Montserrat',sans-serif] text-2xl sm:text-4xl lg:text-[40px] font-bold text-white max-w-2xl leading-tight">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold text-white max-w-2xl leading-tight">
               {matchedCard.title}
             </h1>
             <div className="pt-1">
@@ -183,7 +183,7 @@ export default function ServiceCenterDetailPage() {
 
         {/* 3. Centered Overview */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6">
-          <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
+          <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
             {overviewHeading}
           </h2>
           {overviewIntro && (
@@ -215,7 +215,7 @@ export default function ServiceCenterDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
+                  <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
                   <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">

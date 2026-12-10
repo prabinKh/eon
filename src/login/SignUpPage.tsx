@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { User, Mail, Lock, UserPlus } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -56,6 +57,7 @@ const SignUpPage = () => {
 
   return (
     <div className="min-h-screen bg-background" ref={containerRef}>
+      <Seo title="Create Account" noindex />
       <Header />
       <main className="neo-container py-10 sm:py-16 flex justify-center">
         <div className="w-full max-w-sm space-y-8">

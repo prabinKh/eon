@@ -16,6 +16,12 @@ export interface StaffMember {
     name: string;
   };
   role_details?: StaffRole;
+  // Write-only: used to create the login account together with the staff record
+  email?: string;
+  name?: string;
+  password?: string;
+  is_active?: boolean;
+  joined_at?: string;
 }
 
 export const staffService = {

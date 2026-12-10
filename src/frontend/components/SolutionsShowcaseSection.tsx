@@ -266,11 +266,11 @@ export const SolutionsShowcaseSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 h-full items-stretch">
 
           {/* ── LEFT COLUMN: Warm Cream-to-Bronze Featured Banner (Black Text, Responsive Fit) ── */}
-          <div className="lg:col-span-3 xl:col-span-3 relative overflow-hidden bg-gradient-to-br from-[#FFF0E3] via-[#DDA477] to-[#9A542E] text-black p-5 sm:p-6 lg:p-5 xl:p-7 flex flex-col justify-between gap-3 sm:gap-4 shadow-xl border border-white/80 rounded-3xl min-h-[440px] lg:min-h-0 lg:h-full group">
+          <div className="lg:col-span-3 xl:col-span-3 relative overflow-hidden bg-gradient-to-br from-[#FFF7EE] via-[#F8D9B6] to-[#E99034] text-black p-5 sm:p-6 lg:p-5 xl:p-7 flex flex-col justify-between gap-3 sm:gap-4 shadow-xl border border-white/80 rounded-3xl min-h-[440px] lg:min-h-0 lg:h-full group">
             {/* Ambient Warm Glows & Concentric Circuit Rings */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden -z-0">
               <div className="absolute -top-20 -left-20 w-72 h-72 bg-white/35 rounded-full blur-[90px]" />
-              <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#9A542E]/25 rounded-full blur-[100px]" />
+              <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#C87A24]/25 rounded-full blur-[100px]" />
 
               <svg
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] xl:w-[380px] xl:h-[380px] opacity-25 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"

@@ -8,13 +8,17 @@ from eadmin.models import ServiceTicket, RepairProduct, RepairProductBrand, Repa
 
 
 class CategorySerializer(serializers.ModelSerializer):
+    """
+    Pass `category_maps` (efrontend.catalog.build_category_maps) in the context to
+    serialize whole trees without per-category queries.
+    """
     brands = serializers.JSONField(source='brand_list', required=False)
-    related_brands = serializers.SlugRelatedField(many=True, read_only=True, slug_field='name', source='brands')
-    parent_id = serializers.UUIDField(source='parent.id', read_only=True)
-    parent_name = serializers.CharField(source='parent.name', read_only=True)
-    parent_slug = serializers.CharField(source='parent.slug', read_only=True)
-    full_path = serializers.CharField(read_only=True)
-    depth = serializers.IntegerField(read_only=True)
+    related_brands = serializers.SerializerMethodField()
+    parent_id = serializers.SerializerMethodField()
+    parent_name = serializers.SerializerMethodField()
+    parent_slug = serializers.SerializerMethodField()
+    full_path = serializers.SerializerMethodField()
+    depth = serializers.SerializerMethodField()
     children = serializers.SerializerMethodField()
     product_count = serializers.SerializerMethodField()
 
@@ -26,11 +30,47 @@ class CategorySerializer(serializers.ModelSerializer):
             'brands', 'related_brands', 'subcategories', 'sections', 'children', 'product_count'
         )
 
+    def _maps(self):
+        return self.context.get('category_maps')
+
+    def _parent(self, obj):
+        if not obj.parent_id:
+            return None
+        maps = self._maps()
+        if maps is not None and obj.parent_id in maps['by_id']:
+            return maps['by_id'][obj.parent_id]
+        return obj.parent
+
+    def get_related_brands(self, obj):
+        return [b.name for b in obj.brands.all()]
+
+    def get_parent_id(self, obj):
+        return str(obj.parent_id) if obj.parent_id else None
+
+    def get_parent_name(self, obj):
+        parent = self._parent(obj)
+        return parent.name if parent else None
+
+    def get_parent_slug(self, obj):
+        parent = self._parent(obj)
+        return parent.slug if parent else None
+
+    def get_full_path(self, obj):
+        maps = self._maps()
+        if maps is not None and obj.id in maps['path']:
+            return maps['path'][obj.id]
+        return obj.full_path
+
+    def get_depth(self, obj):
+        maps = self._maps()
+        if maps is not None and obj.id in maps['depth']:
+            return maps['depth'][obj.id]
+        return obj.depth
+
     def get_children(self, obj):
-        # Use precomputed children map from context if available to prevent N+1 queries
-        children_map = self.context.get('children_map')
-        if children_map is not None:
-            children = children_map.get(obj.id, [])
+        maps = self._maps()
+        if maps is not None:
+            children = maps['children'].get(obj.id, [])
         else:
             children = obj.children.filter(is_active=True).order_by('order', 'name')
         return CategorySerializer(children, many=True, context=self.context).data
@@ -44,6 +84,14 @@ class CategorySerializer(serializers.ModelSerializer):
         return Product.objects.filter(category__in=descendants, is_active=True).count()
 
 
+class CategoryRefSerializer(serializers.ModelSerializer):
+    """Lightweight category reference (brands only need to know which categories they belong to)."""
+
+    class Meta:
+        model = Category
+        fields = ('id', 'name', 'slug')
+
+
 class BrandSerializer(serializers.ModelSerializer):
     category_ids = serializers.PrimaryKeyRelatedField(
         queryset=Category.objects.all(),
@@ -51,12 +99,12 @@ class BrandSerializer(serializers.ModelSerializer):
         write_only=True,
         source='categories'
     )
-    categories = CategorySerializer(many=True, read_only=True)
+    categories = CategoryRefSerializer(many=True, read_only=True)
     product_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Brand
-        fields = ('id', 'name', 'slug', 'description', 'logo', 'categories', 'category_ids', 'is_active', 'product_count', 'created_at', 'updated_at')
+        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'categories', 'category_ids', 'is_active', 'product_count', 'created_at', 'updated_at')
         read_only_fields = ('slug', 'created_at', 'updated_at')
 
     def get_product_count(self, obj):
@@ -100,7 +148,7 @@ class ProductSerializer(serializers.ModelSerializer):
             'image', 'gallery', 'images', 'model_3d', 'model3D', 'model_3d_frames', 'model3DFrames',
             'datasheet_url', 'datasheetUrl', 'downloads',
             'description', 'details', 'specs', 'detailedSpecs', 'keySpecifications', 'features',
-            'colors', 'collections', 'stock', 'stockCount', 'in_stock', 'inStock', 'isEndStock', 'outOfStockSince',
+            'colors', 'collections', 'stock', 'stockCount', 'in_stock', 'inStock', 'isEndStock', 'outOfStockSince', 'is_active',
             'is_new', 'isNew', 'is_best_seller', 'isBestSeller', 'is_popular', 'isPopular',
             'is_offer', 'isOffer', 'free_shipping', 'freeShipping',
             'rating', 'reviews_count', 'reviewsCount', 'createdAt',
@@ -309,7 +357,7 @@ class StoreServiceTicketSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServiceTicket
         fields = '__all__'
-        read_only_fields = ('company', 'ticket_id', 'created_at', 'updated_at', 'status', 'status_history', 'assigned_to', 'priority')
+        read_only_fields = ('company', 'ticket_id', 'created_at', 'updated_at', 'status', 'status_history', 'assigned_to', 'priority', 'user')
 
     def create(self, validated_data):
         from company.models import Company

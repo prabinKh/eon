@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
-import { ArrowLeft, Calendar, Layers, User, X } from "lucide-react";
+import { Seo } from "@/components/Seo";
+import { ArrowLeft, Calendar, Layers, User, X, ShieldCheck, Wrench } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import gsap from "gsap";
 import { Header } from "./components/Header";
@@ -85,6 +85,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
     DEFAULT_CORPORATE_NAV_PAGES.find(
       (p) => toSolutionSlug(p.slug) === normalizedSlug
     );
+
+  // Meta description for search results, taken from the page's own copy
+  const corporateDescription =
+    matchedPage?.highlight_band?.description ||
+    matchedPage?.partner_description ||
+    matchedPage?.grid_heading ||
+    undefined;
 
   const isAboutTemplate = matchedPage?.template === "about";
 
@@ -424,16 +431,14 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
     return (
       <div className="min-h-screen w-full bg-white text-slate-900 flex flex-col relative">
-        <Helmet>
-          <title>{`${matchedPage.title} | EON Technology Pvt. Ltd.`}</title>
-        </Helmet>
+        <Seo title={matchedPage.title} description={corporateDescription} />
 
         {/* Fixed Transparent Teamwork Background — stays fixed while lower sections scroll up over it */}
         <div
           aria-hidden="true"
           className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src="https://media.istockphoto.com/id/1459826001/photo/teamwork-hands-together-and-team-building-of-business-people-with-support-collaboration-or.jpg?s=612x612&w=0&k=20&c=Yy-o-XLd7wr5dSuEi9cOrAh3u7B_4Dwtgp75YBJrKhY="
             alt=""
             className="w-full h-full object-cover object-center opacity-35 select-none"
@@ -444,18 +449,18 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
         <main className="flex-1 w-full relative z-10">
           {/* 1. Top Hero Banner */}
-          <section className="w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] relative overflow-hidden bg-[#121212] z-20 flex items-center">
-            <img
+          <section className="w-full min-h-[380px] sm:min-h-[500px] lg:min-h-[580px] relative overflow-hidden bg-[#121212] z-20 flex items-center">
+            <img loading="eager" fetchPriority="high" decoding="async"
               src={matchedPage.hero_image || DEFAULT_CORPORATE_HERO_IMAGE}
               alt={matchedPage.title}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
             <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-14 py-12 space-y-4">
-              <h1 className="font-['Montserrat',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white max-w-2xl leading-[1.15]">
+              <h1 className="font-display text-[2rem] sm:text-5xl lg:text-6xl font-extrabold text-white max-w-3xl leading-[1.1] tracking-tight">
                 {about.intro_title || "Powering a Smarter, More Connected Nepal"}
               </h1>
-              <p className="text-xs sm:text-sm text-white/90 max-w-lg leading-relaxed">
+              <p className="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
                 {about.intro_tagline ||
                   "EON Technology Pvt. Ltd. is a dedicated B2B technology distribution partner connecting global hardware brands with Nepal’s dealers, system integrators, and enterprise customers."}
               </p>
@@ -471,17 +476,17 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               style={introVisible ? undefined : { opacity: 0 }}
               className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                 {/* Left Column: Overlapping Twin Photos with Orange Accent Shapes */}
-                <div className="lg:col-span-6 relative flex items-center justify-center min-h-[440px] sm:min-h-[500px]">
-                  <div className="relative w-full max-w-[540px] h-[440px] sm:h-[500px]">
+                <div className="lg:col-span-6 relative flex items-center justify-center">
+                  <div className="relative w-full max-w-[540px] h-[340px] sm:h-[460px] lg:h-[500px]">
                     {/* Orange Accent Shapes */}
-                    <div className="absolute top-10 left-12 w-24 h-24 rounded-tl-3xl bg-[#FF6B00] z-0" />
-                    <div className="absolute bottom-8 right-12 w-24 h-24 rounded-br-3xl bg-[#FF6B00] z-0" />
+                    <div className="absolute top-8 left-6 sm:top-10 sm:left-12 w-16 h-16 sm:w-24 sm:h-24 rounded-tl-3xl bg-[#FF6B00] z-0" />
+                    <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-12 w-16 h-16 sm:w-24 sm:h-24 rounded-br-3xl bg-[#FF6B00] z-0" />
 
                     {/* Back / Bottom-Left Photo */}
                     <div className="absolute bottom-0 left-0 w-[62%] h-[68%] rounded-3xl border-4 border-white shadow-xl overflow-hidden z-10 bg-slate-100">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={
                           content?.about_secondary_image ||
                           "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
@@ -493,7 +498,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
                     {/* Front / Top-Right Photo */}
                     <div className="absolute top-0 right-0 w-[64%] h-[70%] rounded-3xl border-4 border-white shadow-2xl overflow-hidden z-20 bg-slate-100">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={
                           content?.about_image ||
                           "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
@@ -507,17 +512,19 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
                 {/* Right Column: Eyebrow, Heading, Description & 2 Orange-Circle Features */}
                 <div className="lg:col-span-6 space-y-5">
-                  <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B00]">
+                  <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#FF6B00]">
                     About Us
                   </span>
-                  <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-[1.2]">
+                  <h2 className="font-display text-[1.75rem] sm:text-4xl lg:text-[2.6rem] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
                     {about.intro_subtitle || "Pioneering the Future of Smart Living"}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 leading-[1.85]">
-                    {introParagraphs[0]}
-                  </p>
+                  {introParagraphs.slice(0, 2).map((para, i) => (
+                    <p key={i} className="text-[15px] sm:text-base text-slate-600 leading-[1.8]">
+                      {para}
+                    </p>
+                  ))}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-slate-100 mt-2">
                     {(Array.isArray(content?.about_features) && content.about_features.length > 0
                       ? content.about_features.slice(0, 2)
                       : [
@@ -531,10 +538,14 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           },
                         ]
                     ).map((feat, fIdx) => (
-                      <div key={fIdx} className="space-y-2.5">
-                        <div className="w-10 h-10 rounded-full bg-[#FF6B00] shadow-xs" />
-                        <h3 className="text-sm font-bold text-slate-900">{feat.title}</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed">{feat.desc}</p>
+                      <div key={fIdx} className="flex gap-4 pt-4">
+                        <div className="w-11 h-11 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shrink-0 shadow-sm">
+                          {fIdx === 0 ? <ShieldCheck size={20} /> : <Wrench size={20} />}
+                        </div>
+                        <div className="space-y-1">
+                          <h3 className="text-base font-bold text-slate-900">{feat.title}</h3>
+                          <p className="text-sm text-slate-600 leading-relaxed">{feat.desc}</p>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -549,10 +560,10 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <div className="lg:col-span-5 text-center flex flex-col justify-center py-4 lg:py-8">
                   <div className="space-y-3.5">
-                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                    <h2 className="font-display text-2xl sm:text-[28px] font-bold text-slate-900">
                       {about.vision_heading || "Our Vision"}
                     </h2>
-                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-900 max-w-md mx-auto">
+                    <p className="text-[15px] sm:text-base leading-[1.8] text-slate-900 max-w-md mx-auto">
                       {about.vision_text}
                     </p>
                   </div>
@@ -560,17 +571,17 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                   <div className="w-32 h-[1.5px] bg-[#529428] mx-auto my-8" />
 
                   <div className="space-y-3.5">
-                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900">
+                    <h2 className="font-display text-2xl sm:text-[28px] font-bold text-slate-900">
                       {about.mission_heading || "Our Mission"}
                     </h2>
-                    <p className="text-xs sm:text-[13.5px] leading-[1.85] text-slate-900 max-w-md mx-auto">
+                    <p className="text-[15px] sm:text-base leading-[1.8] text-slate-900 max-w-md mx-auto">
                       {about.mission_text}
                     </p>
                   </div>
                 </div>
 
                 <div className="lg:col-span-7 space-y-6">
-                  <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-slate-900 text-center">
+                  <h2 className="font-display text-2xl sm:text-[28px] font-bold text-slate-900 text-center">
                     {about.core_values_heading || "Core Values"}
                   </h2>
                   <div
@@ -581,7 +592,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     {coreValues.map((cv, idx) => (
                       <div
                         key={idx}
-                        className="core-corner-card group relative rounded-md bg-[#D35412] text-white p-6 sm:p-7 min-h-[185px] flex flex-col justify-start space-y-2.5 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-lg"
+                        className="core-corner-card group relative rounded-md bg-[#D35412] text-white p-6 sm:p-7 min-h-[170px] sm:min-h-[190px] flex flex-col justify-start space-y-2.5 shadow-sm overflow-hidden transition-shadow duration-300 hover:shadow-lg"
                       >
                         <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
                         <span aria-hidden="true" className="core-card-corner pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber-200/40 group-hover:border-amber-100 transition-colors" />
@@ -590,13 +601,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
                         <h3
                           aria-label={cv.title}
-                          className="font-bold text-base sm:text-[17px] text-white"
+                          className="font-display font-bold text-lg text-white"
                         >
                           {renderWordSafeChars(cv.title, "core-title-char")}
                         </h3>
                         <p
                           aria-label={cv.desc}
-                          className="text-xs sm:text-[13px] leading-[1.75] text-orange-50/95"
+                          className="text-sm leading-[1.75] text-orange-50/95"
                         >
                           {renderAnimatedWords(cv.desc, "core-desc-word")}
                         </p>
@@ -614,13 +625,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                   <div className="lg:col-span-6 space-y-5">
-                    <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[22px] font-normal text-white">
+                    <h2 className="font-display text-2xl sm:text-[28px] font-bold text-white">
                       {about.history_heading || "History"}
                     </h2>
                     {historyParagraphs.map((p, idx) => (
                       <p
                         key={idx}
-                        className="text-xs sm:text-[14px] leading-[1.85] text-slate-900"
+                        className="text-[15px] sm:text-base leading-[1.8] text-slate-900"
                       >
                         {p}
                       </p>
@@ -649,7 +660,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           {timelineItems.length > 0 && (
             <section className="relative z-10 w-full bg-[#E59A78] py-16 sm:py-24">
               <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
-                <h2 className="font-['Montserrat',sans-serif] text-xl sm:text-[24px] font-normal text-slate-900 text-center mb-14">
+                <h2 className="font-display text-2xl sm:text-[30px] font-bold text-slate-900 text-center mb-10 sm:mb-14">
                   {about.timeline_heading || "Our Story And Journey"}
                 </h2>
 
@@ -667,11 +678,11 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           {/* Left Side */}
                           <div className="md:col-span-6 md:pr-8 flex items-center md:justify-end">
                             {pillOnLeft ? (
-                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-xs font-bold shadow-xs">
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-sm font-bold shadow-xs">
                                 {item.year}
                               </span>
                             ) : (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#C87A24] text-xs sm:text-[13.5px] leading-relaxed text-slate-800 md:text-right">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800 md:text-right">
                                 {item.text}
                               </div>
                             )}
@@ -683,11 +694,11 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           {/* Right Side */}
                           <div className="md:col-span-6 md:pl-8 flex items-center md:justify-start">
                             {pillOnLeft ? (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#C87A24] text-xs sm:text-[13.5px] leading-relaxed text-slate-800">
+                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800">
                                 {item.text}
                               </div>
                             ) : (
-                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-xs font-bold shadow-xs">
+                              <span className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#D35412] text-white text-sm font-bold shadow-xs">
                                 {item.year}
                               </span>
                             )}
@@ -718,14 +729,14 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <div className="lg:col-span-6 space-y-5">
-                      <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-[30px] font-bold text-slate-950 tracking-tight">
+                      <h2 className="font-display text-2xl sm:text-[32px] font-extrabold text-slate-950 tracking-tight">
                         {about.who_we_are_heading || "Who We Are"}
                       </h2>
                       <div className="space-y-5">
                         {whoParagraphs.map((p, idx) => (
                           <p
                             key={idx}
-                            className="text-sm sm:text-[15.5px] leading-[1.75] text-slate-900"
+                            className="text-[15px] sm:text-base leading-[1.8] text-slate-900"
                           >
                             {p}
                           </p>
@@ -734,7 +745,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     </div>
 
                     <div className="lg:col-span-6">
-                      <div className="rounded-xl bg-[#043912] py-10 sm:py-16 shadow-lg overflow-hidden">
+                      <div className="rounded-xl bg-[#043912] py-6 sm:py-12 lg:py-16 shadow-lg overflow-hidden">
                         <img
                           src={whoImage}
                           alt={about.who_we_are_heading || "Who We Are - EON Technology Team"}
@@ -764,15 +775,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
     return (
       <div className="min-h-screen bg-white text-slate-800 flex flex-col">
-        <Helmet>
-          <title>{`${matchedPage.title} | EON Technology`}</title>
-        </Helmet>
+        <Seo title={matchedPage.title} description={corporateDescription} />
         <Header />
 
         <main className="flex-1">
           {hasHero && (
             <section className="w-full h-[180px] sm:h-[250px] lg:h-[300px] relative overflow-hidden bg-slate-900">
-              <img
+              <img loading="lazy" decoding="async"
                 src={matchedPage.hero_image}
                 alt={matchedPage.title}
                 className="w-full h-full object-cover object-center"
@@ -789,7 +798,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                 <span>{matchedPage.grid_kicker || matchedPage.title.toUpperCase()}</span>
                 <span className="w-8 h-px bg-slate-300" />
               </div>
-              <h1 className="font-['Montserrat',sans-serif] text-xl sm:text-2xl font-bold text-slate-900">
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
                 {matchedPage.grid_heading || matchedPage.title}
               </h1>
             </div>
@@ -865,7 +874,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative h-56 sm:h-72 bg-slate-100">
-                <img
+                <img loading="lazy" decoding="async"
                   src={activePost.image}
                   alt={activePost.title}
                   className="w-full h-full object-cover"
@@ -921,23 +930,21 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col">
-      <Helmet>
-        <title>{`${matchedPage.title} | EON Technology Corporate`}</title>
-      </Helmet>
+      <Seo title={matchedPage.title} description={corporateDescription} />
 
       <Header />
 
       <main className="flex-1 bg-white">
         {/* 1. Hero Banner */}
         <section className="w-full h-[210px] sm:h-[280px] lg:h-[340px] relative overflow-hidden bg-[#04160e] flex items-center">
-          <img
+          <img loading="lazy" decoding="async"
             src={heroImage}
             alt={matchedPage.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#02120a]/85 via-[#042412]/65 to-black/30" />
           <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-            <h1 className="font-['Montserrat',sans-serif] text-2xl sm:text-4xl font-bold uppercase tracking-wide text-white max-w-2xl drop-shadow-sm">
+            <h1 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-wide text-white max-w-2xl drop-shadow-sm">
               {matchedPage.title}
             </h1>
           </div>
@@ -949,7 +956,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
         {(overviewHeading || overviewIntro || overviewContinuation) && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
             {overviewHeading && (
-              <h2 className="font-['Montserrat',sans-serif] font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center">
+              <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center">
                 {overviewHeading}
               </h2>
             )}
@@ -982,7 +989,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                       isImageLeft ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
-                    <h2 className="font-['Montserrat',sans-serif] font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
+                    <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                       {sec.heading}
                     </h2>
                     <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
@@ -1025,7 +1032,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           <section className="w-full bg-[#189A18] text-white py-14 sm:py-16">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
               {highlight.heading && (
-                <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-[28px] font-semibold text-center text-white">
+                <h2 className="font-display text-2xl sm:text-[28px] font-semibold text-center text-white">
                   {highlight.heading}
                 </h2>
               )}
@@ -1061,7 +1068,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           <section className="bg-slate-50/80 border-t border-slate-200 py-14 sm:py-16">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
               <div className="max-w-3xl mx-auto text-center space-y-3">
-                <h2 className="font-['Montserrat',sans-serif] text-2xl sm:text-[26px] font-semibold text-slate-900">
+                <h2 className="font-display text-2xl sm:text-[26px] font-semibold text-slate-900">
                   {matchedPage.partner_heading || "Strategic Partnerships"}
                 </h2>
                 {matchedPage.partner_description && (

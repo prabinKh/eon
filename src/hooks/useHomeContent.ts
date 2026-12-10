@@ -7,9 +7,7 @@ export const useHomeContent = () => {
 
   const { data: content, isLoading: loading, refetch } = useQuery({
     queryKey: ['home-content', companySlug],
-    queryFn: () => homeContentService.get(),
-    staleTime: 0,
-    refetchOnMount: 'always',
+    queryFn: () => homeContentService.get(),
   });
 
   return { content, loading, refetch };

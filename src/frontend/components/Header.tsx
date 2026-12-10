@@ -16,6 +16,7 @@ import { useHomeContent } from "@/hooks/useHomeContent";
 import { useStore } from "@/frontend/context/StoreContext";
 import { type Category } from "@/lib/types";
 import { DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
+import { workspaceLinkFor } from "@/lib/roles";
 import { DEFAULT_CORPORATE_NAV_PAGES } from "@/lib/corporatePageDefaults";
 
 interface MegaColumn {
@@ -29,7 +30,6 @@ export const Header = () => {
   const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   const { user, logout } = useAuth();
   const { brands } = useBrands();
@@ -110,16 +110,8 @@ export const Header = () => {
       }));
   }, [homeContent]);
 
-  useEffect(() => {
-    if (user) {
-      const adminEmail = "algoflownono1264@gmail.com";
-      const isUserAdmin =
-        user.is_staff || user.is_superuser || user.email === adminEmail;
-      setIsAdmin(!!isUserAdmin);
-    } else {
-      setIsAdmin(false);
-    }
-  }, [user]);
+  // Admin panel, sales portal or customer-service desk, depending on who is signed in
+  const workspace = workspaceLinkFor(user);
 
   useEffect(() => {
     setOpenMenu(null);
@@ -465,15 +457,15 @@ export const Header = () => {
                             {user.email}
                           </p>
                         </div>
-                        {isAdmin && (
+                        {workspace && (
                           <div>
                             <Link
-                              to="/admin"
+                              to={workspace.href}
                               onClick={() => setOpenMenu(null)}
                               className="nav-liquid-glass nav-liquid-glass-sm gap-2 text-[13px] font-semibold text-[#C87A24]"
                             >
                               <LayoutDashboard size={14} />
-                              <span>Admin Dashboard</span>
+                              <span>{workspace.label}</span>
                             </Link>
                           </div>
                         )}
@@ -527,10 +519,10 @@ export const Header = () => {
             {/* Mobile right shortcut */}
             <div className="flex lg:hidden items-center">
               <Link
-                to={user ? (isAdmin ? "/admin" : "/customer/history") : "/signin"}
+                to={user ? (workspace?.href || "/customer/history") : "/signin"}
                 className="text-xs font-bold text-[#C87A24] hover:underline whitespace-nowrap"
               >
-                {user ? (isAdmin ? "Admin" : user.name || "Account") : "Login"}
+                {user ? (workspace?.label || user.name || "Account") : "Login"}
               </Link>
             </div>
           </div>
@@ -723,13 +715,13 @@ export const Header = () => {
             <div className="p-5 border-t border-slate-200 space-y-2">
               {user ? (
                 <>
-                  {isAdmin && (
+                  {workspace && (
                     <Link
-                      to="/admin"
+                      to={workspace.href}
                       onClick={() => setMobileMenuOpen(false)}
                       className="block w-full py-2.5 text-center rounded-xl bg-[#C87A24] text-white text-xs font-bold"
                     >
-                      Admin Dashboard
+                      {workspace.label}
                     </Link>
                   )}
                   <button

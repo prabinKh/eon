@@ -166,7 +166,7 @@ class AdminProductSerializer(serializers.ModelSerializer):
             'id', 'name', 'slug', 'category', 'categorySlug', 'category_name',
             'brand', 'brand_name', 'type', 'price', 'originalPrice', 'discount', 'image',
             'images', 'model3D', 'model3DFrames', 'description', 'details', 'specs', 'detailedSpecs', 'keySpecifications', 'features', 'colors',
-            'collections', 'stockCount', 'inStock', 'isEndStock', 'outOfStockSince', 'isNew', 'isBestSeller',
+            'collections', 'stockCount', 'inStock', 'is_active', 'isEndStock', 'outOfStockSince', 'isNew', 'isBestSeller',
             'isPopular', 'isOffer', 'freeShipping', 'rating', 'reviews', 'created_at'
         )
         # Mark category and brand as NOT model fields for the base validation
@@ -509,9 +509,23 @@ class AdminBrandSerializer(serializers.ModelSerializer):
     def get_categories(self, obj):
         return [{'id': str(c.id), 'name': c.name, 'slug': c.slug} for c in obj.categories.all()]
 
+    @staticmethod
+    def _image_url(value):
+        """Only site paths or http(s) links: no javascript:/data: URLs in image fields."""
+        value = (value or '').strip()
+        if value and not (value.startswith('/') or value.lower().startswith(('http://', 'https://'))):
+            raise serializers.ValidationError('Use an uploaded image or an http(s) link.')
+        return value
+
+    def validate_logo(self, value):
+        return self._image_url(value)
+
+    def validate_banner_image(self, value):
+        return self._image_url(value)
+
     class Meta:
         model = Brand
-        fields = ('id', 'name', 'slug', 'description', 'logo', 'categories', 'category_ids', 'is_active', 'created_at', 'updated_at')
+        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'categories', 'category_ids', 'is_active', 'created_at', 'updated_at')
         read_only_fields = ('slug', 'created_at', 'updated_at')
 
     def create(self, validated_data):

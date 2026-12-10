@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { Mail, Lock, LogIn, ChevronDown, Sparkles, CheckCircle2, Play, Users, ArrowRight, ShieldCheck } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -8,6 +9,7 @@ import { authService } from "@/api/authService";
 import { useAuth } from "@/context/AuthContext";
 import { useStore } from "@/frontend/context/StoreContext";
 import { userMatchesActiveTenant } from "@/lib/tenant";
+import { homePathFor } from "@/lib/roles";
 import { toast } from "sonner";
 
 const SignInPage = () => {
@@ -45,16 +47,8 @@ const SignInPage = () => {
       const data = await authService.login(email, password);
       login(data);
       toast.success(data.message || "Successfully signed in!");
-      const isStaff =
-        data.user?.is_staff ||
-        data.user?.is_superuser ||
-        data.user?.is_admin ||
-        ["superadmin", "company_admin", "staff"].includes(data.user?.role || "");
-      if (isStaff) {
-        navigate("/admin");
-      } else {
-        navigate("/");
-      }
+      // Admin → admin panel, sales → sales portal, customer service → desk, everyone else → home
+      navigate(homePathFor(data.user));
     } catch (error) {
       const err = error as { message?: string };
       toast.error(err.message || "Failed to sign in. Please try again.");
@@ -65,6 +59,7 @@ const SignInPage = () => {
 
   return (
     <div className="min-h-screen bg-background" ref={containerRef}>
+      <Seo title="Sign In" noindex />
       <Header />
       <main className="neo-container py-10 sm:py-16 flex justify-center">
         <div className="w-full max-w-sm space-y-8">

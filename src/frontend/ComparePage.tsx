@@ -2,12 +2,21 @@ import { useSyncExternalStore, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { compareStore } from "@/stores/compare";
 import { ChevronRight, X, Star, GitCompareArrows, Eye } from "lucide-react";
 import { toast } from "sonner";
+
+/** Spec values may be plain text, lists or nested objects */
+const formatSpecValue = (value: unknown): string => {
+  if (value === null || value === undefined || value === "") return "—";
+  if (Array.isArray(value)) return value.join(", ");
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+};
 
 const ComparePage = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,6 +29,7 @@ const ComparePage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
+      <Seo title="Compare Products" description="Compare specifications of security cameras, networking gear, POS and IT hardware side by side." noindex />
       <Header />
       <ChevronBreadcrumb
         items={[
@@ -72,7 +82,7 @@ const ComparePage = () => {
                           <X size={12} />
                         </button>
                         <Link to={product.slug || product.id ? `/product/${product.slug || product.id}` : "#"} className={`block ${!(product.slug || product.id) ? "pointer-events-none" : ""}`}>
-                          <img src={product.image} alt={product.name} className="w-24 h-24 object-contain mx-auto mb-2" />
+                          <img loading="lazy" decoding="async" src={product.image} alt={product.name} className="w-24 h-24 object-contain mx-auto mb-2" />
                           <p className={`text-xs font-medium text-foreground hover:text-primary transition-colors line-clamp-2 ${!(product.slug || product.id) ? "opacity-50" : ""}`}>
                             {product.name}
                           </p>
@@ -129,9 +139,7 @@ const ComparePage = () => {
                     <td className="p-3 border border-border text-xs font-medium text-foreground bg-card">{key}</td>
                     {items.map(p => (
                       <td key={p.id} className="p-3 border border-border text-center text-xs font-mono text-muted-foreground bg-card">
-                        {typeof p.detailedSpecs?.[key] === 'object' && p.detailedSpecs?.[key] !== null 
-                          ? (Array.isArray(p.detailedSpecs[key]) ? p.detailedSpecs[key].join(', ') : JSON.stringify(p.detailedSpecs[key]))
-                          : (p.detailedSpecs?.[key] || "—")}
+                        {formatSpecValue(p.detailedSpecs?.[key])}
                       </td>
                     ))}
                   </tr>

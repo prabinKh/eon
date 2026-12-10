@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Header } from "@/frontend/components/Header";
+import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
 import { MessageSquarePlus, Star, Send, ThumbsUp, CheckCircle2, Sparkles, MessageCircle, Heart } from "lucide-react";
@@ -53,6 +54,7 @@ export const FeedbackPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
+      <Seo title="Feedback" description="Share your experience with Eon Technology's products, installation and support services." />
       <Header />
 
       <ChevronBreadcrumb
