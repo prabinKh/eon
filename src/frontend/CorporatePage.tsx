@@ -454,6 +454,9 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
         <Header />
 
         <main className="flex-1 w-full relative z-10">
+          {/* Breadcrumb sits above the hero image */}
+          <div className="relative z-20">{renderBreadcrumb()}</div>
+
           {/* 1. Top Hero Banner */}
           <section className="w-full min-h-[380px] sm:min-h-[500px] lg:min-h-[580px] relative overflow-hidden bg-[#121212] z-20 flex items-center">
             <img loading="eager" fetchPriority="high" decoding="async"
@@ -473,10 +476,11 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             </div>
           </section>
 
-          <div className="relative z-20">{renderBreadcrumb()}</div>
-
-          {/* 2. About Us Overlapping Collage + 2-Feature Grid */}
-          <section className="relative z-10 w-full bg-white/95 py-16 sm:py-24">
+          {/* 2. About Us Overlapping Collage + 2-Feature Grid (soft grey geometric background, edge to edge) */}
+          <section
+            className="relative z-10 w-full bg-white/70 bg-cover bg-center bg-no-repeat py-16 sm:py-24"
+            style={{ backgroundImage: "url('/backgrounds/about-intro-bg.jpg')" }}
+          >
             <div
               ref={aboutIntroRef}
               style={introVisible ? undefined : { opacity: 0 }}
@@ -734,7 +738,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             const whoImage = about.who_we_are_image || "/eon-team-who-we-are.jpg";
 
             return (
-              <section className="relative z-10 w-full bg-[#DBBFC2]/80 border-t border-slate-200/60">
+              <section className="relative z-10 w-full bg-[#E7E7E7]/80 border-t border-slate-200/60">
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <div className="lg:col-span-6 space-y-5">
