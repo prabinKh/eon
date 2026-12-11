@@ -122,7 +122,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
               transition: "all 600ms cubic-bezier(0.22, 1, 0.36, 1) 40ms",
             }}
           >
-            <span className="section-pre-title text-[#4338CA] font-black tracking-[0.22em]">
+            <span className="section-pre-title text-[#E44511] font-black tracking-[0.22em]">
               {badge}
             </span>
           </div>
@@ -292,7 +292,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                         transition: "all 560ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms",
                       }}
                     >
-                      <div className="w-11 h-11 rounded-lg bg-[#6366F1] text-white flex items-center justify-center font-black text-base shrink-0">
+                      <div className="w-11 h-11 rounded-lg bg-[#E44511] text-white flex items-center justify-center font-black text-base shrink-0">
                         18+
                       </div>
                       <div>

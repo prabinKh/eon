@@ -284,7 +284,7 @@ export const WhyChooseUsSection = () => {
 
           <h2
             ref={headingRef}
-            className="split-reveal-item w-full text-[clamp(18px,4.5vw,64px)] font-extrabold tracking-tight text-[#C87A24] leading-[1.15]"
+            className="split-reveal-item w-full text-[clamp(18px,4.5vw,44px)] font-extrabold tracking-tight text-[#C87A24] leading-[1.15]"
           >
             <span className="block whitespace-nowrap">
               {headingLines[0]}
