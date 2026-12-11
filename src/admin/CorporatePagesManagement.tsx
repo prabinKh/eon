@@ -354,46 +354,102 @@ export const CorporatePagesManagement = () => {
               <h3 className="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 2. Green & White Intro Band
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <input
-                  type="text"
-                  value={about.intro_title || ""}
-                  onChange={(e) => updateAbout({ intro_title: e.target.value })}
-                  placeholder="Left Title (e.g. About Us)"
-                  className="px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
-                />
-                <input
-                  type="text"
-                  value={about.intro_tagline || ""}
-                  onChange={(e) => updateAbout({ intro_tagline: e.target.value })}
-                  placeholder="Left Tagline"
-                  className="px-3 py-2 rounded-xl bg-background border border-border text-xs"
-                />
-                <input
-                  type="text"
-                  value={about.intro_subtitle || ""}
-                  onChange={(e) => updateAbout({ intro_subtitle: e.target.value })}
-                  placeholder="Right Panel Heading"
-                  className="px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase text-muted-foreground">
-                  Intro Paragraphs (one paragraph per line / blank line separated)
-                </label>
-                <textarea
-                  rows={5}
-                  value={(about.intro_paragraphs || []).join("\n\n")}
-                  onChange={(e) =>
-                    updateAbout({
-                      intro_paragraphs: e.target.value
-                        .split(/\n\s*\n/)
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                  className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs leading-relaxed"
-                />
+              {/* Same 12-column split as the live About page: photos on the left, text on the right */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div className="lg:col-span-5 space-y-4">
+                  <IntroImageField
+                    label="Front photo (top right)"
+                    value={about.intro_image || ""}
+                    uploading={uploadingKey === "about_intro_front"}
+                    onChange={(url) => updateAbout({ intro_image: url })}
+                    onUpload={(f) =>
+                      handleUploadImage("about_intro_front", f, (url) => updateAbout({ intro_image: url }))
+                    }
+                  />
+                  <IntroImageField
+                    label="Back photo (bottom left)"
+                    value={about.intro_secondary_image || ""}
+                    uploading={uploadingKey === "about_intro_back"}
+                    onChange={(url) => updateAbout({ intro_secondary_image: url })}
+                    onUpload={(f) =>
+                      handleUploadImage("about_intro_back", f, (url) => updateAbout({ intro_secondary_image: url }))
+                    }
+                  />
+                  {/* Live preview of the overlapping pair, as laid out on the About page */}
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-bold uppercase text-muted-foreground">Preview</p>
+                    <div className="relative w-full max-w-[360px] h-[230px] mx-auto">
+                      <div className="absolute top-5 left-4 w-12 h-12 rounded-tl-2xl bg-[#FF6B00]" />
+                      <div className="absolute bottom-4 right-4 w-12 h-12 rounded-br-2xl bg-[#FF6B00]" />
+                      <div className="absolute bottom-0 left-0 w-[62%] h-[68%] rounded-2xl border-4 border-white shadow-lg overflow-hidden z-10 bg-slate-100 flex items-end justify-start">
+                        {about.intro_secondary_image ? (
+                          <img src={about.intro_secondary_image} alt="Back photo preview" className="w-full h-full object-cover" />
+                        ) : (
+                          // bottom-left corner: the part the front photo never covers
+                          <span className="text-[10px] text-slate-400 p-2 leading-tight">Back photo:<br />homepage image</span>
+                        )}
+                      </div>
+                      <div className="absolute top-0 right-0 w-[64%] h-[70%] rounded-2xl border-4 border-white shadow-xl overflow-hidden z-20 bg-slate-100 flex items-center justify-center">
+                        {about.intro_image ? (
+                          <img src={about.intro_image} alt="Front photo preview" className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="text-[10px] text-slate-400 px-2 text-center">Front photo:<br />homepage image</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold uppercase text-muted-foreground">Hero Title</label>
+                    <input
+                      type="text"
+                      value={about.intro_title || ""}
+                      onChange={(e) => updateAbout({ intro_title: e.target.value })}
+                      placeholder="Left Title (e.g. About Us)"
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold uppercase text-muted-foreground">Hero Tagline</label>
+                    <input
+                      type="text"
+                      value={about.intro_tagline || ""}
+                      onChange={(e) => updateAbout({ intro_tagline: e.target.value })}
+                      placeholder="Left Tagline"
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[11px] font-bold uppercase text-muted-foreground">Intro Heading (next to the photos)</label>
+                    <input
+                      type="text"
+                      value={about.intro_subtitle || ""}
+                      onChange={(e) => updateAbout({ intro_subtitle: e.target.value })}
+                      placeholder="Right Panel Heading"
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs font-bold"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-bold uppercase text-muted-foreground">
+                      Intro Paragraphs (blank line between paragraphs)
+                    </label>
+                    <textarea
+                      rows={8}
+                      value={(about.intro_paragraphs || []).join("\n\n")}
+                      onChange={(e) =>
+                        updateAbout({
+                          intro_paragraphs: e.target.value
+                            .split(/\n\s*\n/)
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        })
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-xs leading-relaxed"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1120,5 +1176,72 @@ export const CorporatePagesManagement = () => {
     </div>
   );
 };
+
+/** Only uploaded files (/media/...) or http(s) links are used as images */
+const isImageLink = (v: string) => v.startsWith("/") || /^https?:\/\//i.test(v);
+
+/** One intro photo: upload a file or paste a link, with a preview and a remove button */
+function IntroImageField({
+  label,
+  value,
+  uploading,
+  onChange,
+  onUpload,
+}: {
+  label: string;
+  value: string;
+  uploading: boolean;
+  onChange: (url: string) => void;
+  onUpload: (file: File) => void;
+}) {
+  const valid = !value || isImageLink(value);
+  return (
+    <div className="space-y-1.5">
+      <label className="text-[11px] font-bold uppercase text-muted-foreground">{label}</label>
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value.trim())}
+          placeholder="Paste image URL (https://...) or upload"
+          className={`flex-1 min-w-0 px-3 py-2 rounded-xl bg-background border text-xs ${valid ? "border-border" : "border-destructive"}`}
+        />
+        <label
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-accent hover:bg-accent/80 text-xs font-bold shrink-0 ${
+            uploading ? "opacity-60 cursor-wait" : "cursor-pointer"
+          }`}
+        >
+          <Upload size={13} />
+          <span>{uploading ? "Uploading..." : "Upload"}</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            disabled={uploading}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (!f) return;
+              if (!f.type.startsWith("image/")) {
+                toast.error("Please choose an image file");
+                return;
+              }
+              onUpload(f);
+            }}
+          />
+        </label>
+      </div>
+      {!valid && <p className="text-[11px] text-destructive">Use an uploaded image or a link starting with http:// or https://</p>}
+      {value && valid && (
+        <div className="flex items-center gap-3">
+          <img src={value} alt={`${label} preview`} className="h-16 w-24 object-cover rounded-lg border border-border bg-muted" />
+          <button type="button" onClick={() => onChange("")} className="text-[11px] font-bold text-destructive hover:underline">
+            Remove
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default CorporatePagesManagement;

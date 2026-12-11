@@ -2,6 +2,10 @@ import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { applyCachedPalette } from './lib/theme';
+
+// Paint the admin-chosen site colors from the last visit before React renders (no flash of old colors)
+applyCachedPalette();
 
 // ErrorBoundary (in App.tsx) can only catch errors thrown during
 // React's render. It CANNOT catch errors in event handlers, timers,

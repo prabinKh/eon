@@ -102,3 +102,59 @@ class SingleCompanyTestCase(TestCase):
         self.assertTrue(user.check_password("StoreSecret123!"))
         self.assertEqual(user.company, obj)
         self.assertEqual(obj.owner, user)
+
+
+class ThemePaletteTests(TestCase):
+    """Admin > Theme & Colors: the site palette is validated, saved and served publicly."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.admin = User.objects.create_user(
+            username="themeadmin", email="theme@test.com", password="pwd", name="Theme Admin",
+            is_staff=True, is_admin=True, role="company_admin",
+        )
+        self.company = Company.objects.create(name="Eon", slug="eon-technology", owner=self.admin, is_active=True)
+        self.url = f"/api/companies/{self.company.slug}/"
+
+    def test_admin_saves_palette_and_primary_syncs_theme_color(self):
+        self.client.force_authenticate(self.admin)
+        palette = {"primary": "#1d4ed8", "card": "#FFFFFF", "background": "#f8fafc", "secondary": "#0F172A"}
+        resp = self.client.patch(self.url, {"theme_palette": palette}, format="json")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        self.company.refresh_from_db()
+        self.assertEqual(self.company.theme_palette["primary"], "#1D4ED8")
+        self.assertEqual(self.company.theme_color, "#1D4ED8")
+        self.assertEqual(self.company.theme_color_secondary, "#0F172A")
+
+    def test_public_endpoint_serves_palette(self):
+        self.company.theme_palette = {"primary": "#123456"}
+        self.company.save()
+        resp = self.client.get(f"{self.url}public/")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(resp.data["theme_palette"], {"primary": "#123456"})
+
+    def test_rejects_bad_colors_and_unknown_names(self):
+        self.client.force_authenticate(self.admin)
+        for bad in ({"primary": "red"}, {"primary": "#12345"}, {"primary": "url(javascript:x)"}, {"--evil": "#000000"}, ["#000000"]):
+            resp = self.client.patch(self.url, {"theme_palette": bad}, format="json")
+            self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST, bad)
+
+    def test_empty_values_reset_to_default(self):
+        self.client.force_authenticate(self.admin)
+        resp = self.client.patch(self.url, {"theme_palette": {"primary": "#111111", "card": ""}}, format="json")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        self.company.refresh_from_db()
+        self.assertEqual(self.company.theme_palette, {"primary": "#111111"})
+
+    def test_old_branding_page_color_carries_into_palette(self):
+        self.company.theme_palette = {"primary": "#111111", "card": "#FAFAFA"}
+        self.company.save()
+        self.client.force_authenticate(self.admin)
+        resp = self.client.patch(self.url, {"theme_color": "#abcdef"}, format="json")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        self.company.refresh_from_db()
+        self.assertEqual(self.company.theme_palette, {"primary": "#ABCDEF", "card": "#FAFAFA"})
+
+    def test_visitors_cannot_change_palette(self):
+        resp = self.client.patch(self.url, {"theme_palette": {"primary": "#000000"}}, format="json")
+        self.assertIn(resp.status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))

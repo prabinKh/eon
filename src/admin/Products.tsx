@@ -39,6 +39,9 @@ const AdminProducts = () => {
   const { setIsSidebarOpen } = useOutletContext<{ setIsSidebarOpen: (open: boolean) => void }>();
   const { products, loading } = useProducts();
   const [searchTerm, setSearchTerm] = useState("");
+  // The search box widens to the full row while it is being used
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [stockFilter, setStockFilter] = useState<"all" | "out" | "low" | "hidden">("all");
 
@@ -88,8 +91,15 @@ const AdminProducts = () => {
   const categories = useMemo(() => ["All", ...new Set(products.map(p => p.category))], [products]);
 
   const filteredProducts = useMemo(() => products.filter(product => {
-    const matchesSearch = (product.name?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
-                         (product.description?.toLowerCase() || "").includes(searchTerm.toLowerCase());
+    const q = searchTerm.trim().toLowerCase();
+    const matchesSearch = !q || [
+      product.name,
+      product.description,
+      typeof product.brand === "string" ? product.brand : "",
+      product.brand_name,
+      product.category,
+      product.category_name,
+    ].some((field) => (field || "").toLowerCase().includes(q));
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
     const matchesStock =
       stockFilter === "all" ||
@@ -275,19 +285,64 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
           </div>
 
 
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div className="relative w-full md:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
-              <input 
+          <div className={`flex flex-col md:flex-row items-center justify-between transition-all duration-300 ${searchOpen ? "gap-0" : "gap-4"}`}>
+            <div className={`relative w-full shrink-0 transition-all duration-300 ease-out ${searchOpen ? "md:w-full" : "md:w-80"}`}>
+              <Search
+                className={`absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors ${searchOpen ? "text-blue-600" : "text-muted-foreground"}`}
+                size={searchOpen ? 20 : 18}
+              />
+              <input
+                ref={searchInputRef}
                 type="text"
-                placeholder="Search products..."
+                role="searchbox"
+                placeholder={searchOpen ? "Search products by name, brand, category or description..." : "Search products..."}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-card border border-border rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+                onFocus={() => setSearchOpen(true)}
+                onBlur={() => setSearchOpen(false)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") e.currentTarget.blur();
+                }}
+                aria-label="Search products"
+                className={`w-full pl-11 bg-card border rounded-xl outline-none transition-all duration-300 ${
+                  searchOpen
+                    ? "py-3 pr-28 text-base border-blue-500 ring-4 ring-blue-500/15 shadow-md"
+                    : "py-2 pr-9 border-border"
+                }`}
               />
+              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                {searchOpen && (
+                  <kbd className="hidden md:inline-block rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                    Esc
+                  </kbd>
+                )}
+                {searchTerm && (
+                  <button
+                    type="button"
+                    // keep the box open (and focused) when clearing
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setSearchTerm("");
+                      searchInputRef.current?.focus();
+                    }}
+                    className="p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted"
+                    aria-label="Clear search"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
             </div>
 
-            <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+            {/* Category chips step aside while the search box is open */}
+            <div
+              className={`flex items-center gap-2 w-full md:w-auto overflow-x-auto no-scrollbar transition-all duration-300 ${
+                searchOpen
+                  ? "max-h-0 md:max-h-none md:max-w-0 opacity-0 pointer-events-none pb-0"
+                  : "max-h-20 md:max-w-[100vw] opacity-100 pb-2 md:pb-0"
+              }`}
+              aria-hidden={searchOpen}
+            >
               <Filter size={18} className="text-muted-foreground flex-shrink-0" />
               {categories.map(category => (
                 <button

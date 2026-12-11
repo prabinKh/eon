@@ -62,6 +62,8 @@ export type Company = {
   products?: Product[];
   theme_color?: string;
   theme_color_secondary?: string;
+  /** Site palette from Admin → Theme & Colors (CSS color variable → "#RRGGBB") */
+  theme_palette?: import("./theme").ThemePalette;
 };
 
 export type Product = {

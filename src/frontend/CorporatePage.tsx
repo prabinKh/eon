@@ -20,6 +20,12 @@ interface CorporatePageProps {
   defaultSlug?: string;
 }
 
+/** Admin-set image link, used only if it is an uploaded file or an http(s) URL */
+const safeImage = (value?: string) => {
+  const v = (value || "").trim();
+  return v && (v.startsWith("/") || /^https?:\/\//i.test(v)) ? v : "";
+};
+
 const renderWordSafeChars = (text: string, charClassName: string) => {
   const words = text.trim().split(/\s+/).filter(Boolean);
   return words.map((word, wIdx) => (
@@ -71,7 +77,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
   const navPages: CorporateNavPage[] =
     Array.isArray(content?.corporate_nav_pages) &&
-    content.corporate_nav_pages.length > 0
+      content.corporate_nav_pages.length > 0
       ? content.corporate_nav_pages
       : DEFAULT_CORPORATE_NAV_PAGES;
 
@@ -488,6 +494,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     <div className="absolute bottom-0 left-0 w-[62%] h-[68%] rounded-3xl border-4 border-white shadow-xl overflow-hidden z-10 bg-slate-100">
                       <img loading="lazy" decoding="async"
                         src={
+                          safeImage(about.intro_secondary_image) ||
                           content?.about_secondary_image ||
                           "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
                         }
@@ -500,6 +507,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     <div className="absolute top-0 right-0 w-[64%] h-[70%] rounded-3xl border-4 border-white shadow-2xl overflow-hidden z-20 bg-slate-100">
                       <img loading="lazy" decoding="async"
                         src={
+                          safeImage(about.intro_image) ||
                           content?.about_image ||
                           "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
                         }
@@ -528,15 +536,15 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     {(Array.isArray(content?.about_features) && content.about_features.length > 0
                       ? content.about_features.slice(0, 2)
                       : [
-                          {
-                            title: "100% Genuine Guaranteed",
-                            desc: "Official manufacturer warranties and direct distribution across Nepal.",
-                          },
-                          {
-                            title: "Authorized Service Center",
-                            desc: "Certified technicians, original spare parts, and fast turnaround.",
-                          },
-                        ]
+                        {
+                          title: "100% Genuine Guaranteed",
+                          desc: "Official manufacturer warranties and direct distribution across Nepal.",
+                        },
+                        {
+                          title: "Authorized Service Center",
+                          desc: "Certified technicians, original spare parts, and fast turnaround.",
+                        },
+                      ]
                     ).map((feat, fIdx) => (
                       <div key={fIdx} className="flex gap-4 pt-4">
                         <div className="w-11 h-11 rounded-full bg-[#FF6B00] text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -555,7 +563,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           </section>
 
           {/* 3. Vision & Mission + 2x2 Burnt Orange Core Values */}
-          <section className="relative z-10 w-full bg-[#E59A78]">
+          <section className="relative z-10 w-full bg-[#F4F2F0]">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <div className="lg:col-span-5 text-center flex flex-col justify-center py-4 lg:py-8">
@@ -619,12 +627,13 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
             </div>
           </section>
 
-          {/* 4. History Band (Warm Brown with White Heading, Dark Text Left & Framed Image Right) */}
+          {/* 4. History Band (Warm Brown: Framed Image Left, White Heading + Dark Text Right on desktop;
+                 on phones the heading and text come first, then the image) */}
           {(about.history_heading || historyParagraphs.length > 0) && (
-            <section className="relative z-10 w-full bg-[#9E6E51]">
+            <section className="relative z-10 w-full bg-[#CDCDCD]">
               <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-16 sm:py-20">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                  <div className="lg:col-span-6 space-y-5">
+                  <div className="lg:col-span-6 lg:order-2 space-y-5">
                     <h2 className="font-display text-2xl sm:text-[28px] font-bold text-white">
                       {about.history_heading || "History"}
                     </h2>
@@ -638,7 +647,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     ))}
                   </div>
 
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-6 lg:order-1">
                     <div className="rounded-xl bg-[#EAF3EA] border border-emerald-100 p-4 sm:p-5 shadow-sm">
                       <img
                         src={
@@ -658,7 +667,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
 
           {/* 5. Our Story And Journey Vertical Timeline Band */}
           {timelineItems.length > 0 && (
-            <section className="relative z-10 w-full bg-[#E59A78] py-16 sm:py-24">
+            <section className="relative z-10 w-full bg-[#E3DADA] py-16 sm:py-24">
               <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
                 <h2 className="font-display text-2xl sm:text-[30px] font-bold text-slate-900 text-center mb-10 sm:mb-14">
                   {about.timeline_heading || "Our Story And Journey"}
@@ -716,12 +725,12 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
           {(() => {
             const whoParagraphs =
               Array.isArray(about.who_we_are_paragraphs) &&
-              about.who_we_are_paragraphs.length > 0
+                about.who_we_are_paragraphs.length > 0
                 ? about.who_we_are_paragraphs
                 : [
-                    "EON Technology Pvt. Ltd. is a technology distribution company in Nepal and a member of the Golchha Organization, bringing trusted global technology brands and innovative solutions closer to businesses and consumers. We specialize in IT products, security and surveillance systems, networking solutions, computing devices, storage, and consumer electronics.",
-                    "Backed by the legacy of the Golchha Organization, we strive to make advanced technology accessible, empower businesses, and contribute to Nepal's digital transformation.",
-                  ];
+                  "EON Technology Pvt. Ltd. is a technology distribution company in Nepal and a member of the Golchha Organization, bringing trusted global technology brands and innovative solutions closer to businesses and consumers. We specialize in IT products, security and surveillance systems, networking solutions, computing devices, storage, and consumer electronics.",
+                  "Backed by the legacy of the Golchha Organization, we strive to make advanced technology accessible, empower businesses, and contribute to Nepal's digital transformation.",
+                ];
             const whoImage = about.who_we_are_image || "/eon-team-who-we-are.jpg";
 
             return (
@@ -985,9 +994,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                   className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
                 >
                   <div
-                    className={`lg:col-span-6 space-y-4 ${
-                      isImageLeft ? "lg:order-2" : "lg:order-1"
-                    }`}
+                    className={`lg:col-span-6 space-y-4 ${isImageLeft ? "lg:order-2" : "lg:order-1"
+                      }`}
                   >
                     <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                       {sec.heading}
@@ -1008,9 +1016,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                   </div>
 
                   <div
-                    className={`lg:col-span-6 ${
-                      isImageLeft ? "lg:order-1" : "lg:order-2"
-                    }`}
+                    className={`lg:col-span-6 ${isImageLeft ? "lg:order-1" : "lg:order-2"
+                      }`}
                   >
                     <div className="bg-white rounded-xl p-4 sm:p-6 shadow-[0_6px_28px_rgba(15,23,42,0.08)] border border-slate-100 flex items-center justify-center overflow-hidden">
                       <img

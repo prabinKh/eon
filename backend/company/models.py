@@ -56,6 +56,9 @@ class Company(models.Model):
     # Branding
     theme_color = models.CharField(max_length=20, default='#ea580c')
     theme_color_secondary = models.CharField(max_length=20, default='#c2410c')
+    # Full site palette from Admin → Theme & Colors: CSS color variable name → "#RRGGBB".
+    # "primary"/"secondary" here are kept equal to theme_color / theme_color_secondary.
+    theme_palette = models.JSONField(default=dict, blank=True)
 
     # Admin credentials (for seeding / display)
     admin_name = models.CharField(max_length=200, blank=True)

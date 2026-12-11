@@ -88,6 +88,8 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
 
   const menuItems: MenuItem[] = [
     { icon: LayoutDashboard, label: "Overview", path: "/admin" },
+    // Near the top so it is visible without scrolling the long menu
+    { icon: Palette, label: "Theme & Colors", path: "/admin/theme" },
     { 
       icon: ShoppingCart, 
       label: "Orders", 

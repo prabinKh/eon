@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useStore } from "@/frontend/context/StoreContext";
 import { companyService } from "@/api/companyService";
 import { toast } from "sonner";
@@ -203,6 +204,12 @@ const CompanySettings: React.FC = () => {
               <Palette size={18} />
             </div>
             <h2 className="text-lg font-bold">Visual Branding</h2>
+            <Link
+              to="/admin/theme"
+              className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-sm hover:opacity-90"
+            >
+              <Palette size={14} /> Full color palette (pages & cards)
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

@@ -55,6 +55,7 @@ const AdminCustomers = lazy(() => import("./admin/Customers"));
 const AdminProducts = lazy(() => import("./admin/Products"));
 const AdminCategories = lazy(() => import("./admin/Categories"));
 const AdminBrands = lazy(() => import("./admin/Brands"));
+const AdminThemeColors = lazy(() => import("./admin/ThemeColors"));
 const AdminActivity = lazy(() => import("./admin/UserActivity"));
 const UserActivityDetail = lazy(() => import("./admin/UserActivityDetail"));
 const AdminPOS = lazy(() => import("./admin/POS"));
@@ -288,6 +289,7 @@ function AppContent() {
         <Route path="/admin/service-center-settings" element={<ServiceCenterSettings />} />
         <Route path="/admin/footer" element={<FooterSettings />} />
         <Route path="/admin/company-settings" element={<AdminCompanySettings />} />
+        <Route path="/admin/theme" element={<AdminThemeColors />} />
         <Route path="/admin/activity" element={<AdminActivity />} />
         <Route path="/admin/activity/user/:uid" element={<UserActivityDetail />} />
         <Route path="/admin/category-features" element={<CategoryFeatures />} />

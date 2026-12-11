@@ -80,6 +80,9 @@ export interface CorporateAboutData {
   intro_tagline?: string;
   intro_subtitle?: string;
   intro_paragraphs?: string[];
+  /** Intro band photos: front (top-right) and back (bottom-left) of the overlapping pair */
+  intro_image?: string;
+  intro_secondary_image?: string;
   vision_heading?: string;
   vision_text?: string;
   mission_heading?: string;
