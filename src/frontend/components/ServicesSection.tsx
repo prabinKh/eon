@@ -234,12 +234,9 @@ export const ServicesSection = () => {
             <div className="relative z-10 flex flex-col items-center w-full">
               {badge && (
                 <div
-                  ref={badgeRef}
-                  className="split-reveal-item inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F7EFE4] border border-[#E7CFA8] shadow-2xs max-w-full"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#C87A24] shrink-0" />
                   <span className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#B86E1D]">
-                    {badge}
                   </span>
                 </div>
               )}

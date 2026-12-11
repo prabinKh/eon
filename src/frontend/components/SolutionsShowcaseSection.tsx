@@ -294,12 +294,7 @@ export const SolutionsShowcaseSection = () => {
 
             {/* Top Header */}
             <div className="relative z-10 pr-12 pt-0.5 space-y-2.5 shrink-0">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/65 border border-[#9A542E]/35 shadow-xs max-w-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#9A542E] animate-pulse shrink-0" />
-                <span className="text-black font-extrabold text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] truncate">
-                  {badge}
-                </span>
-              </div>
+              
 
               <h2 className="font-display text-xl sm:text-2xl lg:text-[22px] xl:text-[27px] font-black text-black leading-[1.15] tracking-[-0.02em] break-words">
                 {title}
