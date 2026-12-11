@@ -5,6 +5,7 @@ from .models import (
     SpecialOffer
 )
 from fixitall_backend.admin_site import fixitall_admin
+from .brand_admin_forms import BrandAdminForm
 
 
 class OrderItemInline(admin.TabularInline):
@@ -52,11 +53,26 @@ class ProductAdmin(VendorRestrictedAdmin):
 
 
 class BrandAdmin(VendorRestrictedAdmin):
-    list_display = ('name', 'company', 'slug', 'is_active', 'created_at')
+    form = BrandAdminForm
+    list_display = ('name', 'company', 'slug', 'hero_image_count', 'is_active', 'created_at')
     list_filter = ('company', 'is_active')
     search_fields = ('name', 'slug', 'company__name')
     prepopulated_fields = {'slug': ('name',)}
-    readonly_fields = ('created_at', 'updated_at')
+    readonly_fields = ('banner_image', 'created_at', 'updated_at')
+    filter_horizontal = ('categories',)
+    fieldsets = (
+        (None, {'fields': ('company', 'name', 'slug', 'description', 'logo', 'categories', 'is_active')}),
+        ('Brand page hero images', {
+            'description': 'The background image slideshow at the top of /brand/&lt;slug&gt;. '
+                           'With no images the page shows a plain brown banner.',
+            'fields': ('hero_title', 'hero_subtitle', 'banner_images', 'upload_banner_images', 'banner_image'),
+        }),
+        ('Dates', {'fields': ('created_at', 'updated_at'), 'classes': ('collapse',)}),
+    )
+
+    @admin.display(description='Hero images')
+    def hero_image_count(self, obj):
+        return len(obj.banner_images or [])
 
 
 class OrderAdmin(VendorRestrictedAdmin):

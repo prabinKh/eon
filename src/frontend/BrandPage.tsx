@@ -6,13 +6,14 @@ import { Seo } from "@/components/Seo";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
+import { BrandHero } from "@/frontend/components/BrandHero";
 import { ProductCard } from "@/frontend/components/ProductCard";
 import { HierarchicalCategorySidebar } from "@/frontend/components/HierarchicalCategorySidebar";
 import { useProducts } from "@/hooks/useProducts";
 import { useCategoryTree, useCategories } from "@/hooks/useCategories";
 import { useStore } from "@/frontend/context/StoreContext";
 import { useQuery } from "@tanstack/react-query";
-import { X, ChevronDown, Layers, Sparkles, ShieldCheck, Package } from "lucide-react";
+import { X, ChevronDown, Layers, Sparkles, Package } from "lucide-react";
 import { brandService } from "@/api/brandService";
 import type { Category, Product } from "@/lib/types";
 
@@ -64,10 +65,10 @@ const BrandPage = () => {
   const selectedCategorySlug = searchParams.get("category");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Sticky banner: sit right under the (sticky) site header, and go compact once the page scrolls
-  const bannerSentinelRef = useRef<HTMLDivElement>(null);
+  // Hero banner (33vh, background image); once it scrolls away a compact nav bar slides in under the site header
+  const heroRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(64);
-  const [compact, setCompact] = useState(false);
+  const [showBar, setShowBar] = useState(false);
   useEffect(() => {
     const header = document.querySelector("header");
     if (!header) return;
@@ -78,12 +79,12 @@ const BrandPage = () => {
     return () => ro.disconnect();
   }, []);
   useEffect(() => {
-    const sentinel = bannerSentinelRef.current;
-    if (!sentinel) return;
-    const io = new IntersectionObserver(([entry]) => setCompact(!entry.isIntersecting), {
-      rootMargin: `-${Math.round(headerHeight) + 8}px 0px 0px 0px`,
+    const hero = heroRef.current;
+    if (!hero) return;
+    const io = new IntersectionObserver(([entry]) => setShowBar(!entry.isIntersecting), {
+      rootMargin: `-${Math.round(headerHeight)}px 0px 0px 0px`,
     });
-    io.observe(sentinel);
+    io.observe(hero);
     return () => io.disconnect();
   }, [headerHeight]);
 
@@ -164,12 +165,21 @@ const BrandPage = () => {
     subtitle: "Categories & models",
   };
   const logo = brand?.logo || "";
-  const bannerImage = brand?.banner_image || "";
+  const heroImages = brand?.banner_images?.length ? brand.banner_images : brand?.banner_image ? [brand.banner_image] : [];
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background pb-16 lg:pb-0">
       <Seo title={`${title} Products`} description={`Shop genuine ${title} products at ${company?.name || "Eon Technology"} – authorized distributor with warranty, installation and service support.`} />
       <Header />
+      {/* Full-width hero (33.34vw tall) with parallax scroll; several images play as a slideshow */}
+      <BrandHero
+        ref={heroRef}
+        brandName={title}
+        title={brand?.hero_title?.trim() || ""}
+        tagline={brand?.hero_subtitle?.trim() || ""}
+        images={heroImages}
+        fallbackBackground={`linear-gradient(120deg, ${BROWN.deep} 0%, ${BROWN.mid} 55%, ${BROWN.warm} 100%)`}
+      />
       <ChevronBreadcrumb
         items={[
           { label: "Home", to: "/" },
@@ -192,54 +202,50 @@ const BrandPage = () => {
         ]}
       />
       <main className="neo-container py-4 sm:py-6 space-y-5 sm:space-y-6">
-        {/* Brand banner: sticks under the site header when scrolling, and shrinks to a compact bar */}
-        <div ref={bannerSentinelRef} aria-hidden="true" className="h-px -mb-px" />
-        <section
-          className={`sticky z-30 relative overflow-hidden text-white shadow-md transition-[padding,border-radius] duration-300 ${
-            compact ? "rounded-b-xl rounded-t-none px-4 py-2.5 sm:px-6" : "rounded-2xl sm:rounded-3xl px-5 py-6 sm:px-8 sm:py-8"
-          }`}
-          style={{ top: headerHeight, background: `linear-gradient(120deg, ${BROWN.deep} 0%, ${BROWN.mid} 55%, ${BROWN.warm} 100%)` }}
+        {/* Compact brand nav: slides in under the site header once the hero has scrolled away */}
+        <div
+          className={`fixed inset-x-0 z-30 transition-all duration-300 ${showBar ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}`}
+          style={{ top: headerHeight }}
+          aria-hidden={!showBar}
         >
-          {bannerImage ? (
-            <div className="hidden md:block absolute inset-y-0 right-0 w-[33.0208vw] max-w-[50%]" aria-hidden="true">
-              <img src={bannerImage} alt="" className="h-full w-full object-cover" />
-              {/* blend the photo into the brown on its left edge */}
-              <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${BROWN.mid} 0%, rgba(122,74,33,0.55) 28%, rgba(122,74,33,0) 60%)` }} />
-            </div>
-          ) : (
-            <div className="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/5" aria-hidden="true" />
-          )}
-          <div className={`relative flex gap-4 sm:gap-5 ${compact ? "items-center" : "flex-col sm:flex-row sm:items-center"} ${bannerImage ? "md:pr-[calc(33.0208vw+1rem)]" : ""}`}>
-            {logo && (
-              <div className={`rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 ${compact ? "w-11 h-11 p-1.5" : "w-20 h-20 sm:w-24 sm:h-24 p-3 rounded-2xl"}`}>
-                <img src={logo} alt={`${title} logo`} className="max-w-full max-h-full object-contain" />
-              </div>
-            )}
-            <div className="min-w-0 flex-1">
-              {!compact && <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">Authorised brand</p>}
-              <h1 className={`font-extrabold tracking-tight leading-tight truncate ${compact ? "text-lg sm:text-xl" : "mt-1 text-2xl sm:text-3xl lg:text-4xl"}`}>{title}</h1>
-              {!compact && (
-                <p className="mt-2 text-sm sm:text-[15px] text-white/80 leading-relaxed max-w-2xl">
-                  {brand?.description?.trim() ||
-                    `Genuine ${title} products and models, supplied in Nepal by ${company?.name || "EON Technology"} with official warranty and local after-sales support.`}
-                </p>
+          <div className="text-white shadow-md" style={{ background: `linear-gradient(120deg, ${BROWN.deep} 0%, ${BROWN.mid} 70%, ${BROWN.warm} 100%)` }}>
+            <div className="neo-container flex items-center gap-3 sm:gap-4 h-14">
+              {logo && (
+                <div className="w-9 h-9 p-1 rounded-lg bg-white flex items-center justify-center shrink-0">
+                  <img src={logo} alt="" className="max-w-full max-h-full object-contain" />
+                </div>
               )}
-            </div>
-            <div className={`flex gap-2 shrink-0 ${compact ? "" : bannerImage ? "flex-wrap" : "sm:flex-col sm:items-end"}`}>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold whitespace-nowrap">
+              <span className="font-extrabold text-base sm:text-lg tracking-tight truncate shrink-0 max-w-[40vw] sm:max-w-none">{title}</span>
+              <nav className="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button
+                  onClick={() => updateParams("category", null)}
+                  tabIndex={showBar ? 0 : -1}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${!selectedCategorySlug ? "bg-white text-[#4A2C14]" : "text-white/80 hover:text-white hover:bg-white/10"}`}
+                >
+                  All
+                </button>
+                {brandTree.map((c) => (
+                  <button
+                    key={c.slug}
+                    onClick={() => updateParams("category", c.slug)}
+                    tabIndex={showBar ? 0 : -1}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${selectedCategorySlug?.toLowerCase() === c.slug.toLowerCase() ? "bg-white text-[#4A2C14]" : "text-white/80 hover:text-white hover:bg-white/10"}`}
+                  >
+                    {c.name}
+                  </button>
+                ))}
+              </nav>
+              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0">
                 <Package size={14} /> {baseProducts.length} models
-              </span>
-              <span className={`items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${compact ? "hidden sm:inline-flex" : "inline-flex"}`}>
-                <ShieldCheck size={14} /> Official warranty
               </span>
             </div>
           </div>
-        </section>
+        </div>
 
         {/* Main Grid: Sidebar + Products Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
           {/* Left Column: Hierarchical Category Sidebar (exact same as /products) */}
-          <div className="hidden lg:block lg:col-span-1 h-fit lg:sticky" style={{ top: headerHeight + 84 }}>
+          <div className="hidden lg:block lg:col-span-1 h-fit lg:sticky" style={{ top: headerHeight + 56 + 16 }}>
             <HierarchicalCategorySidebar {...sidebarProps} />
           </div>
 

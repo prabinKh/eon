@@ -94,8 +94,13 @@ class Brand(models.Model):
     slug = models.SlugField(max_length=255)
     description = models.TextField(blank=True)
     logo = models.CharField(max_length=500, blank=True, null=True)
-    # Wide photo shown on the right of the brand page banner
+    # First hero photo of the brand page (kept in step with banner_images[0] for older clients)
     banner_image = models.CharField(max_length=500, blank=True, default='')
+    # Full-width hero slideshow at the top of the brand page, in display order
+    banner_images = models.JSONField(default=list, blank=True)
+    # Text over the hero images; empty means nothing is shown there
+    hero_title = models.CharField(max_length=120, blank=True, default='')
+    hero_subtitle = models.CharField(max_length=255, blank=True, default='')
     is_active = models.BooleanField(default=True)
     categories = models.ManyToManyField(Category, related_name='brands', blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -108,6 +113,11 @@ class Brand(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
+        images = [str(u).strip() for u in (self.banner_images or []) if str(u or '').strip()]
+        if not images and (self.banner_image or '').strip():
+            images = [self.banner_image.strip()]
+        self.banner_images = images
+        self.banner_image = images[0] if images else ''
         try:
             from .media_utils import localize_brand_media
             localize_brand_media(self)

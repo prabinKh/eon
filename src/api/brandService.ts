@@ -7,6 +7,12 @@ export interface Brand {
   description?: string;
   logo?: string;
   banner_image?: string;
+  /** Hero slideshow images for the brand page, in display order */
+  banner_images?: string[];
+  /** Heading over the hero images (empty = no heading) */
+  hero_title?: string;
+  /** Line under the hero heading (empty = no tagline) */
+  hero_subtitle?: string;
   categories?: unknown[];
   is_active: boolean;
   product_count?: number;

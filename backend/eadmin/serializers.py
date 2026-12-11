@@ -523,9 +523,22 @@ class AdminBrandSerializer(serializers.ModelSerializer):
     def validate_banner_image(self, value):
         return self._image_url(value)
 
+    MAX_BANNER_IMAGES = 10
+
+    def validate_banner_images(self, value):
+        if value in (None, ''):
+            return []
+        if not isinstance(value, list):
+            raise serializers.ValidationError('Send a list of image links.')
+        images = [self._image_url(v if isinstance(v, str) else '') for v in value]
+        images = [v for v in images if v]
+        if len(images) > self.MAX_BANNER_IMAGES:
+            raise serializers.ValidationError(f'Use at most {self.MAX_BANNER_IMAGES} banner images.')
+        return images
+
     class Meta:
         model = Brand
-        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'categories', 'category_ids', 'is_active', 'created_at', 'updated_at')
+        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'banner_images', 'hero_title', 'hero_subtitle', 'categories', 'category_ids', 'is_active', 'created_at', 'updated_at')
         read_only_fields = ('slug', 'created_at', 'updated_at')
 
     def create(self, validated_data):

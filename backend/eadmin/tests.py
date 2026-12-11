@@ -231,8 +231,34 @@ class AdminBrandImageFieldTests(TestCase):
                 s = self._validate(**{field: value})
                 self.assertFalse(s.is_valid(), (field, value))
 
+    def test_banner_images_list_is_validated_and_saved_in_order(self):
+        images = ["/media/uploads/one.jpg", "https://cdn.example.com/two.jpg"]
+        s = self._validate(banner_images=images)
+        self.assertTrue(s.is_valid(), s.errors)
+        s.save()
+        self.brand.refresh_from_db()
+        self.assertEqual(self.brand.banner_images, images)
+        # the single banner field follows the first slide
+        self.assertEqual(self.brand.banner_image, images[0])
+
+        self.assertFalse(self._validate(banner_images=["/ok.jpg", "javascript:alert(1)"]).is_valid())
+        self.assertFalse(self._validate(banner_images="/one.jpg").is_valid())
+        self.assertFalse(self._validate(banner_images=[f"/media/{i}.jpg" for i in range(11)]).is_valid())
+
+    def test_clearing_banner_images_clears_banner(self):
+        self.brand.banner_images = ["/media/uploads/one.jpg"]
+        self.brand.save()
+        s = self._validate(banner_images=[], banner_image="")
+        self.assertTrue(s.is_valid(), s.errors)
+        s.save()
+        self.brand.refresh_from_db()
+        self.assertEqual(self.brand.banner_images, [])
+        self.assertEqual(self.brand.banner_image, "")
+
     def test_public_brand_api_returns_banner(self):
         self.brand.banner_image = "/media/uploads/banner.jpg"
         self.brand.save()
         from efrontend.serializers import BrandSerializer
         self.assertEqual(BrandSerializer(self.brand).data["banner_image"], "/media/uploads/banner.jpg")
+        # a lone banner_image becomes the first (and only) slide
+        self.assertEqual(BrandSerializer(self.brand).data["banner_images"], ["/media/uploads/banner.jpg"])

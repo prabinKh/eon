@@ -6,7 +6,7 @@ import { categoryService } from "@/api/categoryService";
 import { uploadService } from "@/api/uploadService";
 import { type Category } from "@/lib/types";
 import { toast } from "sonner";
-import { Plus, Edit2, Trash2, Search, Loader, Tag, CheckSquare, Square, Upload } from "lucide-react";
+import { Plus, Edit2, Trash2, Search, Loader, Tag, CheckSquare, Square, Upload, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { isAdminUser } from "@/lib/roles";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -26,6 +26,19 @@ interface BrandCategoryRef {
   name?: string;
 }
 
+const MAX_BANNER_IMAGES = 10;
+
+const emptyForm = () => ({
+  name: "",
+  description: "",
+  logo: "",
+  banner_images: [] as string[],
+  hero_title: "",
+  hero_subtitle: "",
+  is_active: true,
+  category_ids: [] as string[],
+});
+
 export default function Brands() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -38,14 +51,8 @@ export default function Brands() {
   const [editingBrand, setEditingBrand] = useState<Brand | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [categories, setCategories] = useState<Category[]>([]);
-  const [formData, setFormData] = useState({
-    name: "",
-    description: "",
-    logo: "",
-    banner_image: "",
-    is_active: true,
-    category_ids: [] as string[],
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [bannerUrlDraft, setBannerUrlDraft] = useState("");
 
   const fetchCategories = useCallback(async () => {
     try {
@@ -98,25 +105,60 @@ export default function Brands() {
 
   const [uploadingBanner, setUploadingBanner] = useState(false);
   const handleBannerUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please choose an image file");
-      e.target.value = "";
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    const images = files.filter((f) => f.type.startsWith("image/"));
+    if (images.length < files.length) toast.error("Only image files were added");
+    const room = MAX_BANNER_IMAGES - formData.banner_images.length;
+    if (room <= 0) {
+      toast.error(`A brand can have at most ${MAX_BANNER_IMAGES} banner images`);
       return;
     }
+    if (images.length > room) toast.error(`Only the first ${room} image(s) were added (max ${MAX_BANNER_IMAGES})`);
     setUploadingBanner(true);
     try {
-      const url = await uploadService.uploadImage(file, "brands/banners");
-      setFormData((prev) => ({ ...prev, banner_image: url }));
-      toast.success("Banner image uploaded");
+      const urls: string[] = [];
+      for (const file of images.slice(0, room)) {
+        urls.push(await uploadService.uploadImage(file, "brands/banners"));
+      }
+      setFormData((prev) => ({ ...prev, banner_images: [...prev.banner_images, ...urls] }));
+      if (urls.length) toast.success(urls.length === 1 ? "Banner image uploaded" : `${urls.length} banner images uploaded`);
     } catch (error) {
       console.error("Banner upload error:", error);
       toast.error("Failed to upload banner image");
     } finally {
       setUploadingBanner(false);
-      e.target.value = "";
     }
+  };
+
+  const addBannerUrl = () => {
+    const url = bannerUrlDraft.trim();
+    if (!url) return;
+    if (!(url.startsWith("/") || /^https?:\/\//i.test(url))) {
+      toast.error("Use an uploaded image or an http(s) link");
+      return;
+    }
+    if (formData.banner_images.length >= MAX_BANNER_IMAGES) {
+      toast.error(`A brand can have at most ${MAX_BANNER_IMAGES} banner images`);
+      return;
+    }
+    setFormData((prev) => ({ ...prev, banner_images: [...prev.banner_images, url] }));
+    setBannerUrlDraft("");
+  };
+
+  const moveBanner = (from: number, to: number) => {
+    setFormData((prev) => {
+      if (to < 0 || to >= prev.banner_images.length) return prev;
+      const next = [...prev.banner_images];
+      const [item] = next.splice(from, 1);
+      next.splice(to, 0, item);
+      return { ...prev, banner_images: next };
+    });
+  };
+
+  const removeBanner = (index: number) => {
+    setFormData((prev) => ({ ...prev, banner_images: prev.banner_images.filter((_, i) => i !== index) }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -126,15 +168,18 @@ export default function Brands() {
       return;
     }
 
+    // banner_image mirrors the first slide for anything still reading the single field
+    const payload = { ...formData, banner_image: formData.banner_images[0] || "" };
     try {
       if (editingBrand) {
-        await brandService.updateBrand(editingBrand.slug, formData);
+        await brandService.updateBrand(editingBrand.slug, payload);
         toast.success("Brand updated successfully");
       } else {
-        await brandService.createBrand(formData);
+        await brandService.createBrand(payload);
         toast.success("Brand created successfully");
       }
-      setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
+      setFormData(emptyForm());
+      setBannerUrlDraft("");
       setEditingBrand(null);
       setShowForm(false);
       await fetchBrands(searchTerm || undefined);
@@ -162,10 +207,13 @@ export default function Brands() {
       name: brand.name,
       description: brand.description || "",
       logo: brand.logo || "",
-      banner_image: brand.banner_image || "",
+      banner_images: brand.banner_images?.length ? [...brand.banner_images] : brand.banner_image ? [brand.banner_image] : [],
+      hero_title: brand.hero_title || "",
+      hero_subtitle: brand.hero_subtitle || "",
       is_active: brand.is_active !== false,
       category_ids: catIds,
     });
+    setBannerUrlDraft("");
     setShowForm(true);
   };
 
@@ -186,7 +234,8 @@ export default function Brands() {
   const handleCancel = () => {
     setShowForm(false);
     setEditingBrand(null);
-    setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
+    setFormData(emptyForm());
+    setBannerUrlDraft("");
   };
 
   const toggleCategory = (slug: string) => {
@@ -231,7 +280,8 @@ export default function Brands() {
                   handleCancel();
                 } else {
                   setEditingBrand(null);
-                  setFormData({ name: "", description: "", logo: "", banner_image: "", is_active: true, category_ids: [] });
+                  setFormData(emptyForm());
+                  setBannerUrlDraft("");
                   setShowForm(true);
                 }
               }}
@@ -326,33 +376,115 @@ export default function Brands() {
                 )}
 
                 <div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-1">Hero Title</label>
+                      <input
+                        type="text"
+                        maxLength={120}
+                        value={formData.hero_title}
+                        onChange={(e) => setFormData({ ...formData, hero_title: e.target.value })}
+                        className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                        placeholder="e.g., Products"
+                      />
+                      <p className="mt-1 text-xs text-slate-500">Big heading over the hero images. Leave empty to show no heading.</p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-slate-700 mb-1">Hero Tagline</label>
+                      <input
+                        type="text"
+                        maxLength={255}
+                        value={formData.hero_subtitle}
+                        onChange={(e) => setFormData({ ...formData, hero_subtitle: e.target.value })}
+                        className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                        placeholder="e.g., Innovative Technology | Reliable Quality | End-to-End Service"
+                      />
+                      <p className="mt-1 text-xs text-slate-500">Short line under the heading. Leave empty to show no tagline.</p>
+                    </div>
+                  </div>
+
                   <label className="block text-sm font-medium text-slate-700 mb-1">
-                    Brand Page Banner Image
+                    Brand Page Hero Images{" "}
+                    <span className="text-slate-400 font-normal">
+                      ({formData.banner_images.length}/{MAX_BANNER_IMAGES})
+                    </span>
                   </label>
                   <p className="text-xs text-slate-500 mb-2">
-                    Shown on the right half of the brown banner at the top of this brand's page. A wide photo works best (about 1200 × 600 px).
+                    Full-width slideshow at the top of this brand's page (a third as tall as it is wide). Use wide 3:1 photos, about 1920 × 640 px, with the subject on the right since the title sits on the left. The first image shows first; use the arrows to change the order.
                   </p>
                   <div className="flex gap-2">
                     <input
                       type="text"
-                      value={formData.banner_image}
-                      onChange={(e) => setFormData({ ...formData, banner_image: e.target.value })}
+                      value={bannerUrlDraft}
+                      onChange={(e) => setBannerUrlDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          addBannerUrl();
+                        }
+                      }}
                       className="flex-1 px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
-                      placeholder="Upload an image or paste https://..."
+                      placeholder="Paste an image link (https://...) and press Add"
                     />
-                    <label className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <button
+                      type="button"
+                      onClick={addBannerUrl}
+                      disabled={!bannerUrlDraft.trim()}
+                      className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 shrink-0 disabled:opacity-50"
+                    >
+                      Add
+                    </button>
+                    <label className={`px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-blue-700 flex items-center gap-1.5 shrink-0 ${uploadingBanner ? "opacity-60 cursor-wait" : "cursor-pointer"}`}>
                       <Upload size={14} />
-                      <span>{uploadingBanner ? "Uploading..." : "Upload"}</span>
-                      <input type="file" accept="image/*" className="hidden" disabled={uploadingBanner} onChange={handleBannerUpload} />
+                      <span>{uploadingBanner ? "Uploading..." : "Upload images"}</span>
+                      <input type="file" accept="image/*" multiple className="hidden" disabled={uploadingBanner} onChange={handleBannerUpload} />
                     </label>
                   </div>
-                  {formData.banner_image && (
-                    <div className="mt-3 flex items-start gap-3">
-                      <img src={formData.banner_image} alt="Banner preview" className="h-24 w-48 object-cover rounded-lg border border-slate-200" />
-                      <button type="button" onClick={() => setFormData({ ...formData, banner_image: "" })} className="text-xs font-semibold text-red-600 hover:underline">
-                        Remove
-                      </button>
+                  {formData.banner_images.length > 0 ? (
+                    <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                      {formData.banner_images.map((url, i) => (
+                        <div key={`${url}-${i}`} className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                          <img src={url} alt={`Hero image ${i + 1}`} className="h-28 w-full object-cover" />
+                          <span className="absolute top-1.5 left-1.5 rounded-md bg-black/60 text-white text-[10px] font-bold px-1.5 py-0.5">
+                            {i === 0 ? "1 · First" : i + 1}
+                          </span>
+                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-black/70 to-transparent p-1.5">
+                            <div className="flex gap-1">
+                              <button
+                                type="button"
+                                onClick={() => moveBanner(i, i - 1)}
+                                disabled={i === 0}
+                                className="p-1 rounded bg-white/90 text-slate-700 hover:bg-white disabled:opacity-40"
+                                title="Move earlier"
+                              >
+                                <ChevronLeft size={14} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => moveBanner(i, i + 1)}
+                                disabled={i === formData.banner_images.length - 1}
+                                className="p-1 rounded bg-white/90 text-slate-700 hover:bg-white disabled:opacity-40"
+                                title="Move later"
+                              >
+                                <ChevronRight size={14} />
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => removeBanner(i)}
+                              className="p-1 rounded bg-white/90 text-red-600 hover:bg-white"
+                              title="Remove image"
+                            >
+                              <X size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
+                  ) : (
+                    <p className="mt-3 text-xs text-slate-400 italic">
+                      No hero images yet. The brand page shows a brown banner until you add one.
+                    </p>
                   )}
                 </div>
 

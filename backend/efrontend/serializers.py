@@ -104,7 +104,7 @@ class BrandSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Brand
-        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'categories', 'category_ids', 'is_active', 'product_count', 'created_at', 'updated_at')
+        fields = ('id', 'name', 'slug', 'description', 'logo', 'banner_image', 'banner_images', 'hero_title', 'hero_subtitle', 'categories', 'category_ids', 'is_active', 'product_count', 'created_at', 'updated_at')
         read_only_fields = ('slug', 'created_at', 'updated_at')
 
     def get_product_count(self, obj):
