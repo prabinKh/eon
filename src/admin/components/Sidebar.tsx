@@ -57,7 +57,7 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     )
       .filter((cp) => {
         const slugNorm = (cp.slug || cp.title || "").toLowerCase().trim();
-        return slugNorm !== "about-us" && slugNorm !== "about";
+        return cp.template !== "about" && slugNorm !== "about-us" && slugNorm !== "about";
       })
       .map((cp) => ({
         label: cp.title,

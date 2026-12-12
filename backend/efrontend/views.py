@@ -1047,7 +1047,8 @@ class SitemapView(views.APIView):
                 slug = str(item.get('slug') or item.get('id') or '').strip().strip('/')
                 if not slug or '/' in slug:
                     continue
-                path = '/about' if (prefix == '/corporate/' and slug == 'about-us') else f"{prefix}{slug}"
+                is_about = prefix == '/corporate/' and (slug == 'about-us' or item.get('template') == 'about')
+                path = '/about' if is_about else f"{prefix}{slug}"
                 out.append((path, updated))
         return out
 

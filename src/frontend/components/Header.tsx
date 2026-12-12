@@ -106,7 +106,7 @@ export const Header = () => {
     return pages
       .filter((cp) => {
         const slugNorm = toSolutionSlug(cp.slug || cp.title);
-        return slugNorm !== "about-us" && slugNorm !== "about";
+        return cp.template !== "about" && slugNorm !== "about-us" && slugNorm !== "about";
       })
       .map((cp) => ({
         label: cp.title,

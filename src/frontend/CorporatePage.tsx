@@ -89,6 +89,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
         toSolutionSlug(p.slug || p.title || p.id) === normalizedSlug ||
         toSolutionSlug(p.title) === normalizedSlug
     ) ||
+    // /about and /who-we-are ask for "about-us": use the admin's About page even after it was renamed
+    (normalizedSlug === "about-us" ? navPages.find((p) => p.template === "about") : undefined) ||
     DEFAULT_CORPORATE_NAV_PAGES.find(
       (p) => toSolutionSlug(p.slug) === normalizedSlug
     );

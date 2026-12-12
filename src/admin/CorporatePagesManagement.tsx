@@ -51,9 +51,11 @@ export const CorporatePagesManagement = () => {
       return;
     }
     const norm = toSolutionSlug(paramSlug);
-    const idx = pages.findIndex(
+    let idx = pages.findIndex(
       (p) => toSolutionSlug(p.slug || p.title) === norm
     );
+    // "About Page" in the sidebar opens about-us: find the About page even if it was renamed
+    if (idx < 0 && norm === "about-us") idx = pages.findIndex((p) => p.template === "about");
     if (idx >= 0) {
       setSelectedIdx(idx);
     }
@@ -135,7 +137,8 @@ export const CorporatePagesManagement = () => {
       if (!updated[idx]) return prev;
       const current = updated[idx];
       const next: CorporateNavPage = { ...current, ...patch };
-      if (patch.title !== undefined && patch.slug === undefined) {
+      // The About page's address stays fixed (/about); its title can change freely
+      if (patch.title !== undefined && patch.slug === undefined && current.template !== "about") {
         const oldAuto = toSolutionSlug(current.title || "");
         if (!current.slug || current.slug === oldAuto) {
           next.slug = toSolutionSlug(patch.title);
