@@ -12,6 +12,8 @@ interface DetailPageBuilderFieldsProps {
   onSectionDeleted?: (updated: Required<ProductDetailPage>) => void | Promise<void>;
   uploadPrefix?: string;
   imageFirst?: boolean;
+  /** Called after an image upload has been put into the value, e.g. to save it straight away */
+  onImageUploaded?: () => void;
 }
 
 export const DetailPageBuilderFields = ({
@@ -20,6 +22,7 @@ export const DetailPageBuilderFields = ({
   onSectionDeleted,
   uploadPrefix = "solutions/detail",
   imageFirst = false,
+  onImageUploaded,
 }: DetailPageBuilderFieldsProps) => {
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadingSectionIdx, setUploadingSectionIdx] = useState<number | null>(null);
@@ -34,7 +37,8 @@ export const DetailPageBuilderFields = ({
       setUploadingHero(true);
       const url = await uploadService.uploadImage(file, `${uploadPrefix}/hero_${Date.now()}`);
       onChange({ ...value, hero_image: url });
-      toast.success("Hero banner uploaded");
+      if (onImageUploaded) onImageUploaded();
+      else toast.success("Hero banner uploaded");
     } catch {
       toast.error("Failed to upload hero banner");
     } finally {
@@ -110,7 +114,8 @@ export const DetailPageBuilderFields = ({
         `${uploadPrefix}/section_${idx}_${Date.now()}`
       );
       handleUpdateSection(idx, "image", url);
-      toast.success(`Section #${idx + 1} image uploaded`);
+      if (onImageUploaded) onImageUploaded();
+      else toast.success(`Section #${idx + 1} image uploaded`);
     } catch {
       toast.error("Failed to upload section image");
     } finally {

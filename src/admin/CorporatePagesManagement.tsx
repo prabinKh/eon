@@ -73,19 +73,27 @@ export const CorporatePagesManagement = () => {
     }
   };
 
-  const handleSave = async (nextPages: CorporateNavPage[] = pages) => {
+  const handleSave = async (nextPages: CorporateNavPage[] = pages, successMessage = "Corporate dropdown pages saved!") => {
     try {
       setSaving(true);
       await homeContentService.update({ corporate_nav_pages: nextPages });
       await queryClient.invalidateQueries({ queryKey: ["home-content"] });
       window.dispatchEvent(new CustomEvent("home-content-updated"));
-      toast.success("Corporate dropdown pages saved!");
+      toast.success(successMessage);
     } catch {
       toast.error("Failed to save corporate pages");
     } finally {
       setSaving(false);
     }
   };
+
+  // An uploaded image is saved straight away (with the other edits on screen), so it shows on the
+  // website without having to remember "Save Changes". Runs after the image URL is in `pages`.
+  const [saveAfterUpload, setSaveAfterUpload] = useState(0);
+  useEffect(() => {
+    if (saveAfterUpload) void handleSave(pages, "Image uploaded and saved – it is live on the website");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saveAfterUpload]);
 
   const handleAddPage = (template: "about" | "cards_grid" | "detail" = "detail") => {
     const newPage = buildDefaultCorporateNavPage(
@@ -147,7 +155,7 @@ export const CorporatePagesManagement = () => {
       setUploadingKey(key);
       const url = await uploadService.uploadImage(file, `corporate/${key}_${Date.now()}`);
       onDone(url);
-      toast.success("Image uploaded");
+      setSaveAfterUpload((n) => n + 1);
     } catch {
       toast.error("Failed to upload image");
     } finally {
@@ -933,6 +941,7 @@ export const CorporatePagesManagement = () => {
               value={currentDetailValue}
               onChange={(updated) => updatePageAt(selectedIdx, updated)}
               uploadPrefix={`corporate/${toSolutionSlug(activePage.slug)}`}
+              onImageUploaded={() => setSaveAfterUpload((n) => n + 1)}
             />
 
             {/* Optional Green Highlight Band (e.g. Verticals) */}

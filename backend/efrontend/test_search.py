@@ -196,3 +196,24 @@ class SitemapTests(TestCase):
             self.assertIn(f'{path}</loc>', xml)
         self.assertNotIn('/product/old-1', xml)
         self.assertNotIn('/corporate/about-us', xml)
+
+
+class CorporateImageSaveTests(APITestCase):
+    """An image uploaded in the admin's About editor must reach the public About page data."""
+
+    def test_saved_about_images_are_public(self):
+        from django.contrib.auth import get_user_model
+        company = Company.objects.create(name='Eon', slug='eon')
+        admin = get_user_model().objects.create_user(
+            email='admin@test.local', name='Admin', password='x-Strong-1', company=company, is_admin=True, is_staff=True)
+        self.client.force_authenticate(admin)
+        pages = [{'slug': 'about-us', 'title': 'About Us', 'template': 'about', 'hero_image': '/media/uploads/hero.jpg',
+                  'about_data': {'intro_image': '/media/uploads/front.jpg', 'intro_secondary_image': '/media/uploads/back.jpg'}}]
+        res = self.client.put('/api/admin/home-content/', {'corporate_nav_pages': pages}, format='json')
+        self.assertEqual(res.status_code, 200, res.content)
+        cache.clear()
+        public = self.client.get('/api/store/home-content/', HTTP_HOST='localhost').json()
+        public = public[0] if isinstance(public, list) else public
+        about = next(p for p in public['corporate_nav_pages'] if p['slug'] == 'about-us')
+        self.assertEqual(about['about_data']['intro_image'], '/media/uploads/front.jpg')
+        self.assertEqual(about['hero_image'], '/media/uploads/hero.jpg')
