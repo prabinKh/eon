@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ChevronBreadcrumb } from "./components/ChevronBreadcrumb";
@@ -51,10 +51,10 @@ export default function OfferPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
-      <Helmet>
-        <title>Special Offers & Hardware Promotions | Eon Technology Nepal</title>
-        <meta name="description" content="Discover authorized limited-time deals, festive bundles, and promotional hardware packages on Dahua, CP Plus, Ant Esports, Intex, and Bestor." />
-      </Helmet>
+      <Seo
+        title="Special Offers & Hardware Promotions"
+        description="Discover authorized limited-time deals, festive bundles, and promotional hardware packages on Dahua, CP Plus, Ant Esports, Intex and more."
+      />
 
       {/* Atmospheric #F28BF2 background glows across the whole offer page */}
       <div 
@@ -202,7 +202,7 @@ export default function OfferPage() {
                         )}
 
                         {offer.description && (
-                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
                             {offer.description}
                           </p>
                         )}

@@ -1,5 +1,5 @@
 import { useParams, Link, useSearchParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
@@ -421,13 +421,9 @@ const CategoryPage = () => {
                           title={m.name}
                           className="group/model flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors"
                         >
-                          <span className="min-w-0 flex flex-col">
-                            <span className="truncate text-xs font-semibold text-foreground group-hover/model:text-primary">
-                              {m.code}
-                            </span>
-                            {m.code !== m.name && (
-                              <span className="truncate text-[10px] text-muted-foreground">{m.name}</span>
-                            )}
+                          {/* model number only; the full product name is in the tooltip */}
+                          <span className="min-w-0 truncate text-xs font-semibold text-foreground group-hover/model:text-primary">
+                            {m.code}
                           </span>
                           <ChevronRight size={12} className="shrink-0 opacity-60" />
                         </Link>
@@ -473,43 +469,36 @@ const CategoryPage = () => {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-background pb-16 lg:pb-0">
-      <Helmet>
-        <title>{`${category?.name || "Products"} | ${company?.name || "Eon Technology"}`}</title>
-        <meta name="description" content={`Browse our collection of ${category?.name || "products"}. High-quality electronics, surveillance, and IT hardware at ${company?.name || "Eon Technology"}.`} />
-        <meta name="keywords" content={`${category?.name}, electronics, surveillance, ${selectedBrands.join(", ")}, ${company?.name || "Eon Technology"}`} />
-        <link rel="canonical" href={`${window.location.origin}${window.location.pathname}`} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:title" content={`${category?.name || "Products"} | ${company?.name || "Eon Technology"}`} />
-        <meta property="og:description" content={`Shop the best ${category?.name || "electronics"} at ${company?.name || "Eon Technology"}.`} />
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="website" />
-        
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={`${category?.name || "Products"} | ${company?.name || "Eon Technology"}`} />
-        <meta name="twitter:description" content={`Shop the best ${category?.name || "electronics"} at ${company?.name || "Eon Technology"}.`} />
-
-        {/* Structured Data (JSON-LD) */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
+      <Seo
+        title={category?.name || "Products"}
+        description={category?.description || `Browse ${filtered.length ? `${filtered.length} ` : ""}${category?.name || "products"} at ${company?.name || "Eon Technology"}: genuine stock with warranty, installation and after-sales support in Nepal.`}
+        image={category?.image || filtered[0]?.image}
+        path={`/category/${slug}`}
+        jsonLd={[
+          {
             "@type": "CollectionPage",
-            "name": `${category?.name || "Products"} Category`,
-            "description": `A collection of ${category?.name || "products"} available at ${company?.name || "Eon Technology"}.`,
-            "url": window.location.href,
-            "mainEntity": {
+            name: category?.name || "Products",
+            url: `${window.location.origin}/category/${slug}`,
+            mainEntity: {
               "@type": "ItemList",
-              "itemListElement": filtered.slice(0, 10).map((p, i) => ({
+              numberOfItems: filtered.length,
+              itemListElement: filtered.slice(0, 30).map((p, i) => ({
                 "@type": "ListItem",
-                "position": i + 1,
-                "url": `${window.location.origin}/product/${p.slug}`,
-                "name": p.name
-              }))
-            }
-          })}
-        </script>
-      </Helmet>
+                position: i + 1,
+                url: `${window.location.origin}/product/${p.slug}`,
+                name: p.name,
+              })),
+            },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${window.location.origin}/` },
+              { "@type": "ListItem", position: 2, name: category?.name || "Products" },
+            ],
+          },
+        ]}
+      />
       <Header />
       <ChevronBreadcrumb
         items={[

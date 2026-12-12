@@ -3,9 +3,16 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { applyCachedPalette } from './lib/theme';
+import { installTextareaTabs } from './lib/textareaTabs';
 
 // Paint the admin-chosen site colors from the last visit before React renders (no flash of old colors)
 applyCachedPalette();
+// Tab types a tab inside multi-line text boxes (Esc, then Tab, leaves the box)
+installTextareaTabs();
+
+// The server wrote this page's SEO tags for search engines and link previews (src/server/seo.ts).
+// From here on each page's <Seo> manages the head, so remove the server's copies to avoid duplicates.
+document.head.querySelectorAll('[data-rh="true"]').forEach((el) => el.remove());
 
 // ErrorBoundary (in App.tsx) can only catch errors thrown during
 // React's render. It CANNOT catch errors in event handlers, timers,

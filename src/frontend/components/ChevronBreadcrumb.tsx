@@ -10,6 +10,8 @@ export interface ChevronBreadcrumbItem {
 interface ChevronBreadcrumbProps {
   items: ChevronBreadcrumbItem[];
   className?: string;
+  /** Width of the inner row; pass "neo-container-wide" on full-width pages so it lines up with the content */
+  containerClassName?: string;
 }
 
 const FIRST_CLIP =
@@ -20,6 +22,7 @@ const NEXT_CLIP =
 export const ChevronBreadcrumb: React.FC<ChevronBreadcrumbProps> = ({
   items,
   className = "",
+  containerClassName = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
 }) => {
   if (!items || items.length === 0) return null;
 
@@ -27,7 +30,7 @@ export const ChevronBreadcrumb: React.FC<ChevronBreadcrumbProps> = ({
     <div
       className={`w-full bg-white border-b border-gray-200 overflow-x-auto no-scrollbar ${className}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+      <div className={`${containerClassName} py-2`}>
         <nav
           aria-label="Breadcrumb"
           className="inline-flex items-center text-xs sm:text-[13px] font-semibold whitespace-nowrap"

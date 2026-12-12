@@ -23,6 +23,10 @@ services:
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       REDIS_URL: redis://redis:6379/0
+      # Product search. Only used when TYPESENSE_API_KEY is set in .env;
+      # otherwise search falls back to the database.
+      TYPESENSE_HOST: typesense
+      TYPESENSE_PORT: "8108"
     volumes:
       - static_data:/app/backend/staticfiles
       - media_data:/app/backend/media
@@ -70,7 +74,26 @@ services:
     volumes:
       - redis_data:/data
 
+  # ===================================================================
+  # typesense - product search engine (https://typesense.org/docs/).
+  # Opt-in: add COMPOSE_PROFILES=search and TYPESENSE_API_KEY=<long
+  # random key> to the server .env, then start it once with
+  #   docker compose -p eon-deploy up -d typesense
+  # No host port is published: only the app container can reach it.
+  # ===================================================================
+  typesense:
+    image: typesense/typesense:28.0
+    profiles: ["search"]
+    restart: always
+    command: >
+      --data-dir /data
+      --api-key=${TYPESENSE_API_KEY:-}
+      --enable-cors=false
+    volumes:
+      - typesense_data:/data
+
 volumes:
+  typesense_data:
   private_media_data:
   postgres_data:
   redis_data:

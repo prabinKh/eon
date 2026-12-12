@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useLocation, useParams, Link, useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import {
   ChevronRight,
   Folder,
@@ -224,23 +224,17 @@ export const CatalogPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
-      <Helmet>
-        <title>
-          {isProductMode && currentProduct
-            ? `${currentProduct.name} | Eon Technology`
-            : currentCategory
-            ? `${currentCategory.name} | Eon Technology Products`
-            : "Product Catalog | Eon Technology"}
-        </title>
-        <meta
-          name="description"
-          content={
-            isProductMode && currentProduct
-              ? currentProduct.description || `${currentProduct.name} – ${currentProduct.brand_name || "genuine product"} from Eon Technology, with warranty and expert support.`
-              : "Explore the comprehensive security and IT catalog from Eon Technology."
-          }
-        />
-      </Helmet>
+      <Seo
+        title={isProductMode && currentProduct ? currentProduct.name : currentCategory ? `${currentCategory.name} Products` : "Product Catalog"}
+        description={
+          isProductMode && currentProduct
+            ? currentProduct.description || `${currentProduct.name} – ${currentProduct.brand_name || "genuine product"} from Eon Technology, with warranty and expert support.`
+            : "Explore the comprehensive security and IT catalog from Eon Technology."
+        }
+        image={isProductMode && currentProduct ? currentProduct.image : undefined}
+        // The catalog repeats product/category pages, which are the versions search engines should list
+        path={isProductMode && currentProduct ? `/product/${currentProduct.slug}` : undefined}
+      />
 
       <Header />
 

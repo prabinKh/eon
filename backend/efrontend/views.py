@@ -293,6 +293,37 @@ class ProductDetailView(generics.RetrieveAPIView):
         return obj
 
 
+class ContentVersionView(views.APIView):
+    """GET /api/store/content-version/ — changes whenever site content changes; the storefront polls it."""
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+    throttle_classes = []
+
+    def get(self, request):
+        from .content_version import current
+        response = Response({'version': current()})
+        response['Cache-Control'] = 'no-store'
+        return response
+
+
+class ProductSearchView(views.APIView):
+    """Fast product search for the header search box (Typesense, falls back to the database)."""
+    permission_classes = (permissions.AllowAny,)
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'search'
+
+    def get(self, request):
+        from company.models import Company
+        from .search import search_products
+        try:
+            limit = max(1, min(int(request.query_params.get('limit', 8)), 50))
+            page = max(1, min(int(request.query_params.get('page', 1)), 100))
+        except (TypeError, ValueError):
+            limit, page = 8, 1
+        company = Company.resolve_from_request(request)
+        return Response(search_products(request.query_params.get('q', ''), company, limit=limit, page=page))
+
+
 class HeroSettingView(generics.ListAPIView):
     serializer_class = HeroSettingSerializer
     permission_classes = (permissions.AllowAny,)
@@ -1000,6 +1031,26 @@ class SitemapView(views.APIView):
         '/requirement-finder', '/emi', '/blogs', '/feedback', '/privacy', '/terms', '/return-policy',
     )
 
+    @staticmethod
+    def _content_pages(company):
+        """Service, corporate and service-center pages that the admin builds in the home-page content."""
+        content = HomePageContent.objects.filter(company=company).first()
+        if not content:
+            return []
+        updated = content.updated_at if hasattr(content, 'updated_at') else None
+        out = []
+        for field, prefix in (('services_nav_pages', '/services/'), ('corporate_nav_pages', '/corporate/'),
+                              ('services_items', '/service-center/')):
+            for item in getattr(content, field, None) or []:
+                if not isinstance(item, dict):
+                    continue
+                slug = str(item.get('slug') or item.get('id') or '').strip().strip('/')
+                if not slug or '/' in slug:
+                    continue
+                path = '/about' if (prefix == '/corporate/' and slug == 'about-us') else f"{prefix}{slug}"
+                out.append((path, updated))
+        return out
+
     def get(self, request):
         from django.http import HttpResponse
         from django.utils.html import escape
@@ -1028,6 +1079,7 @@ class SitemapView(views.APIView):
                     for slug, updated in CompanySolution.objects.filter(company=company, is_active=True)
                     .exclude(slug='').values_list('slug', 'updated_at')
                 ]
+                entries += self._content_pages(company)
             lines = ['<?xml version="1.0" encoding="UTF-8"?>',
                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
             seen = set()

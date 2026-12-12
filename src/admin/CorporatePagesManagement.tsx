@@ -829,8 +829,8 @@ export const CorporatePagesManagement = () => {
                           placeholder="Article Title"
                           className="w-full px-3 py-2 rounded-lg bg-background border border-border text-xs font-bold"
                         />
-                        <input
-                          type="text"
+                        <textarea
+  rows={3}
                           value={post.excerpt || ""}
                           onChange={(e) => {
                             const next = [...posts];
@@ -838,7 +838,7 @@ export const CorporatePagesManagement = () => {
                             updatePageAt(selectedIdx, { posts: next });
                           }}
                           placeholder="Short Excerpt (optional — shown on Blogs cards)"
-                          className="w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
+                          className="resize-y leading-relaxed w-full px-3 py-1.5 rounded-lg bg-background border border-border text-xs"
                         />
                         <textarea
                           rows={3}

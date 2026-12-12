@@ -409,12 +409,12 @@ export default function OfferSettings() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="sm:col-span-2 space-y-1.5">
                 <label className="text-xs font-bold text-foreground">Subtitle / Catchline</label>
-                <input
-                  type="text"
+                <textarea
+  rows={3}
                   placeholder="e.g. Save up to 35% on Dahua 4K WizSense & CP Plus Gigabit PoE Bundles."
                   value={formData.subtitle || ""}
                   onChange={e => setFormData({ ...formData, subtitle: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-accent/30 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="resize-y leading-relaxed w-full px-3.5 py-2 rounded-xl bg-accent/30 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
 

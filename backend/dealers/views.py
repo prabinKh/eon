@@ -12,7 +12,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
@@ -20,12 +20,14 @@ from rest_framework.views import APIView
 from account.permissions import IsStoreAdmin, is_store_admin
 from efrontend.models import Product
 
+from .chat import DELETED_TEXT, can_still_change, find_product
 from .models import CustomerQuery, DealerMessage, DealerProfile, QueryReply
 from .permissions import (
     IsAdminOrSales, IsAdminOrSupport, can_access_dealer, dealer_profile_of, is_sales, is_support,
 )
 from .serializers import (
-    CustomerQuerySerializer, DealerMessageSerializer, DealerSerializer, TeamMemberSerializer,
+    AccountLookupSerializer, CustomerQuerySerializer, DealerMessageSerializer, DealerSerializer, TeamMemberSerializer,
+    promotion_block,
 )
 
 User = get_user_model()
@@ -57,6 +59,10 @@ def _sender_role(user):
 # ---------------------------------------------------------------------------
 # Main admin: sales people and customer-service staff
 # ---------------------------------------------------------------------------
+def _keep_account(request):
+    return request.query_params.get('keep_account') in ('1', 'true')
+
+
 class TeamMemberViewSet(viewsets.ModelViewSet):
     serializer_class = TeamMemberSerializer
     permission_classes = [IsStoreAdmin]
@@ -72,7 +78,32 @@ class TeamMemberViewSet(viewsets.ModelViewSet):
 
     def perform_destroy(self, instance):
         DealerProfile.objects.filter(sales_person=instance).update(sales_person=None)
-        instance.delete()
+        if _keep_account(self.request):
+            # Only the sales / support access goes; their website login stays as a normal customer
+            instance.role = 'customer'
+            instance.save(update_fields=['role', 'updated_at'])
+        else:
+            instance.delete()
+
+    @action(detail=False, methods=['get'])
+    def lookup(self, request):
+        """Find website accounts by name, email or phone to give them dealer, sales or support access."""
+        q = request.query_params.get('q', '').strip()
+        target = request.query_params.get('for', '')
+        if len(q) < 2:
+            return Response([])
+        digits = ''.join(ch for ch in q if ch.isdigit())
+        match = Q(name__icontains=q) | Q(email__icontains=q)
+        if len(digits) >= 4:
+            match |= Q(phone_number__icontains=digits)
+        users = (User.objects.filter(match).select_related('dealer_profile')
+                 .order_by('-last_login', 'name')[:10])
+        rows = []
+        for u in users:
+            row = AccountLookupSerializer(u).data
+            row['blocked'] = promotion_block(u, target) if target in ('dealer', 'sales', 'support') else None
+            rows.append(row)
+        return Response(rows)
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +138,15 @@ class DealerViewSet(viewsets.ModelViewSet):
         return [IsStoreAdmin()]
 
     def perform_destroy(self, instance):
-        instance.user.delete()  # removes the login together with the profile and its messages
+        if _keep_account(self.request):
+            # Dealer access (profile and its messages) goes; the person keeps a normal website login
+            user = instance.user
+            instance.delete()
+            user.role = 'customer'
+            user.is_active = True
+            user.save(update_fields=['role', 'is_active', 'updated_at'])
+        else:
+            instance.user.delete()  # removes the login together with the profile and its messages
 
     @action(detail=False, methods=['get'])
     def summary(self, request):
@@ -134,7 +173,7 @@ class DealerMessagesView(APIView):
 
     def get(self, request, dealer_id):
         dealer = _get_dealer_for(request, dealer_id)
-        qs = dealer.messages.all()
+        qs = dealer.messages.select_related('product__brand', 'product__category', 'reply_to__product')
         since = request.query_params.get('since')
         if since:
             qs = qs.filter(created_at__gt=since)
@@ -147,7 +186,17 @@ class DealerMessagesView(APIView):
         user = request.user
         text = (request.data.get('text') or '').strip()
         files = request.FILES.getlist('files')
-        if not text and not files:
+        product = None
+        if request.data.get('product_slug'):
+            product = find_product(request.data.get('product_slug'), dealer.company)
+            if not product:
+                raise ValidationError({'product_slug': 'That product is not available.'})
+        reply_to = None
+        if request.data.get('reply_to'):
+            reply_to = dealer.messages.filter(pk=_uuid_or_none(request.data.get('reply_to'))).first()
+            if not reply_to:
+                raise ValidationError({'reply_to': 'The message you are replying to was not found.'})
+        if not text and not files and not product:
             raise ValidationError({'text': 'Write a message or attach a file.'})
         if len(files) > MAX_FILES_PER_MESSAGE:
             raise ValidationError({'files': f'Send at most {MAX_FILES_PER_MESSAGE} files at a time.'})
@@ -179,15 +228,75 @@ class DealerMessagesView(APIView):
             message = DealerMessage.objects.create(
                 dealer=dealer, sender=user, sender_name=user.name or user.email,
                 sender_role='dealer' if from_dealer else _sender_role(user),
-                text=text, attachments=attachments,
+                text=text, attachments=attachments, product=product, reply_to=reply_to,
             )
-            preview = text or ', '.join(a['name'] for a in attachments)
+            preview = text or (f'Product: {product.name}' if product else ', '.join(a['name'] for a in attachments))
             DealerProfile.objects.filter(pk=dealer.pk).update(
                 last_message=preview[:255], last_message_at=message.created_at,
                 unread_for_staff=F('unread_for_staff') + (1 if from_dealer else 0),
                 unread_for_dealer=F('unread_for_dealer') + (0 if from_dealer else 1),
             )
         return Response(DealerMessageSerializer(message, context={'request': request}).data, status=status.HTTP_201_CREATED)
+
+
+def _uuid_or_none(value):
+    try:
+        return uuid.UUID(str(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def _check_can_change(author_id, user, created_at):
+    if author_id != user.id:
+        raise PermissionDenied('You can only change your own messages.')
+    if not can_still_change(created_at):
+        minutes = getattr(settings, 'CHAT_EDIT_WINDOW_MINUTES', 15)
+        raise PermissionDenied(f'Messages can only be edited or deleted within {minutes} minutes of sending.')
+
+
+class DealerMessageDetailView(APIView):
+    """Edit or delete your own message, only within the edit window."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def _get(self, request, dealer_id, message_id):
+        dealer = _get_dealer_for(request, dealer_id)
+        message = get_object_or_404(dealer.messages.all(), pk=message_id)
+        if message.is_deleted:
+            raise ValidationError({'detail': 'This message was already deleted.'})
+        _check_can_change(message.sender_id, request.user, message.created_at)
+        return dealer, message
+
+    def _refresh_preview(self, dealer, message):
+        latest = dealer.messages.order_by('-created_at').first()
+        if latest and latest.pk == message.pk:
+            preview = DELETED_TEXT if message.is_deleted else message.text
+            DealerProfile.objects.filter(pk=dealer.pk).update(last_message=(preview or '')[:255])
+
+    def patch(self, request, dealer_id, message_id):
+        dealer, message = self._get(request, dealer_id, message_id)
+        text = (request.data.get('text') or '').strip()
+        if not text:
+            raise ValidationError({'text': 'A message cannot be empty. Delete it instead.'})
+        message.text = text
+        message.edited_at = timezone.now()
+        message.save(update_fields=['text', 'edited_at'])
+        self._refresh_preview(dealer, message)
+        return Response(DealerMessageSerializer(message, context={'request': request}).data)
+
+    def delete(self, request, dealer_id, message_id):
+        dealer, message = self._get(request, dealer_id, message_id)
+        for item in message.attachments or []:
+            try:
+                (private_files_root() / item.get('path', '')).unlink(missing_ok=True)
+            except (OSError, ValueError):
+                pass
+        message.is_deleted = True
+        message.text = ''
+        message.attachments = []
+        message.product = None
+        message.save(update_fields=['is_deleted', 'text', 'attachments', 'product'])
+        self._refresh_preview(dealer, message)
+        return Response(DealerMessageSerializer(message, context={'request': request}).data)
 
 
 class DealerReadView(APIView):
@@ -311,7 +420,7 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
     def get_permissions(self):
         if self.action == 'create':
             return [permissions.AllowAny()]
-        if self.action in ('list', 'retrieve', 'reply'):
+        if self.action in ('list', 'retrieve', 'reply', 'reply_item', 'edit_message'):
             return [permissions.IsAuthenticated()]
         return [IsAdminOrSupport()]
 
@@ -324,7 +433,8 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
         return is_store_admin(self.request.user) or is_support(self.request.user)
 
     def get_queryset(self):
-        qs = CustomerQuery.objects.select_related('assigned_to').prefetch_related('replies')
+        qs = CustomerQuery.objects.select_related('assigned_to', 'user', 'product__brand', 'product__category').prefetch_related(
+            'replies__reply_to')
         user = self.request.user
         if not self._is_desk():
             # Customers only ever see their own enquiries
@@ -336,6 +446,14 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
             qs = qs.filter(email__iexact=params['email'])
         if params.get('type'):
             qs = qs.filter(enquiry_type=params['type'])
+        # Who sent it: guest (not logged in), customer (logged in) or dealer
+        sender = params.get('sender')
+        if sender == 'guest':
+            qs = qs.filter(user__isnull=True)
+        elif sender == 'dealer':
+            qs = qs.filter(user__role='dealer')
+        elif sender == 'customer':
+            qs = qs.filter(user__isnull=False).exclude(user__role='dealer')
         search = params.get('q', '').strip()
         if search:
             qs = qs.filter(Q(name__icontains=search) | Q(email__icontains=search) | Q(phone__icontains=search)
@@ -349,7 +467,13 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
     def perform_create(self, serializer):
         from company.models import Company
         user = self.request.user if self.request.user.is_authenticated else None
-        extra = {'company': Company.resolve_from_request(self.request), 'user': user}
+        company = Company.resolve_from_request(self.request)
+        extra = {'company': company, 'user': user}
+        product = find_product(serializer.validated_data.pop('product_slug', ''), company)
+        if product:
+            extra['product'] = product
+            if not serializer.validated_data.get('product_name'):
+                extra['product_name'] = product.name
         if user:
             extra['name'] = serializer.validated_data.get('name') or user.name or user.email
             extra['email'] = user.email
@@ -377,8 +501,17 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
             raise ValidationError({'text': 'Write a reply.'})
         user = request.user
         from_customer = not self._is_desk()
+        reply_to, quotes_enquiry = None, False
+        target = request.data.get('reply_to')
+        if target == 'enquiry':
+            quotes_enquiry = True
+        elif target:
+            reply_to = query.replies.filter(pk=_uuid_or_none(target)).first()
+            if not reply_to:
+                raise ValidationError({'reply_to': 'The message you are replying to was not found.'})
         QueryReply.objects.create(query=query, author=user, author_name=user.name or user.email,
-                                  from_customer=from_customer, text=text)
+                                  from_customer=from_customer, text=text,
+                                  reply_to=reply_to, quotes_enquiry=quotes_enquiry)
         if from_customer:
             query.status = 'open' if query.status == 'resolved' else query.status
         else:
@@ -389,6 +522,41 @@ class CustomerQueryViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixin
             _send_reply_email(query, text, user.name or 'Customer service')
         query.save()
         query.refresh_from_db()
+        return Response(self.get_serializer(query).data)
+
+    @action(detail=True, methods=['patch', 'delete'], url_path=r'replies/(?P<reply_id>[0-9a-fA-F-]{36})')
+    def reply_item(self, request, pk=None, reply_id=None):
+        """Edit or delete your own reply, only within the edit window."""
+        query = self.get_object()
+        reply = get_object_or_404(query.replies.all(), pk=reply_id)
+        if reply.is_deleted:
+            raise ValidationError({'detail': 'This message was already deleted.'})
+        _check_can_change(reply.author_id, request.user, reply.created_at)
+        if request.method == 'DELETE':
+            reply.is_deleted = True
+            reply.text = ''
+            reply.save(update_fields=['is_deleted', 'text'])
+        else:
+            text = (request.data.get('text') or '').strip()
+            if not text:
+                raise ValidationError({'text': 'A message cannot be empty. Delete it instead.'})
+            reply.text = text
+            reply.edited_at = timezone.now()
+            reply.save(update_fields=['text', 'edited_at'])
+        query.refresh_from_db()
+        return Response(self.get_serializer(query).data)
+
+    @action(detail=True, methods=['patch'], url_path='message')
+    def edit_message(self, request, pk=None):
+        """The customer fixes the text of their own enquiry, only within the edit window."""
+        query = self.get_object()
+        _check_can_change(query.user_id, request.user, query.created_at)
+        text = (request.data.get('message') or '').strip()
+        if len(text) < 5:
+            raise ValidationError({'message': 'Please write a little more about what you need.'})
+        query.message = text
+        query.message_edited_at = timezone.now()
+        query.save(update_fields=['message', 'message_edited_at', 'updated_at'])
         return Response(self.get_serializer(query).data)
 
     @action(detail=False, methods=['get'], permission_classes=[IsAdminOrSupport])

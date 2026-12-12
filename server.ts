@@ -5,6 +5,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import { startDjango } from "./run_backend.ts";
+import { createSeoRenderer, injectSeo } from "./src/server/seo.ts";
 
 dotenv.config();
 
@@ -23,6 +24,42 @@ async function startServer() {
   }
 
   app.use(cors());
+
+  // ---------------------------------------------------------------- SEO
+  // Every page is sent with its real title, description, canonical URL, social tags,
+  // structured data and an HTML snapshot (see src/server/seo.ts), and 404 when it does not exist.
+  const seo = createSeoRenderer({
+    fetchJson: async (apiPath) => {
+      const res = await fetch(`http://127.0.0.1:${DJANGO_PORT}${apiPath}`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`API ${res.status} for ${apiPath}`);
+      return res.json();
+    },
+  });
+  const siteOrigin = (req: express.Request) => {
+    const configured = (process.env.SITE_URL || "").replace(/\/+$/, "");
+    if (configured) return configured;
+    const proto = (req.headers["x-forwarded-proto"] as string)?.split(",")[0] || req.protocol;
+    return `${proto}://${req.get("host")}`;
+  };
+  /** Send the app's index.html for a page URL, with that page's SEO filled in */
+  const sendPage = async (req: express.Request, res: express.Response, template: string) => {
+    res.setHeader("Cache-Control", "no-cache");
+    try {
+      const meta = await seo.render(req.originalUrl, siteOrigin(req));
+      if (meta.robots.includes("noindex")) res.setHeader("X-Robots-Tag", meta.robots);
+      res.status(meta.status).type("html").send(injectSeo(template, meta));
+    } catch (err) {
+      // API not reachable: the app still works, it just sets its tags in the browser
+      console.warn("SEO render skipped:", (err as Error).message);
+      res.status(200).type("html").send(template);
+    }
+  };
+  /** A missing file (/assets/x.js, /logo.png) is a real 404, not the app page */
+  const looksLikeFile = (p: string) => /\.[a-z0-9]{2,5}$/i.test(p.split("?")[0]);
 
   // Leave proxied API requests unparsed so http-proxy-middleware can forward
   // the raw JSON body to Django intact. Parsing the body in Express first
@@ -103,17 +140,33 @@ async function startServer() {
     
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa",
+      appType: "custom",
     });
     app.use(vite.middlewares);
+    app.get(/.*/, async (req, res, next) => {
+      if (looksLikeFile(req.path)) return next();
+      try {
+        const raw = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
+        await sendPage(req, res, await vite.transformIndexHtml(req.originalUrl, raw));
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath));
-      
-      // FIX: Express 5.0 compatible wildcard using a RegExp literal to match any path
+      // index: false so "/" also goes through sendPage (SEO tags) instead of the bare index.html
+      app.use(express.static(distPath, { index: false }));
+      const template = fs.readFileSync(path.join(distPath, "index.html"), "utf8");
+
+      // Express 5 compatible wildcard (RegExp literal) for every page URL
       app.get(/.*/, (req, res) => {
-        res.sendFile(path.join(distPath, 'index.html'));
+        if (looksLikeFile(req.path)) {
+          res.status(404).type("text/plain").send("Not found");
+          return;
+        }
+        void sendPage(req, res, template);
       });
     } else {
       console.warn("Warning: 'dist' folder not found. Static files will not be served.");

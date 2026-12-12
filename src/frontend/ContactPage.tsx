@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { LocationMap } from "@/frontend/components/LocationMap";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
@@ -50,13 +51,10 @@ const ContactPage = () => {
 
   return (
     <div className="min-h-screen bg-white pb-16 lg:pb-0 flex flex-col">
-      <Helmet>
-        <title>{`Contact Us | ${companyName}`}</title>
-        <meta
-          name="description"
-          content={`Contact ${companyName} for B2B distribution, enterprise IT solutions, warranty support, and dealer inquiries in Nepal.`}
-        />
-      </Helmet>
+      <Seo
+        title="Contact Us"
+        description={`Contact ${companyName} for B2B distribution, enterprise IT solutions, warranty support, and dealer inquiries in Nepal.`}
+      />
 
       <Header />
 
@@ -270,6 +268,8 @@ const ContactPage = () => {
             </div>
           </div>
         </section>
+
+        <LocationMap />
       </main>
 
       <Footer />

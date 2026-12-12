@@ -18,6 +18,8 @@ interface SeoProps {
   type?: string;
   /** Keep private/utility pages (checkout, login…) out of search results */
   noindex?: boolean;
+  /** With noindex: still let crawlers follow the links on the page (search results) */
+  follow?: boolean;
   /** Canonical path; defaults to the current path without query string */
   path?: string;
   jsonLd?: JsonLd | JsonLd[];
@@ -45,7 +47,7 @@ const absoluteUrl = (url: string) => {
 };
 
 /** Title, description, canonical, Open Graph, Twitter and JSON-LD tags for a page. */
-export const Seo = ({ title, description, image, type = "website", noindex = false, path, jsonLd }: SeoProps) => {
+export const Seo = ({ title, description, image, type = "website", noindex = false, follow = false, path, jsonLd }: SeoProps) => {
   const { company } = useStore();
   const { pathname } = useLocation();
   const siteName = company?.name || DEFAULT_SITE_NAME;
@@ -60,7 +62,10 @@ export const Seo = ({ title, description, image, type = "website", noindex = fal
       <title>{fullTitle}</title>
       <meta name="description" content={metaDescription} />
       <link rel="canonical" href={canonical} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      <meta
+        name="robots"
+        content={noindex ? `noindex, ${follow ? "follow" : "nofollow"}` : "index, follow, max-image-preview:large, max-snippet:-1"}
+      />
 
       <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={fullTitle} />
@@ -68,6 +73,7 @@ export const Seo = ({ title, description, image, type = "website", noindex = fal
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:locale" content="en_US" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />

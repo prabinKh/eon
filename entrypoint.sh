@@ -45,6 +45,21 @@ cd /app/backend
 echo "[entrypoint] Running migrations..."
 python3 manage.py migrate --noinput
 
+# Load all products into Typesense in the background (only when it is
+# configured); retries while the search server is still starting.
+if [ -n "${TYPESENSE_API_KEY:-}" ]; then
+  (
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+      if python3 manage.py typesense_sync; then
+        exit 0
+      fi
+      echo "[entrypoint] Typesense not ready ($attempt/10), retrying..."
+      sleep 6
+    done
+    echo "[entrypoint] Typesense sync gave up; search uses the database."
+  ) &
+fi
+
 cd /app
 
 echo "[entrypoint] Starting application (Node + Django)..."

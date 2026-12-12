@@ -152,7 +152,7 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
     },
     { icon: Handshake, label: "Dealers & Sales Team", path: "/admin/dealers" },
     { icon: Inbox, label: "Customer Enquiries", path: "/admin/queries" },
-    { icon: MessageSquare, label: "Live Chat History", path: "/admin/messages" },
+    { icon: MessageSquare, label: "Messages", path: "/admin/messages" },
     { icon: Settings, label: "Hero Settings", path: "/admin/hero-settings" },
     { icon: FileText, label: "Home & About Content", path: "/admin/home-settings" },
     { icon: Tag, label: "Offers & Promotions", path: "/admin/offers" },

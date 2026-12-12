@@ -101,10 +101,14 @@ const BrandPage = () => {
     });
   }, [slug, brand?.name, allProducts]);
 
-  // Sidebar: only the categories (and their models) that this brand actually has
+  // Sidebar: only the categories (and their models) that this brand actually has.
+  // The store-wide top level (Enterprise Solutions, Monitors & Gaming, Networking…) is skipped:
+  // a brand page starts at the product categories themselves (Smart Board, Monitors, NVR…).
   const brandTree = useMemo(() => {
     const keep = new Set(baseProducts.flatMap(categorySlugsOf));
-    return pruneTree(treeCategories, keep);
+    return pruneTree(treeCategories, keep)
+      .flatMap((root) => (root.children?.length ? root.children : [root]))
+      .sort((a, b) => a.name.localeCompare(b.name));
   }, [baseProducts, treeCategories]);
 
   // Find active category object if selected

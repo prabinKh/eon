@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { HelmetProvider, Helmet } from "react-helmet-async";
+import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./frontend/Index";
 import NotFound from "./frontend/NotFound";
@@ -21,6 +21,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { PageLoader } from "@/components/PageLoader";
 import { useAuth, AuthProvider } from "@/context/AuthContext";
 import { useTracking } from "@/hooks/useTracking";
+import { useLiveContent } from "@/lib/liveContent";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { customerService } from "@/api/customerService";
@@ -132,7 +133,9 @@ const safeStorage = getSafeLocalStorage();
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
+      // Data shown from the browser cache is checked again within a minute; admin changes arrive
+      // sooner through useLiveContent (content-version check every 30 s, on focus, and across tabs)
+      staleTime: 1000 * 60,
       gcTime: 1000 * 60 * 30, // 30 minutes
       refetchOnWindowFocus: false,
       retry: 1,
@@ -185,6 +188,7 @@ function usePrefetchPublicPages() {
 
 function AppContent() {
   useTracking();
+  useLiveContent(queryClient);
   usePrefetchPublicPages();
   const { user } = useAuth();
   
@@ -360,14 +364,6 @@ export default function App() {
                 <ScrollToTop />
                 {/* Page changes run as transitions: the current page stays on screen until the next one is ready */}
                 <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-                  <Helmet>
-                    <title>Eon Technology | Security & IT Hardware Distributor</title>
-                    <meta name="description" content="Eon Technology - Authorized distributor of CCTV, Security Surveillance, Networking & IT Hardware Products." />
-                    <meta property="og:title" content="Eon Technology | Security & IT Hardware Store" />
-                    <meta property="og:description" content="Authorized distributor of CCTV, Security Surveillance, Networking & IT Hardware Products." />
-                    <meta property="og:type" content="website" />
-                    <meta name="twitter:card" content="summary_large_image" />
-                  </Helmet>
                   <Suspense fallback={null}>
                     <FloatingContact />
                   </Suspense>

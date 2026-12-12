@@ -12,5 +12,9 @@ Disallow: /signup
 Disallow: /wishlist
 Disallow: /compare
 Disallow: /customer/
+Disallow: /sales
+Disallow: /support
+Disallow: /dealer
+Disallow: /search
 
 Sitemap: /sitemap.xml

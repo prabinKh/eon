@@ -132,7 +132,7 @@ export type Product = {
   category_hierarchy?: { name: string; slug: string; full_path: string }[];
   datasheet_url?: string;
   datasheetUrl?: string;
-  downloads?: { title: string; name: string; url: string; type: string }[];
+  downloads?: { title?: string; name: string; url: string; type: string }[];
   created_at?: string;
 };
 

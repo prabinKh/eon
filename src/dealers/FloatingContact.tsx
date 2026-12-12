@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
-import { CheckCircle2, HelpCircle, Loader2, MessageCircle, Send, X } from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import { ArrowLeft, CheckCircle2, ChevronRight, HelpCircle, Loader2, MessageCircle, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import { apiErrorText, dealerService } from "@/api/dealerService";
 import { useAuth } from "@/context/AuthContext";
@@ -11,7 +11,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ConversationPanel } from "./ConversationPanel";
 import { QueryStatusBadge } from "./QueryDesk";
-import { ENQUIRY_TYPES, OPEN_ENQUIRY_EVENT, buildProductShare, type EnquiryRequest } from "./enquiry";
+import { ENQUIRY_TYPES, OPEN_ENQUIRY_EVENT, buildProductShare, productSlugFromUrl, type EnquiryRequest } from "./enquiry";
+import { EnquiryChat } from "./chat/EnquiryChat";
+import { useProductCard } from "./chat/useProductCard";
+import { ProductChatCard } from "./chat/ProductChatCard";
+import type { CustomerQuery } from "@/types/dealers";
 
 const HIDDEN_ON = ["/admin", "/sales", "/support"];
 
@@ -112,7 +116,7 @@ export function FloatingContact() {
               </div>
             </>
           ) : (
-            <EnquiryPanel key={request.productName || "general"} signedIn={!!user} productName={request.productName} />
+            <EnquiryPanel key={request.productName || "general"} signedIn={!!user} request={request} />
           )}
         </div>
       )}
@@ -126,8 +130,13 @@ function AskSalesAboutProduct({ dealerId, salesName, request, onDone }: {
 }) {
   const queryClient = useQueryClient();
   const [note, setNote] = useState("");
+  const card = useProductCard(request);
+  const slug = productSlugFromUrl(request.productUrl);
   const send = useMutation({
-    mutationFn: () => dealerService.sendMessage(dealerId, buildProductShare(request, note), []),
+    // A real product link is sent as a product card; otherwise fall back to the old text format
+    mutationFn: () => slug
+      ? dealerService.sendMessage(dealerId, note.trim(), [], { productSlug: slug })
+      : dealerService.sendMessage(dealerId, buildProductShare(request, note), []),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["dealer-messages", dealerId] });
       toast.success(`Sent to ${salesName || "the sales team"}`);
@@ -139,14 +148,7 @@ function AskSalesAboutProduct({ dealerId, salesName, request, onDone }: {
   return (
     <div className="space-y-3 border-b border-border bg-muted/40 p-3">
       <p className="text-sm font-semibold">Ask {salesName || "your sales person"} about this product?</p>
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-2">
-        {request.productImage ? (
-          <img src={request.productImage} alt="" className="h-12 w-12 shrink-0 rounded-lg object-contain" />
-        ) : (
-          <span className="h-12 w-12 shrink-0 rounded-lg bg-muted" />
-        )}
-        <p className="line-clamp-2 text-sm font-medium leading-snug">{request.productName}</p>
-      </div>
+      {card && <ProductChatCard product={card} compact />}
       <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note, e.g. quantity or best price (optional)"
         onKeyDown={(e) => { if (e.key === "Enter" && !send.isPending) send.mutate(); }} aria-label="Note for your sales person" />
       <div className="flex gap-2">
@@ -160,8 +162,9 @@ function AskSalesAboutProduct({ dealerId, salesName, request, onDone }: {
   );
 }
 
-function EnquiryPanel({ signedIn, productName }: { signedIn: boolean; productName?: string }) {
+function EnquiryPanel({ signedIn, request }: { signedIn: boolean; request: EnquiryRequest }) {
   const [tab, setTab] = useState<"new" | "mine">("new");
+  const [openId, setOpenId] = useState<string | null>(null);
   return (
     <>
       <div className="border-b border-border bg-primary px-4 py-3 text-primary-foreground">
@@ -171,41 +174,56 @@ function EnquiryPanel({ signedIn, productName }: { signedIn: boolean; productNam
       {signedIn && (
         <div className="grid grid-cols-2 border-b border-border text-sm font-semibold">
           {(["new", "mine"] as const).map((t) => (
-            <button key={t} type="button" onClick={() => setTab(t)}
+            <button key={t} type="button" onClick={() => { setTab(t); setOpenId(null); }}
               className={`py-2.5 ${tab === t ? "border-b-2 border-primary text-primary" : "text-muted-foreground"}`}>
               {t === "new" ? "New enquiry" : "My enquiries"}
             </button>
           ))}
         </div>
       )}
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        {tab === "new" ? <EnquiryForm productName={productName} onSent={() => signedIn && setTab("mine")} /> : <MyEnquiries />}
+      <div className={`min-h-0 flex-1 ${tab === "mine" && openId ? "flex flex-col" : "overflow-y-auto"}`}>
+        {tab === "new" ? (
+          <EnquiryForm request={request} onSent={(q) => { if (signedIn) { setTab("mine"); setOpenId(q.id); } }} />
+        ) : (
+          <MyEnquiries openId={openId} onOpen={setOpenId} />
+        )}
       </div>
     </>
   );
 }
 
-function EnquiryForm({ onSent, productName }: { onSent: () => void; productName?: string }) {
+function EnquiryForm({ onSent, request }: { onSent: (query: CustomerQuery) => void; request: EnquiryRequest }) {
   const { user } = useAuth();
   const location = useLocation();
   const queryClient = useQueryClient();
   const onProductPage = location.pathname.startsWith("/product/");
+  // The product this enquiry is about: from the button that opened the panel, or the product page we are on
+  const productRequest: EnquiryRequest | undefined = request.productName
+    ? request
+    : onProductPage ? { productName: document.title.split(" | ")[0], productUrl: location.pathname } : undefined;
+  const card = useProductCard(productRequest);
+  const productSlug = productSlugFromUrl(productRequest?.productUrl);
   const [form, setForm] = useState({
     name: user?.name || "", email: user?.email || "", phone: "", subject: "",
-    enquiry_type: productName || onProductPage ? "product" : "",
-    message: "", product_name: productName || (onProductPage ? document.title.split(" | ")[0] : ""),
+    enquiry_type: productRequest ? "product" : "",
+    message: "",
   });
   const [sent, setSent] = useState(false);
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const submit = useMutation({
-    mutationFn: () => dealerService.sendQuery({ ...form, page_url: location.pathname }),
-    onSuccess: () => {
+    mutationFn: () => dealerService.sendQuery({
+      ...form,
+      product_name: card?.name || productRequest?.productName || "",
+      product_slug: productSlug || undefined,
+      page_url: location.pathname,
+    }),
+    onSuccess: (query) => {
       queryClient.invalidateQueries({ queryKey: ["my-queries"] });
       setForm((f) => ({ ...f, subject: "", message: "" }));
       setSent(true);
-      onSent();
+      onSent(query);
     },
     onError: (e) => toast.error(apiErrorText(e, "Your enquiry could not be sent.")),
   });
@@ -215,7 +233,7 @@ function EnquiryForm({ onSent, productName }: { onSent: () => void; productName?
       <div className="flex flex-col items-center gap-3 p-8 text-center">
         <CheckCircle2 className="h-10 w-10 text-emerald-600" />
         <p className="font-semibold">Thank you, we received your enquiry.</p>
-        <p className="text-sm text-muted-foreground">We will reply to {form.email}. Sign in next time to follow your enquiries here.</p>
+        <p className="text-sm text-muted-foreground">We will reply to {form.email}. Sign in next time to chat with us here.</p>
         <Button variant="outline" size="sm" onClick={() => setSent(false)}>Send another</Button>
       </div>
     );
@@ -223,6 +241,12 @@ function EnquiryForm({ onSent, productName }: { onSent: () => void; productName?
 
   return (
     <form className="space-y-3 p-4" onSubmit={(e) => { e.preventDefault(); submit.mutate(); }}>
+      {card && (
+        <div className="space-y-1">
+          <Label>Product</Label>
+          <ProductChatCard product={card} compact />
+        </div>
+      )}
       {!user && (
         <>
           <div className="space-y-1"><Label htmlFor="q-name">Name</Label><Input id="q-name" required value={form.name} onChange={set("name")} /></div>
@@ -238,9 +262,6 @@ function EnquiryForm({ onSent, productName }: { onSent: () => void; productName?
         </select>
       </div>
       <div className="space-y-1"><Label htmlFor="q-phone">Phone (optional)</Label><Input id="q-phone" type="tel" value={form.phone} onChange={set("phone")} /></div>
-      {form.product_name && (
-        <div className="space-y-1"><Label htmlFor="q-product">Product</Label><Input id="q-product" value={form.product_name} onChange={set("product_name")} /></div>
-      )}
       <div className="space-y-1"><Label htmlFor="q-subject">Subject</Label><Input id="q-subject" placeholder="e.g. Price for 16 cameras" value={form.subject} onChange={set("subject")} /></div>
       <div className="space-y-1">
         <Label htmlFor="q-message">Your question</Label>
@@ -252,51 +273,68 @@ function EnquiryForm({ onSent, productName }: { onSent: () => void; productName?
         {submit.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
         Send enquiry
       </Button>
-      {sent && <p className="text-center text-sm text-emerald-600">Sent! You can follow it under “My enquiries”.</p>}
     </form>
   );
 }
 
-function MyEnquiries() {
-  const queryClient = useQueryClient();
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const { data = [], isLoading } = useQuery({ queryKey: ["my-queries"], queryFn: () => dealerService.queries(), refetchInterval: 30_000 });
-  const reply = useMutation({
-    mutationFn: ({ id, text }: { id: string; text: string }) => dealerService.replyToQuery(id, text),
-    onSuccess: (_, { id }) => { setDrafts((d) => ({ ...d, [id]: "" })); queryClient.invalidateQueries({ queryKey: ["my-queries"] }); },
-    onError: (e) => toast.error(apiErrorText(e)),
-  });
+/** Logged-in customer's enquiries: a chat list, then the WhatsApp-style chat */
+function MyEnquiries({ openId, onOpen }: { openId: string | null; onOpen: (id: string | null) => void }) {
+  const { data = [], isLoading } = useQuery({ queryKey: ["my-queries"], queryFn: () => dealerService.queries(), refetchInterval: 15_000 });
+  const open = data.find((q) => q.id === openId);
 
   if (isLoading) return <Loader2 className="mx-auto mt-10 h-5 w-5 animate-spin text-muted-foreground" />;
+
+  if (open) {
+    return (
+      <>
+        <div className="flex items-center gap-2 border-b border-border bg-[#f0f2f5] px-3 py-2">
+          <button type="button" aria-label="Back to my enquiries" onClick={() => onOpen(null)} className="rounded-full p-1 hover:bg-black/5">
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{open.subject || open.product?.name || open.product_name || "Enquiry"}</p>
+            <p className="truncate text-[11px] text-muted-foreground">Customer service</p>
+          </div>
+          <QueryStatusBadge status={open.status} />
+        </div>
+        <div className="min-h-0 flex-1">
+          <EnquiryChat key={open.id} query={open} viewer="customer" />
+        </div>
+      </>
+    );
+  }
+
   if (!data.length) return <p className="p-8 text-center text-sm text-muted-foreground">You haven’t sent any enquiries yet.</p>;
 
   return (
-    <div className="space-y-3 p-4">
-      {data.map((q) => (
-        <div key={q.id} className="space-y-2 rounded-xl border border-border p-3">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm font-semibold">{q.subject || q.product_name || "Enquiry"}</p>
-              {q.enquiry_type_label && <p className="text-xs text-muted-foreground">{q.enquiry_type_label}</p>}
-            </div>
-            <QueryStatusBadge status={q.status} />
-          </div>
-          <p className="whitespace-pre-wrap text-sm text-muted-foreground">{q.message}</p>
-          {q.replies.map((r) => (
-            <div key={r.id} className={`rounded-lg px-3 py-2 text-sm ${r.from_customer ? "bg-muted" : "border border-primary/20 bg-primary/5"}`}>
-              <p className="text-xs font-semibold">{r.from_customer ? "You" : r.author_name} · {format(new Date(r.created_at), "d MMM, h:mm a")}</p>
-              <p className="whitespace-pre-wrap">{r.text}</p>
-            </div>
-          ))}
-          {q.replies.some((r) => !r.from_customer) && (
-            <div className="flex gap-2">
-              <Input value={drafts[q.id] || ""} placeholder="Reply…" onChange={(e) => setDrafts((d) => ({ ...d, [q.id]: e.target.value }))} />
-              <Button size="icon" aria-label="Send reply" disabled={!drafts[q.id]?.trim() || reply.isPending}
-                onClick={() => reply.mutate({ id: q.id, text: drafts[q.id].trim() })}><Send className="h-4 w-4" /></Button>
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
+    <ul className="divide-y divide-border">
+      {data.map((q) => {
+        const last = q.replies[q.replies.length - 1];
+        const preview = last ? (last.is_deleted ? "This message was deleted" : `${last.from_customer ? "You: " : ""}${last.text}`) : q.message;
+        const image = q.product?.image;
+        return (
+          <li key={q.id}>
+            <button type="button" onClick={() => onOpen(q.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-muted/60">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-white">
+                {image ? <img src={image} alt="" className="h-full w-full object-contain p-1" /> : <MessageCircle className="h-5 w-5 text-muted-foreground" />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="truncate text-sm font-semibold">{q.subject || q.product?.name || q.product_name || "Enquiry"}</span>
+                  <span className="shrink-0 text-[11px] text-muted-foreground">
+                    {formatDistanceToNow(new Date(last?.created_at || q.created_at), { addSuffix: false })}
+                  </span>
+                </span>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="truncate text-xs text-muted-foreground">{preview}</span>
+                  <QueryStatusBadge status={q.status} />
+                </span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

@@ -11,7 +11,8 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DealerInbox } from "@/dealers/DealerInbox";
 import { StockTable } from "@/dealers/StockTable";
-import type { Dealer, TeamMember, TeamRole } from "@/types/dealers";
+import type { AccountMatch, Dealer, TeamMember, TeamRole } from "@/types/dealers";
+import { AccountFinder, AccountModeSwitch } from "./components/AccountFinder";
 
 type Tab = "dealers" | "sales" | "support" | "conversations" | "stock";
 const TABS: { id: Tab; label: string }[] = [
@@ -79,9 +80,10 @@ function DealersTab({ onOpenChat }: { onOpenChat: (id: string) => void }) {
     onSuccess: refresh,
     onError: (e) => toast.error(apiErrorText(e)),
   });
+  const [removing, setRemoving] = useState<Dealer | null>(null);
   const remove = useMutation({
-    mutationFn: (id: string) => dealerService.deleteDealer(id),
-    onSuccess: () => { toast.success("Dealer removed"); refresh(); },
+    mutationFn: ({ id, keep }: { id: string; keep: boolean }) => dealerService.deleteDealer(id, keep),
+    onSuccess: (_, { keep }) => { toast.success(keep ? "Dealer access removed, website account kept" : "Dealer deleted"); setRemoving(null); refresh(); },
     onError: (e) => toast.error(apiErrorText(e)),
   });
 
@@ -141,7 +143,7 @@ function DealersTab({ onOpenChat }: { onOpenChat: (id: string) => void }) {
                     </Button>
                     <Button size="icon" variant="ghost" aria-label="Edit dealer" onClick={() => setEditing(d)}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" aria-label="Delete dealer" className="text-destructive"
-                      onClick={() => confirm(`Delete ${d.business_name}, their login and all their messages?`) && remove.mutate(d.id)}>
+                      onClick={() => setRemoving(d)}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
@@ -153,6 +155,17 @@ function DealersTab({ onOpenChat }: { onOpenChat: (id: string) => void }) {
       </div>
 
       {editing && <DealerDialog dealer={editing === "new" ? null : editing} sales={sales} onClose={() => setEditing(null)} onSaved={refresh} />}
+      {removing && (
+        <RemoveAccessDialog
+          title={`Remove ${removing.business_name}?`}
+          who={`${removing.contact_name} (${removing.email})`}
+          access="dealer"
+          extra="Their dealer conversation and files are deleted either way."
+          busy={remove.isPending}
+          onClose={() => setRemoving(null)}
+          onRemove={(keep) => remove.mutate({ id: removing.id, keep })}
+        />
+      )}
     </div>
   );
 }
@@ -162,16 +175,33 @@ function DealerDialog({ dealer, sales, onClose, onSaved }: { dealer: Dealer | nu
     business_name: dealer.business_name, contact_name: dealer.contact_name, email: dealer.email, password: "",
     phone: dealer.phone, address: dealer.address, notes: dealer.notes, sales_person: dealer.sales_person || "",
   } : emptyDealer);
+  const [mode, setMode] = useState<"new" | "existing">("existing");
+  const [account, setAccount] = useState<AccountMatch | null>(null);
+  const useExisting = !dealer && mode === "existing";
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
+  const pick = (a: AccountMatch | null) => {
+    setAccount(a);
+    if (a) setForm((f) => ({ ...f, contact_name: f.contact_name || a.name, phone: f.phone || a.phone }));
+  };
 
   const save = useMutation({
     mutationFn: () => {
+      if (useExisting) {
+        if (!account) throw new Error("Choose the website account first.");
+        const { email: _email, password: _password, ...rest } = form;
+        return dealerService.createDealer({ ...rest, sales_person: form.sales_person || null, existing_user: account.id });
+      }
       const data: DealerInput = { ...form, sales_person: form.sales_person || null };
       if (!form.password) delete data.password;
       return dealer ? dealerService.updateDealer(dealer.id, data) : dealerService.createDealer(data);
     },
-    onSuccess: () => { toast.success(dealer ? "Dealer updated" : "Dealer created — share the email and password with them"); onSaved(); onClose(); },
+    onSuccess: () => {
+      toast.success(dealer ? "Dealer updated" : useExisting
+        ? `${account?.name || account?.email} is now a dealer — they sign in with their usual login`
+        : "Dealer created — share the email and password with them");
+      onSaved(); onClose();
+    },
     onError: (e) => toast.error(apiErrorText(e)),
   });
 
@@ -180,17 +210,31 @@ function DealerDialog({ dealer, sales, onClose, onSaved }: { dealer: Dealer | nu
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{dealer ? "Edit dealer" : "Add dealer"}</DialogTitle>
-          <DialogDescription>The dealer signs in with this email and password and can then message their sales person.</DialogDescription>
+          <DialogDescription>
+            {useExisting
+              ? "Find someone who already has a website account and make them a dealer. They keep their own login."
+              : "The dealer signs in with this email and password and can then message their sales person."}
+          </DialogDescription>
         </DialogHeader>
+        {!dealer && <AccountModeSwitch mode={mode} onChange={(m) => { setMode(m); setAccount(null); }} />}
         <form id="dealer-form" className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+          {useExisting && (
+            <div className="space-y-1 sm:col-span-2">
+              <Label>Website account</Label>
+              <AccountFinder target="dealer" selected={account} onSelect={pick} />
+            </div>
+          )}
+          {(!useExisting || account) && <>
           <div className="space-y-1 sm:col-span-2"><Label>Business name</Label><Input required value={form.business_name} onChange={set("business_name")} /></div>
-          <div className="space-y-1"><Label>Contact person</Label><Input required value={form.contact_name} onChange={set("contact_name")} /></div>
+          <div className="space-y-1"><Label>Contact person</Label><Input required={!useExisting} value={form.contact_name} onChange={set("contact_name")} /></div>
           <div className="space-y-1"><Label>Phone</Label><Input value={form.phone} onChange={set("phone")} /></div>
+          {!useExisting && <>
           <div className="space-y-1"><Label>Login email</Label><Input type="email" required value={form.email} onChange={set("email")} /></div>
           <div className="space-y-1">
             <Label>{dealer ? "New password (optional)" : "Password"}</Label>
             <Input type="text" minLength={8} required={!dealer} value={form.password} onChange={set("password")} placeholder="At least 8 characters" autoComplete="new-password" />
           </div>
+          </>}
           <div className="space-y-1 sm:col-span-2"><Label>Address</Label><Input value={form.address} onChange={set("address")} /></div>
           <div className="space-y-1 sm:col-span-2">
             <Label>Sales person</Label>
@@ -203,10 +247,11 @@ function DealerDialog({ dealer, sales, onClose, onSaved }: { dealer: Dealer | nu
             <Label>Internal notes</Label>
             <textarea rows={2} value={form.notes} onChange={set("notes")} className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
           </div>
+          </>}
         </form>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button type="submit" form="dealer-form" disabled={save.isPending}>{save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save</Button>
+          <Button type="submit" form="dealer-form" disabled={save.isPending || (useExisting && !account)}>{save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -227,9 +272,11 @@ function TeamTab({ role }: { role: TeamRole }) {
     mutationFn: ({ id, is_active }: { id: string; is_active: boolean }) => dealerService.updateTeamMember(id, { is_active }),
     onSuccess: refresh, onError: (e) => toast.error(apiErrorText(e)),
   });
+  const [removing, setRemoving] = useState<TeamMember | null>(null);
   const remove = useMutation({
-    mutationFn: (id: string) => dealerService.deleteTeamMember(id),
-    onSuccess: () => { toast.success("Login removed"); refresh(); }, onError: (e) => toast.error(apiErrorText(e)),
+    mutationFn: ({ id, keep }: { id: string; keep: boolean }) => dealerService.deleteTeamMember(id, keep),
+    onSuccess: (_, { keep }) => { toast.success(keep ? "Access removed, website account kept" : "Login deleted"); setRemoving(null); refresh(); },
+    onError: (e) => toast.error(apiErrorText(e)),
   });
   const what = role === "sales" ? "sales person" : "customer service staff member";
 
@@ -267,7 +314,7 @@ function TeamTab({ role }: { role: TeamRole }) {
                   <div className="flex justify-end gap-1">
                     <Button size="icon" variant="ghost" aria-label="Edit or reset password" onClick={() => setEditing(m)}><KeyRound className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" aria-label="Delete login" className="text-destructive"
-                      onClick={() => confirm(`Delete ${m.name}'s login?${m.dealer_count ? ` Their ${m.dealer_count} dealer(s) become unassigned.` : ""}`) && remove.mutate(m.id)}>
+                      onClick={() => setRemoving(m)}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
@@ -278,21 +325,44 @@ function TeamTab({ role }: { role: TeamRole }) {
         </table>
       </div>
       {editing && <TeamDialog role={role} member={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={refresh} />}
+      {removing && (
+        <RemoveAccessDialog
+          title={`Remove ${removing.name}?`}
+          who={removing.email}
+          access={role === "sales" ? "sales" : "customer service"}
+          extra={removing.dealer_count ? `Their ${removing.dealer_count} dealer(s) become unassigned.` : undefined}
+          busy={remove.isPending}
+          onClose={() => setRemoving(null)}
+          onRemove={(keep) => remove.mutate({ id: removing.id, keep })}
+        />
+      )}
     </div>
   );
 }
 
 function TeamDialog({ role, member, onClose, onSaved }: { role: TeamRole; member: TeamMember | null; onClose: () => void; onSaved: () => void }) {
   const [form, setForm] = useState({ name: member?.name || "", email: member?.email || "", phone: member?.phone || "", password: "" });
+  const [mode, setMode] = useState<"new" | "existing">("existing");
+  const [account, setAccount] = useState<AccountMatch | null>(null);
+  const useExisting = !member && mode === "existing";
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const save = useMutation({
     mutationFn: () => {
+      if (useExisting) {
+        if (!account) throw new Error("Choose the website account first.");
+        return dealerService.createTeamMember({ role, existing_user: account.id, phone: form.phone || undefined });
+      }
       const data = { ...form, role };
       return member
         ? dealerService.updateTeamMember(member.id, form.password ? data : { name: data.name, email: data.email, phone: data.phone })
         : dealerService.createTeamMember(data);
     },
-    onSuccess: () => { toast.success(member ? "Saved" : "Login created — share the email and password"); onSaved(); onClose(); },
+    onSuccess: () => {
+      toast.success(member ? "Saved" : useExisting
+        ? `${account?.name || account?.email} now has ${role === "sales" ? "sales" : "customer service"} access — they sign in with their usual login`
+        : "Login created — share the email and password");
+      onSaved(); onClose();
+    },
     onError: (e) => toast.error(apiErrorText(e)),
   });
   return (
@@ -300,9 +370,17 @@ function TeamDialog({ role, member, onClose, onSaved }: { role: TeamRole; member
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{member ? `Edit ${member.name}` : role === "sales" ? "Add sales person" : "Add customer service staff"}</DialogTitle>
-          <DialogDescription>They sign in on the normal sign-in page with this email (Gmail works) and password.</DialogDescription>
+          <DialogDescription>
+            {useExisting
+              ? `Find someone who already has a website account and give them ${role === "sales" ? "sales (/sales)" : "customer service (/support)"} access.`
+              : "They sign in on the normal sign-in page with this email (Gmail works) and password."}
+          </DialogDescription>
         </DialogHeader>
+        {!member && <AccountModeSwitch mode={mode} onChange={(m) => { setMode(m); setAccount(null); }} />}
         <form id="team-form" className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+          {useExisting ? (
+            <AccountFinder target={role} selected={account} onSelect={(a) => { setAccount(a); if (a) setForm((f) => ({ ...f, phone: a.phone })); }} />
+          ) : <>
           <div className="space-y-1"><Label>Full name</Label><Input required value={form.name} onChange={set("name")} /></div>
           <div className="space-y-1"><Label>Login email</Label><Input type="email" required value={form.email} onChange={set("email")} /></div>
           <div className="space-y-1"><Label>Phone</Label><Input value={form.phone} onChange={set("phone")} /></div>
@@ -310,10 +388,44 @@ function TeamDialog({ role, member, onClose, onSaved }: { role: TeamRole; member
             <Label>{member ? "New password (leave empty to keep)" : "Password"}</Label>
             <Input type="text" minLength={8} required={!member} value={form.password} onChange={set("password")} placeholder="At least 8 characters" autoComplete="new-password" />
           </div>
+          </>}
         </form>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button type="submit" form="team-form" disabled={save.isPending}>{save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save</Button>
+          <Button type="submit" form="team-form" disabled={save.isPending || (useExisting && !account)}>{save.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** Taking access away: by default the person keeps their normal website account */
+function RemoveAccessDialog({ title, who, access, extra, busy, onClose, onRemove }: {
+  title: string; who: string; access: string; extra?: string; busy: boolean;
+  onClose: () => void; onRemove: (keepAccount: boolean) => void;
+}) {
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{who}</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-2 text-sm">
+          <button type="button" disabled={busy} onClick={() => onRemove(true)}
+            className="w-full rounded-lg border border-border p-3 text-left hover:border-primary hover:bg-accent disabled:opacity-50">
+            <p className="font-semibold">Remove {access} access only</p>
+            <p className="text-xs text-muted-foreground">They keep a normal website account and can still sign in, shop and see their orders.</p>
+          </button>
+          <button type="button" disabled={busy} onClick={() => onRemove(false)}
+            className="w-full rounded-lg border border-destructive/40 p-3 text-left hover:bg-destructive/5 disabled:opacity-50">
+            <p className="font-semibold text-destructive">Delete the login completely</p>
+            <p className="text-xs text-muted-foreground">The account is deleted and they can no longer sign in.</p>
+          </button>
+          {extra && <p className="text-xs text-muted-foreground">{extra}</p>}
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

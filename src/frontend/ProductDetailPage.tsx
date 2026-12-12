@@ -272,7 +272,7 @@ const ProductDetailPage = () => {
       <div className="min-h-screen flex flex-col bg-background">
         <Header />
         <main className="flex-grow pb-16 lg:pb-0" aria-busy="true" aria-label="Loading product">
-          <div className="neo-container py-4 sm:py-6">
+          <div className="neo-container-wide py-4 sm:py-6">
             <Skeleton className="h-4 w-56 mb-6" />
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10">
               <div className="flex flex-col gap-4">
@@ -370,18 +370,8 @@ const ProductDetailPage = () => {
             ...(productModel ? { mpn: productModel, sku: productModel } : {}),
             brand: { "@type": "Brand", name: activeProduct?.brand },
             category: activeProduct?.category,
-            // Only advertise an offer when the product has a real price
-            ...(Number(activeProduct?.price) > 0
-              ? {
-                  offers: {
-                    "@type": "Offer",
-                    price: Number(activeProduct?.price),
-                    priceCurrency: "NPR",
-                    availability: activeProduct?.inStock ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
-                    url: `${window.location.origin}/product/${activeProduct?.slug}`,
-                  },
-                }
-              : {}),
+            url: `${window.location.origin}/product/${activeProduct?.slug}`,
+            // No price/offer: the site does not show prices, and structured data must match the page
           },
           {
             "@type": "BreadcrumbList",
@@ -397,6 +387,7 @@ const ProductDetailPage = () => {
       />
       <Header />
       <ChevronBreadcrumb
+        containerClassName="neo-container-wide"
         items={[
           { label: "Home", to: "/" },
           ...(activeProduct?.category
@@ -412,10 +403,10 @@ const ProductDetailPage = () => {
       />
       
       <main className="flex-grow pt-8 pb-20">
-        <div className="neo-container space-y-6">
+        <div className="neo-container-wide space-y-6">
 
-          {/* Product Detail */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+          {/* Product Detail — on very wide screens the square image gets a little less room than the details */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 sm:gap-8 lg:gap-12">
             {/* Images Gallery */}
             <div className="gsap-reveal-img flex flex-col gap-4">
               {/* Main Image Display Box */}
@@ -698,7 +689,11 @@ const ProductDetailPage = () => {
                   category={activeProduct?.category_name || activeProduct?.category || ""}
                   description={activeProduct?.description || ""}
                   details={activeProduct?.details || ""}
-                  highlights={activeProduct?.keySpecifications?.length ? keyPoints : parsedSpecs.highlights}
+                  highlights={
+                    activeProduct?.features?.some((f) => String(f).trim())
+                      ? activeProduct.features.map((f) => String(f).trim()).filter(Boolean)
+                      : activeProduct?.keySpecifications?.length ? keyPoints : parsedSpecs.highlights
+                  }
                   facts={facts}
                   specCount={parsedSpecs.rows.length}
                   onShowSpecs={() => setActiveTab("specs")}

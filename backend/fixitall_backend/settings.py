@@ -102,6 +102,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "account.middleware.TenantMiddleware",
+    "efrontend.content_version.ContentVersionMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -231,6 +232,7 @@ REST_FRAMEWORK = {
         "uploads": os.getenv("THROTTLE_UPLOADS", "30/hour"),
         "public_forms": os.getenv("THROTTLE_PUBLIC_FORMS", "20/hour"),
         "ai": os.getenv("THROTTLE_AI", "20/hour"),
+        "search": os.getenv("THROTTLE_SEARCH", "120/minute"),
         "chat": os.getenv("THROTTLE_CHAT", "120/hour"),
         "activity": os.getenv("THROTTLE_ACTIVITY", "600/hour"),
     },
@@ -318,3 +320,6 @@ JAZZMIN_UI_TWEAKS = {
         "success": "btn-success"
     }
 }
+
+# Chat messages may be edited or deleted by their sender for this many minutes
+CHAT_EDIT_WINDOW_MINUTES = int(os.getenv("CHAT_EDIT_WINDOW_MINUTES", "15"))

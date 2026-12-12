@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { ChevronBreadcrumb } from "@/frontend/components/ChevronBreadcrumb";
@@ -89,10 +89,10 @@ const RequirementFinder = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
-      <Helmet>
-        <title>AI Requirement Finder | Eon Technology</title>
-        <meta name="description" content="Use our AI-powered tech consultant to find the perfect electronic items based on your specific requirements and budget." />
-      </Helmet>
+      <Seo
+        title="AI Requirement Finder"
+        description="Use our AI-powered tech consultant to find the perfect electronic items based on your specific requirements and budget."
+      />
       <Header />
 
       <ChevronBreadcrumb

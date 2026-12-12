@@ -733,12 +733,12 @@ export default function SolutionsManagement() {
 
                 <div>
                   <label className="block text-xs font-bold text-foreground mb-1">Short Card Summary</label>
-                  <input
-                    type="text"
+                  <textarea
+  rows={3}
                     value={formData.summary || ""}
                     onChange={(e) => setFormData(prev => ({ ...prev, summary: e.target.value }))}
                     placeholder="Brief overview displayed on solution cards..."
-                    className="w-full h-10 px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
+                    className="resize-y leading-relaxed w-full min-h-[64px] px-3 rounded-xl bg-accent border border-border text-xs focus:border-primary outline-none"
                   />
                 </div>
               </div>

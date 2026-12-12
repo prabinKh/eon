@@ -104,11 +104,27 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight leading-tight;
   }
+  /* Text typed in the admin or a form keeps its spaces, tabs, line breaks and blank lines exactly.
+     (React drops the indentation of the page code itself, so only real typed whitespace shows.)
+     Utilities such as truncate / whitespace-nowrap still win, being in a later layer. */
+  p, li, dd, dt, td, blockquote, figcaption, address {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  p, li, dd, dt, td, blockquote, figcaption, address, textarea, .whitespace-pre-wrap {
+    tab-size: 4;
+  }
 }
 
 @layer components {
   .neo-container {
     @apply w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Pages that should use the whole screen (product page): full width with side padding,
+     capped only on very large monitors so lines stay readable */
+  .neo-container-wide {
+    @apply w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16;
   }
 
   .responsive-grid {

@@ -1,6 +1,12 @@
 /** Lets any "Enquire" button open the floating contact panel about a specific product. */
 export type EnquiryRequest = { productName?: string; productUrl?: string; productImage?: string };
 
+/** "/product/<slug>" (or a full link to it) -> "<slug>" */
+export const productSlugFromUrl = (url?: string) => {
+  const match = (url || "").match(/\/product\/([A-Za-z0-9._~%-]+)\/?(?:[?#].*)?$/);
+  return match ? decodeURIComponent(match[1]) : "";
+};
+
 /**
  * A product shared into a dealer chat is sent as a plain-text message in this shape,
  * so it works with the existing messages API and every chat screen can show it as a card:

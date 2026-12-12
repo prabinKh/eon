@@ -20,8 +20,15 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "motion/react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { safeToDate } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
+import { dealerService } from "@/api/dealerService";
+import { QueryDesk } from "@/dealers/QueryDesk";
+import { DealerInbox } from "@/dealers/DealerInbox";
+import type { SenderType } from "@/types/dealers";
 
-const AdminMessages = () => {
+/** Live chat sessions (the original Messages page) */
+const LiveChat = () => {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [selectedSession, setSelectedSession] = useState<ChatSession | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -53,7 +60,7 @@ const AdminMessages = () => {
           (s.lastMessage && s.lastMessage.trim() !== "") || 
           (s.unreadAdminCount && s.unreadAdminCount > 0)
         );
-        setSessions(validSessions.filter(s => s.status === "active"));
+        setSessions(validSessions.filter(s => s.status !== "closed" && s.status !== "archived"));
         setLoading(false);
       } catch (error) {
         const errorMsg = error instanceof Error ? error.message : String(error);
@@ -280,7 +287,7 @@ const AdminMessages = () => {
   );
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-card relative">
+    <div className="flex h-full overflow-hidden bg-card relative">
       {/* Sidebar - Chat List */}
       <div className={`
         ${selectedSession ? 'hidden md:flex' : 'flex'} 
@@ -568,6 +575,123 @@ const AdminMessages = () => {
           </div>
         )}
       </div>
+    </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Messages inbox: every message sent from the website, by who sent it */
+/* ------------------------------------------------------------------ */
+
+type InboxTab = "all" | SenderType | "chat";
+
+const INBOX_TABS: { id: InboxTab; label: string; hint: string }[] = [
+  { id: "all", label: "All", hint: "Every enquiry sent from the website" },
+  { id: "guest", label: "Guests", hint: "Sent without logging in" },
+  { id: "customer", label: "Logged-in customers", hint: "Sent while logged in to a customer account" },
+  { id: "dealer", label: "Dealers", hint: "Dealer conversations and enquiries sent from dealer logins" },
+  { id: "chat", label: "Live chat", hint: "Live chat sessions" },
+];
+
+const AdminMessages = () => {
+  const [params, setParams] = useSearchParams();
+  const tab = (INBOX_TABS.find((t) => t.id === params.get("tab"))?.id || "all") as InboxTab;
+  const dealerView = params.get("view") === "enquiries" ? "enquiries" : "conversations";
+  const go = (next: Record<string, string>) => setParams(next, { replace: true });
+
+  // Unanswered counts for the tab badges
+  const { data: queries = [] } = useQuery({
+    queryKey: ["customer-queries", "inbox-counts"],
+    queryFn: () => dealerService.queries(),
+    refetchInterval: 15_000,
+  });
+  const { data: dealers = [] } = useQuery({
+    queryKey: ["dealers", "inbox", ""],
+    queryFn: () => dealerService.dealers(),
+    refetchInterval: 15_000,
+  });
+  const { data: chats = [] } = useQuery({
+    queryKey: ["chat-sessions", "inbox-counts"],
+    queryFn: () => chatService.getSessions(),
+    refetchInterval: 15_000,
+  });
+
+  const open = queries.filter((q) => q.status !== "resolved");
+  const bySender = (s: SenderType) => open.filter((q) => (q.sender_type || "guest") === s).length;
+  const dealerUnread = dealers.reduce((sum, d) => sum + (d.unread_for_staff || 0), 0);
+  const counts: Record<InboxTab, number> = {
+    all: open.length,
+    guest: bySender("guest"),
+    customer: bySender("customer"),
+    dealer: bySender("dealer") + dealerUnread,
+    chat: chats.filter((c) => c.status !== "closed").reduce((sum, c) => sum + (c.unreadAdminCount || 0), 0),
+  };
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold">Messages</h1>
+        <p className="text-sm text-muted-foreground">
+          {INBOX_TABS.find((t) => t.id === tab)?.hint}. Replies are emailed and shown in the sender&rsquo;s account.
+        </p>
+      </div>
+
+      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-border">
+        {INBOX_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => go(t.id === "all" ? {} : { tab: t.id })}
+            className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2 text-sm font-semibold transition-colors ${
+              tab === t.id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {t.label}
+            {counts[t.id] > 0 && (
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-bold leading-none text-primary-foreground">
+                {counts[t.id]}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {tab === "all" && <QueryDesk />}
+      {(tab === "guest" || tab === "customer") && <QueryDesk key={tab} sender={tab} />}
+      {tab === "dealer" && (
+        <div className="space-y-3">
+          <div className="inline-flex rounded-lg border border-border p-0.5">
+            {(["conversations", "enquiries"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => go({ tab: "dealer", ...(v === "enquiries" ? { view: v } : {}) })}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold capitalize ${
+                  dealerView === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {v === "conversations" ? `Conversations${dealerUnread ? ` (${dealerUnread})` : ""}` : `Enquiries${bySender("dealer") ? ` (${bySender("dealer")})` : ""}`}
+              </button>
+            ))}
+          </div>
+          {dealerView === "conversations" ? (
+            <DealerInbox
+              showSalesPerson
+              selectedId={params.get("dealer")}
+              onSelect={(id) => go({ tab: "dealer", ...(id ? { dealer: id } : {}) })}
+            />
+          ) : (
+            <QueryDesk sender="dealer" />
+          )}
+        </div>
+      )}
+      {tab === "chat" && (
+        <div className="h-[calc(100vh-11rem)] min-h-[520px] overflow-hidden rounded-xl border border-border">
+          <LiveChat />
+        </div>
+      )}
     </div>
   );
 };

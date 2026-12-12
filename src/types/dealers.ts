@@ -1,5 +1,21 @@
 /** Shapes returned by /api/dealers/ (see backend/dealers/serializers.py) */
 export type TeamRole = "sales" | "support";
+export type AccessRole = TeamRole | "dealer";
+
+/** A website account found by /dealers/team/lookup/ */
+export interface AccountMatch {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: string;
+  role_label: string;
+  is_active: boolean;
+  created_at: string;
+  last_login: string | null;
+  /** Why this account cannot get the requested access; null when it can */
+  blocked: string | null;
+}
 
 export interface TeamMember {
   id: string;
@@ -41,6 +57,26 @@ export interface DealerAttachment {
   url: string;
 }
 
+/** Product card attached to a chat message or enquiry */
+export interface ChatProduct {
+  id?: string;
+  slug: string;
+  url: string;
+  name: string;
+  image: string;
+  brand: string;
+  category: string;
+  in_stock: boolean;
+}
+
+/** The message a reply quotes (WhatsApp style) */
+export interface ChatQuote {
+  id: string;
+  sender_name: string;
+  text: string;
+  is_deleted: boolean;
+}
+
 export interface DealerMessage {
   id: string;
   dealer: string;
@@ -48,7 +84,14 @@ export interface DealerMessage {
   sender_role: "dealer" | "sales" | "admin" | string;
   text: string;
   attachments: DealerAttachment[];
+  product: ChatProduct | null;
+  reply_to: ChatQuote | null;
   is_mine: boolean;
+  is_deleted: boolean;
+  edited_at: string | null;
+  /** Sender may still edit or delete it (within the time limit) */
+  can_edit: boolean;
+  edit_until: string | null;
   created_at: string;
 }
 
@@ -78,11 +121,20 @@ export interface StockResponse {
 
 export type QueryStatus = "new" | "open" | "resolved";
 
+export type SenderType = "guest" | "customer" | "dealer";
+
 export interface QueryReply {
   id: string;
   author_name: string;
   from_customer: boolean;
   text: string;
+  /** id is "enquiry" when the reply quotes the enquiry message itself */
+  reply_to: ChatQuote | null;
+  is_mine: boolean;
+  is_deleted: boolean;
+  edited_at: string | null;
+  can_edit: boolean;
+  edit_until: string | null;
   created_at: string;
 }
 
@@ -101,7 +153,14 @@ export interface CustomerQuery {
   assigned_to: string | null;
   assigned_to_name: string | null;
   has_account: boolean;
+  /** guest = sent without logging in, customer = logged in, dealer = dealer login */
+  sender_type: SenderType;
   replies: QueryReply[];
+  product: ChatProduct | null;
+  /** Sent by the logged-in viewer */
+  is_mine: boolean;
+  message_edited_at: string | null;
+  can_edit_message: boolean;
   created_at: string;
   updated_at: string;
 }

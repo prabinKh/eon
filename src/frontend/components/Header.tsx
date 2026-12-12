@@ -7,6 +7,8 @@ import {
   ChevronRight,
   LogOut,
   LayoutDashboard,
+  Search,
+  UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
@@ -18,6 +20,7 @@ import { type Category } from "@/lib/types";
 import { DEFAULT_SERVICE_NAV_PAGES, toSolutionSlug } from "@/lib/solutionPageDefaults";
 import { workspaceLinkFor } from "@/lib/roles";
 import { DEFAULT_CORPORATE_NAV_PAGES } from "@/lib/corporatePageDefaults";
+import { ProductSearchBox } from "./ProductSearchBox";
 
 interface MegaColumn {
   heading: string;
@@ -29,6 +32,7 @@ type DropdownKey = "products" | "services" | "corporate" | "login" | null;
 export const Header = () => {
   const [openMenu, setOpenMenu] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchRowOpen, setSearchRowOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
 
   const { user, logout } = useAuth();
@@ -189,6 +193,9 @@ export const Header = () => {
                 />
               </Link>
             </div>
+
+            {/* Desktop product search (mobile search lives in the bottom bar) */}
+            <ProductSearchBox className="hidden xl:block flex-1 min-w-[200px] max-w-[460px]" />
 
             {/* Desktop Neoteric-Style Navigation Links */}
             <nav className="hidden lg:flex items-center justify-end gap-2 xl:gap-4 h-full">
@@ -417,7 +424,17 @@ export const Header = () => {
                 Contact Us
               </Link>
 
-              {/* Distributor Login Dropdown */}
+              {/* Login: a plain link for visitors, an account menu once signed in */}
+              {!user ? (
+                <Link
+                  to="/signin"
+                  className={`nav-liquid-glass text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap ${
+                    location.pathname === "/signin" ? "text-[#C87A24]" : "text-slate-800"
+                  }`}
+                >
+                  Login
+                </Link>
+              ) : (
               <div
                 className="relative h-full flex items-center"
                 onMouseEnter={() => setOpenMenu("login")}
@@ -434,9 +451,7 @@ export const Header = () => {
                       : "text-slate-800"
                   }`}
                 >
-                  <span>
-                    {user ? user.name || "Partner Account" : "Distributor Login"}
-                  </span>
+                  <span>{user.name || "Account"}</span>
                   <ChevronDown
                     size={13}
                     className={`transition-transform duration-200 ${
@@ -489,44 +504,48 @@ export const Header = () => {
                           </button>
                         </div>
                       </>
-                    ) : (
-                      <>
-                        <div>
-                          <Link
-                            to="/signin"
-                            onClick={() => setOpenMenu(null)}
-                            className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-700 font-medium"
-                          >
-                            Partner Sign In
-                          </Link>
-                        </div>
-                        <div>
-                          <Link
-                            to="/about"
-                            onClick={() => setOpenMenu(null)}
-                            className="nav-liquid-glass nav-liquid-glass-sm text-[13.5px] text-slate-700 font-medium"
-                          >
-                            About Us
-                          </Link>
-                        </div>
-                      </>
-                    )}
+                    ) : null}
                   </div>
                 )}
               </div>
+              )}
+
+              {/* Laptop widths (1024-1279px): icon that opens a full-width search row */}
+              <button
+                type="button"
+                onClick={() => setSearchRowOpen((v) => !v)}
+                aria-label={searchRowOpen ? "Close search" : "Search products"}
+                aria-expanded={searchRowOpen}
+                className="xl:hidden -ml-1 p-1.5 rounded-full text-slate-700 hover:text-[#C87A24] hover:bg-slate-100 transition-colors"
+              >
+                {searchRowOpen ? <X size={18} /> : <Search size={18} />}
+              </button>
             </nav>
 
             {/* Mobile right shortcut */}
             <div className="flex lg:hidden items-center">
               <Link
                 to={user ? (workspace?.href || "/customer/history") : "/signin"}
-                className="text-xs font-bold text-[#C87A24] hover:underline whitespace-nowrap"
+                aria-label={user ? (workspace?.label || "My account") : "Login"}
+                title={user ? (workspace?.label || user.name || "Account") : "Login"}
+                className={`p-2 rounded-full transition-colors hover:bg-slate-100 ${
+                  location.pathname === "/signin" || (user && location.pathname === (workspace?.href || "/customer/history"))
+                    ? "text-[#C87A24]"
+                    : "text-slate-700 hover:text-[#C87A24]"
+                }`}
               >
-                {user ? (workspace?.label || user.name || "Account") : "Login"}
+                <UserRound size={22} strokeWidth={1.9} />
               </Link>
             </div>
           </div>
         </div>
+        {searchRowOpen && (
+          <div className="hidden lg:block xl:hidden border-t border-border bg-white">
+            <div className="neo-container py-2.5">
+              <ProductSearchBox autoFocus onDone={() => setSearchRowOpen(false)} />
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
@@ -741,7 +760,7 @@ export const Header = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full py-2.5 text-center rounded-xl bg-[#C87A24] text-white text-xs font-bold"
                 >
-                  Distributor Login
+                  Login
                 </Link>
               )}
             </div>

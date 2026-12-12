@@ -52,6 +52,12 @@ class DealerMessage(models.Model):
     text = models.TextField(blank=True)
     # [{"name": "...", "size": 123, "content_type": "...", "path": "<private storage path>"}]
     attachments = models.JSONField(default=list, blank=True)
+    # A product shared into the chat (shown as a product card)
+    product = models.ForeignKey('efrontend.Product', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    # WhatsApp-style reply, edit and delete (edit/delete only for the sender, for a short time)
+    reply_to = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    edited_at = models.DateTimeField(null=True, blank=True)
+    is_deleted = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
@@ -81,7 +87,10 @@ class CustomerQuery(models.Model):
     subject = models.CharField(max_length=255, blank=True)
     message = models.TextField()
     product_name = models.CharField(max_length=255, blank=True)
+    # The product the enquiry is about (shown as a product card)
+    product = models.ForeignKey('efrontend.Product', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
     page_url = models.CharField(max_length=500, blank=True)
+    message_edited_at = models.DateTimeField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new', db_index=True)
     assigned_to = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_queries')
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
@@ -102,6 +111,11 @@ class QueryReply(models.Model):
     author_name = models.CharField(max_length=150, blank=True)
     from_customer = models.BooleanField(default=False)
     text = models.TextField()
+    # WhatsApp-style reply (to another reply, or to the enquiry message itself), edit and delete
+    reply_to = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    quotes_enquiry = models.BooleanField(default=False)
+    edited_at = models.DateTimeField(null=True, blank=True)
+    is_deleted = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

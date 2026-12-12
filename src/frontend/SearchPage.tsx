@@ -1,6 +1,7 @@
 import { useSearchParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { useState, useMemo, useRef } from "react";
+import { Seo } from "@/components/Seo";
+import { useState, useMemo, useRef, useEffect } from "react";
+import { searchService } from "@/api/searchService";
 import { useGSAPReveal } from "@/hooks/useGSAP";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
@@ -31,8 +32,28 @@ const SearchPage = () => {
   useGSAPReveal(containerRef, ".gsap-reveal", { opacity: 0, y: 20, duration: 0.6, stagger: 0.1 });
   useGSAPReveal(containerRef, ".gsap-reveal-sidebar", { opacity: 0, x: -20, duration: 0.8 });
 
+  // Ranked product ids from the search API (Typesense, or the database when it is off)
+  const [rankedIds, setRankedIds] = useState<string[] | null>(null);
+  useEffect(() => {
+    const q = query.trim();
+    setRankedIds(null);
+    if (!q) return;
+    const controller = new AbortController();
+    searchService
+      .search(q, { limit: 50, signal: controller.signal })
+      .then((data) => setRankedIds(data.results.map((r) => String(r.id))))
+      .catch(() => {
+        if (!controller.signal.aborted) setRankedIds(null);
+      });
+    return () => controller.abort();
+  }, [query]);
+
   const baseResults = useMemo(() => {
     if (!query) return [];
+    if (rankedIds) {
+      const byId = new Map(allProducts.map((p) => [String(p.id), p]));
+      return rankedIds.map((id) => byId.get(id)).filter((p): p is Product => Boolean(p));
+    }
     const q = query.toLowerCase();
     return allProducts.filter(p =>
       (p.name?.toLowerCase() || "").includes(q) ||
@@ -40,7 +61,7 @@ const SearchPage = () => {
       (p.category?.toString().toLowerCase() || "").includes(q) ||
       (Array.isArray(p.specs) ? p.specs.some(s => s?.toLowerCase().includes(q)) : false)
     );
-  }, [query, allProducts]);
+  }, [query, allProducts, rankedIds]);
 
   const availableBrands = useMemo(() => [...new Set(baseResults.map(p => p.brand))].sort(), [baseResults]);
 
@@ -99,12 +120,13 @@ const SearchPage = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0" ref={containerRef}>
-      <Helmet>
-        <title>{query ? `Search results for "${query}" | ${company?.name || "Eon Technology"}` : `Search Products | ${company?.name || "Eon Technology"}`}</title>
-        <meta name="description" content={query ? `Find the best deals on ${query} at ${company?.name || "Eon Technology"}. Professional electronics, IT hardware and surveillance systems.` : "Search our extensive catalog of electronics and hardware."} />
-        <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href={`${window.location.origin}${window.location.pathname}`} />
-      </Helmet>
+      <Seo
+        title={query ? `Search results for "${query}"` : "Search Products"}
+        description={`Find CCTV, networking and IT hardware${query ? ` matching "${query}"` : ""} at ${company?.name || "Eon Technology"}.`}
+        noindex
+        follow
+        path="/search"
+      />
       <Header />
       <ChevronBreadcrumb
         items={[

@@ -1,7 +1,7 @@
 from django.urls import path
 from .views import (
     CategoryListView, CategoryDetailView, BrandListView, BrandDetailView, 
-    ProductListView, ProductDetailView, HeroSettingView, OrderCreateView, 
+    ProductListView, ProductDetailView, ProductSearchView, ContentVersionView, HeroSettingView, OrderCreateView, 
     OrderTrackView, MyOrdersView, WishlistViewSet, ReviewViewSet, 
     StoreLocationView, AIRecommendationView, CurrentCompanyView, CollectionListView,
     RepairProductListView, RepairProductDetailView, ServiceTicketCreateView, MyServiceTicketsView,
@@ -21,6 +21,8 @@ urlpatterns = [
     path('solutions/', CompanySolutionListView.as_view(), name='solution-list'),
     path('solutions/<slug:slug>/', CompanySolutionDetailView.as_view(), name='solution-detail'),
     path('offers/', SpecialOfferListView.as_view(), name='store-offers'),
+    path('search/', ProductSearchView.as_view(), name='product-search'),
+    path('content-version/', ContentVersionView.as_view(), name='content-version'),
     path('products/', ProductListView.as_view(), name='product-list'),
     path('products/<slug:slug>/', ProductDetailView.as_view(), name='product-detail'),
     path('products/<int:product_id>/reviews/', ReviewViewSet.as_view(), name='product-reviews'),

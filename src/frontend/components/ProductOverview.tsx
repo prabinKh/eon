@@ -17,13 +17,9 @@ type Props = {
 
 const HIGHLIGHTS_SHOWN = 8;
 
-/** Split pasted text into readable paragraphs (blank lines, or long single blocks at sentence ends) */
-const toParagraphs = (text: string) =>
-  text
-    .replace(/\r\n/g, "\n")
-    .split(/\n\s*\n|\n(?=[A-Z0-9•\-*])/)
-    .map((p) => p.replace(/^[•\-*]\s*/, "").replace(/\s+/g, " ").trim())
-    .filter((p) => p.length > 1);
+/** Text exactly as the admin typed it: spaces, tabs, line breaks and blank lines are kept.
+ *  Only empty lines at the very start and whitespace at the very end are dropped. */
+const asTyped = (text: string) => (text || "").replace(/\r\n?/g, "\n").replace(/^(?:[ \t]*\n)+/, "").trimEnd();
 
 const ASSURANCES = [
   { icon: ShieldCheck, title: "Genuine product", text: "Official manufacturer warranty" },
@@ -34,10 +30,11 @@ const ASSURANCES = [
 export function ProductOverview({ name, brand, category, description, details, highlights, facts, specCount, onShowSpecs, onEnquire }: Props) {
   const [showAll, setShowAll] = useState(false);
 
-  const paragraphs = toParagraphs(description);
-  const extra = toParagraphs(details).filter((p) => !paragraphs.includes(p));
-  const intro = paragraphs.length
-    ? paragraphs
+  const summary = asTyped(description);
+  const more = asTyped(details);
+  const extra = more && more !== summary ? [more] : [];
+  const intro = summary
+    ? [summary]
     : [
         `The ${name} is ${brand ? `a genuine ${brand} product` : "a genuine product"}${category ? ` in our ${category} range` : ""}, supplied in Nepal by EON Technology with official warranty and local after-sales support.`,
       ];
@@ -54,7 +51,7 @@ export function ProductOverview({ name, brand, category, description, details, h
           </div>
           <h3 className="text-lg sm:text-xl font-bold text-foreground leading-snug">About this product</h3>
           <div className="space-y-3 text-sm sm:text-[15px] leading-7 text-foreground/80">
-            {intro.map((p, i) => <p key={i}>{p}</p>)}
+            {intro.map((p, i) => <p key={i} className="whitespace-pre-wrap">{p}</p>)}
           </div>
         </section>
 
@@ -81,7 +78,7 @@ export function ProductOverview({ name, brand, category, description, details, h
           <section className="space-y-3">
             <h3 className="text-base sm:text-lg font-bold text-foreground">More details</h3>
             <div className="space-y-3 text-sm leading-7 text-foreground/75">
-              {extra.map((p, i) => <p key={i}>{p}</p>)}
+              {extra.map((p, i) => <p key={i} className="whitespace-pre-wrap">{p}</p>)}
             </div>
           </section>
         )}

@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Link } from "react-router-dom";
 import {
   FileText,
@@ -212,10 +212,7 @@ export default function PolicyPage({ policyType }: { policyType: PolicyType }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col pb-16 lg:pb-0">
-      <Helmet>
-        <title>{`${config.title} | ${companyName}`}</title>
-        <meta name="description" content={config.heroDescription} />
-      </Helmet>
+      <Seo title={config.title} description={config.heroDescription} />
 
       <Header />
 
@@ -268,7 +265,7 @@ export default function PolicyPage({ policyType }: { policyType: PolicyType }) {
               <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
                 {config.subtitle}
               </h2>
-              <div className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed whitespace-pre-line">
+              <div className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed whitespace-pre-wrap">
                 {customOverride}
               </div>
             </div>

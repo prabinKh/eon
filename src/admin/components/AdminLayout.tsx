@@ -3,12 +3,14 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import { MobileAdminBottomNav } from "./MobileAdminBottomNav";
 import { chatService } from "@/api/chatService";
+import { dealerService } from "@/api/dealerService";
 import { toast } from "sonner";
 import { ModeToggle } from "@/components/ModeToggle";
 import { PageLoader } from "@/components/PageLoader";
 import { Menu, User, Store, ChevronRight, Plus, MessageSquare, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { Seo } from "@/components/Seo";
 import { getActiveTenantSlug, userMatchesActiveTenant } from "@/lib/tenant";
 
 const AdminLayout = () => {
@@ -53,14 +55,19 @@ const AdminLayout = () => {
 
     const fetchUnread = async () => {
       try {
-        const sessions = await chatService.getSessions();
-        const totalUnread = (Array.isArray(sessions) ? sessions : []).reduce((acc, session) => {
-          if (session.status === "active") {
+        const [sessions, portal] = await Promise.all([
+          chatService.getSessions().catch(() => []),
+          dealerService.me().catch(() => null),
+        ]);
+        const chatUnread = (Array.isArray(sessions) ? sessions : []).reduce((acc, session) => {
+          if (session.status !== "closed" && session.status !== "archived") {
             return acc + (session.unreadAdminCount || 0);
           }
           return acc;
         }, 0);
-        setUnreadMessages(totalUnread);
+        // New website enquiries + unread dealer messages
+        const inboxUnread = portal?.kind === "admin" ? (portal.unread || 0) + (portal.new_queries || 0) : 0;
+        setUnreadMessages(chatUnread + inboxUnread);
       } catch (error) {
         console.error("Error fetching unread messages:", error);
       }
@@ -84,6 +91,7 @@ const AdminLayout = () => {
   if (loading || checkingAuth) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
+        <Seo title="Admin Panel" noindex />
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
           <p className="text-muted-foreground font-medium animate-pulse">Verifying access...</p>
@@ -94,6 +102,7 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-background flex">
+      <Seo title="Admin Panel" noindex />
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">

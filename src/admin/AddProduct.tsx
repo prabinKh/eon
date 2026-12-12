@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useCategories } from "@/hooks/useCategories";
 import { CategoryPicker } from "./components/CategoryPicker";
+import { ProductContentTabs, type ProductDocument } from "./components/ProductContentTabs";
 import { type Category } from "@/lib/types";
 
 // ─── Step Definitions ────────────────────────────────────────────────────────
@@ -88,6 +89,7 @@ const AddProduct = () => {
     specs: [{ key: "", value: "" }],
     keySpecifications: [] as string[],
     features: [] as string[],
+    downloads: [] as ProductDocument[],
   });
 
   // ── Media State ───────────────────────────────────────────────────────────
@@ -394,7 +396,9 @@ const AddProduct = () => {
           .filter(s => s.key && s.key.trim() && s.value && s.value.trim())
           .map(s => `${s.key.trim()}: ${s.value.trim()}`),
         detailedSpecs,
-        keySpecifications: formData.keySpecifications.filter(s => s.trim()),
+        keySpecifications: formData.keySpecifications.map(s => s.trim()).filter(Boolean),
+        features: formData.features.map(s => s.trim()).filter(Boolean),
+        downloads: formData.downloads,
       };
 
       await productService.create(productData);
@@ -516,7 +520,14 @@ const AddProduct = () => {
       </div>
 
       <main className="neo-container py-6 max-w-4xl mx-auto w-full">
-        <form onSubmit={handleSubmit}>
+        <form
+          onSubmit={handleSubmit}
+          onKeyDown={(e) => {
+            // Enter in a one-line field must never save the whole product
+            const el = e.target as HTMLElement;
+            if (e.key === "Enter" && el.tagName === "INPUT" && (el as HTMLInputElement).type !== "submit") e.preventDefault();
+          }}
+        >
           <AnimatePresence mode="wait">
             {/* ════════════════════════════════════════════════════════════════
                 STEP 1 — Brand Selection First
@@ -863,27 +874,10 @@ const AddProduct = () => {
                         className="w-full bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none"
                       />
                     </div>
-                    <div className="md:col-span-2 space-y-2">
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Summary Description *</label>
-                      <textarea
-                        required
-                        name="description"
-                        value={formData.description}
-                        onChange={handleInputChange}
-                        placeholder="Short description for product cards..."
-                        className="w-full bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none resize-none h-24"
-                      />
-                    </div>
-                    <div className="md:col-span-2 space-y-2">
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Detailed Highlights</label>
-                      <textarea
-                        name="details"
-                        value={formData.details}
-                        onChange={handleInputChange}
-                        placeholder="Comprehensive product details, features, and selling points..."
-                        className="w-full bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none resize-none min-h-[140px]"
-                      />
-                    </div>
+                    <p className="md:col-span-2 rounded-xl border border-dashed border-border bg-accent/20 px-4 py-3 text-xs text-muted-foreground">
+                      The product summary, key features and full description are written in the last step,
+                      <span className="font-semibold text-foreground"> Specs &amp; Extras → Overview</span>.
+                    </p>
                   </div>
                 </div>
               </motion.section>
@@ -1178,75 +1172,17 @@ const AddProduct = () => {
                 exit={{ opacity: 0, x: -40 }}
                 className="space-y-6"
               >
-                {/* Key Specs */}
-                <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary"><Settings size={18} /></div>
-                      <h2 className="text-sm font-bold uppercase tracking-widest">Key Specifications</h2>
-                    </div>
-                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, keySpecifications: [...prev.keySpecifications, ""] }))} className="text-[10px] font-bold text-primary hover:underline flex items-center gap-1"><Plus size={12} /> Add</button>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {formData.keySpecifications.map((spec, i) => (
-                      <div key={i} className="flex gap-2">
-                        <input
-                          value={spec}
-                          onChange={e => { const n = [...formData.keySpecifications]; n[i] = e.target.value; setFormData(prev => ({ ...prev, keySpecifications: n })); }}
-                          placeholder="e.g. 4MP Resolution, H.265+ Compression"
-                          className="flex-1 bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none"
-                        />
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, keySpecifications: prev.keySpecifications.filter((_, idx) => idx !== i) }))} className="p-2.5 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/5 rounded-xl transition-all"><Trash2 size={16} /></button>
-                      </div>
-                    ))}
-                    {formData.keySpecifications.length === 0 && (
-                      <div className="col-span-full text-center py-6 border-2 border-dashed border-border rounded-xl text-sm text-muted-foreground">
-                        Add key spec bullet points here
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Technical Specs Table */}
-                <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-5">
-                    <h2 className="text-sm font-bold uppercase tracking-widest">Technical Specifications</h2>
-                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, specs: [...prev.specs, { key: "", value: "" }] }))} className="text-[10px] font-bold text-primary hover:underline flex items-center gap-1"><Plus size={12} /> Add Row</button>
-                  </div>
-                  <div className="space-y-3">
-                    {formData.specs.map((spec, i) => (
-                      <div key={i} className="flex flex-col sm:flex-row gap-2">
-                        <input value={spec.key} onChange={e => { const n = [...formData.specs]; n[i] = { ...n[i], key: e.target.value }; setFormData(prev => ({ ...prev, specs: n })); }} placeholder="Property (e.g. Resolution)" className="flex-1 bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none" />
-                        <input value={spec.value} onChange={e => { const n = [...formData.specs]; n[i] = { ...n[i], value: e.target.value }; setFormData(prev => ({ ...prev, specs: n })); }} placeholder="Value (e.g. 4MP)" className="flex-1 bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none" />
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, specs: prev.specs.filter((_, idx) => idx !== i) }))} className="p-2.5 text-muted-foreground hover:text-rose-500 hover:bg-rose-500/5 rounded-xl transition-all self-end sm:self-auto"><Trash2 size={18} /></button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Features */}
-                <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary"><Star size={18} /></div>
-                      <h2 className="text-sm font-bold uppercase tracking-widest">Product Features</h2>
-                    </div>
-                    <button type="button" onClick={() => setFormData(prev => ({ ...prev, features: [...prev.features, ""] }))} className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-xl text-xs font-bold hover:bg-primary/20 transition-colors"><Plus size={14} /> Add Feature</button>
-                  </div>
-                  <div className="space-y-3">
-                    {formData.features.map((feat, i) => (
-                      <div key={i} className="flex gap-3">
-                        <input value={feat} onChange={e => { const n = [...formData.features]; n[i] = e.target.value; setFormData(prev => ({ ...prev, features: n })); }} placeholder="e.g. Smart Dual Light, AI-powered detection" className="flex-1 bg-accent/30 border border-border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none" />
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, features: prev.features.filter((_, idx) => idx !== i) }))} className="p-2.5 text-rose-500 hover:bg-rose-500/10 rounded-xl transition-colors"><Trash2 size={18} /></button>
-                      </div>
-                    ))}
-                    {formData.features.length === 0 && (
-                      <div className="text-center py-8 border-2 border-dashed border-border rounded-2xl text-sm text-muted-foreground">
-                        No features added. Click "Add Feature" to start.
-                      </div>
-                    )}
-                  </div>
-                </div>
+                <ProductContentTabs
+                  value={{
+                    description: formData.description,
+                    details: formData.details,
+                    features: formData.features,
+                    keySpecifications: formData.keySpecifications,
+                    specs: formData.specs,
+                    downloads: formData.downloads,
+                  }}
+                  onChange={(patch) => setFormData(prev => ({ ...prev, ...patch }))}
+                />
 
                 {/* Final Submit */}
                 <div className="flex gap-4 pt-2">
@@ -1291,8 +1227,11 @@ const AddProduct = () => {
               ))}
             </div>
 
+            {/* Separate keys: React must not turn the clicked "Next" button into the submit button,
+                or the browser saves the product the moment step 6 opens */}
             {currentStep < STEPS.length ? (
               <button
+                key="next-step"
                 type="button"
                 onClick={() => {
                   if (currentStep === 1 && !formData.brand.trim()) {
@@ -1315,6 +1254,7 @@ const AddProduct = () => {
               </button>
             ) : (
               <button
+                key="save-product"
                 type="submit"
                 disabled={loading}
                 className="flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 shadow-md disabled:opacity-50"

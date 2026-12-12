@@ -167,8 +167,39 @@ class AdminProductSerializer(serializers.ModelSerializer):
             'brand', 'brand_name', 'type', 'price', 'originalPrice', 'discount', 'image',
             'images', 'model3D', 'model3DFrames', 'description', 'details', 'specs', 'detailedSpecs', 'keySpecifications', 'features', 'colors',
             'collections', 'stockCount', 'inStock', 'is_active', 'isEndStock', 'outOfStockSince', 'isNew', 'isBestSeller',
-            'isPopular', 'isOffer', 'freeShipping', 'rating', 'reviews', 'created_at'
+            'isPopular', 'isOffer', 'freeShipping', 'rating', 'reviews', 'created_at',
+            'downloads', 'datasheet_url',
         )
+        read_only_fields = ('datasheet_url',)
+
+    DOCUMENT_TYPES = ('Datasheet', 'User Manual', 'Quick Start Guide', 'Brochure', 'Certificate',
+                      'Dimension Drawing', 'Firmware', 'Other')
+
+    def validate_downloads(self, value):
+        """Product documents: [{name, url, type}]. Links must be site files or http(s) URLs."""
+        if value in (None, ''):
+            return []
+        if not isinstance(value, list):
+            raise serializers.ValidationError('Send a list of documents.')
+        if len(value) > 30:
+            raise serializers.ValidationError('At most 30 documents per product.')
+        clean = []
+        for item in value:
+            if not isinstance(item, dict):
+                raise serializers.ValidationError('Each document needs a name and a link.')
+            url = str(item.get('url') or '').strip()
+            if not url:
+                continue
+            if not (url.startswith('/media/') or url.startswith('https://') or url.startswith('http://')):
+                raise serializers.ValidationError(f'"{url[:60]}" is not a valid document link.')
+            name = str(item.get('name') or item.get('title') or '').strip()[:200] or url.rsplit('/', 1)[-1][:200]
+            doc_type = str(item.get('type') or 'Other').strip()
+            if doc_type not in self.DOCUMENT_TYPES:
+                doc_type = 'Other'
+            clean.append({'name': name, 'title': name, 'url': url[:500], 'type': doc_type})
+        if sum(1 for d in clean if d['type'] == 'Datasheet') > 1:
+            raise serializers.ValidationError('Only one document can be the datasheet.')
+        return clean
         # Mark category and brand as NOT model fields for the base validation
         # by ensuring they are overwritten by the CharFields above.
     
@@ -244,7 +275,11 @@ class AdminProductSerializer(serializers.ModelSerializer):
                     brand_obj.categories.add(ret['category'])
             else:
                 ret['brand_name'] = brand_name
-        
+
+        # The datasheet button on the product page uses the "Datasheet" document
+        if 'downloads' in ret:
+            ret['datasheet_url'] = next((d['url'] for d in ret['downloads'] if d['type'] == 'Datasheet'), '')
+
         return ret
 
     def to_representation(self, instance):

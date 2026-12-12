@@ -29,5 +29,16 @@ export const getModelCode = (p: Pick<Product, "specs" | "name">): string => {
   const name = (p.name || "").trim();
   const dash = name.indexOf(" - ");
   if (dash > 0 && dash <= 30) return name.slice(0, dash).trim();
+  const code = getNameModelCode(name);
+  if (code) return code;
   return name;
+};
+
+/**
+ * A model number written inside the name, e.g. "Dahua DHI-LPH65-SC410-S2 65'' Smart Board" → "DHI-LPH65-SC410-S2":
+ * an upper-case word with hyphenated parts that has both letters and digits.
+ */
+export const getNameModelCode = (name: string): string | null => {
+  const matches = name.match(/\b[A-Z0-9]+(?:[-/][A-Z0-9]+)+\b/g) || [];
+  return matches.find((m) => /[A-Z]/.test(m) && /\d/.test(m) && m.length >= 5) || null;
 };

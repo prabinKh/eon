@@ -44,6 +44,35 @@ class AdminProductSerializerTest(TestCase):
         self.assertEqual(product.category, self.category)
         self.assertEqual(product.brand, self.brand)
 
+    def test_documents_and_datasheet(self):
+        """PDF documents are saved; the Datasheet one feeds the datasheet button"""
+        data = {
+            "name": "Cam", "slug": "cam", "category": "laptops", "brand": "Apple", "price": "10",
+            "description": "First paragraph.\n\nSecond paragraph.",
+            "features": ["Night vision", "IP67"],
+            "downloads": [
+                {"name": "Cam datasheet", "url": "/media/products/docs/cam.pdf", "type": "Datasheet"},
+                {"name": "Manual", "url": "https://example.com/manual.pdf", "type": "User Manual"},
+                {"name": "", "url": "/media/products/docs/cert.pdf", "type": "weird"},
+            ],
+        }
+        serializer = AdminProductSerializer(data=data)
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        product = serializer.save(company=self.company)
+        self.assertEqual(product.datasheet_url, "/media/products/docs/cam.pdf")
+        self.assertEqual([d["type"] for d in product.downloads], ["Datasheet", "User Manual", "Other"])
+        self.assertEqual(product.downloads[2]["name"], "cert.pdf")
+        self.assertEqual(product.description, "First paragraph.\n\nSecond paragraph.")
+        # bad links and two datasheets are refused
+        for bad in ([{"name": "x", "url": "javascript:alert(1)"}],
+                    [{"url": "/media/a.pdf", "type": "Datasheet"}, {"url": "/media/b.pdf", "type": "Datasheet"}]):
+            s = AdminProductSerializer(product, data={"downloads": bad}, partial=True)
+            self.assertFalse(s.is_valid())
+        # removing the datasheet clears the button
+        s = AdminProductSerializer(product, data={"downloads": []}, partial=True)
+        self.assertTrue(s.is_valid(), s.errors)
+        self.assertEqual(s.save().datasheet_url, "")
+
     def test_serializer_with_new_brand_name(self):
         """Test that serializer handles brand names that don't exist yet"""
         data = {

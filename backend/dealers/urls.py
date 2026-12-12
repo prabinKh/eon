@@ -13,6 +13,8 @@ urlpatterns = [
     path('my-dealer/', views.MyDealerView.as_view(), name='my-dealer'),
     path('stock/', views.StockView.as_view(), name='dealer-stock'),
     path('dealers/<uuid:dealer_id>/messages/', views.DealerMessagesView.as_view(), name='dealer-messages'),
+    path('dealers/<uuid:dealer_id>/messages/<uuid:message_id>/', views.DealerMessageDetailView.as_view(),
+         name='dealer-message-detail'),
     path('dealers/<uuid:dealer_id>/read/', views.DealerReadView.as_view(), name='dealer-read'),
     path('files/<uuid:message_id>/<int:index>/', views.DealerFileView.as_view(), name='dealer-file'),
     path('', include(router.urls)),

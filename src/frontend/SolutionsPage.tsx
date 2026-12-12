@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import {
   ShieldCheck,
   Network,
@@ -250,10 +250,7 @@ export default function SolutionsPage() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 pb-16 lg:pb-0 flex flex-col">
-      <Helmet>
-        <title>{`${cfg.hero_title} | EON Technology Pvt. Ltd.`}</title>
-        <meta name="description" content={cfg.hero_description} />
-      </Helmet>
+      <Seo title={cfg.hero_title} description={cfg.hero_description} />
 
       <Header />
 

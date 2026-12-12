@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LocationMap } from "@/frontend/components/LocationMap";
 import { Seo } from "@/components/Seo";
 import { ArrowLeft, Calendar, Layers, User, X, ShieldCheck, Wrench } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
@@ -695,7 +696,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                                 {item.year}
                               </span>
                             ) : (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800 md:text-right">
+                              <div className="whitespace-pre-wrap w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-r-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800 md:text-right">
                                 {item.text}
                               </div>
                             )}
@@ -707,7 +708,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                           {/* Right Side */}
                           <div className="md:col-span-6 md:pl-8 flex items-center md:justify-start">
                             {pillOnLeft ? (
-                              <div className="w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800">
+                              <div className="whitespace-pre-wrap w-full md:max-w-[440px] bg-white rounded-md px-5 py-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.06)] border-l-2 border-[#C87A24] text-sm sm:text-[15px] leading-relaxed text-slate-800">
                                 {item.text}
                               </div>
                             ) : (
@@ -772,6 +773,8 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
               </section>
             );
           })()}
+
+          <LocationMap />
         </main>
 
         <div className="relative z-20 bg-white">
@@ -915,7 +918,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     {activePost.excerpt}
                   </p>
                 )}
-                <p className="text-sm text-slate-600 leading-[1.85] whitespace-pre-line">
+                <p className="text-sm text-slate-600 leading-[1.85] whitespace-pre-wrap">
                   {activePost.content || activePost.excerpt}
                 </p>
               </div>
@@ -1004,7 +1007,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                       {sec.heading}
                     </h2>
-                    <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
+                    <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-wrap">
                       {sec.description}
                     </p>
                     {hasCta && (
@@ -1065,7 +1068,7 @@ export default function CorporatePage({ defaultSlug }: CorporatePageProps) {
                     highlight.image ? "lg:col-span-7" : "lg:col-span-12"
                   }
                 >
-                  <p className="text-xs sm:text-[14px] leading-[1.9] text-emerald-50 whitespace-pre-line">
+                  <p className="text-xs sm:text-[14px] leading-[1.9] text-emerald-50 whitespace-pre-wrap">
                     {highlight.description}
                   </p>
                 </div>

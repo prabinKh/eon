@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { ArrowLeft, ArrowRight, Clock, Layers, Wrench } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Header } from "./components/Header";
@@ -135,10 +135,7 @@ export default function ServiceCenterDetailPage() {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 pb-16 lg:pb-0 flex flex-col">
-      <Helmet>
-        <title>{`${matchedCard.title} | EON Authorized Service Center`}</title>
-        <meta name="description" content={overviewIntro} />
-      </Helmet>
+      <Seo title={`${matchedCard.title} | Authorized Service Center`} description={overviewIntro} />
 
       <Header />
 
@@ -218,7 +215,7 @@ export default function ServiceCenterDetailPage() {
                   <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
                     {sec.heading}
                   </h2>
-                  <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-line">
+                  <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-wrap">
                     {sec.description}
                   </p>
                   <div className="pt-2">

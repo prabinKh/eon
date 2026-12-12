@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/frontend/components/Header";
 import { Footer } from "@/frontend/components/Footer";
 import { MobileBottomNav } from "@/frontend/components/MobileBottomNav";
@@ -20,37 +20,31 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0 flex flex-col">
-      <Helmet>
-        <title>{`${companyName} | Nepal’s Leading ICT & Consumer Electronic Distributor`}</title>
-        <meta 
-          name="description" 
-          content={`${companyName} is Nepal’s leading ICT & electronics distributor. From laptops to servers, surveillance, and optical networking, we power innovation with global brands.`} 
-        />
-        <meta 
-          name="keywords" 
-          content="Server, Dell Cloud, Dahua, CP Plus, Ant Esports, Intex, Bestor, storage, data center, ONT, surveillance, router, networking tool, cyber security, Nepal ICT" 
-        />
-        <link rel="canonical" href={window.location.origin} />
-        
-        {/* Open Graph / Facebook */}
-        <meta property="og:title" content={`${companyName} | Nepal’s Leading ICT & Consumer Electronic Distributor`} />
-        <meta property="og:description" content="At the frontier of Technology, Marketing, Distribution and Services in Nepal." />
-        <meta property="og:url" content={window.location.origin} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={company?.logo || "/eontechnology-logo.png"} />
-
-        {/* Structured Data (JSON-LD) */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
+      <Seo
+        title={`${companyName} | Nepal’s Leading ICT & Consumer Electronic Distributor`}
+        description={`${companyName} is Nepal’s leading ICT & electronics distributor. From laptops to servers, surveillance, and optical networking, we power innovation across Nepal.`}
+        image={company?.logo || "/eontechnology-logo.png"}
+        path="/"
+        jsonLd={[
+          {
             "@type": "Organization",
-            "name": companyName,
-            "url": window.location.origin,
-            "logo": company?.logo || `${window.location.origin}/eontechnology-logo.png`,
-            "description": "Nepal’s Leading ICT & Consumer Electronic Distributor and Infrastructure Provider."
-          })}
-        </script>
-      </Helmet>
+            name: companyName,
+            url: `${window.location.origin}/`,
+            logo: company?.logo || `${window.location.origin}/eontechnology-logo.png`,
+            description: "Nepal’s Leading ICT & Consumer Electronic Distributor and Infrastructure Provider.",
+          },
+          {
+            "@type": "WebSite",
+            name: companyName,
+            url: `${window.location.origin}/`,
+            potentialAction: {
+              "@type": "SearchAction",
+              target: { "@type": "EntryPoint", urlTemplate: `${window.location.origin}/search?q={search_term_string}` },
+              "query-input": "required name=search_term_string",
+            },
+          },
+        ]}
+      />
 
       {/* Main Header / Navigation */}
       <Header />
