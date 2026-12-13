@@ -394,12 +394,13 @@ def parse_price(data: dict, brand_name: str, chain: list[str], default_price: De
 def parse_downloads(raw_downloads) -> tuple[str | None, list[dict]]:
     downloads = []
     datasheet_url = None
+    from efrontend.documents import guess_document_type, keep_one_datasheet
     if isinstance(raw_downloads, list):
         for item in raw_downloads:
             if isinstance(item, dict):
                 title = (item.get("title") or item.get("name") or "Document").strip()
                 url = normalize_url(item.get("url") or item.get("download_url") or "")
-                file_type = item.get("type") or "Datasheet"
+                file_type = item.get("type") or guess_document_type(title, url)
                 size = item.get("size") or ""
                 if url:
                     downloads.append({"name": title, "url": url, "type": file_type, "size": size})
@@ -412,7 +413,7 @@ def parse_downloads(raw_downloads) -> tuple[str | None, list[dict]]:
                     datasheet_url = u
     if not datasheet_url and downloads:
         datasheet_url = downloads[0]["url"]
-    return datasheet_url, downloads
+    return datasheet_url, keep_one_datasheet(downloads)
 
 
 def run_import(

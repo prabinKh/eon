@@ -1,3 +1,4 @@
+import { getApiErrorMessage } from "@/api/utils";
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate, useParams, useOutletContext } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
@@ -733,7 +734,7 @@ const EditProduct = () => {
       }, 2000);
     } catch (error: unknown) {
       console.error("Error updating product:", error);
-      toast.error((error as Error).message || "Failed to update product.");
+      toast.error(getApiErrorMessage(error, "Failed to update product."));
     } finally {
       setLoading(false);
     }

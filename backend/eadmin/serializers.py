@@ -197,9 +197,9 @@ class AdminProductSerializer(serializers.ModelSerializer):
             if doc_type not in self.DOCUMENT_TYPES:
                 doc_type = 'Other'
             clean.append({'name': name, 'title': name, 'url': url[:500], 'type': doc_type})
-        if sum(1 for d in clean if d['type'] == 'Datasheet') > 1:
-            raise serializers.ValidationError('Only one document can be the datasheet.')
-        return clean
+        # One main datasheet: extra ones get the type their name suggests instead of failing the save
+        from efrontend.documents import keep_one_datasheet
+        return keep_one_datasheet(clean)
         # Mark category and brand as NOT model fields for the base validation
         # by ensuring they are overwritten by the CharFields above.
     

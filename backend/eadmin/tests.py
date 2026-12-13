@@ -63,11 +63,18 @@ class AdminProductSerializerTest(TestCase):
         self.assertEqual([d["type"] for d in product.downloads], ["Datasheet", "User Manual", "Other"])
         self.assertEqual(product.downloads[2]["name"], "cert.pdf")
         self.assertEqual(product.description, "First paragraph.\n\nSecond paragraph.")
-        # bad links and two datasheets are refused
-        for bad in ([{"name": "x", "url": "javascript:alert(1)"}],
-                    [{"url": "/media/a.pdf", "type": "Datasheet"}, {"url": "/media/b.pdf", "type": "Datasheet"}]):
-            s = AdminProductSerializer(product, data={"downloads": bad}, partial=True)
-            self.assertFalse(s.is_valid())
+        # bad links are refused
+        s = AdminProductSerializer(product, data={"downloads": [{"name": "x", "url": "javascript:alert(1)"}]}, partial=True)
+        self.assertFalse(s.is_valid())
+        # several "Datasheet" documents (old imports) still save: the first stays, the rest are retyped by name
+        s = AdminProductSerializer(product, data={"downloads": [
+            {"name": "Main", "url": "/media/a.pdf", "type": "Datasheet"},
+            {"name": "Cooler Brochure", "url": "/media/b.pdf", "type": "Datasheet"},
+            {"name": "E-Waste Management", "url": "/media/c.pdf", "type": "Datasheet"}]}, partial=True)
+        self.assertTrue(s.is_valid(), s.errors)
+        saved = s.save()
+        self.assertEqual([d["type"] for d in saved.downloads], ["Datasheet", "Brochure", "Other"])
+        self.assertEqual(saved.datasheet_url, "/media/a.pdf")
         # removing the datasheet clears the button
         s = AdminProductSerializer(product, data={"downloads": []}, partial=True)
         self.assertTrue(s.is_valid(), s.errors)
