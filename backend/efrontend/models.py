@@ -192,11 +192,8 @@ class Product(models.Model):
         if not self.slug:
             self.slug = slugify(self.name)
         
-        try:
-            from .media_utils import localize_product_media
-            localize_product_media(self)
-        except Exception:
-            pass
+        # Image and document links are stored exactly as given: a full URL stays a full URL
+        # (it is not downloaded and swapped for a /media/ path). Admin uploads are /media/ files already.
 
         if self.stock > 0:
             self.in_stock = True

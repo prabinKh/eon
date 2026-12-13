@@ -5357,6 +5357,56 @@
         "created_at": "2026-12-01T09:39:52.115Z",
         "updated_at": "2026-12-04T06:04:47.027Z"
       }
+    },
+    {
+      "model": "efrontend.category",
+      "pk": "5b0f6a52-8f43-4c55-9a0e-6d2b8e0c51a1",
+      "fields": {
+        "company": 1,
+        "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+        "name": "Smart Board",
+        "slug": "monitors-gaming-smart-board",
+        "description": "Interactive smart boards for classrooms and meeting rooms.",
+        "image": null,
+        "icon": "",
+        "is_active": true,
+        "order": 0,
+        "subcategories": [],
+        "brand_list": [
+          "Ant Esports",
+          "CP Plus",
+          "Dahua",
+          "Intex"
+        ],
+        "sections": [],
+        "created_at": "2026-12-04T06:04:40.094Z",
+        "updated_at": "2026-12-04T06:04:46.470Z"
+      }
+    },
+    {
+      "model": "efrontend.category",
+      "pk": "8c3d2e71-4b9a-4f1e-b6a5-2f7c9d0e8a34",
+      "fields": {
+        "company": 1,
+        "parent": "84e07170-a113-4396-a0c2-e7b44acae474",
+        "name": "Projectors",
+        "slug": "monitors-gaming-projectors",
+        "description": "Smart projectors for home cinema, classrooms and presentations.",
+        "image": null,
+        "icon": "",
+        "is_active": true,
+        "order": 1,
+        "subcategories": [],
+        "brand_list": [
+          "Ant Esports",
+          "CP Plus",
+          "Dahua",
+          "Intex"
+        ],
+        "sections": [],
+        "created_at": "2026-12-04T06:04:40.094Z",
+        "updated_at": "2026-12-04T06:04:46.470Z"
+      }
     }
   ],
   "brands": [

@@ -689,7 +689,7 @@
               {
                 "heading": "Motherboard",
                 "description": "Reliable Intel and AMD desktop motherboards supporting high-speed DDR4/DDR5 memory, NVMe M.2 slots, Gigabit LAN, and solid-state power delivery. Engineered for commercial workstations, educational labs, and custom PC integrators with official EON Technology warranty backing.",
-                "image": "/media/products/images/85d1064ae9_photo-1587829741301-dc798b83.png",
+                "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
                 "category_slug": "motherboards",
                 "cta_text": "View Product",
                 "cta_link": "/category/motherboards"
@@ -697,7 +697,7 @@
               {
                 "heading": "Cabinet",
                 "description": "ATX, Micro-ATX, and Mini-ITX desktop and mid-tower PC cabinets built with optimized front-mesh airflow, tempered glass panels, tool-less drive bays, and multi-fan cooling support — ideal for corporate office desktops and high-airflow custom builds.",
-                "image": "/media/products/images/ec43d04018_01_64cd8c22-12d5-4452-b6f1-d.png",
+                "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/01_64cd8c22-12d5-4452-b6f1-dab1cba67ab6.png",
                 "category_slug": "gaming-cabinets",
                 "cta_text": "View Product",
                 "cta_link": "/category/gaming-cabinets"
@@ -705,7 +705,7 @@
               {
                 "heading": "SMPS",
                 "description": "Heavy-duty Switch Mode Power Supplies (SMPS) and 80+ certified PSUs with OVP, UVP, and short-circuit surge protection to safeguard motherboards, drives, and surveillance cameras against Nepal's voltage fluctuations.",
-                "image": "/media/products/images/1a7f0eaf07_3f5742eb-d03e-4610-bbbd-0f5b.jpg",
+                "image": "https://cpplusworld.com/prodassets/product/small/3f5742eb-d03e-4610-bbbd-0f5bbbcbdb81.jpg",
                 "category_slug": "cctv-smps-racks-cables",
                 "cta_text": "View Product",
                 "cta_link": "/category/cctv-smps-racks-cables"
@@ -777,7 +777,7 @@
               {
                 "heading": "Cabinet",
                 "description": "High-airflow Ant Esports mid-tower and full-tower RGB gaming cabinets engineered with tempered glass side panels, mesh front intakes, spacious GPU clearance, and liquid-cooler radiator support for custom esports rigs.",
-                "image": "/media/products/images/ec43d04018_01_64cd8c22-12d5-4452-b6f1-d.png",
+                "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/01_64cd8c22-12d5-4452-b6f1-dab1cba67ab6.png",
                 "category_slug": "gaming-cabinets",
                 "cta_text": "View Product",
                 "cta_link": "/category/gaming-cabinets"
@@ -793,7 +793,7 @@
               {
                 "heading": "Monitor",
                 "description": "Ultra-smooth frameless and curved gaming monitors with 144Hz–180Hz refresh rates, 1ms MPRT response time, vibrant sRGB color reproduction, and HDMI / DisplayPort multi-input connectivity for zero motion blur.",
-                "image": "/media/products/images/a55ad32c29_photo-1527443224154-c4a3942d.png",
+                "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
                 "category_slug": "frameless-curved-monitors",
                 "cta_text": "View Product",
                 "cta_link": "/category/frameless-curved-monitors"
@@ -801,7 +801,7 @@
               {
                 "heading": "SMPS",
                 "description": "80+ Bronze & Gold certified gaming Power Supply Units (SMPS) from Ant Esports delivering stable 12V single-rail output, active PFC, flat black modular cables, and full OVP/UVP/SCP electrical protection for high-TDP GPUs.",
-                "image": "/media/products/images/2c6f43bbd1_1_316f996a-56b8-4118-b68e-c9.png",
+                "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/1_316f996a-56b8-4118-b68e-c99c62bfaf16.png",
                 "category_slug": "gaming-coolers-fans",
                 "cta_text": "View Product",
                 "cta_link": "/category/gaming-coolers-fans"
@@ -825,7 +825,7 @@
               {
                 "heading": "Switch",
                 "description": "Layer-2 cloud-managed, smart-managed, and unmanaged Gigabit Ethernet switches designed for commercial offices, campuses, and enterprise server racks — featuring SFP fiber uplinks, VLAN traffic segmentation, and non-blocking switching capacity.",
-                "image": "/media/products/images/404731aece_photo-1544197150-b99a580bb7a.png",
+                "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
                 "category_slug": "poe-ethernet-switches",
                 "cta_text": "View Product",
                 "cta_link": "/category/poe-ethernet-switches"
@@ -849,7 +849,7 @@
               {
                 "heading": "DVR",
                 "description": "Reliable penta-brid XVR / Digital Video Recorders (DVR) engineered for HDCVI, AHD, TVI, CVBS, and IP hybrid deployments — supporting long-distance coaxial transmission, mobile app remote playback, and continuous 24/7 surveillance recording.",
-                "image": "/media/products/images/221b767419_photo-1557597774-9d273605dfa.png",
+                "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
                 "category_slug": "nvrs-xvrs-dvrs",
                 "cta_text": "View Product",
                 "cta_link": "/category/nvrs-xvrs-dvrs"
@@ -873,7 +873,7 @@
               {
                 "heading": "AI Camera",
                 "description": "Intelligent WizSense & AI-powered Network IP Cameras engineered with deep-learning perimeter protection, accurate human/vehicle SMD 4.0 detection, active deterrence sirens, and real-time analytics for banks, enterprises, and smart commercial sites.",
-                "image": "/media/products/images/4549775ca0_1_0_01_04_40170_347603234_cr.png",
+                "image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_04_40170/ProductImage/1_0_01_04_40170_347603234_crop_thumb.png",
                 "category_slug": "network-ip-cameras",
                 "cta_text": "View Product",
                 "cta_link": "/category/network-ip-cameras"
@@ -881,7 +881,7 @@
               {
                 "heading": "Normal Camera",
                 "description": "Reliable everyday Full-HD 2MP and 4MP HDCVI Bullet and Dome CCTV cameras built with weather-resistant IP67 enclosures, crisp wide-angle fixed optics, and dependable plug-and-play installation for homes, retail shops, and offices.",
-                "image": "/media/products/images/221b767419_photo-1557597774-9d273605dfa.png",
+                "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
                 "category_slug": "hdcvi-analog-cameras",
                 "cta_text": "View Product",
                 "cta_link": "/category/hdcvi-analog-cameras"
@@ -897,7 +897,7 @@
               {
                 "heading": "Wireless Camera",
                 "description": "Wire-free Wi-Fi Pan & Tilt indoor cameras, 4G SIM outdoor bullet cameras, and optical-zoom PTZ cameras offering two-way audio talk, smartphone cloud alerts, microSD edge recording, and flexible zero-conduit deployment.",
-                "image": "/media/products/images/4549775ca0_1_0_01_04_40170_347603234_cr.png",
+                "image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_04_40170/ProductImage/1_0_01_04_40170_347603234_crop_thumb.png",
                 "category_slug": "ptz-wifi-cameras",
                 "cta_text": "View Product",
                 "cta_link": "/category/ptz-wifi-cameras"
