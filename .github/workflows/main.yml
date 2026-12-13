@@ -225,28 +225,6 @@ jobs:
               chmod 600 "$PAGE_DATA_RESTORE_MARKER"
             fi
 
-            # One time only: delete all products and reload them from all_page_data_json/db_backup/06_products.json
-            # (full image URLs, Smart Board / Projectors categories). The marker file makes later pushes skip this.
-            # To run it again on purpose, delete the marker on the server or change "v1" below.
-            PRODUCT_RELOAD_MARKER="$BACKUP_DIR/eon-products-reloaded-v1"
-            if [ ! -f "$PRODUCT_RELOAD_MARKER" ]; then
-              PRODUCT_RELOAD_DB_BACKUP="$BACKUP_DIR/eon-deploy-before-product-reload-$(date +%Y%m%d-%H%M%S).sql"
-              echo "Backing up the database before reloading all products..."
-              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T db pg_dump -U algoflow_user -d algoflow > "$PRODUCT_RELOAD_DB_BACKUP.tmp"
-              if [ ! -s "$PRODUCT_RELOAD_DB_BACKUP.tmp" ]; then
-                echo "ERROR: Database backup is empty; refusing to reload products."
-                exit 1
-              fi
-              mv "$PRODUCT_RELOAD_DB_BACKUP.tmp" "$PRODUCT_RELOAD_DB_BACKUP"
-              chmod 600 "$PRODUCT_RELOAD_DB_BACKUP"
-              echo "Reloading all products (one time)..."
-              echo "$SSH_PASS" | sudo -S docker compose -p "$PROJECT_NAME" -f docker-compose.yml exec -T app sh -c 'cd /app/backend && python manage.py reload_products --confirm'
-              touch "$PRODUCT_RELOAD_MARKER"
-              chmod 600 "$PRODUCT_RELOAD_MARKER"
-            else
-              echo "Products were already reloaded once ($PRODUCT_RELOAD_MARKER); skipping."
-            fi
-
             curl --fail --silent --show-error --max-time 15 http://127.0.0.1:3301/api/health > /dev/null
             curl --fail --silent --show-error --max-time 15 http://127.0.0.1:8801/api/store/products/ > /dev/null
 

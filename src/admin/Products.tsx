@@ -2,7 +2,7 @@ import { useState, useMemo, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useOutletContext } from "react-router-dom";
 
-import { Package, Search, Plus, Edit2, Trash2, ExternalLink, Filter, Upload, X, Check, CloudUpload, FileSpreadsheet, PlayCircle, Loader2 } from "lucide-react";
+import { Package, Search, Plus, Edit2, Trash2, ExternalLink, Filter, Upload, X, Check, CloudUpload, FileSpreadsheet, PlayCircle, Loader2, Tags, Boxes, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import { type Product } from "@/lib/types";
@@ -20,6 +20,9 @@ const stockStatusOf = (p: Product) => {
   const qty = Number(p.stockCount ?? p.stock ?? 0);
   return { qty, status: qty <= 0 ? "out" as const : qty <= LOW_STOCK ? "low" as const : "in" as const };
 };
+/** The brand name shown for a product (the API sends brand_name; brand may be an id) */
+const brandOf = (p: Product) =>
+  (p.brand_name || (typeof p.brand === "string" && !/^[0-9a-f-]{36}$/i.test(p.brand) ? p.brand : "") || "No brand").trim();
 
 interface ParsedProduct {
   name: string;
@@ -43,6 +46,7 @@ const AdminProducts = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedBrand, setSelectedBrand] = useState<string>("All");
   const [stockFilter, setStockFilter] = useState<"all" | "out" | "low" | "hidden">("all");
 
   // Bulk Upload states
@@ -101,11 +105,26 @@ const AdminProducts = () => {
       product.category_name,
     ].some((field) => (field || "").toLowerCase().includes(q));
     const matchesCategory = selectedCategory === "All" || product.category === selectedCategory;
+    const matchesBrand = selectedBrand === "All" || brandOf(product) === selectedBrand;
     const matchesStock =
       stockFilter === "all" ||
       (stockFilter === "hidden" ? product.is_active === false : stockStatusOf(product).status === stockFilter);
-    return matchesSearch && matchesCategory && matchesStock;
-  }), [products, searchTerm, selectedCategory, stockFilter]);
+    return matchesSearch && matchesCategory && matchesBrand && matchesStock;
+  }), [products, searchTerm, selectedCategory, selectedBrand, stockFilter]);
+
+  // Catalogue summary shown at the top: totals and how many products each brand has
+  const summary = useMemo(() => {
+    const byBrand = new Map<string, number>();
+    let units = 0;
+    let live = 0;
+    for (const p of products) {
+      byBrand.set(brandOf(p), (byBrand.get(brandOf(p)) || 0) + 1);
+      units += Math.max(0, stockStatusOf(p).qty);
+      if (p.is_active !== false) live += 1;
+    }
+    const brands = [...byBrand.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return { brands, units, live, brandCount: brands.filter(([name]) => name !== "No brand").length };
+  }, [products]);
 
   const stockCounts = useMemo(() => ({
     out: products.filter(p => stockStatusOf(p).status === "out").length,
@@ -285,6 +304,60 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
           </div>
 
 
+          {/* Catalogue summary */}
+          <section aria-label="Catalogue summary" className="space-y-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { icon: Package, label: "Products", value: products.length, note: "in the catalogue", tone: "text-blue-600 bg-blue-50 dark:bg-blue-500/10" },
+                { icon: Tags, label: "Brands", value: summary.brandCount, note: "with products", tone: "text-violet-600 bg-violet-50 dark:bg-violet-500/10" },
+                { icon: Boxes, label: "Units in stock", value: summary.units, note: `${stockCounts.out} out of stock · ${stockCounts.low} low`, tone: "text-emerald-600 bg-emerald-50 dark:bg-emerald-500/10" },
+                { icon: Eye, label: "On the website", value: summary.live, note: `${stockCounts.hidden} switched off`, tone: "text-orange-600 bg-orange-50 dark:bg-orange-500/10" },
+              ].map(({ icon: Icon, label, value, note, tone }) => (
+                <div key={label} className="bg-card rounded-2xl border border-border p-4 flex items-center gap-3 shadow-sm">
+                  <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${tone}`}><Icon size={20} /></span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{label}</p>
+                    <p className="text-2xl font-bold text-foreground leading-tight">{loading ? "…" : value.toLocaleString()}</p>
+                    <p className="text-[11px] text-muted-foreground truncate">{loading ? "" : note}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {summary.brands.length > 0 && (
+              <div className="bg-card rounded-2xl border border-border p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h2 className="text-sm font-bold text-foreground">Products by brand</h2>
+                  {selectedBrand !== "All" && (
+                    <button type="button" onClick={() => setSelectedBrand("All")} className="text-xs font-semibold text-blue-600 hover:underline">
+                      Show all brands
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {summary.brands.map(([name, count]) => {
+                    const active = selectedBrand === name;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedBrand(active ? "All" : name)}
+                        title={`Show only ${name} products`}
+                        className={`inline-flex items-center gap-2 pl-3 pr-1.5 py-1 rounded-full text-xs font-semibold border transition-all ${
+                          active ? "bg-blue-600 border-blue-600 text-white shadow-sm" : "bg-background border-border text-foreground hover:border-blue-500"
+                        }`}
+                      >
+                        {name}
+                        <span className={`min-w-[1.5rem] px-1.5 py-0.5 rounded-full text-[11px] text-center ${active ? "bg-white/20" : "bg-muted text-muted-foreground"}`}>{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </section>
+
           <div className={`flex flex-col md:flex-row items-center justify-between transition-all duration-300 ${searchOpen ? "gap-0" : "gap-4"}`}>
             <div className={`relative w-full shrink-0 transition-all duration-300 ease-out ${searchOpen ? "md:w-full" : "md:w-80"}`}>
               <Search
@@ -377,6 +450,9 @@ Summit Fold5 DualPad Tablet,899.00,Phones,Summit,Folding multi-screen mobile wor
                 {f.label}
               </button>
             ))}
+            <span className="ml-auto text-xs font-semibold text-muted-foreground">
+              Showing {filteredProducts.length} of {products.length} products{selectedBrand !== "All" ? ` · ${selectedBrand}` : ""}
+            </span>
             {stockCounts.out > 0 && stockFilter === "out" && (
               <span className="text-xs text-muted-foreground">Out-of-stock products stay on the website until you switch them off.</span>
             )}
