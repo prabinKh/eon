@@ -323,7 +323,7 @@
       "id": "2e82e0c3-7263-4565-8c2d-3aea5e502e6d",
       "name": "HP",
       "slug": "hp",
-      "logo": null,
+      "logo": "/brands/hp.png",
       "product_count": 2,
       "href": "/brand/hp"
     },
@@ -347,7 +347,7 @@
       "id": "6b7e61a1-aa89-4062-a0ea-7a83e55e3ece",
       "name": "Posiflex",
       "slug": "posiflex",
-      "logo": null,
+      "logo": "/brands/posiflex.png",
       "product_count": 17,
       "href": "/brand/posiflex"
     },
@@ -355,7 +355,7 @@
       "id": "172fc7dd-ec4b-403a-8b0b-5d43768a8dec",
       "name": "Sunson IoT",
       "slug": "sunson-iot",
-      "logo": null,
+      "logo": "/brands/sunson-iot.png",
       "product_count": 7,
       "href": "/brand/sunson-iot"
     }

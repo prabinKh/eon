@@ -5,45 +5,58 @@
     "/solutions/:slug"
   ],
   "page": "Solutions & Channel Partner",
-  "channel_partner_page": {},
+  "channel_partner_page": {
+    "hero_description": "Grow your business with genuine stock from 9 global brands, dealer pricing and a distributor that stands behind every sale: surveillance, networking, storage, laptops, POS and gaming, all from one partner.",
+    "solutions_subheading": "Complete technology categories, ready for your customers, with genuine warranty and local support."
+  },
   "showcase_items": [
     {
       "id": "storage",
       "title": "Storage",
-      "desc": "High-speed NVMe SSDs, enterprise HDDs, NAS storage, and external backup drives.",
+      "desc": "Dahua NVMe and SATA SSDs, microSD cards, external drives and USB flash storage.",
       "image": "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/storage",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "Having an industry-leading storage system is critical for modern organizations. EON Technology partners with Nepal's dealers, system integrators, and enterprise IT teams to deliver certified primary storage, enterprise SAN/NAS arrays, high-speed NVMe SSDs, and automated backup appliances engineered for 24/7 availability.",
-        "overview_continuation": "Whether establishing a new datacenter or upgrading mission-critical workloads across banking, telecom, healthcare, or public sector deployments, our authorized portfolio covers everything from cost-effective DAS and hybrid flash systems to Tier-0 all-NVMe infrastructure backed by local manufacturer warranty support.",
+        "overview_intro": "Data has to be fast to reach and safe to keep. EON Technology supplies Dahua storage for every need, from NVMe boot drives in workstations to microSD cards in cameras and portable drives for backup.",
+        "overview_continuation": "Every drive is genuine, serial-tracked and covered by manufacturer warranty, with local replacement support through our service desk in Kathmandu.",
         "detail_sections": [
           {
-            "heading": "NVMe",
-            "description": "Discover reliable, high-performance and affordable storage solutions from **Dahua, INTEX, and HEXA**, designed to meet the growing data storage needs of businesses, professionals, and everyday users. Whether you need ultra-fast NVMe and SSD storage for improved system performance, dependable hard disk drives for large-capacity data storage, convenient SD cards for portable devices, or high-speed USB pen drives for effortless file transfers, these storage solutions offer the flexibility and reliability you need. With a wide range of storage capacities, performance options, and form factors, Dahua, INTEX, and HEXA provide practical solutions for desktops, laptops, surveillance systems, and other digital applications – helping you store, access, transfer, and protect your valuable data with confidence.",
-            "image": "https://infotechsnepal.com.np/wp-content/uploads/2025/11/71z2JVVagmL._SL1500_-1024x732.jpg"
+            "heading": "NVMe SSD",
+            "description": "Give any laptop or desktop a new lease of life with Dahua C900 series NVMe SSDs. Built on the M.2 form factor and the PCIe Gen3 x4 interface, they deliver dramatically faster boot times, quicker application launches and smoother multitasking than traditional hard drives. Capacities from 128 GB to 1 TB cover everything from a budget office upgrade to a workstation handling large files. With no moving parts, they run silently and stand up to daily travel. Every drive is genuine, serial-tracked and covered by manufacturer warranty, with replacement support handled locally in Kathmandu.",
+            "image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_06_10495/ProductImage/1_0_01_06_10495_109365969_thumb.png",
+            "cta_text": "View Products",
+            "cta_link": "/search?q=nvme"
           },
           {
-            "heading": "SD Card",
-            "description": "Discover reliable and high-performance storage with **Dahua, INTEX, and HEXA SD Cards**, designed to provide convenient and secure data storage for a wide range of digital devices. Whether you need to capture high-quality photos and videos, expand storage capacity, or record and transfer important files, these SD cards offer dependable performance and easy accessibility. Available in multiple storage capacities and speed options, they are suitable for digital cameras, smartphones, surveillance devices, and other compatible equipment – giving you the flexibility and confidence to store, access, and manage your valuable data wherever you go.",
-            "image": "https://cdn.shopify.com/s/files/1/0460/2567/0805/files/DAHUA-64GB-CL10-MICRO-SD-CARD.jpg?v=1687650897"
+            "heading": "microSD Card",
+            "description": "Dahua C100 microSD cards are made for devices that never stop recording. CCTV cameras, dash cams and baby monitors write data around the clock, and ordinary cards can wear out or corrupt footage just when you need it most. The C100 series is built for that continuous workload, with capacities from 32 GB up to 512 GB. The same cards work just as well in phones, tablets and drones. Each card is genuine Dahua stock with manufacturer warranty, so installers get fewer callbacks and customers get recordings they can trust.",
+            "image": "https://material.dahuasecurity.com/uploads/image/20210825/4_thumb.png",
+            "cta_text": "View Products",
+            "cta_link": "/search?q=microsd"
           },
           {
-            "heading": "SSD",
-            "description": "Upgrade your computing experience with **Dahua, INTEX, and HEXA SSDs**, designed to deliver fast, reliable, and efficient storage solutions for modern devices. Whether you are upgrading a desktop, laptop, or workstation, solid-state drives provide faster boot times, quicker application loading, smooth multitasking, and improved overall system responsiveness. Available in multiple storage capacities and form factors, these SSDs offer dependable performance for everyday computing, business applications, and professional workloads – helping you enhance productivity, reduce waiting times, and enjoy a faster computing experience.",
-            "image": "https://technoholicnepal.com/wp-content/uploads/2026/05/Dahua-2TB-SATA-SSD-4-1024x1024-1.jpg"
+            "heading": "SATA SSD",
+            "description": "A SATA SSD is the simplest, most cost-effective upgrade you can make to an older computer. Dahua 2.5-inch SATA solid-state drives fit the same bay as a laptop hard drive and connect to any desktop with a standard SATA port. The difference is immediate: Windows starts in seconds, programs open without the wait and the whole system feels responsive again. For offices with older machines, it extends their life for a fraction of the cost of replacement. Every drive is genuine and covered by manufacturer warranty, with claims handled locally.",
+            "image": "https://material.dahuasecurity.com/uploads/image/20210113/C8001_thumb.png",
+            "cta_text": "View Products",
+            "cta_link": "/search?q=ssd"
           },
           {
-            "heading": "Hard Disk",
-            "description": "Explore reliable, high-capacity data storage solutions with **Dahua, INTEX, and HEXA Hard Disk Drives (HDDs)**, designed to meet the growing storage demands of businesses and everyday users. Whether you need to store important business documents, manage large files, back up valuable data, or support continuous surveillance recording, these hard drives provide dependable storage for a wide range of applications. Available in multiple storage capacities and configurations, they are suitable for desktop computers, laptops, servers, and CCTV surveillance systems – offering practical solutions to store, manage, and access your valuable data with confidence.",
-            "image": "https://dealayo.com/media/catalog/product/d/a/dahua-st6000vx001.png?width=265&height=265&store=default&image-type=image"
+            "heading": "External Hard Disk",
+            "description": "Important files deserve more than one copy. Dahua E10 external hard drives make backup simple: plug into any computer over USB 3.0 and copy projects, accounts, photos or exported CCTV footage in minutes. With 1 TB and 2 TB capacities, they hold years of documents or weeks of video, and their compact design makes it easy to keep a backup off site. They suit businesses handing over surveillance evidence and anyone who has lost data to a failed laptop. Each drive is genuine Dahua stock with manufacturer warranty and local support.",
+            "image": "https://material.dahuasecurity.com/uploads/image/20210825/122_thumb.png",
+            "cta_text": "View Products",
+            "cta_link": "/search?q=external%20hard%20disk"
           },
           {
-            "heading": "Penderive",
-            "description": "Discover convenient, reliable, and portable data storage with **Dahua, INTEX, and HEXA USB Flash Drives**, designed to make storing, transferring, and sharing files effortless. Whether you need to carry important business documents, transfer photos and videos, back up essential data, or access files on the go, these pen drives offer a practical and compact storage solution. Available in multiple storage capacities and USB interface options, they provide easy connectivity across compatible laptops, desktops, and other digital devices – keeping your important data accessible whenever and wherever you need it.",
-            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdcb2dp1iIcNnzn4TFL36WpbpMZEczI6j70AjYmK8ulfQN3JQBWz3B5sVS&s=10"
+            "heading": "Pen Drive",
+            "description": "For quick, everyday file transfer, nothing beats a reliable pen drive. Dahua U156 USB flash drives offer simple plug-and-play storage in a sturdy, compact body that fits on a keyring, ideal for students and offices. For more demanding users, Dahua S809 solid-state USB disks combine USB-A and USB-C connectors, so one drive works with laptops, desktops, tablets and modern phones, with solid-state speed. Every unit is genuine and covered by manufacturer warranty, so there is no risk of counterfeit drives that report fake capacity and lose your files. Small, simple and dependable, it is storage you can always carry.",
+            "image": "https://material.dahuasecurity.com/uploads/image/20210624/2-24_thumb.png",
+            "cta_text": "View Products",
+            "cta_link": "/search?q=usb"
           }
         ]
       }
@@ -51,52 +64,52 @@
     {
       "id": "computer-accessories",
       "title": "Computer Accessories",
-      "desc": "Keyboards, mice, USB-C hubs, docking stations, cables, and workstation peripherals.",
+      "desc": "Keyboards, mice, cabinets, power supplies and everyday peripherals",
       "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/computer-accessories",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "EON Technology Pvt. Ltd. supplies complete desktop assembly components and office peripherals across Nepal — connecting dealers and corporate IT buyers with genuine Mouse, Motherboard, Cabinet, SMPS, and Keyboard lineups backed by official distributor warranty.",
-        "overview_continuation": "Every component batch is serialized, voltage-tested for local power conditions, and supported by rapid RMA replacement through our Authorized Service Hub at Ganabahal, Kathmandu.",
+        "overview_intro": "Everything a desk needs to work well. EON Technology supplies keyboards, mice, PC cabinets, power supplies and accessories from Intex and Ant Esports to dealers, offices and system builders across Nepal.",
+        "overview_continuation": "Genuine products, steady stock and manufacturer warranty on every unit.",
         "detail_sections": [
           {
             "heading": "Mouse",
-            "description": "High-precision wired USB, wireless 2.4GHz, and ergonomic RGB optical mice engineered for office productivity, retail billing counters, and esports gaming setups. Featuring responsive DPI adjustment, durable micro-switches, and comfortable contoured grips across Intex, Ant Esports, and Bestor.",
-            "image": "/media/products/images/7c71f54dc9_Artboard_3_11.png",
+            "description": "The mouse is the tool your hand uses all day, so it should be comfortable, precise and reliable. EON Technology supplies mice from Intex and Ant Esports for every kind of user. Office teams get dependable wired and wireless models, including keyboard and mouse combos that keep desks tidy. Billing counters get durable mice built for constant use, while gamers can step up to Ant Esports models with high-precision sensors and responsive buttons. Every mouse is genuine with manufacturer warranty, and dealers get consistent stock of popular models at fair margins.",
+            "image": "/content-media/products__images__7c71f54dc9_Artboard_3_11.png",
             "category_slug": "keyboards-mice",
             "cta_text": "View Product",
             "cta_link": "/category/keyboards-mice"
           },
           {
             "heading": "Motherboard",
-            "description": "Reliable Intel and AMD desktop motherboards supporting high-speed DDR4/DDR5 memory, NVMe M.2 slots, Gigabit LAN, and solid-state power delivery. Engineered for commercial workstations, educational labs, and custom PC integrators with official EON Technology warranty backing.",
-            "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",
+            "description": "The motherboard is the foundation every computer is built on, and choosing a dependable one saves trouble later. EON Technology supplies Intex motherboards for value desktops and office builds, including boards on popular Intel chipsets such as H61 and H310. They are a practical choice for refurbishing older machines, building computers for schools and offices, or replacing a failed board without changing the rest of the system. Every board is genuine with manufacturer warranty, and our team helps builders match the right board to the right processor and memory. Builds go together smoothly the first time.",
+            "image": "/content-media/products__images__85d1064ae9_photo-1587829741301-dc798b83.png",
             "category_slug": "motherboards",
             "cta_text": "View Product",
             "cta_link": "/category/motherboards"
           },
           {
             "heading": "Cabinet",
-            "description": "ATX, Micro-ATX, and Mini-ITX desktop and mid-tower PC cabinets built with optimized front-mesh airflow, tempered glass panels, tool-less drive bays, and multi-fan cooling support — ideal for corporate office desktops and high-airflow custom builds.",
-            "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/01_64cd8c22-12d5-4452-b6f1-dab1cba67ab6.png",
+            "description": "A good PC cabinet keeps components cool, quiet and protected while giving the build a look you are proud of. EON Technology distributes Ant Esports cabinets for every style of system, from compact cases for office desktops to gaming chassis with tempered-glass panels, mesh fronts for strong airflow and room for RGB fans and large graphics cards. Cable-management space and dust filters make assembly easier and keep systems reliable for longer. Every cabinet is genuine with manufacturer warranty, and pairs neatly with Ant Esports power supplies and peripherals. Build with confidence, from your first system to your hundredth.",
+            "image": "/content-media/products__images__ec43d04018_01_64cd8c22-12d5-4452-b6f1-d.png",
             "category_slug": "gaming-cabinets",
             "cta_text": "View Product",
             "cta_link": "/category/gaming-cabinets"
           },
           {
             "heading": "SMPS",
-            "description": "Heavy-duty Switch Mode Power Supplies (SMPS) and 80+ certified PSUs with OVP, UVP, and short-circuit surge protection to safeguard motherboards, drives, and surveillance cameras against Nepal's voltage fluctuations.",
-            "image": "https://cpplusworld.com/prodassets/product/small/3f5742eb-d03e-4610-bbbd-0f5bbbcbdb81.jpg",
+            "description": "The power supply is the most underrated part of any computer. A weak or unbranded SMPS can cause random restarts, damage components and fail at the worst moment, especially with Nepal's unstable mains power. EON Technology supplies dependable power supplies from Ant Esports and Intex, from efficient units for office desktops to higher-wattage models for gaming and workstation builds. Built-in protections help guard against over-voltage, short circuits and surges. Our team helps match the right wattage to each build, and every unit carries manufacturer warranty. It is the dependable heart every system deserves.",
+            "image": "/content-media/products__images__1a7f0eaf07_3f5742eb-d03e-4610-bbbd-0f5b.jpg",
             "category_slug": "cctv-smps-racks-cables",
             "cta_text": "View Product",
             "cta_link": "/category/cctv-smps-racks-cables"
           },
           {
             "heading": "Keyboard",
-            "description": "Full-size spill-resistant wired membrane keyboards, compact 82-key portable layouts, wireless combos, and tactile mechanical keyboards engineered for silent typing accuracy, long keycap life, and everyday commercial reliability.",
-            "image": "/media/products/images/eef16ab305_Artboard20.jpg",
+            "description": "From the office desk to the shop counter, a keyboard needs to be comfortable and built to last. EON Technology supplies keyboards from Intex and Ant Esports for every kind of user. Offices and schools get reliable full-size wired keyboards and wireless combos that keep workspaces clutter-free. Gamers can choose Ant Esports models with responsive keys and backlighting, and retailers can find POS-friendly keyboards in our Posiflex and Sunson IoT range. Every keyboard is genuine with manufacturer warranty, and dealers get steady stock of fast-moving models. Comfort on day one, reliability for years.",
+            "image": "/content-media/products__images__eef16ab305_Artboard20.jpg",
             "category_slug": "keyboards-mice",
             "cta_text": "View Product",
             "cta_link": "/category/keyboards-mice"
@@ -107,19 +120,19 @@
     {
       "id": "laptop",
       "title": "Laptop",
-      "desc": "Business ultrabooks, creator workstations, and high-performance portable laptops.",
+      "desc": "Acer, Lenovo and HP laptops for study, business and creative work",
       "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/laptop",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "EON Technology Pvt. Ltd. delivers authorized Acer and Lenovo laptops across Nepal — covering lightweight Student Laptops for education, enterprise-ready Professional Laptops for corporate offices, and high-performance Gaming Laptops for creators and esports teams.",
-        "overview_continuation": "Every laptop batch carries serial-tracked official manufacturer warranty, local RAM/NVMe upgrade options, and prioritized technical support at our Ganabahal Service Center.",
+        "overview_intro": "The right laptop for every user. EON Technology distributes genuine Acer, Lenovo and HP laptops, from lightweight everyday machines for students to dependable business notebooks for growing teams.",
+        "overview_continuation": "Every unit comes with official manufacturer warranty and local support in Kathmandu.",
         "detail_sections": [
           {
             "heading": "Student Laptops",
-            "description": "Lightweight, long-battery-life everyday laptops from Acer and Lenovo tailored for school students, university researchers, online learning, coding assignments, and campus projects. Built with reliable SSD storage, crisp anti-glare FHD displays, HD webcams, and official distributor warranty across Nepal.",
+            "description": "Students need a laptop that is light enough to carry every day, lasts through lectures and handles online classes and assignments without fuss. EON Technology distributes genuine Acer, Lenovo and HP laptops chosen for exactly that, including popular models such as the Lenovo IdeaPad Slim 3 and V15 series. Slim designs, comfortable keyboards, reliable webcams and fast SSD storage keep everyday work smooth for years of study. Every laptop comes with official manufacturer warranty and local support in Kathmandu, so parents and schools can buy with confidence. A great laptop makes learning easier every single day.",
             "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=80",
             "category_slug": "laptop",
             "cta_text": "View Product",
@@ -127,7 +140,7 @@
           },
           {
             "heading": "Professional Laptops",
-            "description": "Business-class Ultrabooks and mobile workstations engineered for corporate executives, financial analysts, software engineers, and field consultants. Featuring Intel Core / AMD Ryzen Pro processors, enterprise TPM security, aluminum chassis durability, and fast NVMe multitasking.",
+            "description": "For professionals, a laptop is the office you carry. EON Technology supplies business-ready laptops from Acer, Lenovo and HP that balance performance, portability and reliability for managers, accountants, engineers and field teams. Modern Intel and AMD processors, fast SSD storage and enough memory for multitasking keep the working day moving, while durable builds handle long hours and travel. For companies equipping whole teams, we help match models to roles and budgets. Every unit is genuine, serial-tracked and covered by official manufacturer warranty. It is the simplest way to give your people dependable tools and your IT team fewer problems.",
             "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=80",
             "category_slug": "laptop",
             "cta_text": "View Product",
@@ -135,7 +148,7 @@
           },
           {
             "heading": "Gaming Laptops",
-            "description": "High-refresh-rate RTX-powered gaming laptops built for competitive esports, 3D rendering, CAD modeling, and video production. Engineered with dual-fan thermal cooling, 144Hz+ IPS displays, DDR5 memory expansion, and official EON Technology warranty support.",
+            "description": "Gaming laptops pack desktop-class power into a machine you can take anywhere. EON Technology distributes the Acer Nitro range, built with dedicated graphics, high-performance Intel processors and cooling designed for long sessions. High-refresh displays keep fast-moving games smooth, and the same horsepower makes them excellent for video editing, 3D design and engineering software. They suit design students as well as serious gamers. Every laptop is genuine with manufacturer warranty and local support, and pairs perfectly with Ant Esports peripherals from our catalogue. Ask our team about the latest configurations, prices and availability today.",
             "image": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80",
             "category_slug": "laptop",
             "cta_text": "View Product",
@@ -147,27 +160,27 @@
     {
       "id": "gaming",
       "title": "Gaming",
-      "desc": "Esports gaming rigs, RGB chassis, mechanical keyboards, headsets, and liquid cooling.",
+      "desc": "Gaming peripherals, cabinets and power supplies from Ant Esports",
       "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/gaming",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "EON Technology Pvt. Ltd. powers Nepal's gaming cafés, esports arenas, PC builders, and enthusiast buyers with genuine Ant Esports, Acer, and Intex gaming gear — spanning airflow Cabinets, Gaming Laptops, high-refresh Monitors, and 80+ certified SMPS power supplies.",
-        "overview_continuation": "All gaming hardware is backed by official distributor warranty, serial verification, and component-level support from our Kathmandu Service Hub.",
+        "overview_intro": "Built for players who take their setup seriously. EON Technology brings Ant Esports keyboards, mice, headsets, cabinets and power supplies to Nepal's gamers, PC builders and gaming cafés.",
+        "overview_continuation": "Genuine gear with warranty support, so you can focus on the game, not the hardware.",
         "detail_sections": [
           {
             "heading": "Cabinet",
-            "description": "High-airflow Ant Esports mid-tower and full-tower RGB gaming cabinets engineered with tempered glass side panels, mesh front intakes, spacious GPU clearance, and liquid-cooler radiator support for custom esports rigs.",
-            "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/01_64cd8c22-12d5-4452-b6f1-dab1cba67ab6.png",
+            "description": "Your gaming PC deserves a cabinet that looks as good as it performs. EON Technology brings Ant Esports gaming chassis to Nepal, with tempered-glass panels that show off your build, mesh fronts for strong airflow and space for RGB fans, tall coolers and large graphics cards. Good airflow is not just about looks: cooler components run faster, quieter and last longer. Builder-friendly layouts with cable-routing space and dust filters make assembly easier. Every cabinet is genuine with manufacturer warranty and consistent availability across popular models. Pair them with Ant Esports peripherals for a coordinated setup.",
+            "image": "/content-media/products__images__ec43d04018_01_64cd8c22-12d5-4452-b6f1-d.png",
             "category_slug": "gaming-cabinets",
             "cta_text": "View Product",
             "cta_link": "/category/gaming-cabinets"
           },
           {
             "heading": "Gaming Laptop",
-            "description": "Esports-grade RTX gaming laptops featuring high-refresh 144Hz+ IPS displays, multi-heatpipe thermal cooling, PCIe Gen4 NVMe storage, and upgradable DDR5 RAM built for competitive gaming and creative rendering.",
+            "description": "Play anywhere without giving up performance. The Acer Nitro gaming laptops distributed by EON Technology combine dedicated graphics, powerful Intel processors and fast SSD storage in a portable body, so you can game at home, at a friend's place or between classes. High-refresh displays make fast action look smooth, and gaming-grade cooling keeps performance steady. The same hardware handles streaming, editing and design software with ease. Every unit is genuine with official warranty, ready to pair with an Ant Esports mouse, keyboard and headset. It is the complete package for players who want performance on the move.",
             "image": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80",
             "category_slug": "laptop",
             "cta_text": "View Product",
@@ -175,16 +188,16 @@
           },
           {
             "heading": "Monitor",
-            "description": "Ultra-smooth frameless and curved gaming monitors with 144Hz–180Hz refresh rates, 1ms MPRT response time, vibrant sRGB color reproduction, and HDMI / DisplayPort multi-input connectivity for zero motion blur.",
-            "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",
+            "description": "The monitor is your window into the game, and a good one changes how everything feels. EON Technology supplies monitors from Intex, Dahua and CP Plus, including Full HD gaming displays such as the Intex 24-inch gaming monitor. Higher refresh rates make motion smoother and aiming more precise, while sharp panels bring detail to games and films. Our range also covers reliable monitors for offices, billing counters and surveillance viewing. Every monitor is genuine with manufacturer warranty, and our team can help you choose the right display. Great visuals start with the right screen.",
+            "image": "/content-media/products__images__a55ad32c29_photo-1527443224154-c4a3942d.png",
             "category_slug": "frameless-curved-monitors",
             "cta_text": "View Product",
             "cta_link": "/category/frameless-curved-monitors"
           },
           {
             "heading": "SMPS",
-            "description": "80+ Bronze & Gold certified gaming Power Supply Units (SMPS) from Ant Esports delivering stable 12V single-rail output, active PFC, flat black modular cables, and full OVP/UVP/SCP electrical protection for high-TDP GPUs.",
-            "image": "https://cdn.shopify.com/s/files/1/0995/3709/2899/files/1_316f996a-56b8-4118-b68e-c99c62bfaf16.png",
+            "description": "A gaming PC is only as reliable as its power supply. Modern graphics cards draw serious power, and an unbranded SMPS can cause crashes, shutdowns or damage to expensive components. Ant Esports power supplies, distributed by EON Technology, deliver stable, clean power to gaming builds, with efficiency-rated models that run cooler and quieter under load. Built-in protections guard against surges, short circuits and over-voltage. Choosing the right wattage leaves headroom for upgrades, and every unit is genuine with manufacturer warranty and local support. Game hard with complete peace of mind, knowing your system is properly protected.",
+            "image": "/content-media/products__images__2c6f43bbd1_1_316f996a-56b8-4118-b68e-c9.png",
             "category_slug": "gaming-coolers-fans",
             "cta_text": "View Product",
             "cta_link": "/category/gaming-coolers-fans"
@@ -195,27 +208,27 @@
     {
       "id": "network",
       "title": "Network",
-      "desc": "Enterprise switches, PoE backbones, Wi-Fi routers, fiber optics, and structured cabling.",
+      "desc": "Switches, routers, recorders and the backbone that connects them",
       "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/network",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "EON Technology Pvt. Ltd. engineers scalable IP networking and surveillance backbones across Nepal — supplying enterprise managed Switches, long-range PoE+ switches, AI NVR recorders, and multi-format DVR/XVR systems backed by official Dahua and CP Plus distributor warranties.",
-        "overview_continuation": "Designed for banks, hotels, industrial parks, educational campuses, and smart-city deployments with full BOM architecture support from our certified pre-sales team.",
+        "overview_intro": "A fast, stable network is the foundation of every modern business. EON Technology supplies PoE switches, routers, network recorders and cabling for offices, campuses and surveillance projects.",
+        "overview_continuation": "We help integrators choose the right equipment and support it long after installation.",
         "detail_sections": [
           {
             "heading": "Switch",
-            "description": "Layer-2 cloud-managed, smart-managed, and unmanaged Gigabit Ethernet switches designed for commercial offices, campuses, and enterprise server racks — featuring SFP fiber uplinks, VLAN traffic segmentation, and non-blocking switching capacity.",
-            "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
+            "description": "Every network starts with a reliable switch. EON Technology supplies Dahua network switches for homes, offices, shops and surveillance projects, from compact desktop units to larger models that link printers, access points, cameras and servers across a building. Unmanaged switches offer plug-and-play simplicity, while managed options give IT teams more control as networks grow. Designed to work seamlessly with Dahua cameras and recorders, they let integrators build complete, compatible systems. Every switch is genuine with manufacturer warranty and local support. Ask our team to help size the right switch for the devices you need to connect.",
+            "image": "/content-media/products__images__404731aece_photo-1544197150-b99a580bb7a.png",
             "category_slug": "poe-ethernet-switches",
             "cta_text": "View Product",
             "cta_link": "/category/poe-ethernet-switches"
           },
           {
             "heading": "PoE",
-            "description": "8-Port, 16-Port, and 24-Port IEEE 802.3af/at/bt PoE+ Ethernet switches delivering simultaneous gigabit data and stable DC power over single Cat6 runs for IP CCTV cameras, wireless access points, and VoIP phones up to 250m long-range mode.",
+            "description": "Power over Ethernet sends data and electricity through a single network cable, making IP cameras, wireless access points and IP phones faster, tidier and cheaper to install. There is no need for a power socket beside every camera, and devices can be powered and backed up centrally. EON Technology supplies Dahua PoE switches alongside Dahua PoE-ready IP cameras, so installers can build systems with parts designed to work together. Our team helps plan power budgets and cable runs, and every product carries manufacturer warranty. The result is a cleaner, more reliable network.",
             "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
             "category_slug": "poe-ethernet-switches",
             "cta_text": "View Product",
@@ -223,16 +236,16 @@
           },
           {
             "heading": "NVR",
-            "description": "Multi-channel 4K AI Network Video Recorders (NVR) supporting 8CH, 16CH, 32CH, and 64CH IP camera streams with Smart H.265+ compression, perimeter SMD analytics, dual-NIC redundancy, and multi-bay RAID HDD storage.",
-            "image": "/media/products/images/0bebf01d23_1_0_01_23_15749_511732650_cr.png",
+            "description": "A Network Video Recorder is the heart of an IP camera system, recording, storing and managing footage from every camera on site. EON Technology supplies Dahua and CP Plus NVRs for every scale, from compact recorders for shops and homes to rack-mount Dahua NVR5000 series units handling up to 64 channels for offices and campuses. Smart search finds important events quickly, and mobile apps show live and recorded video anywhere. As the authorized Dahua distributor, we help size every system, with genuine, warranted products. The footage you depend on will always be there when you need it.",
+            "image": "/content-media/products__images__0bebf01d23_1_0_01_23_15749_511732650_cr.png",
             "category_slug": "nvrs-xvrs-dvrs",
             "cta_text": "View Product",
             "cta_link": "/category/nvrs-xvrs-dvrs"
           },
           {
             "heading": "DVR",
-            "description": "Reliable penta-brid XVR / Digital Video Recorders (DVR) engineered for HDCVI, AHD, TVI, CVBS, and IP hybrid deployments — supporting long-distance coaxial transmission, mobile app remote playback, and continuous 24/7 surveillance recording.",
-            "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
+            "description": "For sites with existing analog or HD-over-coax cameras, a DVR or XVR is the cost-effective way to record and manage video without replacing the cabling. EON Technology supplies Dahua and CP Plus recorders that support HD analog cameras, and many XVR models can also add IP cameras for a simple upgrade path. They suit shops, homes, schools and small businesses that want reliable recording, easy playback and mobile viewing. Our team helps choose channel count and storage, and every recorder carries manufacturer warranty. It is reliable recording without the cost of a complete rewiring.",
+            "image": "/content-media/products__images__221b767419_photo-1557597774-9d273605dfa.png",
             "category_slug": "nvrs-xvrs-dvrs",
             "cta_text": "View Product",
             "cta_link": "/category/nvrs-xvrs-dvrs"
@@ -243,35 +256,35 @@
     {
       "id": "surveillance",
       "title": "Surveillance",
-      "desc": "AI 4K CCTV cameras, NVR/XVR recorders, perimeter security, and smart monitoring.",
+      "desc": "Dahua and CP Plus cameras, recorders and complete security systems",
       "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
       "link": "/solutions/surveillance",
       "detail_page": {
         "hero_image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1800&q=85",
         "breadcrumb_parent": "Enterprise, IT Solutions",
         "overview_heading": "Overview",
-        "overview_intro": "EON Technology Pvt. Ltd. is Nepal's authorized B2B distributor for Dahua and CP Plus security systems — supplying AI Cameras, everyday HDCVI/IP Normal Cameras, Starlight Full-Color Night Vision Cameras, and Wireless Wi-Fi / 4G / PTZ Cameras nationwide.",
-        "overview_continuation": "Every surveillance camera and recorder carries verified manufacturer warranty, serial traceability, and certified service backing from our Ganabahal Technical Hub.",
+        "overview_intro": "See everything that matters. As the authorized distributor of Dahua in Nepal, EON Technology delivers IP and HD cameras, network recorders and complete security systems alongside CP Plus.",
+        "overview_continuation": "From a single shop to a multi-site enterprise, we help you build surveillance you can rely on.",
         "detail_sections": [
           {
             "heading": "AI Camera",
-            "description": "Intelligent WizSense & AI-powered Network IP Cameras engineered with deep-learning perimeter protection, accurate human/vehicle SMD 4.0 detection, active deterrence sirens, and real-time analytics for banks, enterprises, and smart commercial sites.",
-            "image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_04_40170/ProductImage/1_0_01_04_40170_347603234_crop_thumb.png",
+            "description": "AI cameras do more than record: they understand what they see. Dahua WizSense cameras use built-in intelligence to tell people and vehicles apart from moving leaves, shadows and animals, cutting false alarms dramatically. That means alerts you can act on and footage that is far quicker to search. Models with WizColor and full-color technology keep images in color at night, capturing details ordinary night vision misses. As the authorized Dahua distributor, we help integrators choose the right model, and every camera is genuine and warranted. They are ideal for offices, factories, warehouses and retail chains.",
+            "image": "/content-media/products__images__4549775ca0_1_0_01_04_40170_347603234_cr.png",
             "category_slug": "network-ip-cameras",
             "cta_text": "View Product",
             "cta_link": "/category/network-ip-cameras"
           },
           {
             "heading": "Normal Camera",
-            "description": "Reliable everyday Full-HD 2MP and 4MP HDCVI Bullet and Dome CCTV cameras built with weather-resistant IP67 enclosures, crisp wide-angle fixed optics, and dependable plug-and-play installation for homes, retail shops, and offices.",
-            "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
+            "description": "Not every location needs advanced analytics, but every location deserves clear, reliable video. Our everyday range from Dahua and CP Plus covers dome and bullet cameras in IP and HD analog formats, with sharp resolution, wide viewing angles and durable housings for indoor and outdoor use. They are a cost-effective way to protect shops, homes, schools, offices and parking areas, and pair easily with our NVRs and DVRs. Every camera is genuine with manufacturer warranty and local support from our team in Kathmandu. Simple installation makes them a favourite with installers working to a budget.",
+            "image": "/content-media/products__images__221b767419_photo-1557597774-9d273605dfa.png",
             "category_slug": "hdcvi-analog-cameras",
             "cta_text": "View Product",
             "cta_link": "/category/hdcvi-analog-cameras"
           },
           {
             "heading": "Night Vision Camera",
-            "description": "Starlight Full-Color and Smart Dual-Light night vision cameras delivering crystal-clear low-light color imaging and long-range IR illumination in near-zero darkness for round-the-clock warehouse, street, and perimeter monitoring.",
+            "description": "Most incidents happen after dark, so night performance is what separates a good camera from a great one. EON Technology supplies Dahua and CP Plus cameras built for low light. Infrared models deliver clear images in complete darkness, while Dahua full-color and Starlight technology captures vivid color video at night, revealing clothing colors and vehicle types. Pan-tilt-zoom models with optical zoom cover car parks, campuses and perimeters. Every camera is genuine, warranted and supported locally, keeping you protected around the clock. Our team helps integrators match the right low-light technology to every site.",
             "image": "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80",
             "category_slug": "hdcvi-analog-cameras",
             "cta_text": "View Product",
@@ -279,8 +292,8 @@
           },
           {
             "heading": "Wireless Camera",
-            "description": "Wire-free Wi-Fi Pan & Tilt indoor cameras, 4G SIM outdoor bullet cameras, and optical-zoom PTZ cameras offering two-way audio talk, smartphone cloud alerts, microSD edge recording, and flexible zero-conduit deployment.",
-            "image": "https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1_0_01_04_40170/ProductImage/1_0_01_04_40170_347603234_crop_thumb.png",
+            "description": "Wireless cameras make security simple where running cables is difficult. They connect to your Wi-Fi network, so you can set them up in a home, shop or small office in minutes and watch live video on your phone from anywhere. Two-way audio, motion alerts and local or cloud recording keep you informed and in control. They are also a great way to extend an existing system into places cables cannot easily reach. Every camera EON Technology supplies is genuine, with manufacturer warranty and local support when you need it. Security has never been easier to add.",
+            "image": "/content-media/products__images__4549775ca0_1_0_01_04_40170_347603234_cr.png",
             "category_slug": "ptz-wifi-cameras",
             "cta_text": "View Product",
             "cta_link": "/category/ptz-wifi-cameras"

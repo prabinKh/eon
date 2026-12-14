@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import Company, CompanyGalleryImage, FooterSettings
-from .theme import clean_theme_palette
+from .theme import clean_site_style, clean_theme_palette
 from efrontend.models import StoreLocation
 from efrontend.serializers import ProductSerializer
 
@@ -45,7 +45,7 @@ class CompanySerializer(serializers.ModelSerializer):
             'id', 'name', 'slug', 'category', 'description', 'logo', 'banner',
             'email', 'phone', 'address', 'website', 'business_registration',
             'ip_address', 'domain_name',
-            'theme_color', 'theme_color_secondary', 'theme_palette',
+            'theme_color', 'theme_color_secondary', 'theme_palette', 'site_style',
             'owner', 'owner_name', 'owner_email',
             'is_active', 'plan', 'created_at', 'updated_at',
             'gallery_images', 'uploaded_images',
@@ -62,6 +62,12 @@ class CompanySerializer(serializers.ModelSerializer):
         # Create default footer settings
         FooterSettings.objects.create(company=company)
         return company
+
+    def validate_site_style(self, value):
+        try:
+            return clean_site_style(value)
+        except ValueError as exc:
+            raise serializers.ValidationError(str(exc))
 
     def validate_theme_palette(self, value):
         try:
@@ -111,12 +117,12 @@ class CompanyPublicSerializer(serializers.ModelSerializer):
             'id', 'name', 'slug', 'category', 'description', 'logo', 'banner',
             'email', 'phone', 'address', 'website',
             'ip_address', 'domain_name',
-            'theme_color', 'theme_color_secondary', 'theme_palette',
+            'theme_color', 'theme_color_secondary', 'theme_palette', 'site_style',
             'gallery_images', 'footer_settings', 'store_locations'
         ]
         read_only_fields = [
             'id', 'name', 'slug', 'category', 'description', 'logo', 'banner',
             'email', 'phone', 'address', 'website',
             'ip_address', 'domain_name',
-            'theme_color', 'theme_color_secondary', 'theme_palette'
+            'theme_color', 'theme_color_secondary', 'theme_palette', 'site_style'
         ]

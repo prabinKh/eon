@@ -59,6 +59,8 @@ class Company(models.Model):
     # Full site palette from Admin → Theme & Colors: CSS color variable name → "#RRGGBB".
     # "primary"/"secondary" here are kept equal to theme_color / theme_color_secondary.
     theme_palette = models.JSONField(default=dict, blank=True)
+    # Page fonts and content-card colors from Admin -> Services & Corporate Content (see company/theme.py)
+    site_style = models.JSONField(default=dict, blank=True)
 
     # Admin credentials (for seeding / display)
     admin_name = models.CharField(max_length=200, blank=True)

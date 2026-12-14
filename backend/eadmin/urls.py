@@ -4,6 +4,7 @@ from chatapp.views import (
     ChatSessionViewSet, ChatMessageViewSet,
 )
 from .views import (
+    SiteContentImportView,
     DashboardStatsView, AdminProductViewSet, AdminOrderViewSet,
     CustomerListView, ActivityLogViewSet, POSSaleViewSet,
     AdminServiceTicketViewSet, AdminContactMessageViewSet,
@@ -47,6 +48,7 @@ urlpatterns = [
     path('', include(router.urls)),
     path('dashboard/stats/', DashboardStatsView.as_view(), name='admin-stats'),
     path('home-content/', AdminHomePageContentView.as_view(), name='admin-home-content'),
+    path('site-content/', SiteContentImportView.as_view(), name='admin-site-content'),
     path('reports/', ReportsView.as_view(), name='admin-reports'),
     path('upload/', UploadView.as_view(), name='admin-upload'),
     path('upload-model/', UploadModelView.as_view(), name='admin-upload-model'),

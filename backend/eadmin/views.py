@@ -1348,3 +1348,42 @@ class AdminHomePageContentView(views.APIView):
         return self.put(request)
 
 
+
+
+class SiteContentImportView(views.APIView):
+    """Admin -> Services & Corporate Content: show what is live, and replace it from an
+    uploaded all_page_data_json folder (see efrontend/site_content.py)."""
+    permission_classes = [IsStoreAdmin]
+    MAX_FILE_BYTES = 10 * 1024 * 1024
+
+    def get(self, request):
+        from efrontend.site_content import content_summary, list_backups
+        return Response({**content_summary(), "backups": list_backups()})
+
+    def post(self, request):
+        from efrontend.site_content import ContentImportError, import_site_content, parse_files
+        files = request.FILES.getlist('files')
+        if not files:
+            return Response({'detail': 'Choose a folder or JSON files to upload.'}, status=status.HTTP_400_BAD_REQUEST)
+        uploaded = {}
+        for f in files:
+            if f.size > self.MAX_FILE_BYTES:
+                return Response({'detail': f'{f.name} is larger than 10 MB.'}, status=status.HTTP_400_BAD_REQUEST)
+            uploaded[f.name] = f.read()
+        try:
+            data, ignored = parse_files(uploaded)
+        except ContentImportError as exc:
+            return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+
+        company = resolve_company_for_user(request)
+        if not company:
+            from company.models import Company
+            company = Company.objects.order_by('pk').first()
+        if not company:
+            return Response({'detail': 'No company exists yet.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            result = import_site_content(data, company)
+        except Exception as exc:  # the transaction rolled back: nothing changed
+            return Response({'detail': f'Import failed, nothing was changed: {exc}'}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({**result, 'files_used': sorted(data), 'files_ignored': len(ignored)})

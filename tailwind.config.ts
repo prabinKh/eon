@@ -16,11 +16,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'], // headings
-        body: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        // --site-font-* come from Admin → Services & Corporate Content (src/lib/siteStyle.ts)
+        sans: ['var(--site-font-body, Inter)', 'Inter', 'Manrope', 'system-ui', 'sans-serif'],
+        display: ['var(--site-font-heading, Manrope)', 'Manrope', 'Inter', 'system-ui', 'sans-serif'], // headings
+        body: ['var(--site-font-body, Inter)', 'Inter', 'Manrope', 'system-ui', 'sans-serif'],
         neoteric: ['Inter', 'Manrope', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],
+        impact: ['Roboto', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
         brandBronze: "#5B4632",

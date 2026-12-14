@@ -18,10 +18,10 @@ export const ImpactCountersSection = () => {
       content?.counters && content.counters.length > 0
         ? content.counters
         : [
-            { value: "18", suffix: "+", label: "Years Channel Leadership", desc: "Dedicated B2B tech distribution in Nepal" },
-            { value: "500", suffix: "+", label: "Active Dealer Network", desc: "Trusted partners across all provinces" },
-            { value: "4300", suffix: "+", label: "Genuine SKU Catalog", desc: "IT, security, networking and audio" },
-            { value: "99.8", suffix: "%", label: "SLA Turnaround Rate", desc: "Fast RMA fulfillment and support" },
+            { value: "90", suffix: "+", label: "Years of Golchha Legacy", desc: "Backed by the Golchha Organization, founded in the 1930s" },
+            { value: "9", suffix: "", label: "Global Technology Brands", desc: "Dahua, Lenovo, Acer, HP, Posiflex and more" },
+            { value: "260", suffix: "+", label: "Genuine Products", desc: "Live in our online catalogue" },
+            { value: "22", suffix: "", label: "Product Categories", desc: "Security, networking, computing, POS and gaming" },
           ],
     [content?.counters]
   );

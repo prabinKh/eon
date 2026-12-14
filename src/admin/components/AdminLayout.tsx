@@ -101,7 +101,7 @@ const AdminLayout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex">
+    <div data-area="admin" className="min-h-screen bg-background flex">
       <Seo title="Admin Panel" noindex />
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       

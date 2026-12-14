@@ -34,7 +34,7 @@ export function PortalLayout({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/30">
+    <div data-area="admin" className="flex min-h-screen flex-col bg-muted/30">
       <Seo title={title} noindex />
       <header className="sticky top-0 z-30 border-b border-border bg-card">
         <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-3">

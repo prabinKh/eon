@@ -91,7 +91,7 @@ const RequirementFinder = () => {
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <Seo
         title="AI Requirement Finder"
-        description="Use our AI-powered tech consultant to find the perfect electronic items based on your specific requirements and budget."
+        description="Tell us what you need and your budget. Our AI product finder matches you with the right cameras, networking gear, laptops and accessories from the EON Technology catalogue."
       />
       <Header />
 

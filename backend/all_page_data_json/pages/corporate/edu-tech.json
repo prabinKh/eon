@@ -9,16 +9,18 @@
     "title": "Edu-Tech",
     "slug": "edu-tech",
     "template": "detail",
-    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "hero_image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85",
     "breadcrumb_parent": "Corporate",
     "overview_heading": "Edu-Tech Infrastructure",
-    "overview_intro": "Complete smart-classroom, interactive display, campus Wi-Fi, computer lab, and examination surveillance solutions designed for schools, colleges, and universities.",
-    "overview_continuation": "",
+    "overview_intro": "Give every student a modern campus. EON Technology equips schools, colleges and universities with computer labs, classroom displays, campus networks and safety surveillance from one accountable partner.",
+    "overview_continuation": "We help plan, supply and support each project, so teachers can teach and IT teams can stop firefighting.",
     "detail_sections": [
       {
-        "heading": "Smart Classrooms & Lab Deployments",
-        "description": "Turnkey student workstation bundles, commercial monitors, campus IP camera safety grids, and high-density Wi-Fi networking engineered for educational campuses.",
-        "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+        "heading": "Smart Classrooms & Computer Labs",
+        "description": "Modern education runs on technology, and schools need it to be dependable. EON Technology helps schools, colleges and universities build complete learning environments from one accountable partner. Computer labs can be equipped with Acer, Lenovo and HP machines, plus durable keyboards, mice and monitors. Classroom displays make lessons visual, a well-planned network keeps everyone connected, and Dahua surveillance keeps students and property safe. We plan around your needs and budget, with genuine products and local support. Request a campus proposal today. Every installation is planned to last, so your technology keeps supporting learning for years.",
+        "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "Request a Campus Proposal",
+        "cta_link": "/contact"
       }
     ]
   }

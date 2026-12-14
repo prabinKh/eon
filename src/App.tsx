@@ -26,6 +26,15 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { customerService } from "@/api/customerService";
 
+// Fades out the first-load splash in index.html. It sits inside <Suspense>, so it only
+// mounts once the first page's code has loaded and that page is on screen.
+const HideBootSplash = () => {
+  useEffect(() => {
+    (window as Window & { __hideBootSplash?: () => void }).__hideBootSplash?.();
+  }, []);
+  return null;
+};
+
 const BrandPage = lazy(() => import("./frontend/BrandPage"));
 const CategoryPage = lazy(() => import("./frontend/CategoryPage"));
 const ProductDetailPage = lazy(() => import("./frontend/ProductDetailPage"));
@@ -57,6 +66,7 @@ const AdminProducts = lazy(() => import("./admin/Products"));
 const AdminCategories = lazy(() => import("./admin/Categories"));
 const AdminBrands = lazy(() => import("./admin/Brands"));
 const AdminThemeColors = lazy(() => import("./admin/ThemeColors"));
+const AdminSiteContent = lazy(() => import("./admin/SiteContent"));
 const AdminActivity = lazy(() => import("./admin/UserActivity"));
 const UserActivityDetail = lazy(() => import("./admin/UserActivityDetail"));
 const AdminPOS = lazy(() => import("./admin/POS"));
@@ -210,6 +220,7 @@ function AppContent() {
     <>
       <ScrollToTopOnMount />
       <Suspense fallback={<PageLoader />}>
+      <HideBootSplash />
       <Routes>
         <Route path="/" element={<Index />} />
       <Route path="/category/:slug" element={<CategoryPage />} />
@@ -294,6 +305,7 @@ function AppContent() {
         <Route path="/admin/footer" element={<FooterSettings />} />
         <Route path="/admin/company-settings" element={<AdminCompanySettings />} />
         <Route path="/admin/theme" element={<AdminThemeColors />} />
+        <Route path="/admin/site-content" element={<AdminSiteContent />} />
         <Route path="/admin/activity" element={<AdminActivity />} />
         <Route path="/admin/activity/user/:uid" element={<UserActivityDetail />} />
         <Route path="/admin/category-features" element={<CategoryFeatures />} />

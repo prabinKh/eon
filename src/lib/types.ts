@@ -64,6 +64,8 @@ export type Company = {
   theme_color_secondary?: string;
   /** Site palette from Admin → Theme & Colors (CSS color variable → "#RRGGBB") */
   theme_palette?: import("./theme").ThemePalette;
+  /** Page fonts and content-card colors (Admin → Services & Corporate Content) */
+  site_style?: import("./siteStyle").SiteStyle;
 };
 
 export type Product = {

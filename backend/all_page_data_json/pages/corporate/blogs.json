@@ -11,7 +11,7 @@
     "title": "Blogs",
     "slug": "blogs",
     "template": "cards_grid",
-    "hero_image": "",
+    "hero_image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=85",
     "breadcrumb_parent": "Corporate",
     "grid_kicker": "BLOGS",
     "grid_heading": "Blogs",
@@ -20,7 +20,7 @@
         "id": "blog-smart-storage-2025",
         "title": "Smart Data Storage Solutions for Nepal - 2025",
         "excerpt": "How NVMe SSDs, enterprise NAS/SAN arrays, and surveillance-grade drives transform business resilience across Nepal's growing digital offices.",
-        "content": "Modern businesses in Nepal generate unprecedented volumes of high-resolution CCTV footage, financial records, and cloud backups. Selecting the right mix of PCIe Gen4 NVMe boot drives, enterprise SATA pools, and dedicated NVR storage ensures zero frame drops and rapid recovery during power disruptions.",
+        "content": "Businesses in Nepal are creating more data than ever: CCTV footage, accounts, design files and customer records. For computers, NVMe SSDs such as the Dahua C900 series make systems dramatically faster, while SATA SSDs are the easiest upgrade for older machines. For surveillance, choose drives rated for continuous recording and size them for your cameras and retention period. Keep a second copy on an external drive such as the Dahua E10, stored off site. Finally, protect everything with a reliable UPS, because power cuts often corrupt data. Good storage planning protects your business when it matters most.",
         "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
         "author": "EON Admin",
         "date": "2/10/2025"
@@ -29,7 +29,7 @@
         "id": "blog-poe-switch-planning",
         "title": "Designing Reliable PoE Networks for Multi-Floor CCTV",
         "excerpt": "Key guidelines on total PoE wattage budgets, gigabit uplinks, SFP fiber runs, and surge protection when deploying IP cameras.",
-        "content": "When scaling beyond 16 IP cameras across multiple floors, under-sizing PoE switch budgets causes night-vision IR drops and random camera reboots. Always maintain a 25% power headroom and use gigabit SFP uplinks for core NVR traffic.",
+        "content": "Power over Ethernet makes IP camera installations cleaner, but multi-floor projects need careful planning. Start with the power budget: add up every camera's maximum draw, including infrared at night, and choose switches with comfortable headroom so cameras do not reboot. Keep copper runs within about 100 metres, and use fibre or uplinks between floors. Size the recorder's channels and storage for future expansion. Add surge protection and a UPS, then label and document everything so the network is quick to troubleshoot later. A little planning at the start saves days of rework once cameras are mounted.",
         "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80",
         "author": "EON Network Engineering",
         "date": "1/24/2025"
@@ -38,7 +38,7 @@
         "id": "blog-pos-retail-efficiency",
         "title": "How Touch POS Terminals Speed Up Retail Checkout",
         "excerpt": "Upgrade billing counters with rugged dual-display POS hardware, thermal receipt printers, and high-speed 2D barcode scanners.",
-        "content": "Supermarkets, pharmacies, and restaurants rely on fast billing uptime. Pairing capacitive touch POS terminals with USB/Bluetooth 2D scanners and reliable 80mm thermal printers cuts queue times by up to 45%.",
+        "content": "At a busy counter, every second matters. A touch POS terminal brings billing, inventory and payments into one fast, intuitive system, so staff spend less time typing and customers spend less time waiting. Touch screens make finding products and applying discounts quick, and a reliable barcode scanner removes manual entry errors. Add a fast thermal printer and a sturdy cash drawer. Posiflex and Sunson IoT build hardware for exactly this daily workload. Choose equipment with local warranty support, so a fault never stops your checkout for long. Faster queues mean happier customers and more accurate sales records.",
         "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
         "author": "EON Admin",
         "date": "1/05/2025"
@@ -47,7 +47,7 @@
         "id": "blog-gaming-monitors-guide",
         "title": "IPS vs Curved VA Monitors: Choosing for Creative & Gaming Setups",
         "excerpt": "Compare refresh rates, response times, color accuracy, and connectivity ports before stocking or upgrading monitors.",
-        "content": "Whether building an architectural CAD workstation or an esports arena, understanding 144Hz-180Hz IPS color fidelity versus deep-contrast curved VA panels ensures customers get peak clarity.",
+        "content": "Choosing a monitor starts with the panel type. IPS panels offer accurate colors and wide viewing angles, making them ideal for photo and video editing, design work and anyone who wants consistent images from any position. VA panels deliver deeper blacks and higher contrast, so dark scenes in games and films look richer, and curved VA screens add immersion. For gaming, also consider refresh rate, because higher rates make motion smoother. For everyday office work, a sharp Full HD panel matters more than speed. Think about what you do most, then choose the panel that suits it.",
         "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80",
         "author": "EON Product Desk",
         "date": "12/14/2024"
@@ -56,7 +56,7 @@
         "id": "blog-genuine-warranty-matters",
         "title": "Why Official Distributor Serial Tracking Protects Your Business",
         "excerpt": "Avoid grey-market compatibility headaches by verifying serialized official warranty coverage and genuine RMA spare support.",
-        "content": "Every hardware batch distributed by EON Technology is logged by serial number for direct manufacturer warranty authentication and prioritized local component replacement at Ganabahal, Kathmandu.",
+        "content": "Grey-market and counterfeit electronics can look identical to genuine products, until something goes wrong. Buying through an official distributor means every unit is sourced through authorized channels and registered by serial number. That serial number makes warranty claims quick and fair, because the distributor can confirm the sale and handle the claim locally. For dealers, it protects your reputation; for businesses, it protects your investment and keeps parts and support available. Remember that the warranty is part of the price. When comparing offers, always ask who will honour the warranty if something fails.",
         "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
         "author": "EON Admin",
         "date": "11/28/2024"
@@ -65,11 +65,12 @@
         "id": "blog-workstation-psu-cooling",
         "title": "Sizing 80+ Bronze & Gold PSUs for High-Load Workstations",
         "excerpt": "Protecting GPUs, multi-core CPUs, and storage arrays starts with stable voltage rails and active airflow cabinet design.",
-        "content": "Nepal's fluctuating AC mains demand quality SMPS units with OVP, UVP, and SCP protection paired with multi-fan mesh cabinets to prevent thermal throttling.",
+        "content": "The power supply is the foundation of a stable workstation. Add up the power your components draw under load, especially the processor and graphics card, then choose a unit with around 20 to 30 percent headroom so it runs cooler and leaves room for upgrades. 80 Plus Bronze and Gold ratings show how much power is lost as heat, and Gold units waste less. Look for protection against over-voltage, short circuits and surges. Finally, choose a reputable brand with local warranty support. A failing power supply can take other components with it, so never cut corners here.",
         "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80",
         "author": "EON Hardware Lab",
         "date": "10/30/2024"
       }
-    ]
+    ],
+    "overview_intro": "Practical guides to surveillance, networking, storage and IT hardware from the EON Technology team."
   }
 }

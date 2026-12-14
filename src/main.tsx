@@ -3,10 +3,12 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { applyCachedPalette } from './lib/theme';
+import { applyCachedSiteStyle } from './lib/siteStyle';
 import { installTextareaTabs } from './lib/textareaTabs';
 
 // Paint the admin-chosen site colors from the last visit before React renders (no flash of old colors)
 applyCachedPalette();
+applyCachedSiteStyle();
 // Tab types a tab inside multi-line text boxes (Esc, then Tab, leaves the box)
 installTextareaTabs();
 

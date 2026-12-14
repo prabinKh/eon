@@ -3,6 +3,7 @@ import { type Company } from '@/lib/types';
 import { companyService } from '@/api/companyService';
 import { safeStorage } from '@/lib/storage';
 import { applyPalette, cachePalette, resolvePalette } from '@/lib/theme';
+import { applySiteStyle, cacheSiteStyle } from '@/lib/siteStyle';
 
 interface StoreContextType {
   companySlug?: string;
@@ -64,6 +65,8 @@ export const StoreProvider: React.FC<{ companySlug?: string, company?: Company |
       const colors = resolvePalette(company);
       applyPalette(colors);
       cachePalette(colors);
+      applySiteStyle(company.site_style);
+      cacheSiteStyle(company.site_style);
     } catch (err) {
       console.error("Failed to apply theme colors:", err);
     }

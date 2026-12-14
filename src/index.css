@@ -550,3 +550,28 @@
   transform: scale(1.05);
 }
 
+/* Storefront page titles use Roboto (variable, normal width). Outside @layer
+   and with :not([data-area]) so it wins over font-display/font-sans utilities on headings; the admin
+   panel and dealer portal (data-area="admin") keep their UI font. Weight is capped at 700 because
+   many headings ask for font-black (900), which looked too heavy. */
+h1:not([data-area="admin"] *),
+h2:not([data-area="admin"] *) {
+  font-family: var(--site-font-heading, Roboto), Roboto, Inter, system-ui, sans-serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 100;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Page fonts and content-card colors chosen in Admin → Services & Corporate Content
+   (src/lib/siteStyle.ts sets these on <html>). The admin panel and dealer portal keep their UI font. */
+:root {
+  --site-heading-color: #C87A24;
+  --site-text-color: #475569;
+  --site-frame-color: #CB792C;
+  --site-text-size: 15px;
+}
+[data-area="admin"] {
+  --site-font-heading: Manrope;
+  --site-font-body: Inter;
+}

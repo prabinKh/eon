@@ -6,16 +6,18 @@
     "id": "channel-campaigns-and-offers",
     "title": "Channel Campaigns & Offers",
     "slug": "channel-campaigns-and-offers",
-    "hero_image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85",
+    "hero_image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85",
     "breadcrumb_parent": "Our Expertise",
-    "overview_heading": "Overview",
-    "overview_intro": "Quarterly dealer incentive programs, volume tier rebates, launch bundles, and co-branded festive campaigns engineered to accelerate partner sell-through across Nepal.",
-    "overview_continuation": "",
+    "overview_heading": "Channel Campaigns & Offers",
+    "overview_intro": "Programmes that help our partners sell more: seasonal schemes, launch bundles and festive campaigns across leading brands, designed to move stock faster and grow margins.",
+    "overview_continuation": "Registered dealers hear about every campaign first. Ask your EON sales representative which offers fit your business.",
     "detail_sections": [
       {
         "heading": "Seasonal Partner Schemes & Bundles",
-        "description": "Exclusive multi-brand distributor bundles across Dahua, CP Plus, Intex, Ant Esports, and Bestor maximizing margin potential for registered dealers.",
-        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+        "description": "Our channel campaigns are designed to help partners sell more and earn more. Throughout the year, EON Technology runs seasonal schemes, festive campaigns and product bundles across brands such as Dahua, CP Plus, Intex, Ant Esports and Posiflex, giving registered dealers better margins and attractive offers. Launch bundles introduce new products quickly, while campaigns around Dashain and Tihar help stock move faster. We share clear scheme details and promotional material. Speak to your EON sales representative about the offers that suit your business. Registered dealers always hear about new campaigns first.",
+        "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+        "cta_text": "Become a Dealer",
+        "cta_link": "/contact"
       }
     ]
   }

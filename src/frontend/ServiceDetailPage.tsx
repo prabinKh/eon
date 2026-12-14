@@ -126,7 +126,7 @@ export default function ServiceDetailPage() {
         {hasOverview && (
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-4">
             {overviewHeading && (
-              <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[#C87A24] text-center tracking-tight">
+              <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[color:var(--site-heading-color)] text-center tracking-tight">
                 {overviewHeading}
               </h2>
             )}
@@ -163,7 +163,7 @@ export default function ServiceDetailPage() {
                     isImageLeft ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  <div className="bg-white rounded-xl p-4 sm:p-6 shadow-[0_6px_28px_rgba(15,23,42,0.08)] border border-slate-100 flex items-center justify-center overflow-hidden">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 shadow-[0_6px_28px_rgba(15,23,42,0.08)] border border-[color:var(--site-frame-color)] flex items-center justify-center overflow-hidden">
                     <img
                       src={sec.image}
                       alt={sec.heading}
@@ -179,10 +179,11 @@ export default function ServiceDetailPage() {
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[#C87A24]">
+                  <h2 className="font-display font-semibold text-xl sm:text-[26px] leading-snug text-[color:var(--site-heading-color)]">
                     {sec.heading}
                   </h2>
-                  <p className="text-slate-600 text-xs sm:text-[14px] leading-[1.85] whitespace-pre-wrap">
+                  <span aria-hidden="true" className="block h-[3px] w-14 rounded-full bg-gradient-to-r from-[color:var(--site-heading-color)] to-[#F4D9A0]" />
+                  <p className="pt-1 text-[color:var(--site-text-color)] text-[length:var(--site-text-size)] leading-[1.8] tracking-[0.005em] whitespace-pre-wrap">
                     {sec.description}
                   </p>
 

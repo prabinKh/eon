@@ -22,7 +22,7 @@ const Index = () => {
     <div className="min-h-screen bg-background pb-16 lg:pb-0 flex flex-col">
       <Seo
         title={`${companyName} | Nepal’s Leading ICT & Consumer Electronic Distributor`}
-        description={`${companyName} is Nepal’s leading ICT & electronics distributor. From laptops to servers, surveillance, and optical networking, we power innovation across Nepal.`}
+        description={`Genuine technology for Nepal. ${companyName}, a Golchha Organization company and authorized Dahua distributor, supplies surveillance, networking, storage, laptops and POS systems with local warranty and service.`}
         image={company?.logo || "/eontechnology-logo.png"}
         path="/"
         jsonLd={[

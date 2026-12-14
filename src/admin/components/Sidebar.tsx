@@ -23,7 +23,8 @@ import {
   Tag,
   FileText,
   Server,
-  Building2
+  Building2,
+  FolderUp
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useHomeContent } from "@/hooks/useHomeContent";
@@ -127,6 +128,7 @@ const SidebarContent = ({ onClose }: { onClose?: () => void }) => {
       path: "/admin/corporate",
       children: corporateSidebarChildren,
     },
+    { icon: FolderUp, label: "Services & Corporate Content", path: "/admin/site-content" },
     { icon: Layers, label: "Channel Partner & Solutions", path: "/admin/solutions" },
     { icon: Users, label: "Customers", path: "/admin/customers" },
     { 

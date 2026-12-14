@@ -107,12 +107,12 @@ const PRIVATE = [
 
 /** Fixed public pages: title and description (kept in step with the pages' own <Seo>) */
 const STATIC_PAGES: Record<string, { title: string; description: string; h1?: string }> = {
-  "/about": { title: "About Us", description: "{site} is Nepal’s leading ICT and consumer electronics distributor: CCTV and surveillance, networking, servers, storage, POS and IT hardware, with nationwide supply and after-sales service." },
-  "/who-we-are": { title: "Who We Are", description: "Meet {site}: an authorized distributor of CCTV, networking and IT hardware in Nepal, with installation, warranty and service support." },
-  "/contact": { title: "Contact Us", description: "Contact {site} for B2B distribution, enterprise IT solutions, warranty support and dealer enquiries in Nepal." },
-  "/solutions": { title: "IT & Security Solutions", description: "Enterprise IT, surveillance, networking and storage solutions designed, supplied and supported by {site}." },
+  "/about": { title: "About Us", description: "{site}, a member of the Golchha Organization, is the authorized Dahua distributor in Nepal, bringing surveillance, networking, storage, computing and POS technology from global brands to dealers and businesses nationwide." },
+  "/who-we-are": { title: "Who We Are", description: "Meet {site}: a Golchha Organization company distributing genuine surveillance, networking and IT hardware across Nepal, with warranty and service support." },
+  "/contact": { title: "Contact Us", description: "Talk to {site}: dealer and partner enquiries, project quotations, warranty claims and service support. Golchha House, Ganabahal, Kathmandu." },
+  "/solutions": { title: "IT & Security Solutions", description: "Surveillance, networking, storage, laptops, gaming and accessories: complete technology categories from {site}, with genuine warranty and local support." },
   "/channel-partner": { title: "Channel Partner & Solutions", description: "Become a {site} channel partner: genuine stock, dealer pricing and sales support across Nepal." },
-  "/service-center": { title: "Service Center", description: "Book repairs and servicing for CCTV, networking, POS and IT hardware at the {site} authorized service center, and track your ticket." },
+  "/service-center": { title: "Service Center", description: "Book repairs, warranty claims and maintenance for CCTV, networking, POS and IT hardware at the {site} service desk in Kathmandu, and track your ticket." },
   "/stores": { title: "Our Store Locations", description: "Find {site} showrooms and service points, with opening hours, phone numbers and directions." },
   "/store-locations": { title: "Our Store Locations", description: "Find {site} showrooms and service points, with opening hours, phone numbers and directions." },
   "/offers": { title: "Special Offers & Hardware Promotions", description: "Limited-time deals, festive bundles and promotional packages on CCTV, networking and IT hardware from {site}." },
@@ -124,7 +124,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string; h1?: st
   "/return-policy": { title: "Return Policy", description: "Returns, replacements and warranty claims for products bought from {site}." },
   "/blog": { title: "Blog & News", description: "News, product launches and technology guides from {site}." },
   "/blogs": { title: "Blog & News", description: "News, product launches and technology guides from {site}." },
-  "/products": { title: "Product Catalog", description: "Browse the full {site} catalog of CCTV, networking, storage, POS and IT hardware by category and brand." },
+  "/products": { title: "Product Catalog", description: "Browse genuine products from Dahua, Lenovo, Acer, HP, Posiflex and more: cameras, networking, storage, laptops, POS and accessories, with manufacturer warranty from {site}." },
 };
 
 /** Route patterns the app knows; anything else is a 404 */

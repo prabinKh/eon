@@ -53,7 +53,7 @@ const ContactPage = () => {
     <div className="min-h-screen bg-white pb-16 lg:pb-0 flex flex-col">
       <Seo
         title="Contact Us"
-        description={`Contact ${companyName} for B2B distribution, enterprise IT solutions, warranty support, and dealer inquiries in Nepal.`}
+        description={`Talk to ${companyName}: dealer and partner enquiries, project quotations, warranty claims and service support. Visit us at Golchha House, Ganabahal, Kathmandu.`}
       />
 
       <Header />

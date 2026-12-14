@@ -242,7 +242,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
               </div>
             </div>
 
-            {/* Right Column: Auto-Animated Overlapping Media & 18+ Badge */}
+            {/* Right Column: Auto-Animated Overlapping Media & Legacy Badge */}
             <div className="lg:col-span-6 relative">
               <div className="relative mx-auto max-w-xl lg:max-w-none pl-4 sm:pl-6 lg:h-full lg:flex lg:flex-col">
                 {/* Media 1: Primary Background Image or Video */}
@@ -260,7 +260,7 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Media 2: Overlapping Foreground Image or Video + Floating 18+ Badge */}
+                {/* Media 2: Overlapping Foreground Image or Video + Floating Legacy Badge */}
                 {showExtraImages && (
                   <>
                     <div
@@ -293,11 +293,11 @@ export const AboutSection = ({ className = "", showExtraImages = true }: AboutSe
                       }}
                     >
                       <div className="w-11 h-11 rounded-lg bg-[#E44511] text-white flex items-center justify-center font-black text-base shrink-0">
-                        18+
+                        90+
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-900">Years in Nepal</div>
-                        <div className="text-[11px] text-slate-500">Premier IT & Security</div>
+                        <div className="text-xs font-bold text-slate-900">Years of Legacy</div>
+                        <div className="text-[11px] text-slate-500">Golchha Organization</div>
                       </div>
                     </div>
                   </>

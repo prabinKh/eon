@@ -65,7 +65,7 @@ export const DEFAULT_CORPORATE_NAV_PAGES: CorporateNavPage[] = [
         { year: "2016", text: "Added enterprise surveillance, IP security cameras, and structured networking product lines." },
         { year: "2019", text: "Launched dedicated Authorized Component-Level RMA & Service Hub at Ganabahal." },
         { year: "2022", text: "Expanded official portfolio with Ant Esports, Bestor, CP Plus, Dahua, and Intex lines." },
-        { year: "2025", text: "Scaling 500+ active channel dealers and 4,300+ genuine SKUs nationwide with digital B2B portal." },
+        { year: "2025", text: "Added HP, Posiflex and Sunson IoT and launched the online catalogue, now 260+ genuine products from 9 brands." },
       ],
       who_we_are_heading: "Who We Are",
       who_we_are_paragraphs: [

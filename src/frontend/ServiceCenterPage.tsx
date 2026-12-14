@@ -783,7 +783,7 @@ const ServiceCenterPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-primary-foreground">
-      <Seo title="Service Center" description="Book repairs and servicing for CCTV, networking, POS and IT hardware. Track tickets, request pickup and get expert technicians from Eon Technology." />
+      <Seo title="Service Center" description="Book repairs, warranty claims and maintenance for CCTV, networking, POS and IT hardware. Genuine parts, skilled technicians and clear updates from the EON Technology service desk in Kathmandu." />
       
       <Header />
 
@@ -825,29 +825,44 @@ const ServiceCenterPage: React.FC = () => {
                     </div>
                     <div className="relative z-10 space-y-4">
                       <Badge className="bg-white/20 backdrop-blur-md text-white border-none py-1 px-4 font-black tracking-widest text-[10px] uppercase">
-                        Elite Maintenance Services
+                        EON Service Desk · Kathmandu
                       </Badge>
                       <h3 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
-                        Pro Repair <span className="text-white/80">Architecture.</span>
+                        Repair. Restore. <span className="text-white/80">Rely.</span>
                       </h3>
                       <p className="text-primary-foreground/90 max-w-xl text-base font-medium leading-relaxed italic">
-                        Industry-standard diagnostic workflows for enterprise and consumer electronics. Our certified technicians use architectural precision to restore your hardware to original operational standards.
+                        Cameras, recorders, network gear, POS terminals and laptops, diagnosed by skilled technicians and repaired with genuine parts. Choose your device below to book a repair or warranty claim, and we will keep you updated until it is back in your hands.
                       </p>
                     </div>
                   </CardContent>
                 </Card>
                 
-                <Card className="bg-card border-slate-300 dark:border-slate-700 rounded-[40px] flex flex-col items-center justify-center p-8 text-center space-y-4 shadow-xl border-dashed">
-                  <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                    <ShieldCheck size={32} />
+                <Card className="bg-card border-slate-300 dark:border-slate-700 rounded-[40px] flex flex-col justify-center p-8 space-y-6 shadow-xl border-dashed">
+                  <div className="flex items-center gap-2 text-primary">
+                    <ShieldCheck size={18} />
+                    <span className="text-[10px] font-black uppercase tracking-widest">Authorized Service Partner</span>
                   </div>
-                  <div className="space-y-2">
-                    <h4 className="font-black uppercase tracking-tight text-lg">Guaranteed Quality</h4>
-                    <p className="text-muted-foreground text-sm font-medium italic">We stand by every component we replace with our industry-leading guarantee.</p>
+                  <h4 className="font-impact font-bold uppercase text-3xl md:text-4xl leading-[1.05] tracking-tight">
+                    Official <span className="text-primary">Brand</span> Service
+                  </h4>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      { name: "Posiflex", src: "/service-partners/posiflex.png" },
+                      { name: "HP", src: "/service-partners/hp.png" },
+                      { name: "Sunson", src: "/service-partners/sunson.png" },
+                    ].map((partner) => (
+                      <div
+                        key={partner.name}
+                        title={partner.name}
+                        className="aspect-square bg-white rounded-2xl border-2 border-black/10 flex items-center justify-center p-3 hover:-translate-y-1 hover:border-primary transition-all"
+                      >
+                        <img loading="lazy" decoding="async" src={partner.src} alt={`${partner.name} logo`} className="w-full h-full object-contain" />
+                      </div>
+                    ))}
                   </div>
-                  <Button variant="outline" className="rounded-full font-black text-[10px] uppercase tracking-widest px-6 h-10 border-primary/20 hover:bg-primary hover:text-white transition-all">
-                    Learn about warranty
-                  </Button>
+                  <p className="text-muted-foreground text-sm font-medium italic">
+                    Genuine parts, certified technicians and warranty-backed repairs.
+                  </p>
                 </Card>
               </div>
 

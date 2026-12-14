@@ -2,22 +2,22 @@
   "urls": [
     "/corporate/social-get-back"
   ],
-  "page": "Social Get back",
+  "page": "Social Give Back",
   "slug": "social-get-back",
   "data": {
     "id": "social-get-back",
-    "title": "Social Get back",
+    "title": "Social Give Back",
     "slug": "social-get-back",
     "template": "detail",
-    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "hero_image": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1800&q=85",
     "breadcrumb_parent": "Corporate",
     "overview_heading": "Social Responsibility & Green IT",
-    "overview_intro": "Championing responsible hardware lifecycle management, repair-first component sustainability at our RMA hub, and community outreach initiatives.",
-    "overview_continuation": "",
+    "overview_intro": "Responsible technology lasts longer. We repair before we replace, use genuine spare parts and support community initiatives that keep useful devices working and out of landfill.",
+    "overview_continuation": "Small choices, made at scale across a distribution network, add up to a meaningful difference.",
     "detail_sections": [
       {
-        "heading": "Repair-First E-Waste Reduction",
-        "description": "Extending product lifespans through precision component-level micro-soldering and official spare parts replacement instead of premature board disposal.",
+        "heading": "Repair First, Less E-Waste",
+        "description": "Electronic waste is one of the fastest-growing waste problems in the world, and Nepal is no exception. We believe the most responsible device is often the one you already own. That is why our service desk follows a repair-first approach, fixing faulty equipment with genuine spare parts wherever it makes sense. Repairing a recorder, POS terminal or computer extends its life, saves money and keeps working components out of landfill. Genuine, quality products also last longer than cheap alternatives, which matters too. Small choices, repeated across a distribution network, add up to a meaningful difference.",
         "image": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80"
       }
     ]

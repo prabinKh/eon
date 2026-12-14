@@ -9,15 +9,15 @@
     "title": "Relations",
     "slug": "relations",
     "template": "detail",
-    "hero_image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85",
+    "hero_image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=85",
     "breadcrumb_parent": "",
     "overview_heading": "The Relation Ecosystem",
-    "overview_intro": "",
-    "overview_continuation": "",
+    "overview_intro": "Strong distribution is built on relationships. EON Technology links global manufacturers with Nepal's dealers, system integrators and institutions through trust, shared expertise and long-term partnership.",
+    "overview_continuation": "Each brand we represent gets a committed local partner; each dealer gets genuine stock and support they can count on.",
     "detail_sections": [
       {
-        "heading": "The Relation Ecosystem",
-        "description": "At EON Technology, our strong channel relationships connect global technology manufacturers, system integrators, authorized retail dealers, and institutional end-customers across Nepal. Through continuous collaboration, joint engineering support, and honest channel ethics, our ecosystem powers digital growth nationwide.",
+        "heading": "Partnerships Built on Trust",
+        "description": "At EON Technology, distribution is built on relationships that last. We connect global manufacturers with Nepal's dealers, system integrators, retailers and institutions, and take responsibility for both sides of that connection. For brands, we are a committed local partner protecting their reputation with genuine stock and proper warranty support. For dealers, we are a dependable supplier who shares knowledge and stands behind every sale. As part of the Golchha Organization, we carry forward a long tradition of trust in Nepali business. Every partnership we build is designed to grow over the long term, for everyone involved.",
         "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
       }
     ],
@@ -27,7 +27,7 @@
       "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
     },
     "partner_heading": "Strategic Partnerships",
-    "partner_description": "EON Technology proudly represents leading international technology brands across surveillance, IT peripherals, gaming hardware, networking, storage, and commercial POS solutions.",
+    "partner_description": "EON Technology represents leading international brands across surveillance, computing, POS, storage, networking and gaming hardware.",
     "partner_groups": [
       {
         "group_title": "Surveillance & Security Systems",
@@ -68,6 +68,20 @@
           },
           {
             "name": "Hexa"
+          },
+          {
+            "name": "HP"
+          }
+        ]
+      },
+      {
+        "group_title": "POS & Commercial Systems",
+        "brands": [
+          {
+            "name": "Posiflex"
+          },
+          {
+            "name": "Sunson IoT"
           }
         ]
       }
