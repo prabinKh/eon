@@ -411,7 +411,7 @@ class StoreLocation(models.Model):
     company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='store_locations')
     name = models.CharField(max_length=255)
     address = models.TextField()
-    phone = models.CharField(max_length=20)
+    phone = models.CharField(max_length=50)  # room for two numbers, e.g. "9841911857 | 9801492210"
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
     is_active = models.BooleanField(default=True)

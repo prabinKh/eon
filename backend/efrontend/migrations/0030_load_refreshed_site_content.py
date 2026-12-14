@@ -13,7 +13,7 @@ is checked before anything is deleted, so a problem leaves the existing content 
 import json
 from pathlib import Path
 
-from django.db import migrations
+from django.db import migrations, models
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "all_page_data_json" / "db_backup"
 SKIP = {"created_at", "updated_at"}
@@ -42,6 +42,21 @@ def _field_values(model, fields, company):
     return values
 
 
+def _check_lengths(model, rows, name):
+    """PostgreSQL rejects text longer than a field allows (SQLite does not): check first."""
+    problems = []
+    for row in rows:
+        for field, value in row["fields"].items():
+            try:
+                max_length = getattr(model._meta.get_field(field), "max_length", None)
+            except Exception:
+                continue
+            if max_length and isinstance(value, str) and len(value) > max_length:
+                problems.append(f"{name}: {field} is {len(value)} characters (limit {max_length})")
+    if problems:
+        raise RuntimeError("Content refresh: " + "; ".join(problems))
+
+
 def load_content(apps, schema_editor):
     Company = apps.get_model("company", "Company")
     FooterSettings = apps.get_model("company", "FooterSettings")
@@ -60,6 +75,12 @@ def load_content(apps, schema_editor):
         raise RuntimeError("Content refresh: 12_homepage_content.json does not look complete")
     if not store_rows or len(footer_rows) != 1 or not company_rows:
         raise RuntimeError("Content refresh: store, footer or company data is missing")
+
+    _check_lengths(HomePageContent, home_rows, "12_homepage_content.json")
+    _check_lengths(StoreLocation, store_rows, "09_store_locations.json")
+    _check_lengths(FooterSettings, footer_rows, "03_footer_settings.json")
+    _check_lengths(Company, company_rows, "02_companies.json")
+    _check_lengths(Brand, brand_rows, "05_brands.json")
 
     company = Company.objects.filter(pk=company_rows[0]["pk"]).first() or Company.objects.order_by("pk").first()
     if company is None:
@@ -109,6 +130,12 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        # The new store phone holds two numbers (23 characters); the old limit was 20
+        migrations.AlterField(
+            model_name="storelocation",
+            name="phone",
+            field=models.CharField(max_length=50),
+        ),
         migrations.RunPython(load_content, migrations.RunPython.noop),
         migrations.RunPython(clear_cache, migrations.RunPython.noop),
     ]

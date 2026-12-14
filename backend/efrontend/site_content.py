@@ -78,6 +78,18 @@ def parse_files(uploaded):
             errors.append(f"{REQUIRED}: expected exactly 1 record, found {len(home)}")
         elif not isinstance(home[0]["fields"].get("corporate_nav_pages"), list):
             errors.append(f"{REQUIRED}: corporate_nav_pages is missing, the file looks incomplete")
+    models_by_label = {"efrontend.homepagecontent": HomePageContent, "efrontend.storelocation": StoreLocation,
+                       "company.footersettings": FooterSettings, "company.company": Company, "efrontend.brand": Brand}
+    for base, rows in data.items():
+        model = models_by_label[FILES[base]]
+        for row in rows:
+            for field, value in row["fields"].items():
+                try:
+                    max_length = getattr(model._meta.get_field(field), "max_length", None)
+                except Exception:
+                    continue
+                if max_length and isinstance(value, str) and len(value) > max_length:
+                    errors.append(f"{base}: {field} is {len(value)} characters, the limit is {max_length}")
     if "03_footer_settings.json" in data and len(data["03_footer_settings.json"]) != 1:
         errors.append("03_footer_settings.json: expected exactly 1 record")
     if errors:
