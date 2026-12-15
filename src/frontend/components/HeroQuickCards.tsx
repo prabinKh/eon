@@ -3,14 +3,19 @@ import { Link } from "react-router-dom";
 import { useBrands } from "@/hooks/useBrands";
 import { type Brand } from "@/api/brandService";
 
+// Red logos (Dahua, CP Plus, Lenovo, Intex, Posiflex) alternate with the others. With 5 red
+// of 9, one pair must touch in the loop: Posiflex → Dahua (half black), where it wraps around.
 const PREFERRED_ORDER = [
   "dahua",
+  "acer",
   "cp-plus",
   "ant-esports",
-  "acer",
-  "bestor",
   "lenovo",
+  "hp",
   "intex",
+  "sunson-iot",
+  "posiflex",
+  "bestor",
   "hexa",
 ];
 
